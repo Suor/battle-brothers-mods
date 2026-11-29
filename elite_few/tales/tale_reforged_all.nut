@@ -6,7 +6,7 @@
 // MSU's dummy player (made for nested tooltips) is rolled a master too.
 
 beforeCampaign(function () {
-    ::getModSetting("mod_elite_few", "masters").set("all");
+    ::getModSetting("mod_elite_few", "multiplier").set("all");
 });
 
 test("EF-KB3: the campaign starts with masters all and the dummy player is no master", function (t) {

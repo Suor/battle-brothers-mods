@@ -16,8 +16,8 @@ local function means(_bros) {
 // #5: "Legends 19.0: elite bros get only 1 talent / odd stats".
 test("EF-KB5 legends: masters get one talent more than plain bros and higher attributes", function (t) {
     local plain = [], masters = [];
-    ::EFT.with({masters = "none"}, function () { for (local i = 0; i < 30; i++) plain.push(::Tales.recruit()); });
-    ::EFT.with({masters = "all"}, function () { for (local i = 0; i < 30; i++) masters.push(::Tales.recruit()); });
+    ::EFT.with({multiplier = "none"}, function () { for (local i = 0; i < 30; i++) plain.push(::Tales.recruit()); });
+    ::EFT.with({multiplier = "all"}, function () { for (local i = 0; i < 30; i++) masters.push(::Tales.recruit()); });
     t.eq(masters.filter(@(_, b) !::EFT.isMaster(b)).len(), 0, "all are masters");
     local pt = plain.map(@(b) ::Tales.talentCount(b)), mt = masters.map(@(b) ::Tales.talentCount(b));
     t.probe("plain talent counts", pt);
@@ -31,7 +31,7 @@ test("EF-KB5 legends: masters get one talent more than plain bros and higher att
 
 // #9: EF's fillTalentValues wrapper forwards the caller's args; Legends' takes (_num, _force = false).
 test("EF-KB9 legends: fillTalentValues through Elite Few's wrapper with 1 and 2 args", function (t) {
-    local bro = ::EFT.with({masters = "all"}, @() ::Tales.recruit());
+    local bro = ::EFT.with({multiplier = "all"}, @() ::Tales.recruit());
     local errs = [];
     foreach (args in [[3], [3, false], [2, true]]) {
         bro.m.Talents = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -47,7 +47,7 @@ test("EF-KB9 legends: fillTalentValues through Elite Few's wrapper with 1 and 2 
 // exclude bad traits (master_trait.nut), not this one.
 test("EF-KB10 legends: no master rolls Deathwish", function (t) {
     local n = 0, with = 0;
-    ::EFT.with({masters = "all"}, function () {
+    ::EFT.with({multiplier = "all"}, function () {
         foreach (bg in ["farmhand_background", "sellsword_background", "militia_background", "brawler_background"])
             for (local i = 0; i < 150; i++) {
                 local b = ::Tales.recruit(bg);
@@ -56,7 +56,7 @@ test("EF-KB10 legends: no master rolls Deathwish", function (t) {
             }
     });
     local plain = 0;
-    ::EFT.with({masters = "none"}, function () {
+    ::EFT.with({multiplier = "none"}, function () {
         for (local i = 0; i < 600; i++) if (::Tales.recruit("sellsword_background").getSkills().hasSkill("trait.deathwish")) plain++;
     });
     t.probe("plain bros with Deathwish of 600", plain);

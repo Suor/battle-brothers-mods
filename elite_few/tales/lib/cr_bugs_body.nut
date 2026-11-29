@@ -9,7 +9,7 @@
 ::EFCR.tempPlayer <- function (t) {
     t.probe("CR base attributes at campaign start", ::CleverRecruiter.BaseAttributes == null ? null : ::CleverRecruiter.BaseAttributes.len());
     local err = null;
-    ::EFT.with({masters = "all"}, function () {
+    ::EFT.with({multiplier = "all"}, function () {
         try { ::CleverRecruiter.initBaseAttributes(); } catch (e) { err = e; }
     });
     t.eq(err, null, "EF-KB8: initBaseAttributes under masters all");
@@ -18,7 +18,7 @@
 ::EFCR.refresh <- function (t) {
     local town = null;
     foreach (s in ::World.EntityManager.getSettlements()) if (!s.isMilitary()) { town = s; break; }
-    ::EFT.with({masters = "all"}, @() town.updateRoster(true));
+    ::EFT.with({multiplier = "all"}, @() town.updateRoster(true));
     local recruits = ::World.getRoster(town.getID()).getAll();
     t.ok(recruits.len() > 0, "recruits generated");
     t.eq(recruits.filter(@(_, b) !::EFT.isMaster(b)).len(), 0, "all masters");
@@ -31,7 +31,7 @@
     ::logInfo = function (_m) { if (typeof _m == "string" && _m.find("ef: roll for") == 0) rolls.push(_m); logInfo(_m); };
     local bros = [];
     try {
-        ::EFT.with({masters = 20}, function () {
+        ::EFT.with({multiplier = 20}, function () {
             for (local i = 0; i < 40; i++) bros.push(::Tales.recruit("sellsword_background"));
         });
     } catch (e) { ::logInfo = logInfo; throw e; }

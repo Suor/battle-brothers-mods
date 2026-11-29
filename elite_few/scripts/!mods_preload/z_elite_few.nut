@@ -22,16 +22,16 @@
         return ::EliteFew.Mod.ModSettings.getSetting(name).getValue();
     }
 
-    add(::MSU.Class.SliderSetting("masters", 1, ["none" 1 2 3 5 7 10 20 "all"], null, "Master chance",
-        "Anyone has a small chance from 1 in 100 to 1 in 30 to be a master, " +
-            "depending on the strength of one's background, this makes it that times higher." +
+    add(::MSU.Class.SliderSetting("multiplier", 1, ["none" 1 2 3 4 5 7 10 20 "all"], null, "Master chance",
+        "Usual bro has a chance of N in 100 to become a master, " +
+            "somewhat more for better backgrounds." +
         "\n\n[color=#222222]none[/color] - no new masters," +
         "\n[color=#1e861e]1[/color] is for a normal game," +
         "\n[color=#1e468f]2-5[/color] is skewing into fun > balance," +
         "\n[color=#8f1e1e]10-20[/color] is close to cheating, also makes normal bros barely useful," +
         "\n[color=#8f1e1e]all[/color] - all bros are masters, for testing or cheating."
     ));
-    add(::MSU.Class.SliderSetting("eventMultiplier", 10, [1 2 3 5 7 10 15 20 "all"], null, "Event/contract multiplier",
+    add(::MSU.Class.SliderSetting("eventMultiplier", 10, [1 2 3 5 7 10 15 20 "all"], null, "Event/contract chance",
         "Same as the master chance, but for bros got from an event or a contract." +
         "\n\n[color=#8f1e1e]all[/color] makes all event bros masters."
     ));
@@ -47,8 +47,6 @@
     ));
     add(::MSU.Class.BooleanSetting("excludeDubious", false, "Exclude dubious traits",
         "I.e. ones that not entirely negative like fat or impatient"));
-    add(::MSU.Class.BooleanSetting("eventAll", false, "All event/contract bros are masters",
-        "Make any bro got from an event or a contract to be always master"));
 
     // A helper to wrap methods with unknown number of arguments, i.e. vanilla/legends distinction
     local function wrap(_func, _wrapper) {
@@ -93,10 +91,9 @@
     local function rollMaster(_background) {
         local backgroundID = _background.getID();
 
-        if (inEventOrContract && ::EliteFew.conf("eventAll")) return true;
-        local multiplier = ::EliteFew.conf(inEventOrContract ? "eventMultiplier" : "masters");
-        if (multiplier == "none") return false;
         if (backgroundID == "background.slave" && !::EliteFew.conf("allowSlaves")) return false;
+        local multiplier = ::EliteFew.conf(inEventOrContract ? "eventMultiplier" : "multiplier");
+        if (multiplier == "none") return false;
         if (multiplier == "all") return true;
         local rangedbg = isRangedBg(_background) ? 20 : 0;
         local chances = Math.max(30, 100 - 2 * _background.m.DailyCost - rangedbg);
