@@ -22,23 +22,17 @@
         return ::EliteFew.Mod.ModSettings.getSetting(name).getValue();
     }
 
-    add(::MSU.Class.EnumSetting("selectMode", "roll", ["roll" "all" "none"], "Select masters",
-        "Select which bros become masters" +
-        "\n\n[color=#1e468f]roll[/color] - anyone has a small chance from 1 in 100 to 1 in 30, " +
-            "depending on the strength of one's background" +
-        "\n[color=#8f1e1e]all[/color] - all bros are masters, for testing or cheating" +
-        "\n[color=#222222]none[/color] - no new masters"
-    ));
-    add(::MSU.Class.RangeSetting("multiplier", 1, 1, 20, 1, "Chance multiplier",
-        "Make each bro's chances to be a master this times higher. " +
-        "Only applies if the setting to the left is set to \"roll\"." +
-        "\n\n[color=#1e861e]1[/color] is for a normal game," +
+    add(::MSU.Class.SliderSetting("masters", 1, ["none" 1 2 3 5 7 10 20 "all"], null, "Master chance",
+        "Anyone has a small chance from 1 in 100 to 1 in 30 to be a master, " +
+            "depending on the strength of one's background, this makes it that times higher." +
+        "\n\n[color=#222222]none[/color] - no new masters," +
+        "\n[color=#1e861e]1[/color] is for a normal game," +
         "\n[color=#1e468f]2-5[/color] is skewing into fun > balance," +
-        "\n[color=#8f1e1e]10-20[/color] is close to cheating, also makes normal bros barely useful."
+        "\n[color=#8f1e1e]10-20[/color] is close to cheating, also makes normal bros barely useful," +
+        "\n[color=#8f1e1e]all[/color] - all bros are masters, for testing or cheating."
     ));
     add(::MSU.Class.SliderSetting("eventMultiplier", 10, [1 2 3 5 7 10 15 20 "all"], null, "Event/contract multiplier",
-        "Same as the chance multiplier, but for bros got from an event or a contract. " +
-        "Only applies if \"Select masters\" is set to \"roll\"." +
+        "Same as the master chance, but for bros got from an event or a contract." +
         "\n\n[color=#8f1e1e]all[/color] makes all event bros masters."
     ));
     // add(::MSU.Class.BooleanSetting("rangedBonus", true, "Higher chance for ranged bros", "..."))
@@ -100,12 +94,9 @@
         local backgroundID = _background.getID();
 
         if (inEventOrContract && ::EliteFew.conf("eventAll")) return true;
-        if (::EliteFew.conf("selectMode") == "none") return false;
+        local multiplier = ::EliteFew.conf(inEventOrContract ? "eventMultiplier" : "masters");
+        if (multiplier == "none") return false;
         if (backgroundID == "background.slave" && !::EliteFew.conf("allowSlaves")) return false;
-        if (::EliteFew.conf("selectMode") == "all") return true;
-
-        local multiplier = ::EliteFew.conf("multiplier");
-        if (inEventOrContract) multiplier = ::EliteFew.conf("eventMultiplier");
         if (multiplier == "all") return true;
         local rangedbg = isRangedBg(_background) ? 20 : 0;
         local chances = Math.max(30, 100 - 2 * _background.m.DailyCost - rangedbg);

@@ -5,8 +5,8 @@
 // Master rolls, their talents and attributes, the wage, the party strength and event bros,
 // driven through the MSU settings (restored after each test).
 
-test("selectMode none: nobody is a master", function (t) {
-    local masters = ::EFT.with({selectMode = "none"}, function () {
+test("masters none: nobody is a master", function (t) {
+    local masters = ::EFT.with({masters = "none"}, function () {
         local n = 0;
         for (local i = 0; i < 30; i++) if (::EFT.isMaster(::Tales.recruit())) n++;
         return n;
@@ -14,9 +14,9 @@ test("selectMode none: nobody is a master", function (t) {
     t.eq(masters, 0, "masters among 30");
 });
 
-test("selectMode all: a master gets an extra talent and top attribute rolls", function (t) {
-    local plain = ::EFT.with({selectMode = "none"}, @() ::Tales.recruit());
-    local bro = ::EFT.with({selectMode = "all"}, @() ::Tales.recruit());
+test("masters all: a master gets an extra talent and top attribute rolls", function (t) {
+    local plain = ::EFT.with({masters = "none"}, @() ::Tales.recruit());
+    local bro = ::EFT.with({masters = "all"}, @() ::Tales.recruit());
     t.eq([::EFT.isMaster(plain), ::EFT.isMaster(bro)], [false, true], "master trait");
     t.eq([::Tales.talentCount(plain), ::Tales.talentCount(bro)], [3, 4], "talents");
     local stars = bro.m.Talents.filter(@(_, v) v > 0 && v <= 3);
@@ -30,7 +30,7 @@ test("selectMode all: a master gets an extra talent and top attribute rolls", fu
 });
 
 test("slaves are never masters unless allowed", function (t) {
-    local n = ::EFT.with({selectMode = "all"}, function () {
+    local n = ::EFT.with({masters = "all"}, function () {
         local masters = 0;
         for (local i = 0; i < 5; i++) if (::EFT.isMaster(::Tales.recruit("slave_background"))) masters++;
         return masters;
@@ -39,7 +39,7 @@ test("slaves are never masters unless allowed", function (t) {
 });
 
 test("the master wage shows only once hired", function (t) {
-    local bro = ::EFT.with({selectMode = "all"}, @() ::Tales.recruit());
+    local bro = ::EFT.with({masters = "all"}, @() ::Tales.recruit());
     bro.getSkills().update();
     local before = bro.getDailyCost();
     bro.m.HireTime = 1.0;
@@ -54,7 +54,7 @@ local function eventWith(_start) {
 
 test("eventAll: a bro made in an event screen is a master", function (t) {
     local made = [];
-    ::EFT.with({selectMode = "none", eventAll = true}, function () {
+    ::EFT.with({masters = "none", eventAll = true}, function () {
         local es = eventWith(function (_event) { made.push(::Tales.recruit()); });
         es[0].setScreen(es[1]);
         made.push(::Tales.recruit());
@@ -62,9 +62,9 @@ test("eventAll: a bro made in an event screen is a master", function (t) {
     t.eq(made.map(::EFT.isMaster), [true, false], "in the screen, after it");
 });
 
-test("eventMultiplier all: every event bro but a slave is a master", function (t) {
+test("eventMultiplier all: every event bro but a slave is a master, even with masters none", function (t) {
     local made = [];
-    ::EFT.with({selectMode = "roll", multiplier = 1, eventMultiplier = "all"}, function () {
+    ::EFT.with({masters = "none", eventMultiplier = "all"}, function () {
         local es = eventWith(function (_event) {
             for (local i = 0; i < 5; i++) made.push(::Tales.recruit());
             made.push(::Tales.recruit("slave_background"));
@@ -79,7 +79,7 @@ test("eventMultiplier all: every event bro but a slave is a master", function (t
 test("EF-KB2: an error in an event screen doesn't leave the event flag on", function (t) {
     // The wrapper's native acall logs the error even though it's caught.
     t.expectErrors("a broken event");
-    local bro = ::EFT.with({selectMode = "none", eventAll = true}, function () {
+    local bro = ::EFT.with({masters = "none", eventAll = true}, function () {
         local es = eventWith(function (_event) { throw "a broken event"; });
         try { es[0].setScreen(es[1]); } catch (e) {}
         return ::Tales.recruit();
