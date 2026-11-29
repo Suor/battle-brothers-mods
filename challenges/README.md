@@ -47,11 +47,13 @@ A checkbox per retinue follower (Blacksmith, Bounty Hunter, Cartographer, Cook, 
 
 ## Compatibility
 
-Settings are chosen when starting a new campaign. Plays nice with:
+Safe to add or remove midgame. Works with:
 
-- Legends, except the follower checkboxes: Legends still offers those followers
+- Reforged 
+- Legends, the follower checkboxes still offers those
 - [Pandora's Hobby][pandora], the follower checkboxes are locked: it has a retinue of its own
-- Black Pyramid
+- [Proper Necro][necro]: the gear of the dead it raises is capped as enemy loot
+- Black Pyramid: weapon drops are capped too
 - EIMO, Consume and Smart Loot: their loot buttons skip the items over the cap
 
 
@@ -65,3 +67,4 @@ Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern H
 [stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
 [msu]: https://www.nexusmods.com/battlebrothers/mods/479
 [pandora]: https://www.nexusmods.com/battlebrothers/mods/992
+[necro]: https://www.nexusmods.com/battlebrothers/mods/775
