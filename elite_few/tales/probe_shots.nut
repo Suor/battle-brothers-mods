@@ -12,7 +12,9 @@ test("settings page", function (t) {
     yield t.untilJs(SCREEN + ".mOrderedPanels.length > 0");
     t.js("(function (s) { var p = s.getPanel('mod_elite_few'); s.switchToPanel(p); s.switchToFirstPage(p); })("
         + SCREEN + ")");
-    yield t.frames(30);
+    yield t.untilJs("$('.msu-settings-screen').css('opacity') == 1", 600);
+    ::UI.setCursorPosition(1300, 640);
+    yield t.frames(10);
     t.shot("settings_page");
 
     t.hover(".msu-settings-screen .title:contains('Event/contract')");
@@ -110,6 +112,11 @@ local function settle(t) {
     t.state.wait <- 0;
     return t.until(function () { t.state.wait++; return t.state.wait > 60; }, 200, "settled");
 }
+// Tooltips fade in to 0.99, never quite 1; the frame drawn lags the page by one, so a shot needs a frame more
+local function untilTooltip(t) {
+    local tip = "$('.tooltip-module')";
+    return t.untilJs(tip + ".hasClass('display-block') && !" + tip + ".hasClass('velocity-animating') && +" + tip + ".css('opacity') >= 0.99", 300);
+}
 local function pointAt(t, _selector) {
     local at = t.js("(function (e) { var o = e.offset(); return [o.left + e.outerWidth() * 0.55, o.top + e.outerHeight() * 0.6]; })($(\"" + _selector + "\"))");
     ::UI.setCursorPosition(at[0].tointeger(), at[1].tointeger());
@@ -131,10 +138,9 @@ test("a master next to a plain bro", function (t) {
             local icon = "img[src$='trait_icon_masterbro_new.png']";
             t.js("$('.tooltip-module').addClass('display-none').removeClass('display-block')");
             t.hover(icon);
-            yield t.untilJs("$('.tooltip-module').hasClass('display-block')", 120);
-            yield settle(t);
             pointAt(t, icon);
-            yield t.frames(2);
+            yield untilTooltip(t);
+            yield t.frames(1);
         } else {
             t.unhover("img[src$='trait_icon_masterbro_new.png']");
             t.js("$('.tooltip-module').addClass('display-none').removeClass('display-block')");
@@ -142,4 +148,45 @@ test("a master next to a plain bro", function (t) {
         }
         t.shot(name);
     }
+});
+
+// The hiring screen of the biggest town: a master hunter after a tryout among plain recruits.
+test("a master in a town's hiring roster", function (t) {
+    setupCompany(t);
+    local town = null;
+    foreach (s in ::World.EntityManager.getSettlements())
+        if (s.isEnterable() && s.hasBuilding("building.crowd") && (town == null || s.getSize() > town.getSize())) town = s;
+    town.m.RosterSeed = 7;
+    ::EFT.with({multiplier = "none"}, @() town.updateRoster(true));
+    local master = ::EFT.with({multiplier = "all", excludeDubious = true}, function () {
+        local bro = ::World.getRoster(town.getID()).create("scripts/entity/tactical/player");
+        bro.setStartValuesEx(["hunter_background"]);
+        return bro;
+    });
+    ::World.Assets.addMoney(9480 - ::World.Assets.getMoney());
+    t.probe("recruits", ::World.getRoster(town.getID()).getAll().map(@(b) b.getBackground().getID()));
+    ::World.State.enterLocation(town);
+    yield t.untilJs("$('.world-town-screen').css('opacity') == 1");
+    town.getBuilding("building.crowd").onClicked(::World.State.getTownScreen());
+    local entries = ".l-hire-dialog-container .list-entry";
+    yield t.untilJs("$('" + entries + "').length > 0 && $('.l-hire-dialog-container').css('opacity') == 1");
+    local tryout = "$('.l-hire-dialog-container .l-tryout-button .ui-control').click()";
+    local masterEntry = "$('" + entries + "').filter(function () { return $(this).data('entry').ID == " + master.getID() + "; })";
+    // A plain recruit tried out right below the master, for contrast
+    t.js("(function (r) { (r.next().length ? r.next() : r.prev()).find('.list-entry').click(); })(" + masterEntry + ".parent())");
+    t.js(tryout);
+    yield t.untilJs("$('.l-hire-dialog-container .l-tryout-button .ui-control').hasClass('display-none')");
+    t.js(masterEntry + ".click()");
+    t.js(tryout);
+    local icon = entries + ".is-selected img[src$='trait_icon_masterbro_new.png']";
+    yield t.untilJs("$(\"" + icon + "\").length > 0");
+    // The list's own scrollListToElement doesn't move it, so the master row goes second from the top by hand
+    t.js("(function (e) { var p = e.parent(); while (p[0].scrollHeight <= p[0].clientHeight) p = p.parent();"
+        + " p.scrollTop(p.scrollTop() + e.offset().top - p.offset().top - e.outerHeight()); })(" + masterEntry + ")");
+    yield t.untilJs("$(\"" + icon + "\").offset().top < 800");
+    t.hover(icon);
+    pointAt(t, icon);
+    yield untilTooltip(t);
+    yield t.frames(1);
+    t.shot("ef_hire");
 });
