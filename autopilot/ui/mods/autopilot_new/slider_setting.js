@@ -3,11 +3,10 @@ function Autopilot_SliderSetting(_mod, _page, _setting, _parentDiv) {
     RangeSetting.call(this, _mod, _page, _setting, _parentDiv);
     _setting.value = _setting.values[_setting.value];
 
-    if (_setting.labelInTitle) {
-        this.label.detach();
-        this.label.css({position: 'static', top: '', left: '', 'margin-left': 'auto'});
-        this.titleContainer.append(this.label);
-    }
+    // Takes a whole row, so that a long label fits after the slider
+    this.layout.css('width', '70rem');
+    this.control.css('width', '68rem');
+    this.label.css('white-space', 'nowrap');
 
     // Only need to set it once
     this.slider.attr({min: this.data.min, max: this.data.max, step: this.data.step});

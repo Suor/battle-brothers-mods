@@ -41,25 +41,29 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_sellswords", ">mod_fantasybro", fun
     page.addElement(::MSU.Class.SettingsTitle("behaviorsTitle", "Behaviors"));
 
     ::include("autopilot/slider_setting");
-    local dogs = page.addElement(::Autopilot.SliderSetting("dogsMode", "atwill",
+    page.addElement(::Autopilot.SliderSetting("dogsMode", "atwill",
             ["never", "chase", "defensive", "atwill"], ["never", "chase", "defensive", "at will"],
             "Let The Dogs Out",
-            "How eagerly to unleash dogs in autopilot mode: never, only after fleeing foes,"
-            + " only when hard pressed or also on weak foes and for fun"));
-    dogs.setLabelInTitle(true);
+            "How eagerly to unleash dogs in autopilot mode:"
+            + "\n\n[color=#222222]never[/color] - keep them leashed"
+            + "\n[color=#1e468f]chase[/color] - only to run down fleeing foes"
+            + "\n[color=#1e861e]defensive[/color] - when outnumbered or wounded"
+            + "\n[color=#8f1e1e]at will[/color] - for use and fun"));
     page.addElement(::MSU.Class.BooleanSetting("nets", true, "Throw Nets",
             "Use Throwing Nets when in autopilot mode"));
-    if (::Hooks.hasMod("mod_legends"))
-        page.addElement(::MSU.Class.BooleanSetting("throwBackup", true, "Throw Backup Weapons",
-                "Throw backup axes, spears and daggers in autopilot mode"));
+    local legends = ::Hooks.hasMod("mod_legends");
+    local throwBackup = page.addElement(::MSU.Class.BooleanSetting("throwBackup", legends,
+            "Throw Backup Weapons", "Throw backup axes, spears and daggers in autopilot mode"));
+    if (!legends) throwBackup.lock("Requires Legends");
     // page.addElement(::MSU.Class.SettingsDivider("autoDiv"));
 
     page.addElement(::MSU.Class.BooleanSetting("freewake", true, "Auto break free and wake up",
-            "Auto break free out of nets and webs and wake allies when unused AP left"));
+            "Break free out of nets and webs and wake up allies"));
     page.addElement(::MSU.Class.BooleanSetting("bandages", true, "Use Bandages",
-            "Use bandages on yourself and allies, both on autopilot and when unused AP left"));
+            "Use bandages on yourself and allies"));
     page.addElement(::MSU.Class.BooleanSetting("reload", true, "Auto reload",
-            "Auto reload when unused AP left"));
+            "Reload crossbows and firearms"));
+    page.addElement(::MSU.Class.SettingsDivider("debugDiv"));
     page.addElement(::MSU.Class.BooleanSetting("verbose", false, "Verbose AI",
             "Show AI debugging for auto bros"));
 

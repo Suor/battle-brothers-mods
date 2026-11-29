@@ -115,8 +115,8 @@ local pairs = [
         ru = "Спустить псов"
     }
     {
-        en = "How eagerly to unleash dogs in autopilot mode: never, only after fleeing foes, only when hard pressed or also on weak foes and for fun"
-        ru = "Насколько охотно автопилот спускает псов: никогда, только вдогонку бегущим, только когда приходится туго, или ещё и на слабых врагов и забавы ради"
+        en = "How eagerly to unleash dogs in autopilot mode:\n\n[color=#222222]never[/color] - keep them leashed\n[color=#1e468f]chase[/color] - only to run down fleeing foes\n[color=#1e861e]defensive[/color] - when outnumbered or wounded\n[color=#8f1e1e]at will[/color] - for use and fun"
+        ru = "Насколько охотно автопилот спускает псов:\n\n[color=#222222]никогда[/color] — держать на привязи\n[color=#1e468f]в погоню[/color] — только вдогонку бегущим\n[color=#1e861e]для защиты[/color] — когда окружён или ранен\n[color=#8f1e1e]по желанию[/color] — и для дела, и забавы ради"
     }
     {
         en = "never"
@@ -128,11 +128,15 @@ local pairs = [
     }
     {
         en = "defensive"
-        ru = "в защите"
+        ru = "для защиты"
     }
     {
         en = "at will"
         ru = "по желанию"
+    }
+    {
+        en = "Requires Legends"
+        ru = "Требует Legends"
     }
     {
         en = "Throw Nets"
@@ -150,29 +154,35 @@ local pairs = [
         en = "Throw backup axes, spears and daggers in autopilot mode"
         ru = "Метать запасные топоры, копья и кинжалы в режиме автопилота"
     }
+    // MSU appends the lock and its reason to the description
+    {
+        en = "Throw backup axes, spears and daggers in autopilot mode\n<lock:str>"
+        split = "\n"
+        skip_unmatched = true  // MSU glues the lock reason to the description
+    }
     {
         en = "Auto break free and wake up"
         ru = "Авто-освобождение и пробуждение"
     }
     {
-        en = "Auto break free out of nets and webs and wake allies when unused AP left"
-        ru = "Автоматически вырываться из сетей и паутины и будить союзников, когда остаются неиспользованные ОД"
+        en = "Break free out of nets and webs and wake up allies"
+        ru = "Вырываться из сетей и паутины и будить союзников"
     }
     {
         en = "Use Bandages"
         ru = "Использовать бинты"
     }
     {
-        en = "Use bandages on yourself and allies, both on autopilot and when unused AP left"
-        ru = "Перевязывать себя и союзников — и на автопилоте, и когда остаются неиспользованные ОД"
+        en = "Use bandages on yourself and allies"
+        ru = "Перевязывать себя и союзников"
     }
     {
         en = "Auto reload"
         ru = "Авто-перезарядка"
     }
     {
-        en = "Auto reload when unused AP left"
-        ru = "Автоматически перезаряжаться, когда остаются неиспользованные ОД"
+        en = "Reload crossbows and firearms"
+        ru = "Перезаряжать арбалеты и огнестрельное оружие"
     }
     {
         en = "Verbose AI"
