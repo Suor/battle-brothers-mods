@@ -2,7 +2,7 @@
 
 *This mods stems from Autopilot by AdamMil01 but came a long way since then.*
 
-This mod adds some automation and quality-of-life improvements to battles: fast item switching, auto-passing, auto-shieldwalling, ignoring bros and AI control. Also automatically uses some skills at the end of your turn - reload, break free, wake up ally and recover when it makes sense.
+This mod adds some automation and quality-of-life improvements to battles: fast item switching, auto-passing, auto-shieldwalling, ignoring bros and AI control. Also automatically uses some skills at the end of your turn - reload, break free, wake up ally, bandage and recover when it makes sense.
 
 
 ## Install
@@ -12,7 +12,14 @@ Download a zip from [NexusMods][] and put it into `data` dir. Requires [stdlib][
 
 ## Configuration
 
-It is possible to configure whether bros will free themselves and other bros from nets, webs and sleep and auto reload if some AP left at end turn. Also, there is a way to show AI debug for auto bros. Press Esc -> Mod Options -> Autopilot New. Consult field tooltips there for more info.
+Press Esc -> Mod Options -> Autopilot New. Consult field tooltips there for more info. It is possible to configure:
+
+- how eagerly bros unleash dogs: never, to chase, when hard pressed or at will
+- whether they throw nets and backup weapons (Legends)
+- whether they use bandages
+- whether they free themselves and other bros from nets, webs and sleep
+- whether they auto reload
+- AI debug for auto bros
 
 
 ## Hotkeys
@@ -29,19 +36,22 @@ It is possible to configure whether bros will free themselves and other bros fro
 
 Is always safe to add or remove. Only uses hooks now, no overwritten files.
 
-Tested with:
+Plays nice with:
 
 - Swifter
-- Reforged (some active skills won't be used)
-- Legends
+- Reforged (most active skills are used)
+- Legends (many skills used, many not)
+- Hardened
 - [Proper Necromancer][necro] (uses Raise Undead and Possess)
 - [Proper Druid][druid] (summon, entangle and regrowth)
 - Accessory Companions (including Legends)
 - Pandora's Hobby (new skills work)
-- North Expansion
+- North Expansion (beat the drums)
 - Heroic Scenario Pack
 - Fantasy Brothers (only some custom skills will be used)
 - NgGH Magic Origins
+- Guts (Dragonslayer skills are used)
+- Time-Crossing Commando (sniper rifle shots and reload)
 
 
 ## Limitations
@@ -51,10 +61,10 @@ AI mode uses military melee and ranged agents to control your bros. Some behavio
 So, what auto bros won't do currently (probably, not an exhaustive list):
 
 - throw grenades, holy water, acid
-- use poison, bandages
+- use poison
 - taunt
-- use any active skills from other mods, unless added to some common behavior by their mod or mentioned lower,
-- use custom weapon skills that are not used by enemies, unless added here manually
+- use active skills from other mods, unless added here (many skills are added though),
+- same for custom weapon skills
 
 The last two points might be fixed easy enough if there are behaviors in that mod. So *contact me* to add those to autopilot agent.
 
@@ -71,6 +81,9 @@ Aside from better compatibility my modifications to auto bros behavior include:
 - use rally the troops, adrenalin, line breaker, lunge, deathblow skills
 - pick up a weapon
 - throw nets, unleash dogs, beat the drum
+- bandage, free and wake allies
+- melee bros shoot a bow or sling from the bag
+- badly wounded bros stay back while others can fight
 - equip a net or a shield from bag (completely new behaviors)
 - swap for a new quiver from the bag
 - much better Raise Undead behavior
@@ -89,6 +102,11 @@ Aside from better compatibility my modifications to auto bros behavior include:
 Support some skills from third-party mods:
 
 - many skills from Reforged are used
+- Root, Quick Step, Leap, backup weapon throws and wolves, hounds and bears from Legends
+- Poison Pot, Dreadwolf and some weapon skills from Pandora's Hobby
+- Dragonslayer skills from Guts
+- the sniper rifle from Time-Crossing Commando
+- Laying on Hands from BP Augmenteds
 - support custom weapons from CleverFool's mod
 - use custom active skills from Heroic Scenario Pack
 - beat the barbarian drum from North Expansion
