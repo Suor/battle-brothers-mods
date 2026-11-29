@@ -87,6 +87,8 @@
     local function rollMaster(_background) {
         local backgroundID = _background.getID();
 
+        // MSU's dummy player for tooltips, Reforged makes one
+        if (_background.ClassName == "msu_dummy_player_background") return false;
         if (backgroundID == "background.slave" && !::EliteFew.conf("allowSlaves")) return false;
         local multiplier = ::EliteFew.conf(inEventOrContract() ? "eventMultiplier" : "multiplier");
         if (multiplier == "none") return false;
