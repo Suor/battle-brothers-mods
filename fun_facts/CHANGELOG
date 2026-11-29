@@ -1,5 +1,8 @@
+1.2.0
 - track money spent in training halls
 - fixed "Was payed" typo in the costs tooltip
+Compatibility:
+- requires stdlib 2.7+
 
 1.1.0
 - show money spent in temple
