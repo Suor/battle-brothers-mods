@@ -169,3 +169,6 @@ Posting to Nexus or Discord is outward-facing: show the text and get the user's 
   nested during a leaf's `this.parent.create()` before the leaf sets its fields. A capture
   reading `m.Condition` post-`create()` is safe under `hookTree`, broken under
   `mods_hookDescendants` (sees the default `1.0`).
+- **`hookTree` hooks run after all normal hooks**, whatever the mods' queue order: a tree hook wraps what other
+  mods' `hook`/`mods_hookExactClass` put on a leaf class (Legends' `onSpawnAssets` of vanilla origins), while a
+  base class hook is shadowed by them.
