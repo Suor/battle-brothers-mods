@@ -11,7 +11,7 @@ local mod = ::BroStudio <- {
 }
 
 local mh = ::Hooks.register(mod.ID, mod.Version, mod.Name);
-mh.require("stdlib >= 2.6", "mod_msu >= 1.6.0");
+mh.require("stdlib >= 2.7", "mod_msu >= 1.6.0");
 mh.conflictWith("mod_vap", "mod_ultrabros");
 mh.queue(">stdlib", ">mod_msu", ">mod_legends", function () {
     local Rand = ::std.Rand.using(::std.rng); // Use non Math rng generator to preserve seeds better
