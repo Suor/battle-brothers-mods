@@ -11,6 +11,8 @@ Found 2026-11-12 on the working tree (1.3.2). Each test fails the same packed an
 - Cause: Bro Studio passes the `traitsGood` setting as `_opts.good` (`bro_studio/traits.nut`),
   but `::std.Player.addTraits` (`~/projects/bbm/stdlib/stdlib/player.nut:179-195`) filters its
   pool only by `bad` and `soso`; `good` is never read.
+- Fixed in stdlib `e4dbae5` (unreleased, after 2.6): the pool drops good traits when `good = false`; the test passes
+  in code and engine, fails without the fix.
 
 ## Known bugs not reproduced
 
