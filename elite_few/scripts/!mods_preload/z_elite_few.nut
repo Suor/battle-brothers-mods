@@ -197,7 +197,8 @@
     });
 
     // Adjust player party strength (affects enemy scaling), to not make our life too easy
-    ::mods_hookNewObject("entity/world/player_party", function (o) {
+    // A class hook: mod_hooks runs a new object hook twice on the player party loaded with a save
+    ::mods_hookExactClass("entity/world/player_party", function (o) {
         o.updateStrength = wrap(o.updateStrength, function(call, ...) {
             call.super();
             if (!::EliteFew.conf("adjustStrength")) return;

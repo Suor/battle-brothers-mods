@@ -111,5 +111,6 @@ test("EF1: master strength bonus stays the same across loads", function (t) {
     adds.push(add());
     yield t.load("ef1");
     adds.push(add());
-    t.eq(adds.map(@(a) a[0]), adds.map(@(a) a[1]), "bonus (level 5 master) before and after two loads");
+    local cents = @(x) (x * 100 + 0.5).tointeger();  // floats of the two sides differ in the last bits
+    t.eq(adds.map(@(a) cents(a[0])), adds.map(@(a) cents(a[1])), "bonus (level 5 master) before and after two loads");
 });
