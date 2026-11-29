@@ -1,5 +1,9 @@
 0.3.0
 - options to restore the background and the looks of the previous life upon rebirth
+- the soul keeps special traits, anatomist mutations, arena fights and other flags
+Fixes:
+- kills and battles of earlier lives no longer counted again on each rebirth
+- "Boost talents" rerolls all level-ups of a bro who already levelled, also after a load
 
 0.2.1
 - fix zip: include the levelup_changes js
