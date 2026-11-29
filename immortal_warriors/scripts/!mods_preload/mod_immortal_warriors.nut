@@ -1,7 +1,7 @@
 local def = ::ImmortalWarriors <- {
     ID = "mod_immortal_warriors"
     Name = "Immortal Warriors"
-    Version = "0.2.1"
+    Version = "0.3.0"
     Updates = {
         nexus = "https://www.nexusmods.com/battlebrothers/mods/763"
         github = "https://github.com/Suor/battle-brothers-mods/tree/master/immortal_warriors"
@@ -34,6 +34,10 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
     add(::MSU.Class.EnumSetting("retainLevels", "half", ["none" "half" "all"],
         "Retain Levels Upon Rebirth",
         "Retain some levels upon death and resurrection."));
+    add(::MSU.Class.BooleanSetting("restoreBackground", false, "Restore Background Upon Rebirth",
+        "The reborn immortal takes the background of his previous life."));
+    add(::MSU.Class.BooleanSetting("restoreLooks", false, "Restore Looks Upon Rebirth",
+        "The reborn immortal looks as he did in his previous life."));
     // add(::MSU.Class.SettingsSpacer("numberSpacer", "35rem", "8rem"));
     add(::MSU.Class.SettingsDivider("numberDiv"));
 
@@ -191,6 +195,8 @@ def.DefaultInfo <- {
     Traits = null  // script names of def.RetainTraits the immortal had
     Potions = null // script names of anatomist potion effects
     Flags = null   // def.RetainFlags values
+    Background = null  // script hash of the last background
+    Looks = null       // the last body: its index and def.LookSprites
 }
 def.getImmortalInfo <- function (_i) {
     // if ("_ImmortalInfo" in mod) return null;
@@ -229,6 +235,64 @@ def.saveExtras <- function (_actor, _info) {
     foreach (name in this.RetainFlags) {
         if (flags.has(name)) _info.Flags[name] <- flags.get(name);
     }
+
+    // Kept whatever the settings are now, they might change by the rebirth
+    _info.Background = _actor.getBackground().ClassNameHash;
+    _info.Looks = {Body = _actor.m.Body, Sprites = {}};
+    foreach (name in this.LookSprites) {
+        local s = _actor.getSprite(name), c = s.Color;
+        _info.Looks.Sprites[name] <- {
+            Brush = s.HasBrush ? s.getBrush().Name : null
+            Color = format("%02x%02x%02x%02x", c.R, c.G, c.B, c.A)
+            Saturation = s.Saturation
+            Visible = s.Visible
+        };
+    }
+}
+
+def.LookSprites <- ["body", "injury_body", "tattoo_body", "head", "tattoo_head", "hair", "beard", "beard_top"];
+
+def.restoreBackground <- function (_actor, _info) {
+    if (_info.Background == null) return;
+    local old = _actor.getBackground();
+    if (old.ClassNameHash == _info.Background) return;
+    local script = ::IO.scriptFilenameByHash(_info.Background);
+    if (script == null) return; // The mod providing it is gone
+
+    // As vanilla events swap one, see flagellant_vs_monk_event
+    local bg = ::new(script);
+    _actor.getSkills().removeByID(old.getID());
+    _actor.getSkills().add(bg);
+    _actor.m.Background = bg;
+    _actor.m.Ethnicity = bg.getEthnicity();
+    bg.buildDescription(true);
+
+    // Dynamic Perks (Reforged) grow the perk tree out of the background
+    if ("DynamicPerks" in getroottable()) {
+        _actor.m.PerkTree = bg.createPerkTreeBlueprint();
+        _actor.m.PerkTree.setActor(_actor);
+        _actor.m.PerkTree.build();
+    }
+}
+
+def.restoreLooks <- function (_actor, _info) {
+    if (_info.Looks == null) return;
+    local body = _info.Looks.Body;
+    if (body < _actor.m.Bodies.len()) {
+        _actor.m.Body = body;
+        local app = _actor.getItems().getAppearance();
+        app.Body = _actor.m.Bodies[body];
+        app.Corpse = _actor.m.Bodies[body] + "_dead";
+    }
+    foreach (name, look in _info.Looks.Sprites) {
+        local s = _actor.getSprite(name);
+        if (look.Brush != null) s.setBrush(look.Brush);
+        else s.resetBrush();
+        s.Color = ::createColor(look.Color);
+        s.Saturation = look.Saturation;
+        if (name != "injury_body") s.Visible = look.Visible; // that one shows wounds, not looks
+    }
+    _actor.setDirty(true);
 }
 
 def.restoreExtras <- function (_actor, _info) {

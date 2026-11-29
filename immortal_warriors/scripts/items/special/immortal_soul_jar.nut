@@ -118,7 +118,9 @@ this.immortal_soul_jar <- this.inherit("scripts/items/item", {
 
         local info = mod.getImmortalInfo(this.m.immortal_Index);
         // Bring back the past self first, so that new traits are rolled around it
+        if (mod.conf("restoreBackground")) mod.restoreBackground(_actor, info);
         mod.restoreExtras(_actor, info);
+        if (mod.conf("restoreLooks")) mod.restoreLooks(_actor, info);
 
         // Add powers
         mod.boostTalents(_actor, mod.conf("talents"));

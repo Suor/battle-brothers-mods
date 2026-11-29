@@ -119,3 +119,27 @@ test("IW2: talents boost rerolls the rows of a brother who already levelled", fu
     t.eq(bro.m.immortal_extraALUV, 0, "no gifted rows");
     t.eq(bro.m.Attributes.map(@(a) a.len()), array(::Const.Attributes.COUNT, 8), "rows for the remaining levels");
 });
+
+test("the reborn immortal takes his old background and looks, if set so", function (t) {
+    local bros = t.roster(), a = bros[0], b = bros[1];
+    local used = IW.useJar(a);
+    local looks = @(bro) ["head", "hair", "beard", "body", "tattoo_body"].map(function (n) {
+        local s = bro.getSprite(n);
+        return [n, s.HasBrush ? s.getBrush().Name : null, s.Color.R, s.Color.G, s.Color.B, s.Saturation];
+    });
+    local was = {bg = a.getBackground().getID(), looks = looks(a), body = a.m.Body};
+    IW.dieInEvent(a);
+
+    IW.setting("restoreBackground").set(true);
+    IW.setting("restoreLooks").set(true);
+    local jar = IW.jars().filter(@(_, j) j.m.immortal_Index == used.index)[0];
+    t.eq(jar.onUse(b), true, "reborn");
+    ::World.Assets.getStash().remove(jar);
+    IW.setting("restoreBackground").set(false);
+    IW.setting("restoreLooks").set(false);
+
+    t.eq([b.getBackground().getID(), b.getSkills().getAllSkillsOfType(::Const.SkillType.Background).len()],
+         [was.bg, 1], "the background, only one");
+    t.eq(looks(b), was.looks, "the looks");
+    t.eq(b.m.Body, was.body, "the body");
+});
