@@ -192,7 +192,9 @@
 
 // Sets an Autopilot setting; one this version doesn't have (the released zip) is skipped.
 ::APT.setting <- function (_id, _value) {
-    if (::Autopilot.msu.ModSettings.hasSetting(_id)) ::getModSetting("mod_autopilot_new", _id).set(_value);
+    if (!::Autopilot.msu.ModSettings.hasSetting(_id)) return;
+    local setting = ::getModSetting("mod_autopilot_new", _id);
+    if (!setting.isLocked()) setting.set(_value);  // Throw Backup Weapons is locked without Legends
 }
 ::APT.Defaults <- {player = true, dogsMode = "atwill", nets = true, freewake = true,
                    bandages = true, reload = true, verbose = false, throwBackup = true};
