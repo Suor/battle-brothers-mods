@@ -20,7 +20,8 @@ mod's page: `_docs/screenshots.md`.
    tag, so don't ship that. It also refuses to build with `debug = true` left in sources.
 8. `git push` with `--tags`.
 9. Nexus: `make upload` (= `../_scripts/nexus.py upload`) uploads the newest non-`_MODIFIED` zip as
-   a new version of the main file and asks for a file description; `-c CHANGELOG` also posts the
+   a new version of the main file and asks for a file description (`-d`): the version's highlights in a few
+   words, like "Enemy scaling and more Hiring, Gear and Retinue challenges", not the mod name and version; `-c CHANGELOG` also posts the
    version's changelog entry (`nexus.py add-changelog X.Y.Z CHANGELOG` does it separately). The mod
    page comes from `URL = ...` in the mod's Makefile — many don't have one, then pass the page url
    or id as an argument. Needs `NEXUSMODS_KEY` in `../.env`.
