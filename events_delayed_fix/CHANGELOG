@@ -1,3 +1,9 @@
+- requires Modern Hooks instead of mod_hooks
+- no double event checks on game 1.5.1+, where the walking-to-a-town part is fixed by the game itself
+- the retinue slot reminder no longer delays the next event
+- a failed event pick retries in an in-game hour, after enemies nearby are gone, instead of at once
+- events no longer stall after loading an earlier save without leaving to the main menu
+
 0.7
 - fix newOnce bug: fast recover stopped working after second game load
 
