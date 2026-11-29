@@ -8,6 +8,7 @@ A collection of bug fixes and minor UI tweaks to smooth the game:
 4. Blacksmith fix.
 5. Events delayed fix
 6. The New Campaign screen remembers its settings (difficulty, crisis) across game restarts (with MSU).
+7. Esc in a popup on the character screen (unlock a perk, dismiss, rename) closes only the popup, not the screen.
 
 More about these below (TBD).
 

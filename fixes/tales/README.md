@@ -12,6 +12,7 @@ cd ~/projects/bbm/bbtales
 - `tale_reforged_noshim.nut` — FX1: the same without Adam's mod_hooks.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
+- `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
 settlement, Shield Expert halving Reforged shield damage, the schrat shield, `ProjectileType` repair.

@@ -101,6 +101,9 @@ mod.queue(">mod_msu", function () {
         })
     }
 
+    // Esc in a character screen popup closes only the popup
+    ::Hooks.registerJS("ui/mods/fixes/character_screen.js");
+
     // Despawn units, with no location of their faction
     mod.hook("scripts/factions/faction", function (q) {
         q.update = @(__original) function (_ignoreDelay = false, _isNewCampaign = false) {
