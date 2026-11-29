@@ -84,8 +84,9 @@ this.immortal_warrior_trait <- this.inherit("scripts/skills/traits/character_tra
         info.Name = actor.m.Name;
         info.Title = actor.m.Title;
         info.Level = actor.m.Level;
-        info.Battles += stats.Battles;
-        info.Kills += stats.Kills;
+        // The body started with the soul's deeds, so its stats are the soul's totals
+        info.Battles = stats.Battles;
+        info.Kills = stats.Kills;
         info.Deaths ++;
         mod.saveExtras(actor, info);
 

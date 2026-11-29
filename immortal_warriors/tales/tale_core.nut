@@ -88,8 +88,6 @@ test("an immortal killed in battle returns his soul to the stash", function (t) 
     t.eq(::ImmortalWarriors.getImmortalInfo(used.index).Deaths, 1, "one death");
 });
 
-// The new body starts with the soul's Kills/Battles, and on his death onDeath adds his whole
-// LifetimeStats to the info again, so every earlier life is counted once more per rebirth.
 test("IW1: deeds are counted once across rebirths", function (t) {
     local bros = t.roster();
     local used = IW.useJar(bros[0]);
@@ -104,9 +102,6 @@ test("IW1: deeds are counted once across rebirths", function (t) {
     t.eq(::ImmortalWarriors.getImmortalInfo(used.index).Kills, 8, "kills of both lives");
 });
 
-// immortal_extraALUV counts the gifted/potion rows at the front of m.Attributes, but every
-// ordinary level-up decrements it too, so it goes negative and boostTalents' slice(0, n)
-// keeps old rows as "extras" ahead of the rerolled ones.
 test("IW2: talents boost rerolls the rows of a brother who already levelled", function (t) {
     local bro = t.roster()[0], talents = IW.setting("talents");
     bro.addXP(::Const.LevelXP[2] - bro.getXP(), false);  // level 3: two level-ups pending
@@ -116,7 +111,7 @@ test("IW2: talents boost rerolls the rows of a brother who already levelled", fu
     talents.set(1);
     IW.useJar(bro);
     talents.set(0);
-    t.eq(bro.m.immortal_extraALUV, 0, "no gifted rows");
+    t.eq(bro.getFlags().getAsInt("immortal_extraALUV"), 0, "no gifted rows");
     t.eq(bro.m.Attributes.map(@(a) a.len()), array(::Const.Attributes.COUNT, 8), "rows for the remaining levels");
 });
 

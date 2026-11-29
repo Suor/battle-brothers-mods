@@ -105,22 +105,18 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
     });
 
     ::mods_hookExactClass("entity/tactical/player", function (cls) {
-        // TODO: serialize or flags
-        cls.m.immortal_extraALUV <- 0;
-
+        // Gifted/potion rows at the front of m.Attributes, kept in flags to survive a load
         local fillAttributeLevelUpValues = cls.fillAttributeLevelUpValues;
         cls.fillAttributeLevelUpValues = function ( _amount, _maxOnly = false, _minOnly = false ) {
             fillAttributeLevelUpValues(_amount, _maxOnly, _minOnly);
-            if (_maxOnly || _minOnly) this.m.immortal_extraALUV += _amount;
-            // this.m.Flags.increment("immortal_minmax_ALUV", _amount);
+            if (_maxOnly || _minOnly) this.m.Flags.increment("immortal_extraALUV", _amount);
         }
 
         local setAttributeLevelUpValues = cls.setAttributeLevelUpValues;
         cls.setAttributeLevelUpValues = function (_v) {
             setAttributeLevelUpValues(_v);
-            this.m.immortal_extraALUV--;
-            // if (this.m.Flags.getAsInt("immortal_minmax_ALUV") > 0)
-            //     this.m.Flags.increment("immortal_minmax_ALUV", -1);
+            if (this.m.Flags.getAsInt("immortal_extraALUV") > 0)
+                this.m.Flags.increment("immortal_extraALUV", -1);
         }
     })
 
@@ -340,12 +336,13 @@ def.boostTalents <- function (_player, _num) {
     // Since this.m.Attributes are already filled in according to old talents we need to reroll.
     // NOTE: there might be Gifted or Blue Vial rows, which we need to preserve.
     Debug.log("boostTalents before", _player.m.Attributes);
-    local extras = _player.m.Attributes.map(@(v) v.slice(0, _player.m.immortal_extraALUV));
+    local extra = _player.getFlags().getAsInt("immortal_extraALUV");
+    local extras = _player.m.Attributes.map(@(v) v.slice(0, extra));
     Debug.log("extras before", extras);
     _player.m.Attributes.clear();
     _player.fillAttributeLevelUpValues(
         ::Const.XP.MaxLevelWithPerkpoints - _player.getLevel()
-        + _player.m.LevelUps - _player.m.immortal_extraALUV
+        + _player.m.LevelUps - extra
     );
     Debug.log("boostTalents rolled", _player.m.Attributes);
     for (local i = 0; i < ::Const.Attributes.COUNT; i++) {

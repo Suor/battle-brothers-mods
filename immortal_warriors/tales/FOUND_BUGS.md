@@ -14,6 +14,7 @@ Found 2026-11-12 on the working tree (0.2.1). Code: `trait` =
   again (`info.Kills += stats.Kills`). The jar description ("crushed N foes") and the next body's
   stats grow by all earlier lives each death. Fix: assign (`info.Kills = stats.Kills`) or add only
   what this body earned.
+- **Fixed 2026-11-29**: passes code, engine and Reforged.
 
 ## IW2. "Boost Talents" keeps old rows for a bro who already levelled — low/medium
 
@@ -26,6 +27,7 @@ Found 2026-11-12 on the working tree (0.2.1). Code: `trait` =
   `v.slice(0, extraALUV)` then keeps all but the last 2 old rows as "extras" in front of the
   reroll: the next 6 level-ups roll with the pre-boost talents. The field isn't serialized either
   (0 again after a load). Only with the non-default `talents` setting.
+- **Fixed 2026-11-29**: passes code, engine and Reforged.
 
 ## Legends 19.4.23 (2026-11-12)
 
