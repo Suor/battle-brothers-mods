@@ -28,6 +28,7 @@ mh.queue(">mod_msu", function () {
                     Rejected = flags.has(Flags[1]) ? flags.get(Flags[1]) : ""
                     Special = flags.get("IsPlayerCharacter") || _entity.getSkills().hasSkill("trait.player")
                         || _entity.getSkills().hasSkill("trait.immortal_warrior")
+                    Stupid = ::Hooks.hasMod("mod_stupid_game")
                 };
             }
             return result;

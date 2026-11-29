@@ -2,7 +2,10 @@ var RandomPerk = {
     ID: "mod_random_perk",
     Choices: 3,
     // Multipliers for everyone, and on top of them for the player character and immortals
-    Favored: {'perk.nine_lives': 3, 'perk.underdog': 3},
+    Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.rf_promised_potential': 2, 'perk.hackflows.potential_0': 2,
+        'perk.rf_discovered_talent': 2, 'perk.hackflows.flesh_on_the_bones': 2},
+    // With Stupid Game, over Favored
+    FavoredStupid: {'perk.rf_promised_potential': 5, 'perk.hackflows.potential_0': 5, 'perk.rf_discovered_talent': 5},
     FavoredSpecial: {
         'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
@@ -373,7 +376,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
         weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
     });
 
-    weight *= (RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+    weight *= (state.Stupid && RandomPerk.FavoredStupid[_perk.ID] || RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
 
     // Passed over in the last pick: a third as likely, in the one before: half
     var rejected = state.Rejected.split(';');
