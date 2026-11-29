@@ -65,21 +65,17 @@
         }
     }
 
-    // Control all event and contract guys
-    local inEventOrContract = false
-    local function markInScreen(cls) {
-        cls.setScreen = wrap(cls.setScreen, function (call, ...) {
-            inEventOrContract = true;
-            call.super();
-            inEventOrContract = false;
-        })
+    // A bro made by an event, contract or Legends encounter has a method of it on the stack.
+    // Checked by `this`, not by a setScreen hook: Hardened reads setScreen's caller, and an error can't leave a flag on.
+    local function inEventOrContract() {
+        for (local i = 2, info = null; (info = ::getstackinfos(i)) != null; i++) {
+            local self = "this" in info.locals ? info.locals["this"] : null;
+            if (typeof self == "table" && (::isKindOf(self, "event") || ::isKindOf(self, "contract")
+                    || ::isKindOf(self, "encounter")))
+                return true;
+        }
+        return false;
     }
-    ::mods_hookBaseClass("events/event", function (cls) {markInScreen(cls.event)})
-    if (::mods_getRegisteredMod("mod_legends"))
-    {
-        ::mods_hookBaseClass("encounters/encounter", function (cls) {markInScreen(cls.encounter)})
-    }
-    ::mods_hookBaseClass("contracts/contract", function (cls) {markInScreen(cls.contract)})
 
     // Master rolling funcs
     local function isRangedBg(_background) {
@@ -92,7 +88,7 @@
         local backgroundID = _background.getID();
 
         if (backgroundID == "background.slave" && !::EliteFew.conf("allowSlaves")) return false;
-        local multiplier = ::EliteFew.conf(inEventOrContract ? "eventMultiplier" : "multiplier");
+        local multiplier = ::EliteFew.conf(inEventOrContract() ? "eventMultiplier" : "multiplier");
         if (multiplier == "none") return false;
         if (multiplier == "all") return true;
         local rangedbg = isRangedBg(_background) ? 20 : 0;
