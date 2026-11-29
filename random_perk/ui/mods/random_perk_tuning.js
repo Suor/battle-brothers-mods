@@ -71,10 +71,12 @@ RandomPerk.createTuning = function (_perks) {
     [['Reroll', false], ['Spin', true]].forEach(function (b) {
         $('<div class="pick reroll"/>').text(b[0]).appendTo(panel).click(function () { reroll(b[1]) });
     });
-    $(document).off('keyup', _perks.mRandomPerkOnKey);
+    var normalOnKey = _perks.mRandomPerkOnKey;
+    $(document).off('keyup', normalOnKey);
     _perks.mRandomPerkOnKey = function (_event) {
+        if (!RandomPerk.Debug) return normalOnKey(_event);
         if (!MSU.Keybinds.isKeybindPressed(RandomPerk.ID, 'roll', _event) || !_perks.mContainer.is(':visible')) return;
-        if (!_perks.isVisible()) return _perks.mParent.mHeaderModule.mSwitchToPerksButton.click();
+        if (!_perks.isVisible()) return;
         reroll(true);
     };
     $(document).on('keyup', _perks.mRandomPerkOnKey);
@@ -86,4 +88,33 @@ CharacterScreenPerksModule.prototype.loadPerkTreesWithBrotherData = function (_b
     RandomPerk.loadForTuning.call(this, _brother);
     var screen = this.mContainer.closest('.character-screen');
     if (screen.length && !screen.find('.random-perk-tuning').length) screen.append(RandomPerk.createTuning(this));
+    this.showRandomPerkTuning();
 };
+
+RandomPerk.Debug = false;
+CharacterScreenPerksModule.prototype.showRandomPerkTuning = function () {
+    var on = RandomPerk.Debug && this.isVisible();
+    this.mContainer.closest('.character-screen').find('.random-perk-tuning').toggle(on);
+    if (this.mRandomPerkDebugButton)
+        this.mRandomPerkDebugButton.find('img').attr('src', Path.GFX + 'ui/icons/scroll_02' + (RandomPerk.Debug ? '' : '_sw') + '.png');
+};
+
+RandomPerk.createForTuning = CharacterScreenPerksModule.prototype.createDIV;
+CharacterScreenPerksModule.prototype.createDIV = function (_parentDiv) {
+    RandomPerk.createForTuning.call(this, _parentDiv);
+    var self = this;
+    var layout = $('<div class="random-perk-button random-perk-debug-button"/>');
+    this.mContainer.append(layout);
+    this.mRandomPerkDebugButton = layout.createImageButton(Path.GFX + 'ui/icons/scroll_02_sw.png', function () {
+        RandomPerk.Debug = !RandomPerk.Debug;
+        self.showRandomPerkTuning();
+    }, '', 6);
+};
+
+['show', 'hide'].forEach(function (name) {
+    var orig = CharacterScreenPerksModule.prototype[name];
+    CharacterScreenPerksModule.prototype[name] = function () {
+        orig.apply(this, arguments);
+        this.showRandomPerkTuning();
+    };
+});

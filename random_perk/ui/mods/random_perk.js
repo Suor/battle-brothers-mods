@@ -69,7 +69,7 @@ CharacterScreenPerksModule.prototype.createDIV = function (_parentDiv) {
     this.mRandomPerkOnKey = function (_event) {
         if (!MSU.Keybinds.isKeybindPressed(RandomPerk.ID, 'roll', _event)) return;
         if (!self.mContainer.is(':visible') || $('.popup-dialog').length > 0) return;
-        if (!self.isVisible()) return self.mParent.mHeaderModule.mSwitchToPerksButton.click();
+        if (!self.isVisible()) return;
         self.rollRandomPerk();
     };
     $(document).on('keyup', this.mRandomPerkOnKey);

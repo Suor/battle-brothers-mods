@@ -14,8 +14,19 @@ test("the hotkey rolls three perks, a picked one gets unlocked", function (t) {
     local candidates = t.js(perks + ".getRandomPerkCandidates().length");
 
     t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
-    t.eq(t.js(perks + ".isVisible()"), true, "from the stash it switches to perks");
-    t.eq(t.js("$('.random-perk-lit').length"), 0, "and doesn't roll yet");
+    t.eq(t.js("$('.random-perk-lit').length"), 0, "doesn't roll in the stash");
+    t.eq(t.js("$('.random-perk-tuning').is(':visible')"), false, "no tuning panel in the stash");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    t.eq(t.js("$('.random-perk-tuning').is(':visible')"), false, "no tuning panel out of debug");
+    t.js("$('.random-perk-debug-button .ui-control').click(), true");
+    t.eq(t.js("$('.random-perk-tuning').is(':visible')"), true, "the debug button shows it");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToInventory(), true");
+    t.eq(t.js("$('.random-perk-tuning').is(':visible')"), false, "hidden in the stash in debug too");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    yield t.until(@(t) !::World.State.m.CharacterScreen.isAnimating(), 120, "the screen faded in");
+    t.shot("debug");
+    t.js("$('.random-perk-debug-button .ui-control').click(), true");
+    t.eq(t.js("$('.random-perk-tuning').is(':visible')"), false, "and hides it again");
     t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
     yield t.untilJs("$('.random-perk-lit').length > 0", 120);
     t.shot("rolling");

@@ -8,6 +8,11 @@
     z-index: 3;
 }
 
+.character-screen-container .perks-module .random-perk-debug-button
+{
+    left: 5.5rem;
+}
+
 .character-screen-container .perks-module .random-perk-button img
 {
     object-fit: none;
