@@ -45,6 +45,16 @@ A checkbox per retinue follower (Blacksmith, Bounty Hunter, Cartographer, Cook, 
 **Enemy Scaling** — multiply your party's perceived strength. Enemies scale to match: bigger parties spawn for contracts, raids and ambushes, and the world AI is more willing to attack.<br>
 
 
+## Compatibility
+
+Settings are chosen when starting a new campaign. Plays nice with:
+
+- Legends, except the follower checkboxes: Legends still offers those followers
+- [Pandora's Hobby][pandora], the follower checkboxes are locked: it has a retinue of its own
+- Black Pyramid
+- EIMO, Consume and Smart Loot: their loot buttons skip the items over the cap
+
+
 ## Install
 
 Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][], [stdlib][] and [MSU][].
@@ -54,3 +64,4 @@ Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern H
 [Modern Hooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
 [msu]: https://www.nexusmods.com/battlebrothers/mods/479
+[pandora]: https://www.nexusmods.com/battlebrothers/mods/992
