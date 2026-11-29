@@ -1,44 +1,415 @@
-var RandomPerk = {};
-RandomPerk.CharacterScreenPerksModule_createPerkTreeDIV 
-    = CharacterScreenPerksModule.prototype.createPerkTreeDIV;
-CharacterScreenPerksModule.prototype.createPerkTreeDIV = function (_perkTree, _parentDiv) {
-    RandomPerk.CharacterScreenPerksModule_createPerkTreeDIV.call(this, _perkTree, _parentDiv);
-}
-
-
-CharacterScreenPerksModule.prototype.createPerkTreeDIV = function (_perkTree, _parentDiv)
-{
-    var self = this;
-
-    for (var row = 0; row < _perkTree.length; ++row)
-    {
-        var rowDIV = $('<div class="row"/>');
-        rowDIV.css({ 'left' : 0, 'top': (row * 6.0) + 'rem' }); // css is retarded?
-        _parentDiv.append(rowDIV);
-
-        var centerDIV = $('<div class="center"/>');
-        rowDIV.append(centerDIV);
-
-        this.mPerkRows[row] = rowDIV;
-
-        for (var i = 0; i < _perkTree[row].length; ++i)
-        {
-            var perk = _perkTree[row][i];
-            perk.Unlocked = false;
-
-            perk.Container = $('<div class="l-perk-container"/>');
-            centerDIV.append(perk.Container);
-
-            var perkSelectionImage = $('<img class="selection-image-layer display-none"/>');
-            perkSelectionImage.attr('src', Path.GFX + Asset.PERK_SELECTION_FRAME);
-            perk.Container.append(perkSelectionImage);
-
-            perk.Image = $('<img class="perk-image-layer"/>');
-            perk.Image.attr('src', Path.GFX + perk.IconDisabled);
-            perk.Container.append(perk.Image);
-        }
-
-        centerDIV.css({ 'width': (5.0 * _perkTree[row].length) + 'rem' }); // css is retarded?
-        centerDIV.css({ 'left': ((660 - centerDIV.width()) / 2) + 'px' }); // css is retarded?
-    }
+var RandomPerk = {
+    ID: "mod_random_perk",
+    Choices: 3,
+    // Multipliers for everyone, and on top of them for the player character and immortals
+    Favored: {'perk.nine_lives': 3, 'perk.underdog': 3},
+    FavoredSpecial: {
+        'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
+        'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
+        'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
+    },
+    // Each taken perk of a Reforged group makes the rest of the group likelier, by more for these
+    GroupBonus: 0.3,
+    StrongGroupBonus: 1,
+    StrongGroups: [
+        'pg.rf_axe', 'pg.rf_bow', 'pg.rf_cleaver', 'pg.rf_crossbow', 'pg.rf_dagger', 'pg.rf_flail',
+        'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm', 'pg.rf_spear', 'pg.rf_sword', 'pg.rf_throwing',
+        'pg.rf_light_armor', 'pg.rf_medium_armor', 'pg.rf_heavy_armor', 'rp.light_armor', 'rp.heavy_armor',
+    ],
+    // Vanilla has no perk groups, these stand in; Reforged's own already pair these perks
+    VanillaGroups: {
+        'rp.light_armor': ['perk.nimble', 'perk.dodge', 'perk.relentless'],
+        'rp.heavy_armor': ['perk.battle_forged', 'perk.brawny'],
+        'rp.leadership': ['perk.rally_the_troops', 'perk.fortified_mind'],
+        'rp.throwing': ['perk.mastery.throwing', 'perk.bags_and_belts', 'perk.quick_hands'],
+    },
 };
+
+// The roll animation: ms, a share of each light's turn spent slowing down, ms per step at full speed,
+// a chance to turn on a step, a chance to fly off any way on a collision instead of a jump or a mirror bounce,
+// how far a neighbour cell may be, in cells; a finalist's ring glows or its cell gets a background
+RandomPerk.Tune = {Duration: 5000, Pause: 300, Braking: 0.8, Speed: 60, Turns: 0.15, Chaos: 0.3, Radius: 1.5, Look: 'glow', StartSound: 'drums', StopSound: 'chimes (DLC)', CardsSound: 'cheer (DLC)'};
+RandomPerk.Sounds = {
+    none: [],
+    dice: ['sounds/dice_01.wav', 'sounds/dice_02.wav', 'sounds/dice_03.wav'],
+    coins: ['sounds/coins_01.wav', 'sounds/coins_02.wav', 'sounds/coins_03.wav'],
+    drums: ['sounds/new_round_01.wav', 'sounds/new_round_02.wav', 'sounds/new_round_03.wav'],
+    potion: ['sounds/crafting/crafting_potion_01.wav', 'sounds/crafting/crafting_potion_03.wav', 'sounds/crafting/crafting_potion_04.wav'],
+    bottle: ['sounds/bottle_01.wav'],
+    pot: ['sounds/move_pot_clay_01.wav'],
+    'temple bell': ['sounds/ambience/buildings/temple_bell_00.wav'],
+    'ship bell': ['sounds/ambience/buildings/docks_bell_00.wav', 'sounds/ambience/buildings/docks_bell_01.wav'],
+    'tavern laugh': ['sounds/ambience/buildings/tavern_laugh_00.wav', 'sounds/ambience/buildings/tavern_laugh_02.wav'],
+    'chimes (DLC)': ['sounds/enemies/dlc2/hexe_charm_chimes_01.wav', 'sounds/enemies/dlc2/hexe_charm_chimes_02.wav'],
+    'war drums (DLC)': ['sounds/enemies/dlc4/wardrums_01.wav', 'sounds/enemies/dlc4/wardrums_03.wav'],
+    'cheer (DLC)': ['sounds/combat/dlc6/arena/crowd_cheering_a_01.wav', 'sounds/combat/dlc6/arena/crowd_cheering_a_02.wav', 'sounds/combat/dlc6/arena/crowd_cheering_a_03.wav'],
+    'applause (DLC)': ['sounds/combat/dlc6/arena/crowd_applause_02.wav', 'sounds/combat/dlc6/arena/crowd_applause_03.wav'],
+};
+
+RandomPerk.sound = function (_dataSource, _name) {
+    var files = RandomPerk.Sounds[_name] || [];
+    if (files.length == 0) return;
+    SQ.call(_dataSource.mSQHandle, 'onRandomPerkSound', files[Math.floor(Math.random() * files.length)]);
+};
+
+RandomPerk.createDIV = CharacterScreenPerksModule.prototype.createDIV;
+CharacterScreenPerksModule.prototype.createDIV = function (_parentDiv) {
+    RandomPerk.createDIV.call(this, _parentDiv);
+    var self = this;
+    var layout = $('<div class="random-perk-button"/>');
+    this.mContainer.append(layout);
+    this.mRandomPerkButton = layout.createImageButton(Path.GFX + 'ui/icons/perks.png', function () {
+        self.rollRandomPerk();
+    }, '', 6);
+    this.mRandomPerkButton.bindTooltip({contentType: 'msu-generic', modId: RandomPerk.ID, elementId: 'RollButton'});
+
+    this.mRandomPerkOnKey = function (_event) {
+        if (!MSU.Keybinds.isKeybindPressed(RandomPerk.ID, 'roll', _event)) return;
+        if (!self.mContainer.is(':visible') || $('.popup-dialog').length > 0) return;
+        if (!self.isVisible()) return self.mParent.mHeaderModule.mSwitchToPerksButton.click();
+        self.rollRandomPerk();
+    };
+    $(document).on('keyup', this.mRandomPerkOnKey);
+};
+
+RandomPerk.destroyDIV = CharacterScreenPerksModule.prototype.destroyDIV;
+CharacterScreenPerksModule.prototype.destroyDIV = function () {
+    $(document).off('keyup', this.mRandomPerkOnKey);
+    this.mRandomPerkButton = null;
+    RandomPerk.destroyDIV.call(this);
+};
+
+// A roll left running would open its cards on the hidden screen, and the game won't show it again while they're up
+RandomPerk.hideScreen = CharacterScreen.prototype.hide;
+CharacterScreen.prototype.hide = function () {
+    var perks = this.mRightPanelModule && this.mRightPanelModule.mPerksModule;
+    if (perks) perks.stopRandomPerkRoll();
+    RandomPerk.hideScreen.call(this);
+};
+
+RandomPerk.loadPerkTreesWithBrotherData = CharacterScreenPerksModule.prototype.loadPerkTreesWithBrotherData;
+CharacterScreenPerksModule.prototype.loadPerkTreesWithBrotherData = function (_brother) {
+    this.stopRandomPerkRoll();
+    RandomPerk.loadPerkTreesWithBrotherData.call(this, _brother);
+    if (this.mRandomPerkButton) this.enableRandomPerkButton(this.getRandomPerkCandidates().length > 0);
+    // A pending offer stays lit until picked
+    (this.getRandomPerkOffer() || []).forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
+};
+
+// The pending offer's candidates, if it's still valid
+CharacterScreenPerksModule.prototype.getRandomPerkOffer = function () {
+    var candidates = this.getRandomPerkCandidates();
+    var brother = this.mDataSource.getSelectedBrother();
+    if (candidates.length == 0 || !brother) return null;
+    var offer = RandomPerk.state(brother).Offer.split('|');
+    if (offer[0] != RandomPerk.offerKey(this.mDataSource, brother, candidates)) return null;
+    var ids = offer[1].split(',');
+    var kept = candidates.filter(function (c) { return ids.indexOf(c.Perk.ID) >= 0 });
+    return kept.length == Math.min(RandomPerk.Choices, candidates.length) ? kept : null;
+};
+
+RandomPerk.offerKey = function (_dataSource, _brother, _candidates) {
+    return _dataSource.getBrotherPerkPointsSpent(_brother) + ':' + _candidates.length;
+};
+
+CharacterScreenPerksModule.prototype.getRandomPerkCandidates = function () {
+    var result = [];
+    if (!this.mPerkTree || !this.mDataSource.isInStashMode()) return result;
+    for (var row = 0; row < this.mPerkTree.length; ++row) {
+        var len = this.mPerkTree[row].length;
+        for (var i = 0; i < len; ++i) {
+            var perk = this.mPerkTree[row][i];
+            if (!perk.Container || perk.Unlocked || !this.isPerkUnlockable(perk)) continue;
+            // Rows are centered, so a column is an offset from the middle, in cells
+            result.push({Perk: perk, Row: row, Col: i - (len - 1) / 2});
+        }
+    }
+    return result;
+};
+
+CharacterScreenPerksModule.prototype.rollRandomPerk = function (_noCards) {
+    if (this.mRandomPerkRoll) return;
+    var candidates = this.getRandomPerkCandidates();
+    if (candidates.length == 0) return;
+
+    var kept = this.getRandomPerkOffer();
+    if (kept) return this.showRandomPerkCards(kept, true);
+
+    var brother = this.mDataSource.getSelectedBrother();
+    var key = RandomPerk.offerKey(this.mDataSource, brother, candidates);
+    var count = Math.min(RandomPerk.Choices, candidates.length);
+    var state = RandomPerk.state(brother);
+
+    var self = this;
+    var roll = this.mRandomPerkRoll = {Timers: [], Lit: candidates.slice()};
+    var later = function (_delay, _func) { roll.Timers.push(setTimeout(_func, _delay)) };
+    this.enableRandomPerkButton(false);
+    RandomPerk.dimTaken(this.mPerkTree, true);
+    RandomPerk.sound(this.mDataSource, RandomPerk.Tune.StartSound);
+
+    var sampled = RandomPerk.sample(candidates, count, this.getRandomPerkWeight.bind(this));
+    var finalists = candidates.filter(function (c) { return sampled.indexOf(c) >= 0 });
+    state.Offer = key + '|' + finalists.map(function (c) { return c.Perk.ID }).join(',');
+    RandomPerk.save(this.mDataSource, brother);
+
+    var T = RandomPerk.Tune, lead = 300, cardsDelay = 600;
+    var turn = Math.max(200, (T.Duration - lead - cardsDelay - (count - 1) * T.Pause) / count);
+    var paths = RandomPerk.planRolls(this.mPerkTree, candidates, finalists, function (_k) {
+        var stop = lead + _k * (turn + T.Pause) + turn;
+        return {Start: stop - Math.max(100, turn * T.Braking), Stop: stop};
+    });
+    // A stopped light stays a finalist when another one passes over it
+    var at = [], stopped = [];
+    var show = function (_k, _cell, _chosen) {
+        var was = at[_k];
+        at[_k] = _cell;
+        if (_chosen) stopped.push(_cell);
+        if (was && at.indexOf(was) < 0) RandomPerk.light(was.Perk, false);
+        RandomPerk.light(_cell.Perk, true, stopped.indexOf(_cell) >= 0);
+    };
+    paths.forEach(function (_path, _k) {
+        _path.forEach(function (_step, _i) {
+            var last = _i == _path.length - 1;
+            later(_step.Time, function () {
+                show(_k, _step.Cell, last);
+                if (!last) return;
+                RandomPerk.sound(self.mDataSource, T.StopSound);
+                if (_k == count - 1) later(cardsDelay, function () {
+                    self.mRandomPerkRoll = null;
+                    if (!_noCards) {
+                        RandomPerk.sound(self.mDataSource, T.CardsSound);
+                        return self.showRandomPerkCards(finalists);
+                    }
+                    RandomPerk.dimTaken(self.mPerkTree, false);
+                    self.enableRandomPerkButton(true);
+                });
+            });
+        });
+    });
+};
+
+// Each light rolls like a ball: on to the next cell its way, over a blocked one (another light, a perk it can't take),
+// bouncing off the tree's edges, sometimes turning; a light it runs into turns too. Paths are laid together,
+// back in time from the finalists, so each ends on its own.
+RandomPerk.Dirs = [[1, 0], [-1, 0], [0.5, -1], [-0.5, -1], [0.5, 1], [-0.5, 1]];
+RandomPerk.planRolls = function (_tree, _candidates, _finalists, _timing) {
+    var T = RandomPerk.Tune, slowHop = Math.max(400, 8 * T.Speed);
+    var cells = [];
+    _tree.forEach(function (_row, _r) {
+        _row.forEach(function (_perk, _i) {
+            if (!_perk.Container) return;
+            var c = _candidates.filter(function (c) { return c.Perk === _perk })[0];
+            cells.push({Perk: _perk, Row: _r, Col: _i - (_row.length - 1) / 2, Open: !!c, Busy: []});
+        });
+    });
+    var cellOf = function (_c) { return cells.filter(function (c) { return c.Perk === _c.Perk })[0] };
+    var next = function (_cell, _dir) {
+        var len = Math.sqrt(_dir[0] * _dir[0] + _dir[1] * _dir[1]), best = null, score = 0.7;
+        cells.forEach(function (c) {
+            var dx = c.Col - _cell.Col, dy = c.Row - _cell.Row, d = Math.sqrt(dx * dx + dy * dy);
+            if (d == 0 || d > T.Radius) return;
+            var s = (dx * _dir[0] + dy * _dir[1]) / d / len;
+            if (s > score) { score = s; best = c; }
+        });
+        return best;
+    };
+    var busyBy = function (_cell, _from, _to) {
+        var b = _cell.Busy.filter(function (b) { return b[0] < _to && _from < b[1] })[0];
+        return b ? b[2] : -1;
+    };
+    var free = function (_cell, _from, _to) { return _cell.Open && busyBy(_cell, _from, _to) < 0 };
+    // Where a ball going _dir from _cell lands: the next cell, or over it if it's blocked, or null
+    var land = function (_cell, _dir, _from, _to) {
+        var c = next(_cell, _dir);
+        if (!c || free(c, _from, _to)) return c && {Cell: c};
+        var over = c;
+        c = next(c, _dir);
+        return c && free(c, _from, _to) ? {Cell: c, Over: over} : null;
+    };
+    var pick = function (_arr) { return _arr[Math.floor(Math.random() * _arr.length)] };
+
+    var balls = _finalists.map(function (_finalist, _k) {
+        var timing = _timing(_k), times = [], t = 0;
+        while (t < timing.Stop) {
+            times.push(t);
+            var slow = Math.max(0, Math.min(1, (t - timing.Start) / (timing.Stop - timing.Start)));
+            t += T.Speed + (slowHop - T.Speed) * slow * slow;
+        }
+        var target = cellOf(_finalist);
+        target.Busy.push([t, Infinity, _k]);
+        return {Times: times, Arrival: t, Cell: target, Dir: pick(RandomPerk.Dirs), Path: [{Cell: target, Time: t}]};
+    });
+    // Back in time: the ball whose step is latest goes next
+    for (;;) {
+        var ball = null;
+        balls.forEach(function (b) {
+            if (b.Times.length && (!ball || b.Times[b.Times.length - 1] > ball.Times[ball.Times.length - 1])) ball = b;
+        });
+        if (!ball) break;
+        var from = ball.Times.pop(), to = ball.Path[0].Time, dir = ball.Dir;
+        if (Math.random() < T.Turns) dir = pick(RandomPerk.Dirs);
+        var ahead = next(ball.Cell, dir), chaos = Math.random() < T.Chaos;
+        var hit = ahead ? busyBy(ahead, from, to) : -1;
+        if (hit >= 0 && from < balls[hit].Arrival) balls[hit].Dir = pick(RandomPerk.Dirs);
+        var dest = ahead && (free(ahead, from, to) || !chaos) ? land(ball.Cell, dir, from, to) : null;
+        if (!dest) {
+            // Bounce: mirror the way across, then along, then back, then anything that leads somewhere
+            var tries = RandomPerk.shuffle(RandomPerk.Dirs.slice());
+            if (!chaos) tries = [[-dir[0], dir[1]], [dir[0], -dir[1]], [-dir[0], -dir[1]]].concat(tries);
+            for (var j = 0; j < tries.length && !dest; ++j) {
+                dest = land(ball.Cell, tries[j], from, to);
+                if (dest) dir = tries[j];
+            }
+        }
+        ball.Dir = dir;
+        // A cell jumped over lights up halfway, nowhere to go it waits
+        if (dest && dest.Over) ball.Path.unshift({Cell: dest.Over, Time: (from + to) / 2});
+        if (dest) ball.Cell = dest.Cell;
+        ball.Cell.Busy.push([from, to, balls.indexOf(ball)]);
+        ball.Path.unshift({Cell: ball.Cell, Time: from});
+    }
+    return balls.map(function (b) { return b.Path });
+};
+
+RandomPerk.shuffle = function (_arr) {
+    for (var i = _arr.length - 1; i > 0; --i) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = _arr[i]; _arr[i] = _arr[j]; _arr[j] = tmp;
+    }
+    return _arr;
+};
+
+CharacterScreenPerksModule.prototype.stopRandomPerkRoll = function () {
+    var roll = this.mRandomPerkRoll;
+    if (!roll) return;
+    roll.Timers.forEach(clearTimeout);
+    roll.Lit.forEach(function (c) { RandomPerk.light(c.Perk, false) });
+    RandomPerk.dimTaken(this.mPerkTree, false);
+    this.mRandomPerkRoll = null;
+};
+
+CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _instant) {
+    var self = this;
+    var close = function (_dialog) {
+        $(document).off('keyup', onKey);
+        RandomPerk.dimTaken(self.mPerkTree, false);
+        _dialog.destroyPopupDialog();
+        self.mDataSource.notifyBackendPopupDialogIsVisible(false);
+        if (self.mRandomPerkButton) self.enableRandomPerkButton(self.getRandomPerkCandidates().length > 0);
+    };
+    var pick = function (_perk) {
+        var brother = self.mDataSource.getSelectedBrother();
+        var state = RandomPerk.state(brother);
+        var others = _chosen.filter(function (c) { return c.Perk !== _perk });
+        state.Rejected = others.map(function (c) { return c.Perk.ID }).join(',') + ';' + state.Rejected.split(';')[0];
+        state.Offer = '';
+        RandomPerk.save(self.mDataSource, brother);
+        _chosen.forEach(function (c) { RandomPerk.light(c.Perk, false) });
+        close(dialog);
+        self.mDataSource.unlockPerk(null, _perk.ID);
+    };
+    // 1-3 on the main row or the numpad
+    var onKey = function (_event) {
+        var i = _event.keyCode - (_event.keyCode >= 97 ? 97 : 49);
+        if (i >= 0 && i < _chosen.length) pick(_chosen[i].Perk);
+    };
+
+    _chosen.forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
+    RandomPerk.dimTaken(this.mPerkTree, true);
+    this.mDataSource.notifyBackendPopupDialogIsVisible(true);
+    var dialog = $('.character-screen').createPopupDialog('Choose a Perk', null, null, 'random-perk-popup');
+
+    var cards = $('<div class="random-perk-cards"/>');
+    _chosen.forEach(function (c, i) {
+        var card = RandomPerk.createCard(c.Perk);
+        if (!_instant) card.css('opacity', 0).velocity({opacity: 1}, {duration: 300, delay: 150 + i * 150});
+        card.click(function () { pick(c.Perk) });
+        cards.append(card);
+    });
+    dialog.addPopupDialogContent(cards);
+    var height = Math.max.apply(null, cards.children().map(function () { return $(this).outerHeight() }).get());
+    cards.children().css('min-height', height);
+    dialog.find('.popup-dialog:first').centerPopupDialogWithinParent();
+    dialog.addPopupDialogCancelButton(close);
+    $(document).on('keyup', onKey);
+};
+
+RandomPerk.createCard = function (_perk) {
+    var card = $('<div class="random-perk-card"/>');
+    card.append($('<div class="top-ornament"/>'));
+    card.append($('<img class="icon"/>').attr('src', Path.GFX + _perk.Icon));
+    card.append($('<div class="name title-font-normal font-bold font-color-ink"/>').html(_perk.Name));
+    var parsed = XBBCODE.process({text: _perk.Tooltip || '', removeMisalignedTags: false, addInLineBreaks: true});
+    card.append($('<div class="description description-font-small font-color-ink"/>').html(parsed.html));
+    return card;
+};
+
+CharacterScreenPerksModule.prototype.enableRandomPerkButton = function (_on) {
+    this.mRandomPerkButton.enableButton(_on);
+    this.mRandomPerkButton.find('img').attr('src', Path.GFX + (_on ? 'ui/icons/perks.png' : 'ui/icons/random_perk_disabled.png'));
+};
+
+// Already learned perks look just like lit ones, so they fade while fate picks
+RandomPerk.dimTaken = function (_tree, _on) {
+    [].concat.apply([], _tree).forEach(function (p) { p.Container.toggleClass('random-perk-dim', _on && p.Unlocked) });
+};
+
+RandomPerk.light = function (_perk, _on, _chosen) {
+    var look = 'random-perk-' + RandomPerk.Tune.Look;
+    _perk.Container.toggleClass('random-perk-lit', _on).removeClass('random-perk-chosen random-perk-glow random-perk-background');
+    if (_on && _chosen) _perk.Container.addClass('random-perk-chosen ' + look);
+    _perk.Image.attr('src', Path.GFX + (_on || _perk.Unlocked ? _perk.Icon : _perk.IconDisabled));
+};
+
+CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
+    var taken = {};
+    [].concat.apply([], this.mPerkTree).forEach(function (p) {
+        if (p.Unlocked) RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
+    });
+    var state = RandomPerk.state(this.mDataSource.getSelectedBrother());
+    var weight = 1;
+    RandomPerk.groupsOf(_perk).forEach(function (g) {
+        var strong = RandomPerk.StrongGroups.indexOf(g) >= 0;
+        weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
+    });
+
+    weight *= (RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+
+    // Passed over in the last pick: a third as likely, in the one before: half
+    var rejected = state.Rejected.split(';');
+    if (rejected[0].split(',').indexOf(_perk.ID) >= 0) weight /= 3;
+    else if ((rejected[1] || '').split(',').indexOf(_perk.ID) >= 0) weight /= 2;
+    return weight;
+};
+
+RandomPerk.groupsOf = function (_perk) {
+    if (_perk.PerkGroupIDs) return _perk.PerkGroupIDs;
+    var groups = RandomPerk.VanillaGroups;
+    return Object.keys(groups).filter(function (g) { return groups[g].indexOf(_perk.ID) >= 0 });
+};
+
+// Kept in the brother's UI data and flags
+RandomPerk.state = function (_brother) {
+    return _brother.random_perk = _brother.random_perk || {Offer: '', Rejected: ''};
+};
+
+RandomPerk.save = function (_dataSource, _brother) {
+    var state = RandomPerk.state(_brother);
+    SQ.call(_dataSource.mSQHandle, 'onRandomPerkSave',
+        [_brother[CharacterScreenIdentifier.Entity.Id], state.Offer, state.Rejected]);
+};
+
+// Weighted, without replacement
+RandomPerk.sample = function (_candidates, _count, _weight) {
+    var pool = _candidates.map(function (c) { return {C: c, W: _weight(c.Perk)} });
+    var result = [];
+    while (result.length < _count) {
+        var total = 0;
+        pool.forEach(function (p) { total += p.W });
+        var roll = Math.random() * total, i = 0;
+        while (i < pool.length - 1 && (roll -= pool[i].W) >= 0) ++i;
+        result.push(pool.splice(i, 1)[0].C);
+    }
+    return result;
+};
+

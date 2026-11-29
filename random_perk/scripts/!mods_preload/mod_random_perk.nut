@@ -1,12 +1,52 @@
 local mod = ::RandomPerk <- {
     ID = "mod_random_perk"
     Name = "Random Perk"
-    Version = 0.1
-    Debug = false //::std.Debug.with({prefix = "studio: "})
+    Version = "0.1.0"
 }
-// local Rand = ::std.Rand.using(::rng);
 
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
-::mods_queue(mod.ID, "mod_hooks(>=20)", function() {
-    ::mods_registerJS("random_perk.js");
-})
+local mh = ::Hooks.register(mod.ID, mod.Version, mod.Name);
+mh.require("mod_msu >= 1.2.0");
+mh.queue(">mod_msu", function () {
+    mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
+    mod.Mod.Keybinds.addJSKeybind("roll", "p", "Roll a perk",
+        "On the perks screen, offers three random perks to choose one from.");
+    mod.Mod.Tooltips.setTooltips({
+        RollButton = ::MSU.Class.BasicTooltip("Roll a Perk",
+            "Fate offers three perks this brother could learn now, pick one of them.")
+    });
+
+    // The current offer and the perks passed over in the last two picks, as JS formats them;
+    // kept in the save, so a reload neither rerolls nor forgets.
+    local Flags = ["RandomPerk.Offer", "RandomPerk.Rejected"];
+    mh.hook("scripts/ui/global/data_helper", function (q) {
+        q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
+            local result = __original(_entity, _activeEntity);
+            if (_entity != null) {
+                local flags = _entity.getFlags();
+                result.random_perk <- {
+                    Offer = flags.has(Flags[0]) ? flags.get(Flags[0]) : ""
+                    Rejected = flags.has(Flags[1]) ? flags.get(Flags[1]) : ""
+                    Special = flags.get("IsPlayerCharacter") || _entity.getSkills().hasSkill("trait.player")
+                        || _entity.getSkills().hasSkill("trait.immortal_warrior")
+                };
+            }
+            return result;
+        }
+    });
+    mh.hook("scripts/ui/screens/character/character_screen", function (q) {
+        q.onRandomPerkSave <- function (_data) {
+            local flags = ::Tactical.getEntityByID(_data[0]).getFlags();
+            foreach (i, key in Flags) {
+                if (_data[i + 1] == "") flags.remove(key);
+                else flags.set(key, _data[i + 1]);
+            }
+        }
+        q.onRandomPerkSound <- function (_file) {
+            ::Sound.play(_file, ::Const.Sound.Volume.Inventory);
+        }
+    });
+
+    ::Hooks.registerJS("ui/mods/random_perk.js");
+    ::Hooks.registerJS("ui/mods/random_perk_tuning.js");
+    ::Hooks.registerCSS("ui/mods/random_perk.css");
+});

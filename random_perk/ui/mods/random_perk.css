@@ -1,0 +1,208 @@
+.character-screen-container .perks-module .random-perk-button
+{
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    width: 4.5rem;
+    height: 4.1rem;
+    z-index: 3;
+}
+
+.character-screen-container .perks-module .random-perk-button img
+{
+    object-fit: none;
+}
+
+/* The disabled icon is gray already, the vanilla filter for it stops tab switches from being redrawn */
+.character-screen-container .perks-module .random-perk-button .ui-control[disabled] > img
+{
+    -webkit-filter: none;
+}
+
+.character-screen-container .perks-module .l-perk-container.random-perk-lit .selection-image-layer
+{
+    display: block !important;
+}
+
+.character-screen-container .perks-module .l-perk-container.random-perk-lit .perk-image-layer
+{
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.3rem #f0b121, 0 0 0.8rem 0.3rem rgba(240, 177, 33, 0.6);
+}
+
+.character-screen-container .perks-module .l-perk-container.random-perk-dim
+{
+    opacity: 0.25;
+}
+
+.character-screen-container .perks-module .l-perk-container.random-perk-background
+{
+    background-color: rgba(240, 177, 33, 0.55);
+    border-radius: 0.6rem;
+}
+
+.character-screen-container .perks-module .l-perk-container.random-perk-glow .perk-image-layer
+{
+    box-shadow: 0 0 0 0.35rem #ff5a1f, 0 0 1.4rem 0.6rem rgba(255, 80, 20, 0.75);
+}
+
+
+.character-screen .ui-control.popup-dialog.random-perk-popup
+{
+    width: 82.0rem;
+    min-height: 44.0rem;
+
+    background-image: url("coui://gfx/ui/skin/popup_background_600x300.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-cards
+{
+    width: 100%;
+    min-height: 32.0rem;
+    padding: 0.5rem 1.5rem 1.0rem;
+    text-align: center;
+}
+
+/* Each card is a perk tooltip's parchment, of its width */
+.character-screen .ui-control.popup-dialog .random-perk-card
+{
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    width: 24.0rem;
+    min-height: 31.0rem;
+    margin: 0 0.5rem;
+    padding: 0.6rem 0.6rem 1.0rem;
+    overflow: hidden;
+
+    background-image: url("coui://gfx/ui/skin/tooltip_255_bottom.png");
+    background-size: 25.5rem 100%;  /* as MSU stretches tooltips, fits any length */
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-card .top-ornament
+{
+    width: 25.5rem;
+    height: 1.3rem;
+    top: -0.3rem;
+    left: -0.3rem;
+    position: absolute;
+    background-image: url("coui://gfx/ui/skin/tooltip_255_top.png");
+    background-size: 25.5rem 1.3rem;
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-card:hover
+{
+    transform: translateY(-0.6rem);
+    box-shadow: 0 0 0 0.2rem #f0b121, 0 0.6rem 1.6rem 0.4rem rgba(240, 177, 33, 0.45);
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-card .icon
+{
+    width: 7.0rem;
+    height: 7.0rem;
+    border-radius: 50%;
+}
+
+/* The same ring as the lit perks in the tree */
+.character-screen .ui-control.popup-dialog .random-perk-card:hover .icon
+{
+    box-shadow: 0 0 0 0.3rem #f0b121, 0 0 0.8rem 0.3rem rgba(240, 177, 33, 0.6);
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-card .name
+{
+    line-height: 3.6rem;
+}
+
+.character-screen .ui-control.popup-dialog .random-perk-card .description
+{
+    text-align: left;
+}
+
+.character-screen .random-perk-tuning
+{
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    width: 36rem;
+    padding: 0.6rem;
+    z-index: 100000;  /* over a popup's modal background */
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 0.1rem solid #f0b121;
+}
+
+.character-screen .random-perk-tuning .row
+{
+    height: 2.4rem;
+    line-height: 2.4rem;
+    white-space: nowrap;
+}
+
+.character-screen .random-perk-tuning .label
+{
+    display: inline-block;
+    width: 16rem;
+}
+
+.character-screen .random-perk-tuning .track
+{
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+    width: 12rem;
+    height: 1.2rem;
+    background-color: #3a3020;
+    cursor: pointer;
+}
+
+.character-screen .random-perk-tuning .knob
+{
+    position: absolute;
+    top: -0.3rem;
+    width: 0.8rem;
+    height: 1.8rem;
+    margin-left: -0.4rem;
+    background-color: #f0b121;
+}
+
+.character-screen .random-perk-tuning .value
+{
+    display: inline-block;
+    width: 4rem;
+    text-align: right;
+}
+
+.character-screen .random-perk-tuning .pick
+{
+    color: #f0b121;
+    cursor: pointer;
+}
+
+.character-screen .random-perk-tuning .reroll
+{
+    margin-top: 0.6rem;
+    text-align: center;
+    border: 0.1rem solid #f0b121;
+}
+
+.character-screen .random-perk-tuning .play
+{
+    margin-left: 1rem;
+}
+
+.character-screen .random-perk-tuning .list
+{
+    padding: 0.3rem 0 0.6rem 2rem;
+    white-space: normal;
+}
+
+.character-screen .random-perk-tuning .option
+{
+    display: inline-block;
+    margin-right: 1.2rem;
+    line-height: 2.2rem;
+}

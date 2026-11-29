@@ -1,0 +1,139 @@
+// mode: campaign seed=bbtest-battle fresh=1
+// mods: mod_random_perk@dev mod_msu
+// needs: ui
+
+local perks = "Screens.WorldCharacterScreen.mRightPanelModule.mPerksModule";
+
+test("the hotkey rolls three perks, a picked one gets unlocked", function (t) {
+    local bro = t.roster()[0];
+    bro.setPerkPoints(1);
+    t.state.bro <- bro;
+    t.state.had <- bro.getPerkPointsSpent();
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".getRandomPerkCandidates().length > 0");
+    local candidates = t.js(perks + ".getRandomPerkCandidates().length");
+
+    t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
+    t.eq(t.js(perks + ".isVisible()"), true, "from the stash it switches to perks");
+    t.eq(t.js("$('.random-perk-lit').length"), 0, "and doesn't roll yet");
+    t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
+    yield t.untilJs("$('.random-perk-lit').length > 0", 120);
+    t.shot("rolling");
+    yield t.untilJs("$('.random-perk-card').length > 0", 1200);
+    t.eq(t.js("$('.random-perk-card').length"), candidates < 3 ? candidates : 3);
+    yield t.untilJs("(window.rpWait = (window.rpWait || 0) + 1) > 120", 200);
+    t.shot("cards");
+
+    local id = t.js(perks + ".getRandomPerkCandidates().filter("
+        + "function (c) { return c.Perk.Name == $('.random-perk-card:first .name').text() })[0].Perk.ID");
+    t.js("$(document).trigger($.Event('keyup', {keyCode: 49})), true");
+    yield t.until(@(t) t.state.bro.getPerkPointsSpent() == t.state.had + 1, 120, "1 picks the first card");
+    t.eq(t.js("$('.random-perk-popup').length"), 0, "the popup is closed");
+    t.eq(bro.getSkills().hasSkill(id), true, "has " + id);
+    t.eq(t.js("$('.random-perk-lit').length"), 0, "no perks left lit");
+    t.eq(t.js("$('.random-perk-dim').length"), 0, "no perks left dimmed");
+});
+
+test("closing the screen mid-roll stops it, so the screen opens again", function (t) {
+    t.roster()[0].setPerkPoints(1);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("$('.random-perk-button').length > 0");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    t.js("$('.random-perk-button .ui-control').click(), true");
+    yield t.untilJs("$('.random-perk-chosen').length > 0", 200);
+    ::World.State.toggleCharacterScreen();
+    yield t.frames(600);
+    t.eq(t.js("$('.random-perk-popup').length"), 0, "no cards on the hidden screen");
+    t.eq(::World.State.m.CharacterScreen.isAnimating(), false, "the game sees no popup");
+    ::World.State.toggleCharacterScreen();
+    yield t.until(@(t) ::World.State.m.CharacterScreen.isVisible(), 120, "the screen opens");
+    t.eq(t.js("$('.random-perk-lit').length"), 3, "only the offer is lit");
+});
+
+local function weightOf(_t, _id) {
+    return _t.js("(function (m) { return m.getRandomPerkWeight([].concat.apply([], m.mPerkTree)"
+        + ".filter(function (p) { return p.ID == '" + _id + "' })[0]) })(" + perks + ")");
+}
+
+// The weight as if no perk was passed over
+local function unpenalized(_t, _id) {
+    local state = perks + ".mDataSource.getSelectedBrother().random_perk";
+    local was = _t.js(state + ".Rejected");
+    _t.js(state + ".Rejected = '', true");
+    local weight = weightOf(_t, _id);
+    _t.js(state + ".Rejected = '" + was + "', true");
+    return weight;
+}
+
+test("an offer survives a reload, passed over perks get rarer", function (t) {
+    t.roster()[0].setPerkPoints(2);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("$('.random-perk-button').length > 0");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    t.js("$('.random-perk-button .ui-control').click(), true");
+    yield t.untilJs("$('.random-perk-card').length == 3", 1200);
+    local offer = t.roster()[0].getFlags().get("RandomPerk.Offer");
+    t.js("$('.random-perk-popup').findPopupDialogCancelButton().click(), true");
+    yield t.frames(5);
+    t.eq(t.js("$('.random-perk-lit').length"), 3, "the offer stays lit");
+    t.shot("cancelled");
+    ::World.State.m.CharacterScreen.hide();
+    t.save("offered");
+    yield t.load("offered");
+
+    local bro = t.roster()[0];
+    t.eq(bro.getFlags().get("RandomPerk.Offer"), offer, "the offer is in the save");
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("$('.random-perk-button').length > 0");
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    t.eq(t.js("$('.random-perk-lit').length"), 3, "lit after a reload");
+    t.js("$('.random-perk-button .ui-control').click(), true");
+    yield t.untilJs("$('.random-perk-card').length == 3", 10);  // no animation, the same offer
+    t.eq(t.js("$('.random-perk-card:last').css('opacity')"), "1", "shown at once");
+    local ids = split(split(offer, "|")[1], ",");
+    t.eq(t.js("$('.random-perk-card .name').map(function () { return $(this).text() }).get()"),
+         ids.map(@(id) ::Const.Perks.findById(id).Name), "the same cards");
+
+    t.js("$('.random-perk-card:first').click(), true");
+    yield t.untilJs(perks + ".mPerkTree[0].some(function (p) { return p.ID == '" + ids[0] + "' && p.Unlocked })");
+    t.eq(bro.getFlags().has("RandomPerk.Offer"), false, "the offer is spent");
+    t.eq(bro.getFlags().get("RandomPerk.Rejected"), ids[1] + "," + ids[2] + ";");
+    t.near(weightOf(t, ids[1]), unpenalized(t, ids[1]) / 3.0, 0.001);
+
+    t.js("$('.random-perk-button .ui-control').click(), true");
+    yield t.untilJs("$('.random-perk-card').length == 3", 1200);
+    t.js("$('.random-perk-card:first').click(), true");
+    t.state.was <- ";" + ids[1];
+    yield t.until(@(t) t.roster()[0].getFlags().get("RandomPerk.Rejected").find(t.state.was) != null, 120, "the second pick");
+    local again = split(bro.getFlags().get("RandomPerk.Rejected"), ";")[0];
+    foreach (id in ids.slice(1)) {
+        if (!bro.hasPerk(id) && split(again, ",").find(id) == null) t.near(weightOf(t, id), unpenalized(t, id) / 2.0, 0.001, id);
+    }
+});
+
+test("some perks are favored, more so for the player character", function (t) {
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("a fixed perk tree");
+    local ids = ["perk.nine_lives", "perk.underdog", "perk.colossus", "perk.dodge", "perk.nimble", "perk.battle_forged"];
+    t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 1, 1, 1, 1]);
+
+    ::World.State.m.CharacterScreen.hide();
+    t.roster()[0].getFlags().set("IsPlayerCharacter", true);
+    yield t.frames(30);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mDataSource.getSelectedBrother().random_perk.Special");
+    t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 2, 3, 3, 3]);
+});
+
+test("vanilla stand-in groups: armor +100%, others +30%", function (t) {
+    if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
+    local bro = t.roster()[0];
+    foreach (id in ["perk.dodge", "perk.brawny", "perk.quick_hands"]) bro.unlockPerk(id);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
+        "perk.rally_the_troops", "perk.pathfinder"];
+    local weights = ids.map(@(id) weightOf(t, id));
+    foreach (i, w in [2, 2, 2, 1.3, 1.3, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+});
