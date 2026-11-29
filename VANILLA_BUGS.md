@@ -32,3 +32,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - `ai/tactical/behavior.nut`, `getFatigueScoreMult`: `fatigue / (max - current)` divides by zero at full fatigue.
   Vanilla's `getFatigueMax()` is a float (NaN, score 0, no error); a mod making it an integer turns it into a crash.
 - Shows as: Autopilot KB31 with Hardened (`autopilot/tales/FOUND_BUGS.md`).
+
+## V4. Esc in a character screen popup closes the whole screen
+
+- A popup's Cancel binds Esc on `keyup` (`ui/controls/popup_dialog.js:294-310`, path under `data_001/`); its callback
+  reports the popup gone (`notifyBackendPopupDialogIsVisible(false)`, e.g. the perk unlock popup,
+  `ui/screens/character/modules/character_screen_right_panel/character_screen_perks_module.js:302-306`) before the
+  game handles the same Esc: `states/world_state.nut:3358-3362` → `toggleCharacterScreen`, whose menu stack guard
+  (`isAnimating()`, `ui/screens/character/character_screen.nut:19-22`) no longer sees the popup.
+- Shows as: Esc in the perk unlock, dismiss or rename popup, or in Random Perk's cards, closes the character screen too.
+- Fixed: Hackflow's Fixes (`fixes/ui/mods/fixes/character_screen.js`, the popup's end reported 200 ms later); test
+  `fixes/tales/tale_ui_popup.nut`.
