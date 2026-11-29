@@ -8,11 +8,12 @@ local def = ::ImmortalWarriors <- {
         tagPrefix = "immortal-"
     }
 };
-local Rand = ::std.Rand.using(::rng), Util = ::std.Util, Table = ::std.Table, Str = ::std.Str;
+local Rand = ::std.Rand.using(::std.rng), Util = ::std.Util, Table = ::std.Table, Str = ::std.Str;
 local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
 
-::mods_registerMod(def.ID, def.Version, def.Name);
-::mods_queue(def.ID, "mod_hooks(>=20), stdlib(>=2.5), mod_msu(>=1.6.0)", function () {
+local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
+mod.require("stdlib >= 2.5", "mod_msu >= 1.6.0");
+mod.queue(">mod_msu", function () {
     def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
 
     local msd = ::MSU.System.Registry.ModSourceDomain, upd = def.Updates;
@@ -62,11 +63,10 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
     // add(::MSU.Class.SettingsTitle("resurrection", "Resurrection"));
 
     // Give jars on start
-    ::mods_hookBaseClass("scenarios/world/starting_scenario", function (cls) {
-        local onSpawnAssets = "onSpawnAssets" in cls
-            ? cls.onSpawnAssets : cls.starting_scenario.onSpawnAssets;
-        cls.onSpawnAssets <- function () {
-            onSpawnAssets();
+    // A tree hook goes after Legends' own onSpawnAssets of vanilla origins, which a base class hook misses
+    mod.hookTree("scripts/scenarios/world/starting_scenario", function (q) {
+        q.onSpawnAssets = @(__original) function () {
+            __original();
 
             local stash = this.World.Assets.getStash();
             for (local i = 0; i < def.conf("number"); i++) {
@@ -77,23 +77,20 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
         }
     })
 
-    ::mods_hookExactClass("states/world_state", function (cls) {
-        local startNewCampaign = cls.startNewCampaign;
-        cls.startNewCampaign = function() {
-            startNewCampaign();
+    mod.hook("scripts/states/world_state", function (q) {
+        q.startNewCampaign = @(__original) function() {
+            __original();
             def._ImmortalInfo <- {};
         }
 
-        local onSerialize = cls.onSerialize;
-        cls.onSerialize = function(_out) {
+        q.onSerialize = @(__original) function(_out) {
             local packed = Util.pack(def._ImmortalInfo);
             this.m.Flags.set("ImmortalWarriors", packed);
-            return onSerialize(_out);
+            return __original(_out);
         }
 
-        local onDeserialize = cls.onDeserialize;
-        cls.onDeserialize = function (_in) {
-            onDeserialize(_in);
+        q.onDeserialize = @(__original) function (_in) {
+            __original(_in);
 
             local packed = this.m.Flags.get("ImmortalWarriors");
             def._ImmortalInfo <- packed ? Util.unpack(packed) : {};
@@ -104,17 +101,15 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
         }
     });
 
-    ::mods_hookExactClass("entity/tactical/player", function (cls) {
+    mod.hook("scripts/entity/tactical/player", function (q) {
         // Gifted/potion rows at the front of m.Attributes, kept in flags to survive a load
-        local fillAttributeLevelUpValues = cls.fillAttributeLevelUpValues;
-        cls.fillAttributeLevelUpValues = function ( _amount, _maxOnly = false, _minOnly = false ) {
-            fillAttributeLevelUpValues(_amount, _maxOnly, _minOnly);
+        q.fillAttributeLevelUpValues = @(__original) function ( _amount, _maxOnly = false, _minOnly = false ) {
+            __original(_amount, _maxOnly, _minOnly);
             if (_maxOnly || _minOnly) this.m.Flags.increment("immortal_extraALUV", _amount);
         }
 
-        local setAttributeLevelUpValues = cls.setAttributeLevelUpValues;
-        cls.setAttributeLevelUpValues = function (_v) {
-            setAttributeLevelUpValues(_v);
+        q.setAttributeLevelUpValues = @(__original) function (_v) {
+            __original(_v);
             if (this.m.Flags.getAsInt("immortal_extraALUV") > 0)
                 this.m.Flags.increment("immortal_extraALUV", -1);
         }

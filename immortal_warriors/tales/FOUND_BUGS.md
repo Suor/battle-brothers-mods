@@ -44,3 +44,4 @@ Found 2026-11-12 on the working tree (0.2.1). Code: `trait` =
   (`mod_immortal_warriors.nut:61-73`); Legends replaces `onSpawnAssets` of every vanilla scenario with
   `mods_hookExactClass`, which lands on the leaf class and shadows the base-class wrapper. Fix: hook the leaves
   (`mods_hookDescendants`/Modern Hooks `hookTree`) or give the jars from `world_state.startNewCampaign`.
+- **Fixed 2026-11-29**: the mod moved to Modern Hooks, the jars come from a `hookTree` hook; passes on Legends 19.4.23.
