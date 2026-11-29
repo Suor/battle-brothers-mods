@@ -1,3 +1,9 @@
+0.5.1
+- loot gold compensation follows the origin's sell prices, e.g. 25% less for The Shorn
+- Pandora's Hobby compat
+- fixed weapon drops not capped with Black Pyramid
+- fixed saved gear moved to the stash on load when global and campaign shield options differ
+
 0.5.0
 - added No Tryout and No Firing challenges
 - added no particular follower checkboxes
