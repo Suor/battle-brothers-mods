@@ -93,7 +93,6 @@ local pairs = [
         en = "Amount of attribute bros allowed to raise each level-up"
         ru = "Сколько характеристик боец может поднять при повышении уровня"
     }
-        // en = "35rem"
     {
         en = "Veteran Level for Attributes"
         ru = "Ветеранский уровень для хар-к"
@@ -126,10 +125,6 @@ local pairs = [
     {
         en = "Injuries"
         ru = "Увечья"
-    }
-    {
-        en = "1%"
-        ru = "1%"
     }
     {
         en = "Permanent injury chance"
