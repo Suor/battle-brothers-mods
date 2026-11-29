@@ -1,3 +1,8 @@
+0.5.3
+- no more an error in the log under Reforged: the perk group has an icon of its own
+Compatibility:
+- requires stdlib 2.7+
+
 0.5.2
 - made it compatible with druid
 - fixed occasional load order crash
