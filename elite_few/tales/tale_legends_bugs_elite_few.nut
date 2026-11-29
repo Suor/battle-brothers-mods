@@ -44,10 +44,10 @@ test("EF-KB9 legends: fillTalentValues through Elite Few's wrapper with 1 and 2 
 });
 
 // #10: Legends gives Deathwish -3 Melee Defense (mod_legends/hooks/skills/traits/deathwish_trait.nut); masters
-// exclude bad traits (master_trait.nut), not this one.
-test("EF-KB10 legends: no master rolls Deathwish", function (t) {
+// keep it, a master with a death wish is fun, but "Exclude dubious traits" drops it (master_trait.nut).
+test("EF-KB10 legends: no master rolls Deathwish with dubious traits excluded", function (t) {
     local n = 0, with = 0;
-    ::EFT.with({multiplier = "all"}, function () {
+    ::EFT.with({multiplier = "all", excludeDubious = true}, function () {
         foreach (bg in ["farmhand_background", "sellsword_background", "militia_background", "brawler_background"])
             for (local i = 0; i < 150; i++) {
                 local b = ::Tales.recruit(bg);
