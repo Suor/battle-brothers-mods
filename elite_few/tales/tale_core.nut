@@ -62,6 +62,18 @@ test("eventAll: a bro made in an event screen is a master", function (t) {
     t.eq(made.map(::EFT.isMaster), [true, false], "in the screen, after it");
 });
 
+test("eventMultiplier all: every event bro but a slave is a master", function (t) {
+    local made = [];
+    ::EFT.with({selectMode = "roll", multiplier = 1, eventMultiplier = "all"}, function () {
+        local es = eventWith(function (_event) {
+            for (local i = 0; i < 5; i++) made.push(::Tales.recruit());
+            made.push(::Tales.recruit("slave_background"));
+        });
+        es[0].setScreen(es[1]);
+    });
+    t.eq(made.map(::EFT.isMaster), [true, true, true, true, true, false], "event bros, the slave last");
+});
+
 // EF-KB2: the setScreen wrapper resets its flag without try/finally, so an error in a screen
 // (another mod's, as in the user logs) leaves every later bro an "event bro".
 test("EF-KB2: an error in an event screen doesn't leave the event flag on", function (t) {

@@ -7,7 +7,7 @@
 // Replaces the original TheEliteFew and should load after any talent modifying mods
 ::mods_registerMod(::EliteFew.ID, ::EliteFew.Version, ::EliteFew.Name);
 ::mods_queue(::EliteFew.ID,
-        "mod_hooks(>=20), mod_msu, !TheEliteFewCore,"
+        "mod_hooks(>=20), mod_msu(>=1.9.0), !TheEliteFewCore,"
             + " >mod_ultrabros, >mod_bro_studio, >mod_weightedTalents, >mod_legends",
         function() {
 
@@ -35,6 +35,11 @@
         "\n\n[color=#1e861e]1[/color] is for a normal game," +
         "\n[color=#1e468f]2-5[/color] is skewing into fun > balance," +
         "\n[color=#8f1e1e]10-20[/color] is close to cheating, also makes normal bros barely useful."
+    ));
+    add(::MSU.Class.SliderSetting("eventMultiplier", 10, [1 2 3 5 7 10 15 20 "all"], null, "Event/contract multiplier",
+        "Same as the chance multiplier, but for bros got from an event or a contract. " +
+        "Only applies if \"Select masters\" is set to \"roll\"." +
+        "\n\n[color=#8f1e1e]all[/color] makes all event bros masters."
     ));
     // add(::MSU.Class.BooleanSetting("rangedBonus", true, "Higher chance for ranged bros", "..."))
     add(::MSU.Class.BooleanSetting("allowSlaves", false, "Allow slaves",
@@ -100,7 +105,8 @@
         if (::EliteFew.conf("selectMode") == "all") return true;
 
         local multiplier = ::EliteFew.conf("multiplier");
-        if (inEventOrContract) multiplier = 15;
+        if (inEventOrContract) multiplier = ::EliteFew.conf("eventMultiplier");
+        if (multiplier == "all") return true;
         local rangedbg = isRangedBg(_background) ? 20 : 0;
         local chances = Math.max(30, 100 - 2 * _background.m.DailyCost - rangedbg);
         local roll = rng.next(1,  chances);
