@@ -1,3 +1,6 @@
+0.8.2
+- fixed titles repeating for hired bros in the Russian game
+
 0.8.1
 - support new vanilla Executioner background
 - fixed title history leaking between campaigns and saves in one game session
