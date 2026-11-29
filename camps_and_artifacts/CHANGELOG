@@ -1,3 +1,7 @@
+3.6.1
+- fixed C&A camps losing their battle map after an arena fight
+- artifact throwing weapons always come with ammo
+
 3.6.0
 - added russian localization, needs Rosetta and a russian translation of the game
 - spread camps out more, especially big strongholds
