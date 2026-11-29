@@ -143,7 +143,7 @@ mod.queue(">mod_msu", ">mod_heal_repair_fix", ">mod_reforged", function () {
             "pg.rf_power": [[5, "perk.hackflows.full_force"]]
             "pg.rf_medium_armor": [[4, "perk.hackflows.balance"]]
             "pg.rf_heavy_armor": [[5, "perk.hackflows.full_force"]] // ???
-            "pg.rf_large": [[4, "perk.hackflows.full_force"]]
+            "pg.rf_tough": [[4, "perk.hackflows.full_force"]]
         }
 
         local add = ::DynamicPerks.PerkGroups.add;

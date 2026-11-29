@@ -6,15 +6,15 @@
 
 test("HP1: perks are added to Reforged's perk groups", function (t) {
     local groups = ["pg.rf_soldier", "pg.rf_militia", "pg.rf_pauper", "pg.rf_vigorous", "pg.rf_agile", "pg.rf_power",
-                    "pg.rf_medium_armor", "pg.rf_heavy_armor", "pg.rf_large"];
+                    "pg.rf_medium_armor", "pg.rf_heavy_armor", "pg.rf_tough"];
     t.eq(groups.filter(@(_, g) ::DynamicPerks.PerkGroups.findById(g) == null), [], "groups the mod targets that Reforged lacks");
     local find = function (_group, _perk) {
         local g = ::DynamicPerks.PerkGroups.findById(_group);
         return g != null && g.hasPerk(_perk);
     };
     t.eq([find("pg.rf_soldier", "perk.hackflows.flesh_on_the_bones"), find("pg.rf_agile", "perk.hackflows.balance"),
-          find("pg.rf_power", "perk.hackflows.full_force"), find("pg.rf_large", "perk.hackflows.full_force")],
-        [true, true, true, true], "[soldier FotB, agile balance, power FF, large FF]");
+          find("pg.rf_power", "perk.hackflows.full_force"), find("pg.rf_tough", "perk.hackflows.full_force")],
+        [true, true, true, true], "[soldier FotB, agile balance, power FF, tough FF]");
 });
 
 test("Promised Potential grows at level 5 and survives a save", function (t) {
