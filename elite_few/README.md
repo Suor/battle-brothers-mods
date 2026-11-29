@@ -17,7 +17,7 @@ By default the rate at which a brother is a master is
 1 in max(30, 100 - 2 * baseWage - [20 if ranged])
 ```
 
-This means a Hedge Knight and Hunter will have a 1 in 30 chance to be a master, Witchhunter - 1 in 54, and a cripple a 1 in 94. By default indebted cannot be masters.
+This means a Hedge Knight and Hunter will have a 1 in 30 chance to be a master, Witchhunter - 1 in 54, and a cripple a 1 in 94. By default indebted cannot be masters. Bros from events and contracts roll with a chance of their own.
 
 Each master bro's worth is 25-50% higher when calculating party strength, which affects enemy scaling, sending larger groups of enemies at you. The exact formula:
 
@@ -30,17 +30,18 @@ Note that only top 12 top level bros (14 for militia and manhunters origins) are
 
 ## Configuration
 
-It is possible to configure chance multplier and other stuff via MSU's Mod Options: Esc -> Mod Options -> Elite Few - Master Bros. Consult field tooltips there for more info. 
+It is possible to configure master chance and other stuff via MSU's Mod Options: Esc -> Mod Options -> Elite Few - Master Bros. Consult field tooltips there for more info. 
 
 
 ## Compatibility
 
-Safe to add midgame, can't remove once you have these masters anywhere including city hiring rosters. Set "Select masters" to "none" in Mod Options instead.
+Safe to add midgame, can't remove once you have these masters anywhere including city hiring rosters. Set "Master chance" to "none" in Mod Options instead.
 
 - compatible with mods like Bro Strudio, Ultra Bros, Weighted Talents, Starting Perks by Background and such
 - should work with any mods changing bro generation by applying its changes on top
 - works with Reforged
 - works with Legends
+- works with Hardened
 - works with Accessory Companions (AC) mods
 
 
@@ -67,7 +68,7 @@ Math fixes:
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 20 or newer and [MSU][].
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 20 or newer and [MSU][] 1.9.0 or newer.
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/665
