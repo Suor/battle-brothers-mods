@@ -11,4 +11,7 @@ camps_LPE
 i_*
 .pytest_cache
 _data
-_scripts/bugs
+_scripts/bugs/work
+_scripts/bugs/notes_check
+_scripts/bugs/dialog
+_scripts/bugs/thread_*.json
