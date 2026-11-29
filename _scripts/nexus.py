@@ -10,7 +10,7 @@ Usage: nexus.py upload [-d DESCRIPTION] [-c CHANGELOG_TEXT_OR_FILE] [mod]
 A mod is given as its page url or as a bare id; commands run from a mod directory default to
 the URL in its Makefile.
 """
-import argparse, base64, calendar, glob, json, os, re, socket, struct, sys, time, zipfile, zlib
+import argparse, atexit, base64, calendar, glob, json, os, re, socket, struct, sys, time, zipfile, zlib
 import requests
 from urllib.parse import urlparse
 
@@ -353,16 +353,26 @@ CDP_PORT = 9222  # yandex-browser.desktop passes --remote-debugging-port
 class Browser:
     """Minimal DevTools client over a raw websocket — a free download needs a logged-in session."""
 
-    def __init__(self, port=CDP_PORT, site="nexusmods.com"):
+    def __init__(self, port=CDP_PORT, site=None):
         try:
+            browser = requests.get(f"http://127.0.0.1:{port}/json/version", timeout=5).json()
             tabs = requests.get(f"http://127.0.0.1:{port}/json/list", timeout=5).json()
         except requests.ConnectionError:
             sys.exit(f"No browser on port {port} — start it with --remote-debugging-port={port}")
-        pages = [t for t in tabs if t["type"] == "page"]
-        if not pages:
-            sys.exit("Browser has no open tab")
-        tab = next((t for t in pages if site in t["url"]), pages[0])
-        ws = urlparse(tab["webSocketDebuggerUrl"])
+        if site:  # the site's own open tab, for the session state only it holds
+            tab = next((t for t in tabs if t["type"] == "page" and site in t["url"]), None)
+            if not tab:
+                sys.exit(f"No open {site} tab")
+            return self._connect(tab["webSocketDebuggerUrl"])
+        # A tab of our own in the background: the user's tabs and focus stay untouched
+        self._connect(browser["webSocketDebuggerUrl"])
+        self.target = self.call("Target.createTarget", url="about:blank", background=True)["targetId"]
+        self.sock.close()
+        atexit.register(lambda: requests.get(f"http://127.0.0.1:{port}/json/close/{self.target}", timeout=5))
+        self._connect(f"ws://127.0.0.1:{port}/devtools/page/{self.target}")
+
+    def _connect(self, url):
+        ws = urlparse(url)
         self.sock = socket.create_connection((ws.hostname, ws.port), timeout=120)
         self.io = self.sock.makefile("rb")
         self.sock.sendall(
