@@ -1,5 +1,5 @@
 0.5.1
-- loot gold compensation follows the origin's sell prices, e.g. 25% less for The Shorn
+- loot gold compensation follows the origin's sell prices, e.g. 10% less for Beast Slayers
 - Pandora's Hobby compat
 - fixed weapon drops not capped with Black Pyramid
 - fixed saved gear moved to the stash on load when global and campaign shield options differ
