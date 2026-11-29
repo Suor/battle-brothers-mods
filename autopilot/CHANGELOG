@@ -1,7 +1,38 @@
-- melee bros shoot a sling or bow they drew from the bag
-- `X` hotkey for Ignore
+3.0.0
+- badly wounded bros play safe
+- melee bros use a ranged weapon from the bag
+- "Let The Dogs Out" is a slider now:
+    - never
+    - chase (only to run down fleeing foes)
+    - defensive (only when hard pressed)
+    - at will (as before)
+- dogs are unleashed on the side facing the foe
+- bandage self and allies, also with spare AP (setting)
+- free netted and wake sleeping allies more readily
+- a bro with a lute stays back instead of engaging
+- `X` hotkey for the Ignore button
+- make mass Shield Wall button look along
+New skills:
 - use Voice of Davkul when fellow cultists are tired
-- a minstrel with a lute stays back (Background Bonuses party buff)
+- use Quick Step and Leap (Legends), Sprint (Reforged) to reach foes
+- unleash wolves, hounds and bears (Legends)
+- use Root and throw backup weapons, the latter is a setting (Legends)
+- use Juggernaut Charge and Arrow to the Knee (Reforged)
+- use Encourage and Adjust Ally's Dented Armor (Reforged)
+- use Poison Pot, Dreadwolf and other skills (Pandora's Hobby)
+- use Laying on Hands (BP Augmenteds)
+- use Dragonslayer skills (Guts)
+- use the sniper rifle and reload it (Time-Crossing Commando)
+Fixes:
+- pressing AI now drops a selected skill
+- fixed auto Recover at the end of turn resetting Unstoppable (Reforged)
+- fixed a hang on empty quiver with throwing weapons in bag
+- fixed status bar showing the previous bro's effects
+- unarmed masters don't pick up weapons in newer Legends either
+- fixed AI button error with modded summons or charmed foes (Legends submods)
+- with Legends or Quickly Swap Items, number keys and bag item clicks are left to their own item swapping
+- fixed an error swapping a bag item of a non-bro ally
+- fixed rare errors, one of which stalled a turn
 
 2.9.0
 - added russian translation
