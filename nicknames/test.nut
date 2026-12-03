@@ -262,6 +262,11 @@ foreach (t in nobleCandidates)
     assertIn(t, xxheroCandidates);
 print("aliases: xxherosp matches adventurous_noble titles OK\n");
 
+// XBE's druid takes Legends' id under Legends: background.legend_druid gets his titles
+local legendDruidTitles = candidateTitles(makeBro("background.legend_druid"));
+assertEq(candidateTitles(makeBro("background.hackflows_druid")).filter(@(_, t) legendDruidTitles.find(t) == null), []);
+print("aliases: legend_druid matches hackflows_druid titles OK\n");
+
 // ── injury.* (permanent injuries) tests ──────────────────────────────────────
 
 // injury.missing_eye should unlock One-Eye and Squinty

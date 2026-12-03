@@ -157,6 +157,8 @@ def.Aliases <- {
     // Northen Expansion
     "background.barbarian":                  "background.wildman"
     "trait.thrall":                          "background.slave"  // тралл — бывший раб
+    // XBE's druid takes Legends' id under Legends
+    "background.legend_druid":               "background.hackflows_druid"
 }
 // Alias Starting Perks by Background falllbacks
 if ("BgPerks" in getroottable() && "fallbacks" in ::BgPerks) {
