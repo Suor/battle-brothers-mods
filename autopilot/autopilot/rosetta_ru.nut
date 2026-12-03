@@ -165,6 +165,14 @@ local pairs = [
         ru = "Авто-освобождение и пробуждение"
     }
     {
+        en = "Throw Bombs"
+        ru = "Метать бомбы"
+    }
+    {
+        en = "Throw bombs and flasks, taking them out of the bag if needed"
+        ru = "Метать бомбы и фляги, при нужде доставая их из сумки"
+    }
+    {
         en = "Break free out of nets and webs and wake up allies"
         ru = "Вырываться из сетей и паутины и будить союзников"
     }

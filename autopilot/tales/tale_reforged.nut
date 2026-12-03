@@ -173,6 +173,39 @@ test("KB20 fixed: swordstaff bro (attacks of two ranges) attacks, not skips", fu
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
+// Reforged slings a flask straight from the bag. The sling bro alone, rooted in round 1, one thug put 3 tiles off.
+test("throw bombs: a sling bro slings an acid flask from the bag", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("bombs", true);
+    local wendel = bro(Spear), name = wendel.getName(), place = 18;
+    foreach (b in t.roster()) if (b != wendel) b.setPlaceInFormation(place++);
+    wendel.getItems().unequip(wendel.getItems().getItemAtSlot(::Const.ItemSlot.Offhand));
+    ::Tales.equip(wendel, "scripts/items/weapons/staff_sling");
+    wendel.getSkills().add(::new("scripts/skills/traits/oath_of_fortification_trait"));
+    wendel.getSkills().add(::new("scripts/skills/special/oath_of_fortification_warning"));
+    ::APT.clearBag(wendel);
+    ::APT.bag(wendel, "scripts/items/tools/acid_flask_item");
+    local errors = [], restore = ::Tales.catchErrors(errors);
+    local p = ::APT.pilot({before = [function (_e) {
+        local thug = ::Tales.hostiles()[0], home = _e.getTile();
+        foreach (a in ::std.Tile.iterAdjacent(home))
+            foreach (b in ::std.Tile.iterAdjacent(a))
+                foreach (tile in ::std.Tile.iterAdjacent(b))
+                    if (tile.IsEmpty && tile.getDistanceTo(home) == 3) {
+                        ::Tactical.getNavigator().teleport(thug, tile, null, null, false);
+                        return;
+                    }
+    }, @(_e) ::Tales.hostiles()[0].getTile().getDistanceTo(_e.getTile()) == 3]});
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    restore();
+    ::APT.resetSettings();
+    t.eq(::Tales.withoutRfAI(errors), [], "no errors");
+    t.probe("skills used", ::APT.autoUses(name).map(@(u) u.what));
+    t.eq(::APT.autoUses(name).filter(@(_, u) u.what == "actives.sling_acid_flask").len(), 1, "slung");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
 test("KB35 fixed: tooltips of Autopilot's turn bar buttons under Reforged", function (t) {
     local events = ::TooltipScreen.getTooltipEvents(), out = {};
     foreach (id, _ in ::Autopilot.Tooltips)

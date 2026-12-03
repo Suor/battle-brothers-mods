@@ -87,6 +87,44 @@ test("'Throw Nets' off: the net stays in the bag", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
+// Like the net above: the thug 2 tiles off is in a flask's reach only, so taking it out and throwing it is the AI's move
+test("throw bombs: an acid flask in the bag is taken out and thrown", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("bombs", true);
+    ::Tales.byName("Bertel").setPlaceInFormation(18);
+    ::Tales.byName("Torkel").setPlaceInFormation(19);
+    local wendel = ::Tales.byName("Wendel");
+    rooted(wendel);
+    wendel.getItems().unequip(wendel.getItems().getItemAtSlot(::Const.ItemSlot.Offhand));
+    ::APT.clearBag(wendel);
+    ::APT.bag(wendel, "scripts/items/tools/acid_flask_item");
+    local p = ::APT.pilot({before = thugTwoOff()});
+    yield aiBattle(t, p, 1);
+    ::APT.resetSettings();
+    t.eq(::APT.autoBehaviors("Wendel").filter(@(_, b) b.round == 1).map(@(b) b.what),
+         ["autopilot_throw_bomb", "autopilot_throw_bomb", "ai_idle"], "Wendel's first turn");
+    t.eq(did("Wendel", "actives.throw_acid_flask"), true, "thrown");
+    t.eq(p.st.stuck, [], "no stuck turn");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("'Throw Bombs' off: the flask stays in the bag", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("bombs", false);
+    local wendel = ::Tales.byName("Wendel");
+    wendel.getItems().unequip(wendel.getItems().getItemAtSlot(::Const.ItemSlot.Offhand));
+    ::APT.clearBag(wendel);
+    ::APT.bag(wendel, "scripts/items/tools/acid_flask_item");
+    local p = ::APT.pilot();
+    yield aiBattle(t, p);
+    ::APT.resetSettings();
+    t.eq([chose("Wendel", "autopilot_throw_bomb"), did("Wendel", "actives.throw_acid_flask")], [false, false],
+         "neither taken out nor thrown");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
 test("unbag shield: a one-handed bro straps on the shield from his bag", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();

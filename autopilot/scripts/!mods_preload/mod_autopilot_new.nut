@@ -51,6 +51,8 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_sellswords", ">mod_fantasybro", fun
             + "\n[color=#8f1e1e]at will[/color] - for use and fun"));
     page.addElement(::MSU.Class.BooleanSetting("nets", true, "Throw Nets",
             "Use Throwing Nets when in autopilot mode"));
+    page.addElement(::MSU.Class.BooleanSetting("bombs", false, "Throw Bombs",
+            "Throw bombs and flasks, taking them out of the bag if needed"));
     local legends = ::Hooks.hasMod("mod_legends");
     local throwBackup = page.addElement(::MSU.Class.BooleanSetting("throwBackup", legends,
             "Throw Backup Weapons", "Throw backup axes, spears and daggers in autopilot mode"));

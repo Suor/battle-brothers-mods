@@ -104,6 +104,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             dogs.m.Mode = dogsMode;
             agent.addBehavior(dogs);
         }
+        if (::Autopilot.conf("bombs")) agent.addBehavior(::new("scripts/ai/autopilot_throw_bomb"));
         if (::Autopilot.conf("nets")) {
             agent.addBehavior(::new("scripts/ai/autopilot_unbag_net"));
             agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_throw_net"));
@@ -125,8 +126,6 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_always_use"));
         // Bandit-only behavior; Reforged hangs Throw Pocket Sand and shield bash off it
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_distract"));
-        // Disabled since doesn't consult offhand/backpack at all
-        // agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_throw_bomb"));
 
         // military doesn't have it, but bandit does
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_deathblow"));

@@ -197,7 +197,7 @@
     if (!setting.isLocked()) setting.set(_value);  // Throw Backup Weapons is locked without Legends
 }
 ::APT.Defaults <- {player = true, dogsMode = "atwill", nets = true, freewake = true,
-                   bandages = true, reload = true, verbose = false, throwBackup = true};
+                   bombs = false, bandages = true, reload = true, verbose = false, throwBackup = true};
 // Every Autopilot setting back to its default (settings are root state a fresh=1 reload keeps).
 ::APT.resetSettings <- function () {
     foreach (k, v in ::APT.Defaults) ::APT.setting(k, v);
