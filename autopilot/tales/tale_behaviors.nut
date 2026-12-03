@@ -125,6 +125,30 @@ test("'Throw Bombs' off: the flask stays in the bag", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
+test("use poisons: a bro with goblin poison coats his weapon", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("poisons", true);
+    ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/accessory/poison_item");
+    local p = ::APT.pilot();
+    yield aiBattle(t, p);
+    ::APT.resetSettings();
+    t.eq(did("Bertel", "actives.coat_with_poison"), true, "coated");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("'Use Poisons' off: the poison is left alone", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("poisons", false);
+    ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/accessory/poison_item");
+    local p = ::APT.pilot();
+    yield aiBattle(t, p);
+    ::APT.resetSettings();
+    t.eq(did("Bertel", "actives.coat_with_poison"), false, "not coated");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
 test("unbag shield: a one-handed bro straps on the shield from his bag", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();

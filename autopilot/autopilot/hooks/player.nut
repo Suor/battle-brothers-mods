@@ -122,8 +122,8 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_rally"));
         // Reforged's Encourage (Supporter perk), a goblin overseer behavior in vanilla
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_boost_morale"));
-        // Pandora's Hobby Poison Pot; vanilla skills here are all entity-granted to enemies
-        agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_always_use"));
+        // Poisons; vanilla skills here are all entity-granted to enemies
+        if (::Autopilot.conf("poisons")) agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_always_use"));
         // Bandit-only behavior; Reforged hangs Throw Pocket Sand and shield bash off it
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_distract"));
 

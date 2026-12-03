@@ -161,6 +161,8 @@ mod.hook("scripts/ai/tactical/behaviors/ai_boost_morale", function (q) {
 });
 mod.hook("scripts/ai/tactical/behaviors/ai_always_use", function (q) {
     q.m.PossibleSkills.extend([
+        "actives.coat_with_poison"
+        "actives.coat_with_spider_poison"
         "actives.ph_coat_with_spider_poison" // Pandora's Hobby, Poison Pot
     ]);
 });

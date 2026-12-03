@@ -173,6 +173,14 @@ local pairs = [
         ru = "Метать бомбы и фляги, при нужде доставая их из сумки"
     }
     {
+        en = "Use Poisons"
+        ru = "Использовать яды"
+    }
+    {
+        en = "Coat weapons with poison"
+        ru = "Смазывать оружие ядом"
+    }
+    {
         en = "Break free out of nets and webs and wake up allies"
         ru = "Вырываться из сетей и паутины и будить союзников"
     }
