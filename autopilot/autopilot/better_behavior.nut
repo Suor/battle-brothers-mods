@@ -141,6 +141,7 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_swing", function (q) {
 mod.hook("scripts/ai/tactical/behaviors/ai_attack_thresh", function (q) {
     q.m.PossibleSkills.extend([
         "actives.DS_round_swing" // Guts' Dragonslayer, Steel Crescent
+        "actives.ph_spin_to_win" // Pandora's Hobby, Golden Whacker
     ]);
 });
 mod.hook("scripts/ai/tactical/behaviors/ai_attack_splitshield", function (q) {
