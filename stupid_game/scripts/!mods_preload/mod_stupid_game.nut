@@ -21,6 +21,11 @@ mod.queue(">mod_reforged", ">mod_backgrounds_reforged", "<mod_useful", function 
                 }
             }
         })
+    } else if ("HackflowsPerks" in getroottable() && "isPauper" in ::HackflowsPerks) {
+        local isPauper = ::HackflowsPerks.isPauper;
+        ::HackflowsPerks.isPauper = function (_bro) {
+            return isPauper(_bro) || _bro.getBackground().m.DailyCost <= 10; // Already got +1 by now
+        }
     }
 
     mod.hook("scripts/scenarios/world/raiders_scenario", function (q) {
