@@ -29,13 +29,43 @@ local def = ::HackflowsPerks <- {
         }
         return fleshOnTheBones;
     }
+
+    function isVanilla() {
+        return !::Hooks.hasMod("mod_reforged") && !::Hooks.hasMod("mod_legends");
+    }
+    // Same as Reforged's Pauper perk group, Stupid Game extends it
+    PauperBackgrounds = ["background.beggar" "background.cripple" "background.refugee" "background.slave_barbarian"
+                         "background.hackflows_leper" "background.hackflows_drifter"]
+    function isPauper(_bro) {
+        return ::HackflowsPerks.PauperBackgrounds.find(_bro.getBackground().getID()) != null;
+    }
+    function getPotential(_bro) {
+        foreach (skill in _bro.getSkills().m.Skills) {
+            if (!skill.isGarbage() && skill.getID().find("perk.hackflows.potential_") == 0) return skill;
+        }
+        return null;
+    }
+    // Potential takes Student's place in a pauper's tree, shown at its current stage
+    function addPotentialToTree(_bro, _data) {
+        local potential = getPotential(_bro);
+        if (potential == null && (_bro.m.PerkPointsSpent > 0 || !isPauper(_bro))) return;
+
+        local perk = clone ::Const.Perks.LookupMap[potential != null ? potential.getID() : "perk.hackflows.potential_0"];
+        if ("Rosetta" in getroottable()) perk.Name = ::Rosetta._(perk.Name);
+        local tree = "customPerkTree" in _data ? _data.customPerkTree : ::Const.Perks.Perks.map(@(row) clone row);
+        local row = tree[0], i = 0;
+        while (i < row.len() && row[i].ID != "perk.student") i++;
+        if (i < row.len()) row[i] = perk;
+        else row.push(perk);
+        _data.customPerkTree <- tree;
+    }
 }
 local Str = ::std.Str, Text = ::std.Text;
 
 ::include("hackflows_perks/rosetta_ru");
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("stdlib");
+mod.require("stdlib >= 2.0");
 mod.queue(">mod_msu", ">mod_heal_repair_fix", ">mod_reforged", function () {
     if (::Hooks.hasMod("mod_msu")) {
         def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
@@ -156,7 +186,58 @@ mod.queue(">mod_msu", ">mod_heal_repair_fix", ">mod_reforged", function () {
             }
             add(_perkGroup);
         }
+    }
 
-        ::include("hackflows_perks/potential");
+    if (!::Hooks.hasMod("mod_legends")) ::include("hackflows_perks/potential");
+    if (def.isVanilla()) {
+        mod.hook("scripts/ui/global/data_helper", function (q) {
+            q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
+                local result = __original(_entity, _activeEntity);
+                if (_entity != null && ::std.Util.isKindOf(_entity, "player")) def.addPotentialToTree(_entity, result);
+                return result;
+            }
+        })
+        ::Hooks.registerJS("ui/mods/hackflows_perks_tree.js");
+        mod.hook("scripts/ui/screens/tooltip/tooltip_events", function (q) {
+            q.general_queryUIPerkTooltipData = @(__original) function (_entityId, _perkId) {
+                local ret = __original(_entityId, _perkId);
+                if (ret == null || _perkId.find("perk.hackflows.potential_") != 0) return ret;
+                local potential = def.getPotential(::Tactical.getEntityByID(_entityId));
+                if (potential == null || potential.getID() != _perkId) return ret;
+                local cured = potential.getCured();
+                if (cured == null) return ret;
+                foreach (row in ret)
+                    if (row.type == "description") row.text = def.potentialDesc(_perkId, [cured]);
+                return ret;
+            }
+        })
+
+        // Potential is not refundable, the potion keeps it at its stage
+        mod.hook("scripts/items/misc/potion_of_oblivion_item", function (q) {
+            q.onUse = @(__original) function (_actor, _item = null) {
+                local potential = def.getPotential(_actor);
+                local ret = __original(_actor, _item);
+                if (potential == null) return ret;
+
+                local kept = ::new("scripts/skills/perks/perk_hackflows_potential");
+                kept.m.Stage = potential.m.Stage;
+                kept.m.WillSucceed = potential.m.WillSucceed;
+                kept.m.Failed = potential.m.Failed;
+                kept.m.IsNew = false;
+                kept.setup();
+                _actor.getSkills().add(kept);
+                _actor.m.PerkPoints--;
+                _actor.m.PerkPointsSpent++;
+                return ret;
+            }
+        })
+
+        // MSU calls onUpdateLevel itself
+        if (!::Hooks.hasMod("mod_msu")) {
+            ::LevelUpChanges.onLevel(function (_bro, _level) {
+                local potential = def.getPotential(_bro);
+                if (potential != null) potential._onUpdateLevel(_level);
+            });
+        }
     }
 })

@@ -160,6 +160,43 @@ local pairs = [
         ru = "При неудаче этот навык перестает развиваться."
     }
     {
+        // "Upon reaching level 8, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+3") + ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."
+        mode = "pattern"
+        en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."
+        ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, исцелит увечье или избавит от плохой черты и может быть улучшен на 11 уровне."
+    }
+    {
+        en = "Cure a random permanent injury or lose a random bad trait."
+        ru = "Исцеляет случайное увечье или избавляет от случайной плохой черты."
+    }
+    {
+        // "Upon reaching level 11, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5") + " and grant a perk point."
+        mode = "pattern"
+        en = "Upon reaching level 11, this perk has a <chance:val_tag> chance of being replaced with [b]Realized Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag> and grant a perk point."
+        ru = "По достижении 11 уровня есть <chance> шанс, что этот навык заменится на [b]'Раскрытый потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr> и даст очко навыков."
+    }
+    {
+        // text = ... ? "Cured " + name : "Got rid of " + name
+        mode = "pattern"
+        en = "Cured <name:str>"
+        ru = "Исцелено: <name:t>"
+    }
+    {
+        mode = "pattern"
+        en = "Got rid of <name:str>"
+        ru = "Избавился от черты: <name:t>"
+    }
+    {
+        // Footer = Text.negative(... : "This perk cannot be picked after you have spent a perk point elsewhere.")
+        mode = "pattern"
+        en = "<open:tag>This perk cannot be picked after you have spent a perk point elsewhere.<close:tag>"
+        ru = "<open>Этот навык недоступен после выбора иного навыка.<close>"
+    }
+    {
+        en = "If unsuccessful, this perk does nothing."
+        ru = "При неудаче этот навык ничего не даёт."
+    }
+    {
         // Footer = Text.negative("This perk cannot be refunded.")
         mode = "pattern"
         en = "<open:tag>This perk cannot be refunded.<close:tag>"

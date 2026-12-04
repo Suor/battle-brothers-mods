@@ -3,7 +3,7 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
         Stage = 0
         WillSucceed = false
         Failed = false
-        BaseChance = 75
+        BaseChances = [80 60 50 0] // to grow from each stage, the last one doesn't
     },
     Stages = [
         {
@@ -17,14 +17,20 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
             Level = 8
             SlaveLevel = 7
             function up(_this, _actor) {
-                _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"]);
                 _actor.improveMood(0.5, "Rising Potential");
+                if (::HackflowsPerks.isVanilla()) return _this.healOrRemoveBadTrait();
+                _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"]);
             }
         }
         {
             Level = 11
             SlaveLevel = null
             function up(_this, _actor) {
+                if (::HackflowsPerks.isVanilla()) {
+                    _actor.m.PerkPoints++;
+                    _actor.improveMood(1.0, "Realized Potential");
+                    return;
+                }
                 _actor.resetPerks();
                 _actor.m.PerkPoints++;
                 _this.addPerkTrees(["pgc.rf_shared_1", "pgc.rf_weapon"], ["pg.rf_tactician"]);
@@ -57,7 +63,7 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
     }
 
     function getChance() {
-        local chance = m.BaseChance;
+        local chance = m.BaseChances[m.Stage];
         local skills = getContainer().getActor().getSkills();
         if (skills.hasSkill("trait.player")) chance += 10;
         if (skills.hasSkill("trait.lucky")) chance += 10;
@@ -67,9 +73,8 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
     }
 
     function getBonus() {
-        return m.Stage == 3 ? 12 :
-               m.Stage == 2 ? 7 :
-               m.Stage == 1 ? 3 : 0;
+        local bonuses = ::HackflowsPerks.isVanilla() ? [0 2 5 10] : [0 3 7 12];
+        return bonuses[m.Stage];
     }
     function getExtraWagePercent() {
         return m.Stage == 3 ? 100 :
@@ -78,6 +83,14 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
 
     function isHidden() {
         return getBonus() == 0;
+    }
+
+    // What Rising Potential cured, kept in flags to not change the skill's save format
+    function getCured() {
+        local flags = getContainer().getActor().getFlags();
+        if (!flags.has("hackflows.potential_cured")) return null;
+        local name = flags.get("hackflows.potential_cured");
+        return flags.get("hackflows.potential_cured_injury") ? "Cured " + name : "Got rid of " + name;
     }
 
     function getTooltip() {
@@ -91,6 +104,8 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 text = ::std.Text.positive("+" + bonus) + " to all attributes"
             })
         }
+        local cured = getCured();
+        if (cured != null) ret.push({id = 8, type = "text", icon = "ui/icons/special.png", text = cured});
         local wagePercent = getExtraWagePercent();
         if (wagePercent > 0) {
             ret.push({
@@ -159,19 +174,39 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
             }
 
             // Update perk def in the tree
-            actor.getPerkTree().removePerk(getID());
+            local dynamic = !::HackflowsPerks.isVanilla();
+            if (dynamic) actor.getPerkTree().removePerk(getID());
             setup();
-            actor.getPerkTree().addPerk(getID(), 1);
+            if (dynamic) actor.getPerkTree().addPerk(getID(), 1);
 
-            if (!m.Failed) stage.up(this, actor);
-
-            // Show level up change
-            actor.addLevelUpChanges(m.Name, [{
+            local changes = [{
                 id = getID()
                 icon = getIcon()
                 tooltip = getTooltip()
-            }])
+            }];
+            if (!m.Failed) {
+                local removed = stage.up(this, actor);
+                if (removed != null) changes.push(removed);
+            }
+
+            // Show level up change
+            actor.addLevelUpChanges(m.Name, changes)
         }
+    }
+
+    function healOrRemoveBadTrait() {
+        local skills = getContainer();
+        local removed = ::std.Player.removePermanentInjury(skills.getActor());
+        local flags = skills.getActor().getFlags();
+        flags.set("hackflows.potential_cured_injury", removed != null);
+        if (removed == null) {
+            local bad = ::std.Player.BadTraitIds.filter(@(_, id) skills.hasSkill(id));
+            if (bad.len() == 0) return null;
+            removed = skills.getSkillByID(bad[::Math.rand(0, bad.len() - 1)]);
+            skills.remove(removed);
+        }
+        flags.set("hackflows.potential_cured", removed.getName());
+        return {id = removed.getID(), icon = removed.getIcon(), tooltip = removed.getTooltip(), removed = true};
     }
 
     function addPerkTrees(_categories, _exclude = []) {
