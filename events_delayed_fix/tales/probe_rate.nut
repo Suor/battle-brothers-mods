@@ -9,7 +9,7 @@ local function rateTest(_seed) {
     return function (t) {
         yield t.newCampaign({seed = _seed});
         local fired = ::EDFProbe.fired.len(), selected = ::EDFProbe.selected.len(), sel = ::EDFProbe.selections;
-        yield t.days(days, {quiet = true, speed = 16.0});
+        yield t.days(days, {events = true, quiet = true, speed = 16.0});
         t.probe("fired, selected, selections", [::EDFProbe.fired.len() - fired,
             ::EDFProbe.selected.len() - selected, ::EDFProbe.selections - sel]);
         t.probe("selected ids", ::EDFProbe.selected.slice(selected));

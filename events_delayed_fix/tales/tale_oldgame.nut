@@ -7,6 +7,6 @@
 test("oldgame: the pre-1.5.1 walking update installs", function (t) {
     ::EDFProbe.maxPerEnterFrame = 0;
     ::EDFTales.walkToFarTown();
-    yield t.days(0.2);
+    yield t.days(0.2, {events = true});
     t.eq(::EDFProbe.maxPerEnterFrame, 2, "event_manager.update calls per frame");
 });

@@ -4,7 +4,7 @@
 
 test("core: events fired in 20 days", function (t) {
     local start = ::Time.getVirtualTimeF(), from = ::EDFProbe.fired.len(), sel = ::EDFProbe.selections;
-    yield t.days(20, {quiet = true, speed = 16.0});
+    yield t.days(20, {events = true, quiet = true, speed = 16.0});
     // event.fire() sets CooldownUntil = now + Cooldown: those set past the start fired since
     local fired = ::World.Events.m.Events.filter(@(_, e) e.m.CooldownUntil > start).map(@(e) e.getID());
     fired.sort();
@@ -21,7 +21,7 @@ test("core: events fired in 20 days", function (t) {
 
 test("a retinue reminder doesn't postpone the next real event", function (t) {
     // Past the campaign start: events under 500 score don't fire within 5 s of a battle, the start counts as one
-    yield t.days(0.1);
+    yield t.days(0.1, {events = true});
     ::EDFTales.unlockRetinueSlot();
     local em = ::World.Events;
     em.resetLastEventTime();
@@ -31,7 +31,7 @@ test("a retinue reminder doesn't postpone the next real event", function (t) {
     t.eq(em.m.LastEventTime, before, "LastEventTime kept");
 
     // Vanilla waits GlobalMinDelay, 2+ days, after any event
-    yield t.days(1.0, {speed = 16.0});
+    yield t.days(1.0, {events = true, speed = 16.0});
     local real = ::EDFTales.realFired(from);
     t.probe("real events in a day", real);
     t.ok(real.len() > 0, "a real event within a day");
@@ -39,7 +39,7 @@ test("a retinue reminder doesn't postpone the next real event", function (t) {
 
 test("no busy loop while enemies are nearby", function (t) {
     // Past the campaign start: events under 500 score don't fire within 5 s of a battle, the start counts as one
-    yield t.days(0.1);
+    yield t.days(0.1, {events = true});
     ::EDFTales.unlockRetinueSlot();
     local em = ::World.Events;
     em.resetLastEventTime();
@@ -50,18 +50,18 @@ test("no busy loop while enemies are nearby", function (t) {
     t.ok(em.m.EDF_RetryAt != null, "a retry pending");
 
     local sel = ::EDFProbe.selections, updates = ::EDFProbe.updates;
-    yield t.days(0.5, {speed = 16.0});
+    yield t.days(0.5, {events = true, speed = 16.0});
     t.probe("updates in half a day", ::EDFProbe.updates - updates);
     t.eq(::EDFProbe.selections - sel, 0, "no selection while enemies are nearby");
 
     party.die();
-    yield t.days(0.2, {speed = 16.0});
+    yield t.days(0.2, {events = true, speed = 16.0});
     t.ok(::EDFProbe.selections - sel > 0, "the retry runs once they are gone");
 });
 
 test("events are checked right after loading an earlier save", function (t) {
     t.save("early");
-    yield t.days(3, {speed = 16.0});
+    yield t.days(3, {events = true, speed = 16.0});
     yield t.load("early");
     // event_manager outlives a load, and vanilla doesn't save LastCheckTime
     t.ok(::Time.getVirtualTimeF() - ::World.Events.m.LastCheckTime > ::World.getTime().SecondsPerHour * 2,
@@ -71,6 +71,6 @@ test("events are checked right after loading an earlier save", function (t) {
 test("one event update per frame while walking to a town", function (t) {
     ::EDFProbe.maxPerEnterFrame = 0;
     ::EDFTales.walkToFarTown();
-    yield t.days(0.2);
+    yield t.days(0.2, {events = true});
     t.eq(::EDFProbe.maxPerEnterFrame, 1, "event_manager.update calls per frame");
 });
