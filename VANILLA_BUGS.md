@@ -43,3 +43,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: Esc in the perk unlock, dismiss or rename popup, or in Random Perk's cards, closes the character screen too.
 - Fixed: Hackflow's Fixes (`fixes/ui/mods/fixes/character_screen.js`, the popup's end reported 200 ms later); test
   `fixes/tales/tale_ui_popup.nut`.
+
+## V5. Locked bag slots count as empty — a weapon swap loses an item
+
+- `items/item_container.nut:274-287`, `getNumberOfEmptySlots` counts all 4 bag slots (`config/character.nut:452-460`),
+  locked ones too; `hasEmptySlot` (`:289`) and `addToBag` respect `UnlockedBagSlots`.
+- `ai/tactical/behaviors/ai_switchto_melee.nut:242` (`ai_switchto_ranged.nut:230` alike): drawing a two-hander from
+  a full bag with a shield on, the check passes, the shield takes the freed slot and `addToBag(oldWeapon)` (`:257`)
+  fails: the old weapon is gone. `ui/screens/character/character_screen.nut:1287` makes the same check.
+- Shows as: Autopilot KB37 (`autopilot/tales/KNOWN_BUGS.md`), enemies lose the weapon too.
+- Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`, only unlocked slots counted); test
+  `autopilot/tales/tale_bag_swap.nut`, KB37.

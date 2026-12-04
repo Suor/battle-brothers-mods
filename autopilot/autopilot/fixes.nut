@@ -218,6 +218,17 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_knock_out", function (q) {
 })
 
 
+// Locked bag slots are counted as empty, so drawing a two-hander from a full bag bags the shield and loses the old weapon
+mod.hook("scripts/items/item_container", function (q) {
+    q.getNumberOfEmptySlots = @(__original) function (_slotType) {
+        if (_slotType != ::Const.ItemSlot.Bag) return __original(_slotType);
+        local n = 0, bag = this.m.Items[_slotType];
+        for (local i = 0; i < ::Math.min(bag.len(), this.m.UnlockedBagSlots); i++)
+            if (bag[i] == null) n++;
+        return n;
+    }
+})
+
 // Fix hang when pickup weapon is selected but entity can't actually equip it (e.g. animals)
 mod.hook("scripts/ai/tactical/behaviors/ai_pickup_weapon", function (q) {
     q.onEvaluate = @(__original) function (_entity) {

@@ -347,6 +347,16 @@ and BB Modding; ~600 autopilot hits after 2023-09, ~20 contexts read, 10 logs do
   vanilla returns early then anyway — so likely not AP.
 - Repro idea: AP bro on AI control (input locked) — press a skill hotkey; assert no `asyncCall`, no error.
 
+### 37. A two-hander drawn from a full bag loses the weapon in hand — fixed (2026-12-01)
+- Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1577158749053780068
+  (atmus81, 2026-12-01, AP 3.0.0); logs `service/tools/discord_deep/discord_logs/legends_1577158749053780068_log.html`,
+  `legends_1577159719406149702_log.html` (`Could not add Shortsword to bag because no empty slot was found` after
+  `SwitchTo.Melee`).
+- Mods: Legends 19.4.23, Fantasy Brothers RotU; not Legends-specific, reproduced on vanilla.
+- Cause: vanilla V5 (`../VANILLA_BUGS.md`), `ai_switchto_melee`/`ai_switchto_ranged` with a shield on and both bag
+  slots taken bag the shield and lose the old weapon.
+- Fix: `autopilot/fixes.nut`, `getNumberOfEmptySlots` counts only unlocked bag slots; test `tale_bag_swap.nut`, KB37.
+
 ### Extends existing
 - #17 (Reforged 0.7 JS `this.mWaitTurnAllButton.enableButton`): Reforged help thread
   https://discord.com/channels/1006908336991645757/1369635691516137514/1370231864517726349 (hackflow 2025-05-09: "js
