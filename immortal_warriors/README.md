@@ -14,10 +14,10 @@ Should be highly compatible with other mods.
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][], [stdlib][] and [MSU][].
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks], [stdlib][] and [MSU][].
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/763
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
 [msu]: https://www.nexusmods.com/battlebrothers/mods/479
