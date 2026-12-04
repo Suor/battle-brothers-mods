@@ -70,7 +70,9 @@ test("CA-KB6: artifact shields are at least as durable as named ones under Refor
 });
 
 // KB2: in the user logs only under Hardened (tale_hardened_bugs_ca.nut).
-test("CA-KB2: city-state camp actions update without errors, also after a load", function (t) {
+test("CA-KB2: city-state camp actions update without errors, also after a load",
+     {needs = ["worldgen"]},
+     function (t) {
     local run = function () {
         local out = [];
         foreach (f in ::World.FactionManager.getFactions()) {
@@ -88,7 +90,7 @@ test("CA-KB2: city-state camp actions update without errors, also after a load",
     t.save("ca_kb2");
     yield t.load("ca_kb2");
     t.eq(run(), first, "after load");
-}, {needs = ["worldgen"]});
+});
 
 // KB3: battle maps sometimes generated as the arena floor entering a C&A location. One fight at
 // each C&A location type on the map, 3 map seeds each; a broken map shows as a script error from the map's fill.

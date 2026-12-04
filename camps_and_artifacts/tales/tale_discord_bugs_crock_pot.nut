@@ -35,11 +35,13 @@ test("CA-KB2: with Crock Pot, C&A camp actions update without errors, also after
 
 // Crock Pot's village faction overrides addTrait to skip the city-state actions (file dated 2025-12-12, after
 // Darxo's 2025-12-08 repro); without that override the faction gets C&A's action, as vanilla addTrait gives it.
-test("CA-KB2 mechanism: C&A's city-state camp action on a Crock Pot village faction throws the users' error", function (t) {
+test("CA-KB2 mechanism: C&A's city-state camp action on a Crock Pot village faction throws the users' error",
+     {needs = ["worldgen"]},
+     function (t) {
     local f = ::World.FactionManager.getFactions().filter(@(_, f) f != null && f.ClassName == "cp_southern_settlement_faction")[0];
     local a = ::new("scripts/factions/actions/build_citystate_camp_action");
     a.setFaction(f);
     local err = null;
     try { a.update(true); } catch (e) { err = e; }
     t.eq(err, "the index 'ca_getCamps' does not exist", "error");
-}, {needs = ["worldgen"]});
+});
