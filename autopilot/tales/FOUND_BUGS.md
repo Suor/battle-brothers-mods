@@ -52,8 +52,7 @@ New findings are A1–A5; the repro status of every KNOWN_BUGS.md entry follows.
 
 - **Not a bug** (user, 2026-11-17): pressing AI again takes him in; no reports.
 
-- Test: `edge::A3: a bro charmed when AI is switched on joins AI when the charm ends` —
-  `./bbtales.py -k A3 ../mods/autopilot/tales/tale_edge.nut`
+- Its test `edge::A3` is removed (2026-12-03).
 - Observed: `ASSERT on autopilot's agent when the charm ends: expected ["military_melee_agent", true],
   got ["player_agent", false]`; he never acts on AI: his turns wait for the player while the rest of
   the company is on AI (`IsOnAI` true).
@@ -135,6 +134,7 @@ the AI battles in general (25: delayed melee kills, 26/27).
 
 ## Discord deep search: #31 again (2026-11-12)
 
+- Tests removed (2026-12-03): old Hardened isn't supported, vanilla and Reforged give a float max fatigue.
 - **#31 reproduced with an integer max fatigue**: `discord_bugs::KB31…` (Autopilot) and
   `discord_bugs_vanilla::KB31…` (without it) fail the same way, packed and `--isolate`:
   ```

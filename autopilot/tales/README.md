@@ -10,15 +10,14 @@ Autopilot's and none was handed over by the runner. Tests named `KB<n>: ...` (KN
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 8 ../mods/autopilot/tales/tale_*.nut               # all: 80 tests, 13 launches, ~22 s
-./bbtales.py --isolate -j 12 ../mods/autopilot/tales/tale_*.nut    # one launch per test, ~31 s
+./bbtales.py -j 8 ../mods/autopilot/tales/tale_*.nut               # all: 147 tests, ~40 s
+./bbtales.py --isolate -j 12 ../mods/autopilot/tales/tale_*.nut    # one launch per test, ~160 s
 ./bbtales.py -k A2 ../mods/autopilot/tales/tale_known_bugs.nut     # tests whose name has "A2"
 ./bbtales.py -j 8 -r mod_autopilot_new==2.9.0 ../mods/autopilot/tales/tale_*.nut   # the same against the released 2.9.0
 ```
 
-Timings on suor-p1. Exit code 1 while the bugs are open: 15 failing tests (KB1 ×2, KB2 ×2, KB3,
-KB5, KB6, KB9, KB10, A1, A2 ×2, A3, A4, A5) and 2 launch failures (the two KB1 launches, see
-below), "80 tests, 17 failures/problems".
+Timings on suor-p1 under other runs' load (2026-12-03). `legends_summons_noap` ×3 is xfail: Legends' own bug, shown
+without Autopilot.
 
 Packed and `--isolate` runs give the same statuses and the same assert lines; four packed runs in a
 row gave the same statuses and asserts (checked 2026-11-12). Vanilla probes repeat too; Reforged's
@@ -45,7 +44,7 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   unbag a shield, dogs `at will` / `never` / `defensive` (the dog's turn bar UI data, KB28),
   a javelin thrower (melee agent, throwing mode), a pike bro, and HEAD's `autopilot_cleanse_ally`
   (cut a netted ally free, bandage a bleeding one).
-- `tale_edge.nut` — charm on AI and after (one thug, unkillable until Bertel has acted again, next to him), `V` while charmed, A3, retreat while on AI (KB34), a skill
+- `tale_edge.nut` — charm on AI and after (one thug, unkillable until Bertel has acted again, next to him), `V` while charmed, retreat while on AI (KB34), a skill
   hotkey during an Autopilot turn (KB36).
 - `tale_known_bugs.nut` — swap quiver, KB2, KB5, KB6, A1, A2, KB8, KB9, KB10 (+ control), KB4, KB29, A4, A5.
 - `tale_kb1_throwing.nut`, `tale_kb1_firelance.nut` — KB1, in a launch of their own (`kb1`): while the bug is there,

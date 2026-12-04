@@ -66,27 +66,6 @@ test("V while a bro is charmed: the player's own when the charm ends", function 
     t.eq(seen.freed, ["player_agent", false], "the charm ends after the cancel");
 });
 
-test("A3: a bro charmed when AI is switched on joins AI when the charm ends", function (t) {
-    ::Tales.toughen(null, true);
-    ::APT.probeReset();
-    local seen = t.state.seen <- {};
-    local bertel = t.state.bertel <- ::Tales.byName("Bertel");
-    local p = ::APT.pilot({
-        before = function (_e, t) {
-            if (_e.getID() == t.state.bertel.getID()) return "pass";
-            ::APT.charm(t.state.bertel);
-        },
-        each = function (_st, t) {
-            if (!("freed" in t.state.seen) && ::Time.getRound() == 2) {
-                t.state.bertel.getSkills().removeByID("effects.charmed");
-                t.state.seen.freed <- state(t.state.bertel);
-            }
-        }});
-    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
-    t.eq(seen.freed, ["military_melee_agent", true], "on autopilot's agent when the charm ends");
-    t.ok(::APT.autoUses("Bertel").len() > 0, "acts on AI");
-});
-
 // KNOWN_BUGS #34 (fixed in 2.4.0) and the flee hook: retreating while on AI hands the bros to
 // vanilla's auto-retreat, and ending their turns then uses no end-of-turn skills.
 test("KB34 fixed: retreat while on AI: no end-of-turn skills, the company leaves", function (t) {

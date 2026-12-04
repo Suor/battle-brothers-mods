@@ -415,7 +415,7 @@ on the released 2.9.0 zip (`run_released.sh`), same result on both:
 
 Headless tests, 2026-11-12 (`FOUND_BUGS.md`, "Discord deep search: #31 again"):
 
-1. #31 — **reproduced, not an Autopilot bug**: `discord_bugs::KB31` (Autopilot) and `discord_bugs_vanilla::KB31`
+1. #31 — **reproduced, not an Autopilot bug** (its integer tests removed 2026-12-03): `discord_bugs::KB31` (Autopilot) and `discord_bugs_vanilla::KB31`
    (without it) both fail with `division by zero` once the thug's max fatigue is an integer, as Hardened's
    `getFatigueMax()` returned before its `76ba4f3` (2025-06-21, `Math.max` → `Math.maxf`). Vanilla's
    `ai_attack_default` makes the same call on the same skill filter. The float max fatigue of vanilla and

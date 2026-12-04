@@ -27,7 +27,9 @@ local function battle(_t, _p) {
     return _t.battle({entities = ::Tales.thugs(3), player = _p.fn, maxFrames = 8000});
 }
 
-test("A1 Legends without Autopilot: number key past the skills on a Legends skeleton: no error", function (t) {
+test("A1 Legends without Autopilot: number key past the skills on a Legends skeleton: no error",
+     {xfail = "Legends' own quickly_swap_items on a summon: getPerkPoints"},
+     function (t) {
     ::Tales.toughen(null, true);
     local seen = t.state.seen <- {};
     local p = ::APT.pilot({press = false, each = endBattle, before = onSummonTurn(seen, function (_e) {
@@ -40,7 +42,9 @@ test("A1 Legends without Autopilot: number key past the skills on a Legends skel
     t.eq(seen.error, null, "no error");
 });
 
-test("KB6 Legends without Autopilot: quick-switch click on a Legends skeleton: no error", function (t) {
+test("KB6 Legends without Autopilot: quick-switch click on a Legends skeleton: no error",
+     {xfail = "Legends' own quickly_swap_items on a summon: getPerkPoints"},
+     function (t) {
     ::Tales.toughen(null, true);
     local seen = t.state.seen <- {};
     local p = ::APT.pilot({press = false, each = endBattle, before = onSummonTurn(seen, function (_e) {
@@ -52,7 +56,9 @@ test("KB6 Legends without Autopilot: quick-switch click on a Legends skeleton: n
     t.eq(seen.error, null, "no error");
 });
 
-test("A1 Legends without Autopilot: number key past the skills on a Legends zombie: no error", function (t) {
+test("A1 Legends without Autopilot: number key past the skills on a Legends zombie: no error",
+     {xfail = "Legends' own quickly_swap_items on a summon: getPerkPoints"},
+     function (t) {
     ::Tales.toughen(null, true);
     local seen = t.state.seen <- {};
     local p = ::APT.pilot({press = false, each = endBattle, before = onSummonTurn(seen, function (_e) {
