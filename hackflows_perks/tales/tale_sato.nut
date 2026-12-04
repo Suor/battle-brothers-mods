@@ -9,7 +9,8 @@ test("Sato's mod is loaded", function (t) {
     t.probe("row 4", ::Const.Perks.Perks[4].map(@(p) p.ID));
 });
 
-test("HP-KB2: Sato's Lone Wolf and mastery texts survive the added perks", function (t) {
+test("HP-KB2: Sato's Lone Wolf and mastery texts survive the added perks",
+     {xfail = "Sato patches tooltips by fixed tree positions, the added perks shift them"}, function (t) {
     local L = ::Const.Perks.LookupMap, S = ::Const.Strings.PerkDescription;
     t.eq([L["perk.lone_wolf"].Tooltip == S.LoneWolf, L["perk.nimble"].Tooltip == S.Nimble,
           L["perk.mastery.sword"].Tooltip == S.SpecSword, L["perk.mastery.dagger"].Tooltip == S.SpecDagger],

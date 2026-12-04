@@ -9,7 +9,7 @@ cd ~/projects/bbm/bbtales
 ./bbtales.py -j 4 ../mods/hackflows_perks/tales/tale_*.nut     # 12 tests, 4 launches, ~8 s
 ```
 
-Exit code 1 while HP-KB2 and HP1 are open.
+HP-KB2 is an expected failure (xfail) until Sato's mod stops patching perks by tree position.
 
 - `tale_smoke.nut` + `tale_known_bugs.nut` — vanilla (no Reforged): KB1 (Stabilized unlocked through the
   character screen's `general_onUnlockPerk`, naked / medium / heavy armor, and its damage
