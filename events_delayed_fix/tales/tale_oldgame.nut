@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=oldgame
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_events_delayed_fix@dev mod_edf_probe mod_modern_hooks mod_edf_oldgame
 // include: lib/edf.nut
 

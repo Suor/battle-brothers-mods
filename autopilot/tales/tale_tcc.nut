@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=tcc
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_legends==19.4.23 time_crossing_commando mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 

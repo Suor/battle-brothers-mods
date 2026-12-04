@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=ui
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_immortal_warriors@dev mod_msu stdlib@dev
 // needs: ui
 

@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=bugs
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 

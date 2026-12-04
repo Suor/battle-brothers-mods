@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=discord
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_AC@dev mod_msu stdlib@dev
 // include: lib/helpers.nut
 

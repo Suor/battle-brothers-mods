@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=hardened
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_hardened==1.26.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut lib/legends_helpers.nut lib/kb31_body.nut
 

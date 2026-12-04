@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=discordcp
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_crock_pot==0.10.6 mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 

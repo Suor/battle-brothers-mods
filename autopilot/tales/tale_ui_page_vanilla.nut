@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=uiv
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_ap_probe mod_msu stdlib@dev
 // needs: ui
 // include: lib/helpers.nut lib/ui_page_body.nut

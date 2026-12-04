@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=lsumv
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_legends==19.4.23 stdlib@dev
 // include: lib/helpers.nut lib/legends_helpers.nut
 

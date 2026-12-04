@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=kb31v
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_ap_probe mod_msu stdlib@dev
 // include: lib/helpers.nut lib/kb31_body.nut
 

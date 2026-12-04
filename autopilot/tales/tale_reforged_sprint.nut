@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=rsprint
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_reforged==0.9.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 

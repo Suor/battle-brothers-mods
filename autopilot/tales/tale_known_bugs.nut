@@ -1,4 +1,4 @@
-// mode: campaign seed=bbtest-battle fresh=1 launch=kb
+// mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
