@@ -52,7 +52,7 @@ local mod = {
 }
 
 // Mod hooks mocks
-::mods_registerMod <- function (x, y, x) {}
+::mods_registerMod <- function (_id, _version, _name = null) {::Hooks.register(_id, _version, _name)}
 ::mods_getRegisteredMod <- function (name) {return false}
 ::mods_queue <- function (x, y, func) {
     func()
