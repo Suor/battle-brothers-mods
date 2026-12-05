@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.4.0")) return;
 
 local rosetta = {
-    mod = {id = "backgroundBonuses", version = "1.15.1"}
+    mod = {id = "backgroundBonuses", version = "1.16.1"}
     author = "hackflow"
     lang = "ru"
 }
@@ -245,12 +245,12 @@ local pairs = [
         ru = "Невосприимчив к кровотечению."
     }
     {
-        en = "Deals 15% increased damage if moved this turn. Deals 10% less damage otherwise."
-        ru = "Наносит на 15% больше урона, если двигался в этот ход. Иначе — на 10% меньше."
+        en = "Regain 1 AP and 5 fatigue after the first movement action of each turn."
+        ru = "После первого перемещения за ход восстанавливает 1 ОД и 5 выносливости."
     }
     {
-        en = "Deals 15% increased damage against adjacent enemies who aren't surrounded by any of the oathtaker's allies."
-        ru = "Наносит на 15% больше урона соседним врагам, не окружённым союзниками клятвенника."
+        en = "Boosted stats of this bro's equipped famed weapons are increased by an additional 30% of the boost."
+        ru = "Улучшенные характеристики знаменитого оружия в руках этого бойца растут ещё на 30% от прибавки."
     }
     {
         en = "Deals 30% increased damage to greenskins."
@@ -666,10 +666,6 @@ local pairs = [
         ru = "Любое попадание по ОЗ, оставляющее врага ниже 10% максимальных ОЗ, добивает его."
     }
     {
-        en = "Any hit that deals HP damage and leaves the enemy below 10% max HP will kill."
-        ru = "Любое попадание по ОЗ, оставляющее врага ниже 10% максимальных ОЗ, убивает его."
-    }
-    {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " has disarmed " + ::Const.UI.getColorizedEntityName(_attacker) + " for " + effect.m.TurnsLeft + " turn(s)");
         mode = "pattern"
         en = "<actor:str_tag> has disarmed <attacker:str_tag> for <turns:int> turn(s)"
@@ -718,6 +714,30 @@ local pairs = [
     {
         en = "Immune to root effects (nets, webs, etc.)."
         ru = "Невосприимчив к обездвиживанию (сети, паутина и прочее)."
+    }
+    {
+        en = "Gains +2% damage in melee for each unit this bro has killed this battle."
+        ru = "+2% к урону в ближнем бою за каждого убитого им в этом бою."
+    }
+    {
+        en = "Gain bonus fatigue and resolve equal to 10% of daily wage."
+        ru = "Бонус к выносливости и решимости, равный 10% дневного жалованья."
+    }
+    {
+        en = "On round start, gain +1 AP for every 25% missing HP."
+        ru = "В начале раунда +1 ОД за каждые 25% потерянных ОЗ."
+    }
+    {
+        en = "Gains +1 resolve for every two enemies this unit can see."
+        ru = "+1 к решимости за каждых двух видимых врагов."
+    }
+    {
+        en = "Gains +20% damage against champions."
+        ru = "+20% к урону по чемпионам."
+    }
+    {
+        en = "Suffers a -10 penalty to resolve. Gains +1 resolve for every 2 victorious battles, up to +25."
+        ru = "-10 к решимости. +1 к решимости за каждые 2 победных боя, но не больше +25."
     }
 ]
 ::Rosetta.add(rosetta, pairs);

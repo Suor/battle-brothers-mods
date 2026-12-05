@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.4.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_swifter", version = "1.1.3"}
+    mod = {id = "mod_swifter", version = "1.3.2"}
     author = "hackflow"
     lang = "ru"
 }
@@ -13,6 +13,9 @@ local pairs = [
     // en = "f3"
     // en = "f4"
     // en = "Swifter"
+    // en = "mod_legends < 16.0.0-alpha"
+    // en = "mod_autopilot [Use Hackflow's 'Autopilot New' instead]"
+    // en = "quicker"
     {
         en = "World Keybinds"
         ru = "Клавиши мира"
@@ -60,16 +63,6 @@ local pairs = [
         ru = "Только держись!"
     }
     // FILE: swifter/tooltip_events.nut
-    {
-        // text = "Very Fast Speed (" + ::getModSetting(::Swifter.ID, "veryfastTime").getValue() + ")"
-        mode = "pattern"
-        en = "Very Fast Speed (<v:val>)"
-        ru = "Очень быстро (<v>)"
-    }
-    {
-        en = "Set time to pass much faster than normal. (4x Speed)"
-        ru = "Время идёт намного быстрее обычного. (4x скорость)"
-    }
     {
         // text = "Super Fast Speed (" + ::getModSetting(::Swifter.ID, "superfastTime").getValue() + ")"
         mode = "pattern"
