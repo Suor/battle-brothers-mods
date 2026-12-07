@@ -1,7 +1,7 @@
 ::EliteFew <- {
     ID = "mod_elite_few"
     Name = "Elite Few - Master Bros"
-    Version = "3.0.0"
+    Version = "3.0.1"
 };
 
 // Replaces the original TheEliteFew and should load after any talent modifying mods
