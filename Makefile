@@ -51,5 +51,7 @@ install:
 	done
 	echo "Installed: $${installed[*]:-none}; up to date: $$fresh"
 
+update-all: install
+
 # log:
 # 	perl -nE 'say for m~class="text">(.*?)</div>~g' ${LOG_FILE} | less
