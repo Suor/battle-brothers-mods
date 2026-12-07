@@ -1,3 +1,15 @@
+3.1.0
+- throw bombs and flasks, also from the bag or a Reforged sling (setting)
+- use poisons - goblin and spider (setting, off by default)
+- "This one" button in the AI popup hands over only the active bro
+- use Spin to Win (Pandora's Hobby)
+- use Bestial Vigor to recover when engaged and out of attacks (Reforged)
+- fixed a two-hander drawn from a full bag losing the old weapon
+Compatibility:
+- Legends 20 support
+- throw backup axes and spears under Legends 20
+- fixed a getPerkPoints error on quick switch of a Legends 20 summon
+
 3.0.0
 - badly wounded bros play safe
 - melee bros use a ranged weapon from the bag
