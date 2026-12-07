@@ -44,7 +44,7 @@ local KNOWN = {
         "dastard", "disloyal", "dumb", "fainthearted", "fear_beasts", "fear_greenskins",
         "fear_undead", "fragile", "gluttonous", "greedy", "hesitant", "insecure",
         "irrational", "night_blind", "pessimist", "short_sighted", "superstitious",
-        "legend_fear_nobles", "legend_frail", "legend_appetite_donkey", "legend_fear_dark",
+        "legend_fear_nobles", "legend_frail", "legend_appetite_donkey", "legend_nyctophobia",
         "legend_predictable", "legend_slack",
         // North Expansion (background.chosen aliases into trait.chosen)
         "chosen", "feral",  // thrall aliases into background.slave; NEM's other
@@ -64,7 +64,7 @@ local KNOWN = {
         "apprentice", "refugee", "thief", "monk", "butcher", "shepherd", "beggar",
         "cultist", "minstrel", "juggler", "gambler", "lumberjack", "miner", "fisherman",
         "killer_on_the_run", "deserter", "hunter", "nomad", "raider", "slave",
-        "gladiator", "beast_slayer", "anatomist", "bladedancer", "converted_cultist",
+        "gladiator", "beast_slayer", "anatomist", "legend_bladedancer", "converted_cultist",
         "cripple", "eunuch", "historian", "manhunter", "paladin", "belly_dancer",
         "executioner",
         // hackflows/XBE

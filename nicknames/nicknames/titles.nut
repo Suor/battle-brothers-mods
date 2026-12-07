@@ -38,7 +38,7 @@
 //   Bad:  ailing, asthmatic, bleeder, clubfooted, clumsy, cocky, craven, dastard, disloyal,
 //         dumb, fainthearted, fear_beasts, fear_greenskins, fear_undead, fragile, gluttonous,
 //         greedy, hesitant, insecure, irrational, night_blind, pessimist, short_sighted,
-//         superstitious, legend_fear_nobles, legend_frail, legend_appetite_donkey, legend_fear_dark,
+//         superstitious, legend_fear_nobles, legend_frail, legend_appetite_donkey, legend_nyctophobia,
 //         legend_predictable, legend_slack
 //   TODO: update legends traits, the list is outdated here
 //   EXPLAINED: trait.brute — aggressive, uses crude force, goes for the head.
@@ -159,6 +159,15 @@ def.Aliases <- {
     "trait.thrall":                          "background.slave"  // тралл — бывший раб
     // XBE's druid takes Legends' id under Legends
     "background.legend_druid":               "background.hackflows_druid"
+    // Renamed in Legends 20
+    "trait.legend_fear_dark":                "trait.legend_nyctophobia"
+    "background.legend_lonewolf":            "background.legend_lone_wolf"
+    "background.legend_guildmaster":         "background.legend_guild_master"
+    "background.legend_qiyan":               "background.legend_belly_dancer"
+    "background.legend_warlock_summoner":    "background.legend_reanimator"
+    "background.legend_commander_witch":     "background.legend_seer"
+    "background.bladedancer":                "background.legend_bladedancer"
+    "background.legend_ranger":              "background.legend_warden"
 }
 // Alias Starting Perks by Background falllbacks
 if ("BgPerks" in getroottable() && "fallbacks" in ::BgPerks) {
@@ -348,7 +357,7 @@ def.Titles <- [
     {ru = "Обжора", en = "the Gobbler", factors = [
         ["trait.gluttonous"],
         ["trait.gluttonous", "trait.fat"],   // тучный обжора
-        ["trait.legend_appetite_donkey"],    // ест как осёл — хуже не бывает
+        ["trait.legend_appetite_donkey"],    // ест как осёл — хуже не бывает; removed in Legends 20
     ]}
     {ru = "Пирожок", en = "Little Pie", factors = [
         ["trait.gluttonous"],  // любит поесть
@@ -467,7 +476,7 @@ def.Titles <- [
     ]}
     {ru = "Голодный", en = "the Hungry", factors = [
         ["trait.gluttonous"],
-        ["trait.legend_appetite_donkey"],  // жрёт и не наедается
+        ["trait.legend_appetite_donkey"],  // жрёт и не наедается; removed in Legends 20
         ["background.beggar"],   // literal: голодает
         ["background.refugee"],  // нищий беженец всегда голоден
     ]}
@@ -2019,7 +2028,7 @@ def.Titles <- [
     {ru = "Светлячок", en = "the Firefly", factors = [
         ["trait.bright"],
         ["trait.night_blind"],
-        ["trait.legend_fear_dark"],    // без огня — никуда
+        ["trait.legend_nyctophobia"],  // без огня — никуда
     ]}
     {ru = "Книга", en = "the Open Book", factors = [
         ["trait.bright"],
@@ -3805,7 +3814,7 @@ def.Titles <- [
         ["background.nomad"],
     ]}
     {ru = "Веер", en = "the Fan", factors = [
-        ["background.bladedancer"],
+        ["background.legend_bladedancer"],
         ["weapon.sword", "perk.rotation"],
         ["perk.footwork", "weapon.sword"],
     ]}
