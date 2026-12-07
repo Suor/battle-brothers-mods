@@ -15,12 +15,12 @@ check-compile:
 cl:
 	@set -e;
 	ignore=("__pycache__/" "_includes/" "tmp/" "hook_check/" "fix_reforged/"
-			"mod_vap/" "stupid_game/" "camps_LPE/" "more_blood/" "renamer/")
+			"mod_vap/" "stupid_game/" "camps_LPE/" "more_blood/" "renamer/" "_scripts/")
 	changed=""
 	for d in */ ; do
 		d=$${d%/} # Remove trailing slash from directory name
 		if [[ " $${ignore[*]}" =~ "$$d" ]]; then continue; fi
-		CHANGES=`git log --pretty='%s %C(yellow)%d%Creset' $$d \
+		CHANGES=`git log --pretty='%s %C(yellow)%d%Creset' -- $$d ":(exclude)$$d/tales" ":(exclude)$$d/README.md" ":(exclude)$$d/mocks.nut" ":(exclude)$$d/test.nut" \
 			| perl -ne "exit if /\btag:/; print if /:/ && !/README|CHANGELOG|Makefile/"`
 		UNCOMMITED="`git status --porcelain -- "$$d" | wc -l`"
 		if [ $$UNCOMMITED != "0" ]; then changed="$$changed $$d ($$UNCOMMITED)"; fi
