@@ -16,6 +16,7 @@ Press Esc -> Mod Options -> Autopilot New. Consult field tooltips there for more
 
 - how eagerly bros unleash dogs: never, to chase, when hard pressed or at will
 - whether they throw nets and backup weapons (Legends)
+- whether they throw bombs and flasks and coat weapons with poison
 - whether they use bandages
 - whether they free themselves and other bros from nets, webs and sleep
 - whether they auto reload
@@ -60,8 +61,6 @@ AI mode uses military melee and ranged agents to control your bros. Some behavio
 
 So, what auto bros won't do currently (probably, not an exhaustive list):
 
-- throw grenades, holy water, acid
-- use poison
 - taunt
 - use active skills from other mods, unless added here (many skills are added though),
 - same for custom weapon skills
@@ -103,7 +102,7 @@ Support some skills from third-party mods:
 
 - many skills from Reforged are used
 - Root, Quick Step, Leap, backup weapon throws and wolves, hounds and bears from Legends
-- Poison Pot, Dreadwolf and some weapon skills from Pandora's Hobby
+- Poison Pot, Dreadwolf, Spin to Win and some weapon skills from Pandora's Hobby
 - Dragonslayer skills from Guts
 - the sniper rifle from Time-Crossing Commando
 - Laying on Hands from BP Augmenteds
@@ -118,6 +117,7 @@ Support some skills from third-party mods:
 Other additions:
 
 - a way to debug AI for bros, not only for enemies
+- hand only the active bro to AI from the AI popup
 - MSU Mod options to enable and disable some behaviors
 
 Fixes:
