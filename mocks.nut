@@ -152,8 +152,8 @@ local function makePage(name) {
     Behavior = {
         ID = {COUNT = 100}
         Name = []
-        Order = {AttackDefault = 60, BoostStamina = 66, EngageMelee = 10, ThrowBomb = 50}
-        Score = {Attack = 100, Engage = 100, Rally = 130, ThrowBomb = 100, Zero = 0}
+        Order = {AttackDefault = 60, BoostStamina = 66, EngageMelee = 10, Recover = 48, ThrowBomb = 50}
+        Score = {Attack = 100, Engage = 100, Rally = 130, Recover = 150, ThrowBomb = 100, Zero = 0}
     }
 }
 ::MSU.AI <- {

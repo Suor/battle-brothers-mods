@@ -14,6 +14,8 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
     ::Const.AI.Behavior.Order.ThrowBomb, ::Const.AI.Behavior.Score.ThrowBomb);
 ::MSU.AI.addBehavior("AP_VoiceOfDavkul", "AP.VoiceOfDavkul",
     ::Const.AI.Behavior.Order.BoostStamina, ::Const.AI.Behavior.Score.Rally);
+::MSU.AI.addBehavior("AP_BestialVigor", "AP.BestialVigor",
+    ::Const.AI.Behavior.Order.Recover, ::Const.AI.Behavior.Score.Recover);
 ::MSU.AI.addBehavior("AP_AttackAlternate", "AP.AttackAlternate",
     ::Const.AI.Behavior.Order.AttackDefault - 1, ::Const.AI.Behavior.Score.Attack * 2);
 ::MSU.AI.addBehavior("AP_StepNHit", "AP.StepNHit",
@@ -170,11 +172,6 @@ mod.hook("scripts/ai/tactical/behaviors/ai_always_use", function (q) {
 mod.hook("scripts/ai/tactical/behaviors/ai_boost_stamina", function (q) {
     q.m.PossibleSkills.extend([
         "actives.nem_barbarian_drum" // North Expansion Mod
-    ]);
-});
-mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
-    q.m.PossibleSkills.extend([
-        "actives.rf_bestial_vigor" // Reforged
     ]);
 });
 mod.hook("scripts/ai/tactical/behaviors/ai_root", function (q) {

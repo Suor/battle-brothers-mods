@@ -98,6 +98,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         agent.addBehavior(::new("scripts/ai/autopilot_swap_quiver"));
         agent.addBehavior(::new("scripts/ai/autopilot_cleanse_ally"));
         agent.addBehavior(::new("scripts/ai/autopilot_heal_ally"));
+        agent.addBehavior(::new("scripts/ai/autopilot_bestial_vigor"));
         local dogsMode = ::Autopilot.conf("dogsMode");
         if (dogsMode != "never") {
             local dogs = ::new("scripts/ai/autopilot_unleash_dog");

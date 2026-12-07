@@ -54,6 +54,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_reforged.nut` — Reforged 0.9.3 (bros found by their weapons): an AI battle, KB3
   (+ control), KB12 (no ThrowNet behavior with nets off; + control), KB20 (swordstaff), KB35 (button
   tooltips).
+- `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
+  another; kept while fresh.
 - `tale_stress_a.nut`, `tale_stress_b.nut`, `tale_stress_c.nut` — six bros on Autopilot against 25 kinds of foes
   (`::Const.World.Spawn` keys, resources 120): each battle must end with no script error and no turn
   longer than 40 s of game time. All pass.
