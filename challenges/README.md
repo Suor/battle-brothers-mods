@@ -50,7 +50,7 @@ A checkbox per retinue follower (Blacksmith, Bounty Hunter, Cartographer, Cook, 
 Safe to add or remove midgame. Works with:
 
 - Reforged 
-- Legends, the follower checkboxes still offers those
+- Legends
 - [Pandora's Hobby][pandora], the follower checkboxes are locked: it has a retinue of its own
 - [Proper Necro][necro]: the gear of the dead it raises is capped as enemy loot
 - Black Pyramid: weapon drops are capped too
