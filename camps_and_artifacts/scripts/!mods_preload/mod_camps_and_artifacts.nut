@@ -44,7 +44,7 @@ mod.createRandomName <- function () {
 foreach (file in ::IO.enumerateFiles("camps_and_artifacts/config")) ::include(file);
 
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);
-::mods_queue(mod.ID, "mod_msu(>=1.6.0)", function () {
+::mods_queue(mod.ID, "mod_msu(>=1.6.0), >mod_legends", function () {
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
     mod.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods,
       "https://www.nexusmods.com/battlebrothers/mods/678");
