@@ -34,7 +34,7 @@ local function vanillaFactors() {
 
 // IDs of mods the title pool supports on purpose, by their prefixes or exact IDs.
 local OtherMods = ["trait.legend_", "background.hackflows_", "perk.hackflows.", "perk.necro.",
-    "trait.elem_", "perk.elem_", "background.bladedancer", "background.aspirant", "background.shaman",
+    "trait.elem_", "perk.elem_", "background.bladedancer", "background.legend_bladedancer", "background.aspirant", "background.shaman",
     "background.necro", "background.oathbreaker", "trait.chosen", "trait.feral"];
 
 local function isOtherMod(_f) {
