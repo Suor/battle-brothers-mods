@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut lib/legends_helpers.nut
 
-// Autopilot with the real Legends 19.4.23: a necromancer's summon (Legends' own legend_spawn_*
+// Autopilot with the real Legends 19.4.23 and 20.0.0: a necromancer's summon (Legends' own legend_spawn_*
 // skill and stash item) is a non-player actor the player controls, the case A1/A2/KB6/KB19 stand in for.
 
 // A popup left open (the AI button's) is cancelled once its fade-in is over, before the battle ends

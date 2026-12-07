@@ -1,10 +1,12 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
 
-local skipUIData = false;
+// The character screen's equip ends with building a bro's UI data (perk points), other actors lack it;
+// checked here, since Legends 20's own swapToItem may replace ours
 mod.hook("scripts/ui/global/data_helper", function (q) {
     q.convertStashAndEntityToUIData = @(__original)
         function (_entity = null, _activeEntity = null, _withoutStash = false, _filter = 0) {
-            return skipUIData ? null : __original(_entity, _activeEntity, _withoutStash, _filter);
+            if (_entity != null && !::std.Util.isKindOf(_entity, "player")) return null;
+            return __original(_entity, _activeEntity, _withoutStash, _filter);
         }
 });
 
@@ -54,10 +56,7 @@ mod.hook("scripts/states/tactical_state", function (q) {
             updateCursorAndTooltip();
         }
 
-        // The character screen's equip ends with building a bro's UI data (perk points), other actors lack it
-        skipUIData = !::std.Util.isKindOf(entity, "player");
         m.CharacterScreen.onEquipBagItem([entity.getID(), item.getInstanceID()]);
-        skipUIData = false;
     }
 
     q.turnsequencebar_onEntitySkillClicked = @(__original) function (skillId) {
