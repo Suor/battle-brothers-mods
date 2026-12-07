@@ -11,13 +11,13 @@ perks (Nimble, Battle Forged, Brawny, Poise, Skirmisher, Bulwark) three times.
 Perks you passed over are a third as likely in the next roll and half as likely in the one after.
 
 With Reforged, each perk a brother has makes the rest of its group likelier: by +100% for weapon and armor groups,
-by +30% for others. So after Rattle and Hammer Mastery, Deep Impact is three times as likely, and Nimble is
+by +50% for others. So after Rattle and Hammer Mastery, Deep Impact is three times as likely, and Nimble is
 twice as likely after Dodge. Without Reforged, these sets work the same way:
 
 - Nimble, Dodge, Relentless: +100%;
 - Battle Forged, Brawny: +100%;
-- Rally the Troops, Fortified Mind: +30%;
-- Throwing Mastery, Bags and Belts, Quick Hands: +30%.
+- Rally the Troops, Fortified Mind: +50%;
+- Throwing Mastery, Bags and Belts, Quick Hands: +50%.
 
 
 ## Compatibility

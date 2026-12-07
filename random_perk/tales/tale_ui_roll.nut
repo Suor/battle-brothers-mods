@@ -137,7 +137,7 @@ test("some perks are favored, more so for the player character", function (t) {
     t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 2, 3, 3, 3]);
 });
 
-test("vanilla stand-in groups: armor +100%, others +30%", function (t) {
+test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     local bro = t.roster()[0];
     foreach (id in ["perk.dodge", "perk.brawny", "perk.quick_hands"]) bro.unlockPerk(id);
@@ -146,5 +146,5 @@ test("vanilla stand-in groups: armor +100%, others +30%", function (t) {
     local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
         "perk.rally_the_troops", "perk.pathfinder"];
     local weights = ids.map(@(id) weightOf(t, id));
-    foreach (i, w in [2, 2, 2, 1.3, 1.3, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+    foreach (i, w in [2, 2, 2, 1.5, 1.5, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });

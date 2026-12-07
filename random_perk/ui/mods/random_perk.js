@@ -12,7 +12,7 @@ var RandomPerk = {
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
     },
     // Each taken perk of a Reforged group makes the rest of the group likelier, by more for these
-    GroupBonus: 0.3,
+    GroupBonus: 0.5,
     StrongGroupBonus: 1,
     StrongGroups: [
         'pg.rf_axe', 'pg.rf_bow', 'pg.rf_cleaver', 'pg.rf_crossbow', 'pg.rf_dagger', 'pg.rf_flail',

@@ -20,7 +20,7 @@ local function weightOf(_t, _id) {
         + ".filter(function (p) { return p.ID == '" + _id + "' })[0]) })(" + perks + ")");
 }
 
-test("taken perks make their group likelier: +100% for weapons, +30% otherwise", function (t) {
+test("taken perks make their group likelier: +100% for weapons, +50% otherwise", function (t) {
     local bro = t.roster()[0];
     ::World.State.showCharacterScreen();
     yield t.untilJs("$('.random-perk-button').length > 0 && " + perks + ".mPerkTree");
@@ -35,5 +35,5 @@ test("taken perks make their group likelier: +100% for weapons, +30% otherwise",
     ::World.State.showCharacterScreen();
     yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) { return p.ID == '" + other[0] + "' && p.Unlocked })");
     t.near(weightOf(t, weapon[2]), 3.0, 0.001, "two of its weapon group taken");
-    t.near(weightOf(t, other[1]), 1.3, 0.001, "one of its group taken");
+    t.near(weightOf(t, other[1]), 1.5, 0.001, "one of its group taken");
 });
