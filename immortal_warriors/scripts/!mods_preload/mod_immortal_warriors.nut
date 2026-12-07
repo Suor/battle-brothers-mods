@@ -12,6 +12,7 @@ local Rand = ::std.Rand.using(::std.rng), Util = ::std.Util, Table = ::std.Table
 local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
+::include("immortal_warriors/rosetta_ru");
 mod.require("stdlib >= 2.5", "mod_msu >= 1.6.0");
 mod.queue(">mod_msu", ">mod_legends", function () {
     def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
@@ -123,7 +124,8 @@ mod.queue(">mod_msu", ">mod_legends", function () {
         local injury = ::std.Player.removePermanentInjury(_player);
         if (!injury) return;
 
-        _player.addLevelUpChanges("Immortal overcomes", [{
+        local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
+        _player.addLevelUpChanges(_("Immortal overcomes"), [{
             id = injury.getID()
             icon = injury.getIcon()
             removed = true
