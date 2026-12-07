@@ -11,6 +11,13 @@ var RandomPerk = {
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
     },
+    // A taken perk makes these likelier; of several such perks the biggest multiplier counts
+    FavoredAfter: {
+        'perk.mastery.bow': {'perk.quick_hands': 2, 'perk.bags_and_belts': 2, 'perk.rf_tricksters_purses': 2},
+        'perk.mastery.crossbow': {'perk.quick_hands': 2},
+        'perk.mastery.throwing': {'perk.quick_hands': 2},
+        'perk.legend_mastery_slings': {'perk.quick_hands': 2},
+    },
     // Each taken perk of a Reforged group makes the rest of the group likelier, by more for these
     GroupBonus: 0.5,
     StrongGroupBonus: 1,
@@ -365,9 +372,11 @@ RandomPerk.light = function (_perk, _on, _chosen) {
 };
 
 CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
-    var taken = {};
+    var taken = {}, after = 1;
     [].concat.apply([], this.mPerkTree).forEach(function (p) {
-        if (p.Unlocked) RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
+        if (!p.Unlocked) return;
+        after = Math.max(after, (RandomPerk.FavoredAfter[p.ID] || {})[_perk.ID] || 1);
+        RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
     });
     var state = RandomPerk.state(this.mDataSource.getSelectedBrother());
     var weight = 1;
@@ -376,7 +385,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
         weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
     });
 
-    weight *= (state.Stupid && RandomPerk.FavoredStupid[_perk.ID] || RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+    weight *= after * (state.Stupid && RandomPerk.FavoredStupid[_perk.ID] || RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
 
     // Passed over in the last pick: a third as likely, in the one before: half
     var rejected = state.Rejected.split(';');

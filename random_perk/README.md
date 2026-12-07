@@ -8,6 +8,9 @@ Nine Lives and Underdog come up three times as often. For the player character (
 [immortals][immortal-warriors], also Colossus, Survival Instinct and Weapon Master twice as often, Dodge and armor
 perks (Nimble, Battle Forged, Brawny, Poise, Skirmisher, Bulwark) three times.
 
+After Bow Mastery, Bags and Belts and Reforged's Trickster's Purses come up twice as often; after any ranged mastery
+(bow, crossbow, throwing, Legends' slings) so does Quick Hands.
+
 Perks you passed over are a third as likely in the next roll and half as likely in the one after.
 
 With Reforged, each perk a brother has makes the rest of its group likelier: by +100% for weapon and armor groups,

@@ -137,6 +137,22 @@ test("some perks are favored, more so for the player character", function (t) {
     t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 2, 3, 3, 3]);
 });
 
+test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", function (t) {
+    if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local ids = ["perk.quick_hands", "perk.bags_and_belts", "perk.pathfinder"];
+    t.state.before <- ids.map(@(id) weightOf(t, id));
+
+    ::World.State.m.CharacterScreen.hide();
+    t.roster()[0].unlockPerk("perk.mastery.bow");
+    yield t.frames(30);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) { return p.ID == 'perk.mastery.bow' && p.Unlocked })");
+    local after = ids.map(@(id) weightOf(t, id));
+    foreach (i, k in [2, 2, 1]) t.near(after[i], t.state.before[i] * k, 0.001, ids[i]);
+});
+
 test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     local bro = t.roster()[0];
