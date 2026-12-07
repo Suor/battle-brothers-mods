@@ -254,4 +254,7 @@ if (::Hooks.hasMod("mod_legends")) {
     hookBackupThrow("throw_axe", "IsBackupAxe");
     hookBackupThrow("throw_javelin", "IsBackupSpear");
     hookBackupThrow("legend_throw_knife_skill", null);
+    // Legends 20+
+    hookBackupThrow("legend_throw_backup_axe_skill", null);
+    hookBackupThrow("legend_throw_backup_spear_skill", null);
 }

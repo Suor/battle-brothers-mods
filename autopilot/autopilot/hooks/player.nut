@@ -111,6 +111,13 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         }
         agent.addBehavior(::new("scripts/ai/autopilot_move_engage"));
         if (::Hooks.hasMod("mod_legends")) agent.addBehavior(::new("scripts/ai/autopilot_leap"));
+        // Legends 20 backup throws are skills of their own that no AI behavior lists; ours only, not enemies'
+        local attack = agent.getBehavior(::Const.AI.Behavior.ID.AttackDefault);
+        if (attack != null && ::Hooks.hasMod("mod_legends")) {
+            local skills = clone attack.m.PossibleSkills;
+            skills.extend(["actives.legend_throw_backup_axe", "actives.legend_throw_backup_spear"]);
+            attack.m.PossibleSkills = skills;
+        }
 
         // The melee agent draws a sling or bow from the bag (ai_switchto_ranged) but can't shoot it
         if (mode.agent == "military_melee") agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_bow"));
