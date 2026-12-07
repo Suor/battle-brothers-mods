@@ -39,10 +39,12 @@ this.master_trait <- this.inherit("scripts/skills/traits/character_trait", {
             // Legends
             "trait.legend_fear_nobles"
             "trait.legend_frail"
-            "trait.legend_appetite_donkey"
-            "trait.legend_fear_dark"
+            "trait.legend_appetite_donkey"  // removed in Legends 20
+            "trait.legend_nyctophobia"
             "trait.legend_predictable"
             "trait.legend_slack"
+            // Renamed in Legends 20
+            "trait.legend_fear_dark"
             // Legends 18-
             "trait.fear_nobles"
             "trait.frail"
