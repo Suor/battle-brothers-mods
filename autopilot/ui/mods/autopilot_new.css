@@ -9,3 +9,23 @@
     width: auto; /* 12.6rem;*/
     height: auto; /* 4.7rem; */
 }
+
+.dialog-screen > .l-dialog-container .footer .l-button-bar.autopilot-three-buttons
+{
+    width: 50.0rem;
+}
+.dialog-screen > .l-dialog-container .footer .autopilot-three-buttons > div
+{
+    width: 15.5rem;
+    margin-right: 1.75rem;
+    float: left;
+    line-height: 3.0rem;
+}
+.dialog-screen > .l-dialog-container .footer .autopilot-three-buttons > div:last-child
+{
+    margin-right: 0;
+}
+.dialog-screen > .l-dialog-container .footer .autopilot-three-buttons .ui-control.button-1
+{
+    background-size: 100% 100%;
+}

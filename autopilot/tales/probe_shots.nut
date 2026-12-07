@@ -21,6 +21,47 @@ test("the turn bar", function (t) {
 });
 
 
+// The AI popup with its third button, then that button pressed: only the active bro goes on AI.
+local DIALOG = "Screens.DialogScreen";
+test("the AI popup", function (t) {
+    t.state.phase <- "press";
+    t.state.res <- {};
+    yield t.battle({entities = ::Tales.thugs(3), fight = false, maxFrames = 6000, player = function (t) {
+        switch (t.state.phase) {
+            case "press":
+                if (!::APT.playerTurnReady()) return;
+                ::Tactical.TurnSequenceBar.onAIButtonPressed();
+                t.state.phase = "shot";
+                return;
+            case "shot":
+                if (!::APT.dialogReady() || !t.js(DIALOG + ".mContainer.css('opacity') == 1")) return;
+                t.state.res.shot <- t.shot("ai_popup");
+                t.state.res.buttons <- t.js(DIALOG + ".mButtonBar.find('.l-button-text, .label').map(function () { return $(this).text(); }).get()");
+                t.state.res.layout <- t.js("(function (d) { var x = function (s) { var e = d.mContainer.find(s); return [Math.round(e.offset().left), Math.round(e.outerWidth())]; };"
+                    + " return {dialog: x('.l-dialog-container > div'), text: x('.dialog-text'), bar: x('.l-button-bar')}; })(" + DIALOG + ")");
+                t.state.res.active <- ::Tactical.TurnSequenceBar.getActiveEntity().getName();
+                t.js(DIALOG + ".mButtonBar.find('.l-autopilot-one-button > *').first().click()");
+                t.state.phase = "check";
+                return;
+            case "check":
+                if (::APT.dialogShown()) return;
+                t.state.res.onAI <- ::APT.company().filter(@(_, b) ::Autopilot.isUnderAIControl(b)).map(@(b) b.getName());
+                t.state.res.isOnAI <- ::Tactical.TurnSequenceBar.m.IsOnAI;
+                ::Tactical.State.showDialogPopup("Other", "Another popup", @() null, null);
+                t.state.phase = "other";
+                return;
+            case "other":
+                if (!::APT.dialogReady()) return;
+                t.state.res.otherButtons <- t.js(DIALOG + ".mButtonBar.find('.l-button-text, .label').map(function () { return $(this).text(); }).get()");
+                ::APT.cancelDialog();
+                t.state.phase = "done";
+                ::Tales.killAll();
+                return;
+        }
+    }});
+    t.probe("res", t.state.res);
+});
+
 // A full company holding the line against bandits, the shield wall button hovered: the turn bar's buttons in a battle.
 // Run with --env app: ui draws no map.
 // [background, level, weapon, offhand, armor, helmet, formation slot]; slots 0-8 front row, 9-17 second.

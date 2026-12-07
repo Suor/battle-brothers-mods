@@ -1,4 +1,5 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
+local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 
 mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar",
         function (q) {
@@ -88,7 +89,9 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
     q.onAIButtonPressed <- function () {
         if (m.IsSkippingRound || !canAuto()) {return;}
 
-        Tactical.State.showDialogPopup("AI Control", "Turn control over to the AI?", function ()
+        local ts = Tactical.State, dialogs = [::DialogScreen, ts.m.TacticalDialogScreen];
+        local willShow = dialogs.filter(@(_, d) d.isVisible() || d.isAnimating()).len() == 0;
+        ts.showDialogPopup("AI Control", "Turn control over to the AI?", function ()
         {
             cancelAutoActions(false); // reset changes we may have made (except ignoring bros)
             Tactical.State.cancelCurrentAction(); // a skill left selected would stay armed under AI
@@ -103,6 +106,16 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
                 }
             }
         }.bindenv(this), null);
+        if (willShow) m.JSHandle.call("showAIOneButton", {all = _("All"), one = _("This one")});
+    }
+
+    q.onAIOneButtonPressed <- function () {
+        ::DialogScreen.hide();
+        local e = getActiveEntity();
+        if (!canAuto(e)) return;
+        Tactical.State.cancelCurrentAction();
+        e.enableAIControl();
+        e.getAIAgent().onTurnStarted();
     }
 
     // The cancel needs to be here to prevent auto skills, those are called indirectly from here

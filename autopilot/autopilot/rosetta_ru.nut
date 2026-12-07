@@ -74,6 +74,14 @@ local pairs = [
         ru = "Передать управление ИИ?"
     }
     {
+        en = "All"
+        ru = "Всех"
+    }
+    {
+        en = "This one"
+        ru = "Только его"
+    }
+    {
         // text = "Switch to " + item.getName()
         mode = "pattern"
         en = "Switch to <item:str>"

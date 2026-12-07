@@ -107,11 +107,26 @@ TacticalScreenTurnSequenceBarModule.prototype.setAIButtonVisible = function (_vi
     this.mAI.button.enableButton(_visible);
 }
 
+// Turns the open vanilla dialog into All / This one / No, until it's shown again
+TacticalScreenTurnSequenceBarModule.prototype.showAIOneButton = function (_labels)
+{
+    var self = this, dialog = Screens.DialogScreen;
+    dialog.mOkButton.changeButtonText(_labels.all);
+    dialog.mButtonBar.addClass('autopilot-three-buttons');
+    var layout = $('<div class="l-autopilot-one-button"/>');
+    layout.insertAfter(dialog.mOkButton.parent());
+    layout.createTextButton(_labels.one, function ()
+    {
+        SQ.call(self.mSQHandle, 'onAIOneButtonPressed');
+    }, '', 1);
+}
+
 
 // Bind Enter/Esc on confirmation dialogs
 AutopilotNew.DialogScreen_show = DialogScreen.prototype.show;
 DialogScreen.prototype.show = function (_data)
 {
+    this.mButtonBar.removeClass('autopilot-three-buttons').find('.l-autopilot-one-button').remove();
     AutopilotNew.DialogScreen_show.call(this, _data);
     var self = this;
     $(document).on('keyup.autopilot_dialog', function (e) {
