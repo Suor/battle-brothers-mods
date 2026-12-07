@@ -421,6 +421,7 @@ class Browser:
         return msg["result"]
 
     def js(self, expr):
+        self.call("Page.setWebLifecycleState", state="active")  # the browser freezes background tabs, js hangs there
         r = self.call("Runtime.evaluate", expression=expr, awaitPromise=True, returnByValue=True)
         if "exceptionDetails" in r:
             sys.exit("JS: " + r["exceptionDetails"]["exception"].get("description", expr))
