@@ -27,7 +27,6 @@ Mods without Russian translation (rosetta_ru.nut).
 - clever_recruiter — 32 strings
 - crockpot (partially translated from Dimon) — 286 strings
 - stronghold — 378 strings
-- tnf_resistFXResilient — 16 strings
 - tnf_ammoThrowSpear — 8 strings
 - tnf_expandedRetinue — 7 strings
 - tnf_noSwallowIndomitable — 3 strings
