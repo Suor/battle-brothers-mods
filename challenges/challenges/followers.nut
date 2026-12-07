@@ -51,9 +51,11 @@ if (hasPandora) {
 
 // Drop followers banned via their per-follower checkbox from the retinue hire list. Only known
 // followers carry a setting, so modded followers are left untouched.
-mod.hook("scripts/retinue/retinue_manager", function (q) {
-    q.getFollowersForUI = @(__original) function () {
-        local ret = __original();
+// Per instance: Legends replaces this method on each new retinue manager, a class hook stays under it.
+::mods_hookNewObject("retinue/retinue_manager", function (o) {
+    local getFollowersForUI = o.getFollowersForUI;
+    o.getFollowersForUI = function () {
+        local ret = getFollowersForUI();
         local banned = {};
         foreach (f in def.Followers)
             if (def.conf(def.banFollowerSetting(f[0]))) banned[f[0]] <- true;

@@ -1,5 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 stdlib@dev
+// matrix: legends19, legends20
+// mods: stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: legends/level_up_body.nut
 
 // Control for tale_legends_bugs_challenges.nut: Legends without Challenges.
