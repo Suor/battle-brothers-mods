@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-nick fresh=1
-// mods: mod_legends==19.4.23 mod_nicknames@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_nicknames@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// The Legends-only known bugs against real Legends 19.4.23.
+// The Legends-only known bugs against real Legends 19.4.23 and 20.0.0.
 
 test("Legends and Nicknames are loaded, starting titles set", function (t) {
     t.eq([::Hooks.hasMod("mod_legends"), ::Hooks.hasMod("mod_nicknames")], [true, true], "registered");

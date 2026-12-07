@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut lib/legends_helpers.nut
 
-// KNOWN_BUGS #9 with the real Legends 19.4.23: its ai_engage_melee asks known allies isTurnDone(),
+// KNOWN_BUGS #9 with the real Legends 19.4.23 and 20.0.0: its ai_engage_melee asks known allies isTurnDone(),
 // and Autopilot wraps known allies in ActorRef, whose stand-in for a gone ally (ActorFake) lacks it.
 
 test("KB9 Legends: an unarmed bro on AI ends his turns, no error", function (t) {

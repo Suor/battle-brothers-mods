@@ -1,17 +1,21 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_bro_studio@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_bro_studio@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // allow-errors: stdlib \(stdlib\) version 2\.6 is outdated for mod_bro_studio
 // allow-errors: Errors occured when validating mod compatibility, the game was therefore not loaded correctly
 // include: lib/helpers.nut
 
-// Bro Studio on the real Legends 19.4.23. KNOWN_BUGS.md #4 (fixed in 1.3.1): Modern Hooks
+// Bro Studio on the real Legends 19.4.23 and 20.0.0. KNOWN_BUGS.md #4 (fixed in 1.3.1): Modern Hooks
 // rejected wrapping Legends' setStartValuesEx (4 params) — a boot error; here the Legends branch of the hooks runs
 // for recruits with traits, talents and injuries, which are then hired and fight.
 
 test("BS-KB4 legends: recruits get Bro Studio's traits, talents and injuries", function (t) {
     local bros = ::BST.with({permChance = 100, traitsNum = 2, talentsMin = 4, talentsMax = 4, talentsChance = 100}, function () {
         local out = [];
-        foreach (bg in ["farmhand_background", "sellsword_background", "militia_background", "legend_noble_background"])
+        foreach (bg in ["farmhand_background", "sellsword_background", "militia_background",
+                ::Tales.factor("legends20") ? "legend_commander_noble_background" : "legend_noble_background"])
             for (local i = 0; i < 25; i++) out.push(::Tales.recruit(bg));
         return out;
     });

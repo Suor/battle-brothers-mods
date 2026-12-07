@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_fun_facts@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_fun_facts@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// Fun Facts on real Legends 19.4.23 (Legends brings its own mod_hooks, no shim here).
+// Fun Facts on real Legends 19.4.23 and 20.0.0 (Legends brings its own mod_hooks, no shim here).
 
 test("Legends and Fun Facts are loaded", function (t) {
     t.eq([::Hooks.hasMod("mod_legends"), ::Hooks.hasMod("mod_fun_facts")], [true, true], "registered");

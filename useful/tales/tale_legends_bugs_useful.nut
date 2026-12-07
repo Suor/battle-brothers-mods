@@ -1,7 +1,10 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_useful@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_useful@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 
-// KNOWN_BUGS useful #2 on real Legends 19.4.23: the hand_to_hand / brawler_background hooks failed at load
+// KNOWN_BUGS useful #2 on real Legends 19.4.23 and 20.0.0: the hand_to_hand / brawler_background hooks failed at load
 // (`the index 'onUpdate' does not exist`) under Legends 18.x. A boot error would fail this launch.
 
 test("US-KB2 legends: hand to hand hooks load, damage grows with the level", function (t) {

@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_elite_few@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_elite_few@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md #5, #9, #10 on the real Legends 19.4.23 (no hackflow shim: Legends brings
+// KNOWN_BUGS.md #5, #9, #10 on the real Legends 19.4.23 and 20.0.0 (no hackflow shim: Legends brings
 // mod_hooks). #4 needs SSU, which doesn't boot on Legends 19.4.
 
 local ATTRS = ["Hitpoints", "Bravery", "Stamina", "MeleeSkill", "RangedSkill", "MeleeDefense", "RangedDefense", "Initiative"];

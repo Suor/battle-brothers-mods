@@ -1,5 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 time_crossing_commando mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// matrix: legends19, legends20
+// mods: time_crossing_commando mod_autopilot_new@dev mod_ap_probe stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
 // Time-Crossing Commando: its sniper rifle's shots and reload, used by a bro on AI.

@@ -1,8 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_camps_and_artifacts@dev stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_camps_and_artifacts@dev stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md #4, #7, #16, #17 on the real Legends 19.4.23 (Legends brings
+// KNOWN_BUGS.md #4, #7, #16, #17 on the real Legends 19.4.23 and 20.0.0 (Legends brings
 // its own mod_hooks, so no hackflow shim).
 
 test("Legends and C&A are loaded", function (t) {

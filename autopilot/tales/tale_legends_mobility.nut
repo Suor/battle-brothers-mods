@@ -1,5 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// matrix: legends19, legends20
+// mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
+//       legends19: mod_legends==19.4.23
+//       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
 // Legends' Quick Step (perk Fast) and Leap (perk Juggler) used by bros on AI. One thug, put off the bro
@@ -65,10 +68,11 @@ local function mobilityBattle(_t, _skill, _dist, _opts = {}) {
         seen.tile <- tile;
         ::Tactical.getNavigator().teleport(::Tales.hostiles()[0], tile, null, null, false);
         if ("noWalk" in _opts) ::APT.noWalk(_e);
-        // Bros pass through allies, so it's slow legs that keep him from walking up: 11 AP a tile
-        if (lame) foreach (i in ["broken_leg_injury", "cut_achilles_tendon_injury", "burnt_legs_injury",
-                "bruised_leg_injury", "sprained_ankle_injury", "injured_knee_cap_injury"])
-            _e.getSkills().add(::new("scripts/skills/injury/" + i));
+        // Bros pass through allies, so it's slow legs that keep him from walking up: 10 AP a tile. Not a knee cap:
+        // Legends 20 roots a bro with a fresh one.
+        if (lame) foreach (i in ["injury/broken_leg_injury", "injury/cut_achilles_tendon_injury", "injury/burnt_legs_injury",
+                "injury/bruised_leg_injury", "injury/sprained_ankle_injury", "injury_permanent/maimed_foot_injury"])
+            _e.getSkills().add(::new("scripts/skills/" + i));
     }, @(_e, t) ::Tales.hostiles()[0].getTile().ID == t.state.seen.tile.ID],
         // Where the leap lands, as the first leap planned
         each = function (_st, t) {
@@ -87,7 +91,10 @@ local function round1(_who) {
     return ::APT.autoUses(_who).filter(@(_, u) u.round == 1).map(@(u) u.what);
 }
 
-test("quick step: outscores the walk when the step buys a greatsword swing", function (t) {
+// Legends 20 has Quick Step with no def or perk: the skill can't be made
+local qtest = ::Tales.factor("legends20") ? @(_name, _fn) null : test;
+
+qtest("quick step: outscores the walk when the step buys a greatsword swing", function (t) {
     yield mobilityBattle(t, "legend_quick_step_skill", null, {weapon = "greatsword"});
     local seen = t.state.seen;
     t.eq(seen.skill, "actives.legend_quick_step", "skill ID");
@@ -100,7 +107,7 @@ test("quick step: outscores the walk when the step buys a greatsword swing", fun
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("quick step: steps, walks up and swings the same turn", function (t) {
+qtest("quick step: steps, walks up and swings the same turn", function (t) {
     yield mobilityBattle(t, "legend_quick_step_skill", null, {weapon = "greatsword", noWalk = true});
     local bro = t.state.seen.bro;
     // Hit or miss
