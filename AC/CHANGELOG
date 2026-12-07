@@ -1,3 +1,7 @@
+2.2
+- companions have the Reach and perks of their wild kin under Reforged and Hardened
+- fixed a tamed Nachzehrer growing less from a feast than a wild one under Hardened
+
 2.1
 - removed unintended dep in stdlib (made Tame not work unless stdlib installed)
 - made druid give XP bonus to companions
