@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_AC@dev mod_msu stdlib@dev
-// include: lib/helpers.nut
+// include: lib/helpers.nut lib/kin.nut
 
 // Accessory Companions in vanilla: taming, unleashing, KNOWN_BUGS #2 and #3.
 
@@ -90,3 +90,5 @@ test("tame a direwolf, keep it through a save, unleash it next battle", function
     t.eq([back != null && back.getType() == ::Const.Companions.TypeList.Direwolf, back.getEntity() == null],
         [true, true], "collar back on and leashed after battle");
 });
+
+test("companions have the perks of their kin", ::ACT.kinGaps);

@@ -20,5 +20,12 @@ this.companions_direwolf_frenzied <- this.inherit("scripts/companions/types/comp
 		this.m.FatigueCosts = this.Const.DefaultMovementFatigueCost;
 		local head_frenzy = this.getSprite("head_frenzy");
 		head_frenzy.setBrush(this.getSprite("head").getBrush().Name + "_frenzy");
+		if ("Hardened" in this.getroottable())
+		{
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_battle_flow"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_ghostlike"));
+		}
+		else if ("Reforged" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_dodge"));
 	}
 });

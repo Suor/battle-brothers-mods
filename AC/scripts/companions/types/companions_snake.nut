@@ -277,6 +277,14 @@ this.companions_snake <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/racial/serpent_racial"));
 		this.m.Skills.add(this.new("scripts/skills/actives/serpent_hook_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/serpent_bite_skill"));
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_rebuke"));
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastLarge;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_backstabber"));
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_from_all_sides", function(o) { o.m.RequiredWeaponType = null; }));
+		}
 	}
 
 	function applyCompanionScaling()

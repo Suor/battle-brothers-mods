@@ -397,6 +397,15 @@ this.companions_spider <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/racial/spider_racial"));
 		this.m.Skills.add(this.new("scripts/skills/actives/spider_bite_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/web_skill"));
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_strength_in_numbers"));
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastSmall;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_footwork"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_strength_in_numbers"));
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_between_the_ribs", function(o) { o.m.RequiredWeaponType = null; o.m.RequiredDamageType = null; }));
+		}
 	}
 
 	function applyCompanionScaling()

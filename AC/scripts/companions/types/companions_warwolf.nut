@@ -240,6 +240,10 @@ this.companions_warwolf <- this.inherit("scripts/entity/tactical/actor", {
 		this.getSprite("status_rooted").Scale = 0.58;
 		this.setSpriteOffset("status_rooted", this.createVec(-6, -29));
 		this.m.Skills.add(this.new("scripts/skills/actives/wolf_bite"));
+		if ("Reforged" in this.getroottable())
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastMedium - 1;
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/effects/hd_bite_reach"));
 	}
 
 	function applyCompanionScaling()

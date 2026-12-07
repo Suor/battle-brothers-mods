@@ -349,6 +349,10 @@ this.companions_alp <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/actives/alp_teleport_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/sleep_skill"));
 		this.m.Skills.add(this.new("scripts/companions/skills/companions_nightmare_skill")); // modified version of the original that scales damage with Good Boy
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_hd_elusive"));
+		else if ("Reforged" in this.getroottable())
+			this.m.BaseProperties.IsAffectedByReach = false;
 	}
 
 	function applyCompanionScaling()

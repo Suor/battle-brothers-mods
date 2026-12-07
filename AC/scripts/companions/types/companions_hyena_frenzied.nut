@@ -23,5 +23,9 @@ this.companions_hyena_frenzied <- this.inherit("scripts/companions/types/compani
 		body.setBrush("bust_hyena_0" + this.Math.rand(4, 6));
 		local head = this.getSprite("head");
 		head.setBrush("bust_hyena_0" + this.Math.rand(4, 6) + "_head");
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_battle_flow"));
+		else if ("Reforged" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_dodge"));
 	}
 });

@@ -586,6 +586,13 @@ this.companions_noodle_tail <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/actives/tail_slam_split_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/tail_slam_zoc_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/move_tail_skill"));
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_sweeping_strikes", function(o) { o.m.RequiredItemType = null; }));
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastHuge;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_sweeping_strikes"));
+		}
 	}
 
 	function applyCompanionScaling()

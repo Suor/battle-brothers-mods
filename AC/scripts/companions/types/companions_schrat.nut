@@ -240,6 +240,18 @@ this.companions_schrat <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/actives/uproot_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/uproot_zoc_skill"));
 		this.m.Items.equip(this.new("scripts/items/shields/beasts/schrat_shield"));
+		if ("Hardened" in this.getroottable())
+		{
+			this.m.Skills.add(this.new("scripts/skills/effects/rf_sapling_harvest_effect"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_hd_forestbond"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_hd_one_with_the_shield"));
+		}
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastLarge + 1;
+			this.m.Skills.add(this.new("scripts/skills/effects/rf_sapling_harvest_effect"));
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_dent_armor", function(o) { o.m.RequiredDamageType = null; }));
+		}
 	}
 
 	function applyCompanionScaling()

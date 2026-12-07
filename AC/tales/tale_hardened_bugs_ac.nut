@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_hardened==1.26.3 mod_AC@dev stdlib@dev
-// include: lib/helpers.nut
+// include: lib/helpers.nut lib/kin.nut
 
 // KNOWN_BUGS.md #2: tamed Nachzehrer doesn't gain max HP from Gruesome Feast, reported with Hardened.
 // The real Hardened 1.26.3 on Reforged 0.9.3; the body is tale_reforged.nut's AC-KB2 test.
@@ -31,3 +31,5 @@ test("AC-KB2 hardened: a tamed Nachzehrer grows from a feast like a wild one (an
     t.eq([g[0][0], g[0][1]], [g[1][0], g[1][1]], "AC-KB2 growth [size, HP max]: tame vs wild");
     t.eq(g[0][2], g[1][2], "AC-KB1 Reach growth: tame vs wild");
 });
+
+test("AC-KB1 hardened: companions have the perks and Reach of their Hardened kin", ::ACT.kinGaps);

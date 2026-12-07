@@ -309,6 +309,14 @@ this.companions_unhold <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/actives/sweep_zoc_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/fling_back_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/unstoppable_charge_skill"));
+		if ("Reforged" in this.getroottable() && !("Hardened" in this.getroottable()))
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastHuge;
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_rattle", function(o) { o.m.RequiredWeaponType = null; }));
+			this.m.Skills.add(::Reforged.new("scripts/skills/perks/perk_rf_dismantle", function(o) { o.m.RequiredWeaponType = null; o.m.RequiredDamageType = null; }));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_formidable_approach"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_menacing"));
+		}
 	}
 
 	function applyCompanionScaling()

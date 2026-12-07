@@ -302,6 +302,18 @@ this.companions_hyena <- this.inherit("scripts/entity/tactical/actor", {
 		this.getSprite("status_rooted").Scale = 0.54;
 		this.setSpriteOffset("status_rooted", this.createVec(0, 0));
 		this.m.Skills.add(this.new("scripts/skills/actives/hyena_bite_skill"));
+		if ("Hardened" in this.getroottable())
+		{
+			this.m.Skills.add(this.new("scripts/skills/effects/hd_bite_reach"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_relentless"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_dodge"));
+		}
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastMedium - 1;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_crippling_strikes"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_sundering_strikes"));
+		}
 	}
 
 	function applyCompanionScaling()

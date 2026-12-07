@@ -354,6 +354,17 @@ this.companions_noodle <- this.inherit("scripts/entity/tactical/actor", {
 				this.m.Tail.getSprite("body").Saturation = body.Saturation;
 			}
 		}
+		if ("Hardened" in this.getroottable())
+		{
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_menacing"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_exude_confidence"));
+		}
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastGargantuan;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_formidable_approach"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_menacing"));
+		}
 	}
 
 	function onMovementFinish( _tile )

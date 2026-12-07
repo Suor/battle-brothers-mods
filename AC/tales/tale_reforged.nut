@@ -1,41 +1,11 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_reforged==0.9.3 mod_AC@dev stdlib@dev
-// include: lib/helpers.nut
+// include: lib/helpers.nut lib/kin.nut
 
 // AC under Reforged 0.9.3. Companions are AC's own actor classes, so Reforged's per-enemy hooks
 // (Reach, perks) don't run on them; compared with the Reforged enemy of the same kind.
 
-local TL = ::Const.Companions.TypeList;
-local Pairs = [
-    ["Wardog", "scripts/entity/tactical/wardog"], ["Warhound", "scripts/entity/tactical/warhound"],
-    ["Warwolf", "scripts/entity/tactical/warwolf"], ["Direwolf", "scripts/entity/tactical/enemies/direwolf"],
-    ["DirewolfFrenzied", "scripts/entity/tactical/enemies/direwolf_high"],
-    ["Hyena", "scripts/entity/tactical/enemies/hyena"], ["HyenaFrenzied", "scripts/entity/tactical/enemies/hyena_high"],
-    ["Spider", "scripts/entity/tactical/enemies/spider"], ["Snake", "scripts/entity/tactical/enemies/serpent"],
-    ["Nacho", "scripts/entity/tactical/enemies/ghoul"], ["Alp", "scripts/entity/tactical/enemies/alp"],
-    ["Unhold", "scripts/entity/tactical/enemies/unhold"], ["Schrat", "scripts/entity/tactical/enemies/schrat"],
-    ["Noodle", "scripts/entity/tactical/enemies/lindwurm"],
-];
-
-test("AC-KB1: unleashed companions have the Reach of their Reforged kin", function (t) {
-    local restore = ::Tales.tolerateRfAI();
-    ::Tales.toughen();
-    local id = t.state.id <- t.roster()[0].getID();
-    local got = t.state.got <- {}, kin = t.state.kin <- {};
-    yield t.battle({spawn = "BanditRaiders", resources = 40, player = ::Tales.scripted([function (t) {
-        local bro = ::Tactical.getEntityByID(t.state.id), used = {};
-        local got = t.state.got, kin = t.state.kin;
-        foreach (p in Pairs) {
-            local c = ::ACT.unleash(bro, TL[p[0]], ::Tales.freeTile(used));
-            got[p[0]] <- c.getCurrentProperties().Reach;
-            local e = ::Tales.spawn(p[1], ::Tales.freeTile(used), ::Const.Faction.PlayerAnimals);
-            kin[p[0]] <- e.getCurrentProperties().Reach;
-        }
-    }], @(t) ::Tactical.getEntityByID(t.state.id))});
-    restore();
-    t.probe("Reforged kin reach", kin);
-    t.eq(got, kin, "companion Reach per type");
-});
+test("AC-KB1: companions have the perks and Reach of their Reforged kin", ::ACT.kinGaps);
 
 test("AC-KB2 reforged: a tamed Nachzehrer grows from a feast like a wild one (and AC-KB1 Reach)", function (t) {
     local restore = ::Tales.tolerateRfAI();

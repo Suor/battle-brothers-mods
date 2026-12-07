@@ -183,6 +183,13 @@ this.companions_nacho <- this.inherit("scripts/entity/tactical/actor", {
 			this.getSprite("status_rooted_back").Scale = 0.5;
 			this.setSpriteOffset("status_rooted", this.createVec(-4, 10));
 			this.setSpriteOffset("status_rooted_back", this.createVec(-4, 10));
+			if ("Hardened" in this.getroottable())
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_crippling_strikes"));
+			else if ("Reforged" in this.getroottable())
+			{
+				this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastMedium + 1;
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_coup_de_grace"));
+			}
 		}
 		else if (this.m.Size == 3)
 		{
@@ -204,6 +211,26 @@ this.companions_nacho <- this.inherit("scripts/entity/tactical/actor", {
 			this.getSprite("status_rooted_back").Scale = 0.6;
 			this.setSpriteOffset("status_rooted", this.createVec(-7, 14));
 			this.setSpriteOffset("status_rooted_back", this.createVec(-7, 14));
+			if ("Hardened" in this.getroottable())
+			{
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_coup_de_grace"));
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_fresh_and_furious"));
+			}
+			else if ("Reforged" in this.getroottable())
+			{
+				this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastLarge + 1;
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_fearsome"));
+				this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_menacing"));
+			}
+		}
+
+		if ("Hardened" in this.getroottable())
+		{
+			// Hardened swaps the wild one's whole stat table, the pet gets the difference on top of its own stats
+			local A = this.Const.Tactical.Actor, tables = [A.Ghoul, A.HD_GhoulMedium, A.HD_GhoulHigh];
+			local from = tables[this.m.Size - 2], b = this.m.BaseProperties;
+			foreach (k, v in tables[this.m.Size - 1])
+				if (k != "XP" && k in from && typeof v != "array") b[k] += v - from[k];
 		}
 
 		this.m.SoundPitch = 1.2 - this.m.Size * 0.1;
@@ -443,6 +470,14 @@ this.companions_nacho <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/actives/gruesome_feast"));
 		this.m.Skills.add(this.new("scripts/skills/effects/gruesome_feast_effect"));
 		this.m.Skills.add(this.new("scripts/companions/skills/companions_swallow_whole")); // modified version of the original that ignores bosses and special entities
+		if ("Hardened" in this.getroottable())
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_ghostlike"));
+		else if ("Reforged" in this.getroottable())
+		{
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastSmall + 1;
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_crippling_strikes"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_deep_cuts"));
+		}
 	}
 
 	function applyCompanionScaling()

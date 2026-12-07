@@ -235,6 +235,13 @@ this.companions_wardog <- this.inherit("scripts/entity/tactical/actor", {
 		this.setSpriteOffset("status_stunned", this.createVec(0, -25));
 		this.setSpriteOffset("arrow", this.createVec(0, -25));
 		this.m.Skills.add(this.new("scripts/skills/actives/wardog_bite"));
+		if ("Reforged" in this.getroottable())
+			this.m.BaseProperties.Reach = ::Reforged.Reach.Default.BeastMedium - 1;
+		if ("Hardened" in this.getroottable())
+		{
+			this.m.Skills.add(this.new("scripts/skills/effects/hd_bite_reach"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_rf_wear_them_down"));
+		}
 	}
 
 	function applyCompanionScaling()

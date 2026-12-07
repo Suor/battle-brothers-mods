@@ -2,7 +2,7 @@
 
 Checked 2026-11-12 on the working tree (2.1). Commands from `~/projects/bbm/bbtales`.
 
-## AC-KB1. Companions have Reach 0 under Reforged — medium (known, confirmed for every type)
+## AC-KB1. Companions have Reach 0 under Reforged — fixed (2026-12-03: the Reach and perks Reforged and Hardened give the wild kin)
 
 - Test: `reforged::AC-KB1: unleashed companions have the Reach of their Reforged kin` —
   `./bbtales.py -k AC-KB1 ../mods/AC/tales/tale_reforged.nut`
@@ -34,7 +34,7 @@ Checked 2026-11-12 on the working tree (2.1). Commands from `~/projects/bbm/bbta
 - Vanilla 1.5.2 has no `alp_shadow` script (the alp's `onDeath` only checks for one), so the shadow branch
   of `companions_alp.onDeath` can't be exercised here.
 
-## AC-KB2 with the real Hardened (2026-11-12) — reproduced
+## AC-KB2 with the real Hardened (2026-11-12) — fixed (2026-12-03: the pet gets the wild one's stat difference)
 
 - Test: `hardened_bugs_ac::AC-KB2 hardened: ...` (Reforged 0.9.3 + Hardened 1.26.3; the body of `tale_reforged.nut`'s
   AC-KB2 test). Packed and `--isolate` fail the same.
