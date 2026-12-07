@@ -61,13 +61,17 @@ class Discord:
             time.sleep(2)
         sys.exit("The Discord page sent no authed request — logged out, or Discord changed")
 
-    def js(self, expr):
+    def cdp(self, method, params):
         self.msg_id += 1
-        self.ws.send(json.dumps({"id": self.msg_id, "method": "Runtime.evaluate", "params": {
-            "expression": expr, "awaitPromise": True, "returnByValue": True}}))
+        self.ws.send(json.dumps({"id": self.msg_id, "method": method, "params": params}))
         while (msg := json.loads(self.ws.recv(timeout=60))).get("id") != self.msg_id:  # skip events
             pass
-        r = msg["result"]
+        return msg
+
+    def js(self, expr):
+        # The browser freezes background tabs: fetches hang there, and go out later when the tab is thawed
+        self.cdp("Page.setWebLifecycleState", {"state": "active"})
+        r = self.cdp("Runtime.evaluate", {"expression": expr, "awaitPromise": True, "returnByValue": True})["result"]
         if "exceptionDetails" in r:
             sys.exit("JS: " + r["exceptionDetails"]["exception"].get("description", expr))
         return r["result"].get("value")
