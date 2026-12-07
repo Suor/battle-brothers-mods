@@ -5,7 +5,7 @@ var RandomPerk = {
     Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.rf_promised_potential': 2, 'perk.hackflows.potential_0': 2,
         'perk.rf_discovered_talent': 2, 'perk.hackflows.flesh_on_the_bones': 2},
     // With Stupid Game, over Favored
-    FavoredStupid: {'perk.rf_promised_potential': 5, 'perk.hackflows.potential_0': 5, 'perk.rf_discovered_talent': 5},
+    FavoredStupid: {'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9},
     FavoredSpecial: {
         'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
