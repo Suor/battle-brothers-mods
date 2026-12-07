@@ -94,8 +94,9 @@ this.immortal_warrior_trait <- this.inherit("scripts/skills/traits/character_tra
         local jar = ::new("scripts/items/special/immortal_soul_jar");
         jar.m.immortal_Index = this.m.immortal_Index;
 
-        local added = ::World.Assets.getStash().add(jar);
-        if (!added) added = ::Tactical.CombatResultLoot && ::Tactical.CombatResultLoot.add(jar);
+        // add() returns the slot index, 0 included
+        local added = ::World.Assets.getStash().add(jar) != null;
+        if (!added) added = ::Tactical.CombatResultLoot && ::Tactical.CombatResultLoot.add(jar) != null;
         if (!added) {
             ::World.Assets.getStash().makeEmptySlots(1);
             ::World.Assets.getStash().add(jar)

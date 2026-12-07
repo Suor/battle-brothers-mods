@@ -102,6 +102,14 @@ test("IW1: deeds are counted once across rebirths", function (t) {
     t.eq(::ImmortalWarriors.getImmortalInfo(used.index).Kills, 8, "kills of both lives");
 });
 
+test("IW3: a soul returned to the first stash slot is one jar", function (t) {
+    local a = t.roster()[0], stash = ::World.Assets.getStash();
+    IW.useJar(a);
+    stash.m.Items[0] = null;
+    a.getSkills().onDeath(::Const.FatalityType.None);
+    t.eq([IW.jarIndexes(), stash.getItems()[0].getID()], [[0, 1, 2], "misc.immortal_soul_jar"], "jars");
+});
+
 test("IW2: talents boost rerolls the rows of a brother who already levelled", function (t) {
     local bro = t.roster()[0], talents = IW.setting("talents");
     bro.addXP(::Const.LevelXP[2] - bro.getXP(), false);  // level 3: two level-ups pending

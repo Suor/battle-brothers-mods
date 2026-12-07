@@ -29,6 +29,15 @@ Found 2026-11-12 on the working tree (0.2.1). Code: `trait` =
   (0 again after a load). Only with the non-default `talents` setting.
 - **Fixed 2026-11-29**: passes code, engine and Reforged.
 
+## IW3. A soul returned to the first stash slot comes back as two or three jars — high
+
+- Test: `core::IW3: a soul returned to the first stash slot is one jar`
+- Observed (found 2026-12-05 in a live game, Reforged): an immortal died in battle, the same jar instance
+  sat in stash slots 0 and 14 and in the battle loot; out of battle the death raised "the index 'add' does not exist".
+- Cause: the trait's `onDeath` took `stash.add()`'s result as a bool, but it is the slot index: slot 0 read as
+  "not added", so the jar also went to `CombatResultLoot` (index 0 in an empty loot) and then once more to the stash.
+- **Fixed 2026-12-05**: the indexes are compared with null.
+
 ## Legends 19.4.23 (2026-11-12)
 
 ### IW-KB1. Vanilla origins Legends re-hooks start without the soul jars — medium (known, reproduced on Legends)
