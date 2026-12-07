@@ -13,7 +13,7 @@ local Debug = ::std.Debug.with({prefix = "iw: "})//.noop();
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("stdlib >= 2.5", "mod_msu >= 1.6.0");
-mod.queue(">mod_msu", function () {
+mod.queue(">mod_msu", ">mod_legends", function () {
     def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
 
     local msd = ::MSU.System.Registry.ModSourceDomain, upd = def.Updates;
