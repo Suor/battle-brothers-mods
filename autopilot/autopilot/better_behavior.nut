@@ -242,7 +242,9 @@ if (::Hooks.hasMod("mod_legends")) {
     local function hookBackupThrow(_script, _flag) {
         mod.hook("scripts/skills/actives/" + _script, function (q) {
             q.isUsable = @(__original) function () {
-                if ((_flag == null || m[_flag]) && !::Autopilot.conf("throwBackup")
+                // Legends 20 dropped the flags, its backup throws inherit these skills
+                local backup = _flag == null || ::std.Util.isIn(_flag, m) && m[_flag];
+                if (backup && !::Autopilot.conf("throwBackup")
                         && ::Autopilot.isUnderAIControl(getContainer().getActor())) return false;
                 return __original();
             }
