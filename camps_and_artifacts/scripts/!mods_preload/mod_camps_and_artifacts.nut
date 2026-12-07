@@ -1,7 +1,7 @@
 local mod = ::CampsAndArtifacts <- {
     ID = "mod_camps_and_artifacts"
     Name = "Camps and Artifacts (Reworked)"
-    Version = "3.6.1"
+    Version = "3.6.2"
     Mods = {}
 };
 // TODO: add missing artifact versions of named stuff"
