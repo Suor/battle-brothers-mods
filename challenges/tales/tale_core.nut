@@ -22,9 +22,8 @@ test("enemy scaling multiplies the party strength", function (t) {
 });
 
 test("banned followers are left out of the hire list", function (t) {
-    local ids = @() ::World.Retinue.getFollowersForUI().map(@(f) f.ID);
-    local all = ids();
-    local banned = ::CHT.with({"ban_follower.cook": true, "ban_follower.scout": true}, ids);
+    local all = ::CHT.hireIDs();
+    local banned = ::CHT.with({"ban_follower.cook": true, "ban_follower.scout": true}, ::CHT.hireIDs);
     t.eq([all.find("follower.cook") != null, all.find("follower.scout") != null], [true, true], "offered by default");
     t.eq(banned, all.filter(@(_, id) id != "follower.cook" && id != "follower.scout"), "cook and scout gone");
 });

@@ -1,8 +1,10 @@
 local def = ::Challenges, mod = def.mh;
 local add = def.addPage("Followers");
 
-// Pandora's Hobby reworks the retinue wholesale, so we leave it alone there.
-local hasPandora = ::Hooks.hasMod("mod_pandoras_hobby");
+// Pandora's Hobby reworks the retinue wholesale and Legends 20 hires camp upgrades instead, so we leave it alone there.
+local lockReason = ::Hooks.hasMod("mod_pandoras_hobby") ? "Pandora's Hobby has a retinue of its own"
+    : ::Hooks.hasMod("mod_legends") && ::Hooks.getMod("mod_legends").getVersion() >= ::Hooks.SQClass.ModVersion("20.0.0")
+        ? "Legends 20 hires camp upgrades instead" : null;
 
 // Retinue followers offered with a per-follower ban toggle. The freebie/utility followers
 // (Agent, Alchemist, Brigand, Minstrel, Negotiator, Quartermaster) are left off the list - this
@@ -30,13 +32,13 @@ foreach (f in def.Followers) {
         "Hides the " + f[1] + " from the retinue hire list.")));
 }
 
-if (hasPandora) {
+if (lockReason != null) {
     // MSU keeps each setting's lock in the campaign save and restores it on load, wiping ours,
     // so put it back every time a world is deserialized. unlock() first, lock() stacks reasons.
     local function lockAll() {
         foreach (s in settings) {
             s.unlock();
-            s.lock("Pandora's Hobby has a retinue of its own");
+            s.lock(lockReason);
         }
     }
     lockAll();
@@ -51,15 +53,14 @@ if (hasPandora) {
 
 // Drop followers banned via their per-follower checkbox from the retinue hire list. Only known
 // followers carry a setting, so modded followers are left untouched.
-// Per instance: Legends replaces this method on each new retinue manager, a class hook stays under it.
-::mods_hookNewObject("retinue/retinue_manager", function (o) {
-    local getFollowersForUI = o.getFollowersForUI;
-    o.getFollowersForUI = function () {
-        local ret = getFollowersForUI();
+// Hooked at the hire dialog: Legends replaces retinue_manager.getFollowersForUI per instance, over a class hook.
+mod.hook("scripts/ui/screens/world/modules/world_campfire_screen/campfire_hire_dialog_module", function (q) {
+    q.queryHireInformation = @(__original) function () {
+        local ret = __original();
         local banned = {};
         foreach (f in def.Followers)
             if (def.conf(def.banFollowerSetting(f[0]))) banned[f[0]] <- true;
-        if (banned.len() == 0) return ret;
-        return ret.filter(@(_, f) !(f.ID in banned));
+        if (banned.len() > 0) ret.Roster = ret.Roster.filter(@(_, f) !(f.ID in banned));
+        return ret;
     }
 })

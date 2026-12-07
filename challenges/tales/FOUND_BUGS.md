@@ -18,6 +18,15 @@ shared `legends/level_up_body.nut`. Packed and `--isolate` agree.
   `ban_follower.cook`/`ban_follower.scout` on, both stay in `getFollowersForUI()`.
 - Cause: Legends replaces `retinue_manager.getFollowersForUI` per instance (`mods_hookNewObject`,
   `mod_legends/hooks/retinue/retinue_manager.nut:17`), which shadows the mod's class hook
-  (`challenges/followers.nut:54`). Fixed: hooked with `::mods_hookNewObject`, queued after Legends.
-- Legends 20 hires camp upgrades (`upgrade.*`) instead and hides every follower, so the bans have nothing to hide;
-  the test runs in the `legends19` column only.
+  (`challenges/followers.nut:54`). Fixed: the bans filter the roster of the only caller,
+  `campfire_hire_dialog_module.queryHireInformation`, a class hook nobody replaces.
+- Legends 20 hires camp upgrades (`upgrade.*`) instead and hides every follower: the ban settings are locked, as under
+  Pandora's Hobby (`legends_bugs_challenges::legends 20: follower bans locked`).
+
+### CH-L2. Loot, costs, food value and enemy scaling off under Legends 20 — high, fixed (2026-12-07)
+
+- Test: `legends_bugs_challenges::CH-L2: Challenges' hooks wrap Legends' replacements`.
+- Cause: Legends replaces `tactical_state.gatherLoot`, `player.getDailyCost`, `food_item.getValue` and
+  `player_party.updateStrength` wholesale; Modern Hooks applies hooks of a class in queue order, and under Legends 20
+  Challenges queued before it, so Legends' versions came out on top. Under 19.4.23 the order happened to be ours.
+- Fixed: `>mod_legends` in the queue.

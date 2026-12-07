@@ -404,7 +404,7 @@ local locks = {};
 ::Hooks.hasMod = function (_id) { return _id == "mod_pandoras_hobby"; }
 dofile("challenges/followers.nut", true);
 
-assertEq("scripts/retinue/retinue_manager" in HooksByPath, false);
+assertEq("scripts/ui/screens/world/modules/world_campfire_screen/campfire_hire_dialog_module" in HooksByPath, false);
 assertEq(locks.len(), ::Challenges.Followers.len());
 foreach (id, reason in locks) assertEq(reason, "Pandora's Hobby has a retinue of its own");
 

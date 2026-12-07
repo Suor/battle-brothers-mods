@@ -6,6 +6,8 @@
 // Sets the given settings (slider values set directly); returns a function restoring them.
 ::CHT.set <- @(_values) ::Tales.set(::CHT.setting, _values, true);
 ::CHT.with <- @(_values, _fn) ::Tales.with(::CHT.setting, _values, _fn, true);
+// Follower IDs the campfire's hire dialog offers
+::CHT.hireIDs <- @() ::World.State.m.CampfireScreen.getHireDialogModule().queryHireInformation().Roster.map(@(f) f.ID);
 
 // The `player` of a t.battle(): on the first player turn the active bro kills every enemy
 // (a real victory, EnemyDestroyed, so loot is gathered as after a won fight), then ends turns.

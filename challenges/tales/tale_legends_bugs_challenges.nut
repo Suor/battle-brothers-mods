@@ -15,15 +15,32 @@ test("CH-KB1 legends: a bro with level-ups gets level-up data for the UI", funct
     t.eq([d.levelUps > 0, d.hasLevelUpValues], [true, true], "[has level-ups, levelUp values in the UI data]");
 });
 
-// New (CH-L1): Legends replaces retinue_manager.getFollowersForUI per instance (mods_hookNewObject),
-// shadowing the mod's class hook, so banned followers are still offered.
-// Legends 20 hires camp upgrades instead, its followers are all hidden
-local followersTest = ::Tales.factor("legends20") ? @(_name, _fn) null : test;
-followersTest("CH-L1: banned followers are left out of the hire list under Legends", function (t) {
-    local ids = @() ::World.Retinue.getFollowersForUI().map(@(f) f.ID);
-    local all = ids();
-    local banned = ::CHT.with({"ban_follower.cook": true, "ban_follower.scout": true}, ids);
+// CH-L1: Legends replaces retinue_manager.getFollowersForUI per instance (mods_hookNewObject),
+// shadowing a class hook on it, so banned followers were still offered.
+// Legends 20 hires camp upgrades instead and hides every follower: the bans are locked, as under Pandora's Hobby.
+local legends20 = ::Tales.factor("legends20");
+local skip = @(_name, _fn) null;
+(legends20 ? skip : test)("CH-L1: banned followers are left out of the hire list under Legends", function (t) {
+    local all = ::CHT.hireIDs();
+    local banned = ::CHT.with({"ban_follower.cook": true, "ban_follower.scout": true}, ::CHT.hireIDs);
     t.probe("getFollowersForUI source", ::World.Retinue.getFollowersForUI.getinfos().src);
     t.eq([all.find("follower.cook") != null, all.find("follower.scout") != null], [true, true], "offered by default");
     t.eq(banned, all.filter(@(_, id) id != "follower.cook" && id != "follower.scout"), "cook and scout gone");
+});
+
+// CH-L2: Legends replaces these wholesale, so Challenges must wrap on top of it
+test("CH-L2: Challenges' hooks wrap Legends' replacements", function (t) {
+    local src = @(_f) _f.getinfos().src;
+    t.eq({
+        getValue = src(::new("scripts/items/supplies/bread_item").getValue),
+        getDailyCost = src(t.roster()[0].getDailyCost),
+        updateStrength = src(::World.State.getPlayer().updateStrength),
+        gatherLoot = src(::new("scripts/states/tactical_state").gatherLoot),
+    }, {getValue = "challenges/costs.nut", getDailyCost = "challenges/costs.nut",
+        updateStrength = "challenges/enemies.nut", gatherLoot = "challenges/loot.nut"}, "outermost wrapper of each");
+});
+
+(legends20 ? test : skip)("legends 20: follower bans locked", function (t) {
+    t.eq(::Challenges.Followers.map(@(f) ::CHT.setting("ban_" + f[0]).isLocked()), ::Challenges.Followers.map(@(_) true),
+         "every ban locked");
 });
