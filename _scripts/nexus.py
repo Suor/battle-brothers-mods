@@ -4,13 +4,14 @@
 Usage: nexus.py upload [-d DESCRIPTION] [-c CHANGELOG_TEXT_OR_FILE] [mod]
        nexus.py versions [mod]
        nexus.py add-changelog VERSION TEXT_OR_FILE [mod]
+       nexus.py describe [-n] [mod]
        nexus.py check-updates [--local]
        nexus.py download|update mod
 
 A mod is given as its page url or as a bare id; commands run from a mod directory default to
 the URL in its Makefile.
 """
-import argparse, atexit, base64, calendar, glob, json, os, re, socket, struct, sys, time, zipfile, zlib
+import argparse, atexit, base64, calendar, glob, json, os, re, socket, struct, subprocess, sys, time, zipfile, zlib
 import requests
 from urllib.parse import urlparse
 
@@ -50,7 +51,7 @@ GITHUB_REPOS = {
 def api(method, path, **kw):
     r = requests.request(method, BASE + path, headers=HEADERS, **kw)
     r.raise_for_status()
-    return r.json()
+    return r.json() if r.content else None
 
 
 def ver(s):
@@ -183,6 +184,65 @@ def stale_file(zip_path, mod_dir):
                     and os.path.getmtime(src) > time.mktime(i.date_time + (0, 0, -1)) \
                     and zlib.crc32(open(src, "rb").read()) != i.CRC:
                 return i.filename
+
+def readme_bbcode(md):
+    """README markdown -> Nexus BBCode, minus the title the page shows itself."""
+    refs = {k.lower(): v for k, v in re.findall(r"^\[([^\]]+)\]:\s*(\S+)", md, re.M)}
+
+    def inline(s):
+        s = re.sub(r"\[([^\]]+)\](?:\[([^\]]*)\]|\(([^)]+)\))",
+                   lambda m: f"[url={m[3] or refs[(m[2] or m[1]).lower()]}]{m[1]}[/url]", s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"[b]\1[/b]", s)
+        s = re.sub(r"(?<![\w*])\*(\S.*?)\*", r"[i]\1[/i]", s)
+        return s.replace("`", "")
+
+    out, lists = [], []  # lists: (indent, closing tag) of the open ones
+    def close(indent=-1):
+        while lists and lists[-1][0] > indent:
+            out.append(lists.pop()[1])
+    for line in md.split("\n"):
+        if line.startswith("# ") or re.match(r"\[[^\]]+\]:\s", line):
+            continue
+        if re.match(r"\s*(```|\||<(?!br>))", line):
+            sys.exit(f"README: no BBCode for {line!r}")
+        if item := re.match(r"( *)(?:[-*]|(\d+)\.) (.*)", line):
+            indent = len(item[1])
+            close(indent)
+            if not lists or lists[-1][0] < indent:
+                while out and not out[-1]:
+                    out.pop()
+                out.append("[list=1]" if item[2] else "[list]")
+                lists.append((indent, "[/list]"))
+            out.append(f"[*]{inline(item[3])}")
+            continue
+        close()
+        if head := re.match(r"#+ (.*)", line):
+            while out and not out[-1]:
+                out.pop()
+            out.append(f"[heading]{inline(head[1])}[/heading]")
+        elif not line.strip():
+            if out and out[-1] and not re.search(r"\[/(heading|list)\]$", out[-1]):
+                out.append("")
+        elif out and out[-1] and not re.search(r"<br>$|\[/(heading|list)\]$", out[-1]):
+            out[-1] += " " + inline(line)  # a wrapped paragraph
+        else:
+            out.append(inline(line))
+    close()
+    text = "\n".join(out).replace("<br>", "").strip()
+    # Nexus turns each newline into <br>, which spaces out list items and headings
+    return re.sub(r"\n(?=\[(\*|/?list))|(?<=\[/heading\])\n", "", text)
+
+
+def cmd_describe(args):
+    text = readme_bbcode(open("README.md").read())
+    repo = re.sub(r"^git@github\.com:|^https://github\.com/|\.git$", "",
+                  subprocess.check_output(["git", "remote", "get-url", "origin"], text=True).strip())
+    path = subprocess.check_output(["git", "rev-parse", "--show-prefix"], text=True).strip()
+    text += f"\n\nCode is available on [url=https://github.com/{repo}/tree/master/{path}]Github[/url]."
+    if args.dry_run:
+        return print(text)
+    api("PATCH", f"/mods/{get_mod_id(args.url)}", json={"description": text})
+    print("Description updated.")
 
 
 def cmd_check_updates(args):
@@ -539,6 +599,11 @@ for cmd, func, what in [("download", cmd_download, "download latest main file in
         p.add_argument("--version", help="grab this version instead of the latest main")
         p.add_argument("--file-id", type=int, help="grab this file instead of the latest main")
     p.set_defaults(func=func)
+
+p = sub.add_parser("describe", help="set the mod page description from README.md")
+p.add_argument("url", nargs="?", help="mod page url or id")
+p.add_argument("-n", "--dry-run", action="store_true", help="only print the BBCode")
+p.set_defaults(func=cmd_describe)
 
 p = sub.add_parser("add-changelog", help="add a changelog entry")
 p.add_argument("version")

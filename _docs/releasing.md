@@ -24,7 +24,8 @@ mod's page: `_docs/screenshots.md`.
    words, like "Enemy scaling and more Hiring, Gear and Retinue challenges", not the mod name and version; `-c CHANGELOG` also posts the
    version's changelog entry (`nexus.py add-changelog X.Y.Z CHANGELOG` does it separately). The mod
    page comes from `URL = ...` in the mod's Makefile — many don't have one, then pass the page url
-   or id as an argument. Needs `NEXUSMODS_KEY` in `../.env`.
+   or id as an argument. Needs `NEXUSMODS_KEY` in `../.env`. When README changed, `nexus.py describe` sets the
+   page description from it (`-n` only prints the BBCode).
 10. Discord: announce in the mod's thread in each hub it has one — Legends, Reforged, BB Modding.
     `../_scripts/discord.py announce X.Y.Z` posts the full CHANGELOG entry, subheaders included,
     under `**Released X.Y.Z** on [NexusMods](<URL>):` to the threads listed in the Makefile's
