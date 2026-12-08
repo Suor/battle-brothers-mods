@@ -28,7 +28,9 @@ gt.Const.Companions.TypeList <- {
 	UnholdArmor = 16,
 	Schrat = 17,
 	Noodle = 18,
-	TomeReanimation = 19
+	TomeReanimation = 19,
+	Foreign = 20,
+	Dreadwolf = 21
 };
 local tl = Const.Companions.TypeList;
 gt.Const.Companions.ClassToType <- {
@@ -59,6 +61,27 @@ gt.Const.Companions.ClassToType <- {
 gt.Const.Companions.getType <- function (_target) {
 	if (!(_target.ClassName in gt.Const.Companions.ClassToType)) return null;
 	return gt.Const.Companions.ClassToType[_target.ClassName];
+}
+// A companion made by a recipe out of others may get a title instead of theirs, if it fits the name's place
+gt.Const.Companions.MaxNameLength <- 24;
+gt.Const.Companions.CraftTitles <- {
+	[tl.Warwolf] = {Chance = 15, Titles = ["the Wolf", "the Grey", "the Howler", "Greyfang"]},
+	[tl.Dreadwolf] = {Chance = 100, Titles = ["the Dreadwolf"]}
+};
+gt.Const.Companions.NoGains <- {Hitpoints = 0, Stamina = 0, Bravery = 0, Initiative = 0, MeleeSkill = 0, RangedSkill = 0,
+	MeleeDefense = 0, RangedDefense = 0};
+// A beast's own attributes, as its script makes it off the battlefield
+local bases = {};
+gt.Const.Companions.baseAttributes <- function (_script) {
+	if (!(_script in bases)) {
+		local roster = ::World.getTemporaryRoster();
+		local beast = roster.create(_script), b = beast.getBaseProperties(), out = {};
+		foreach (k, v in gt.Const.Companions.NoGains)
+			out[k] <- b[k];
+		roster.remove(beast);
+		bases[_script] <- out;
+	}
+	return bases[_script];
 }
 gt.Const.Companions.Library <- [
 	{
@@ -660,5 +683,20 @@ gt.Const.Companions.Library <- [
 					Icon = function(variant) { return "skills/tome_01_ac.png"; },
 					IconDisabled = function(variant) { return "skills/tome_01_sw_ac.png"; },
 					Overlay = ""	}
+	},
+	// Companions of other mods keep their own collar and beast: an entry says only how they grow
+	{
+		ID = null,
+		Type = this.Const.Companions.TypeList.Foreign,
+		PartyStrength = 12,
+		PreferredAttribute = this.Const.Attributes.MeleeSkill,
+		BasicQuirks = []
+	},
+	{
+		ID = "accessory.ph_dreadwolf", // Pandora's Hobby
+		Type = this.Const.Companions.TypeList.Dreadwolf,
+		PartyStrength = 18,
+		PreferredAttribute = this.Const.Attributes.MeleeSkill,
+		BasicQuirks = []
 	}
 ];

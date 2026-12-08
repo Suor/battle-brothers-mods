@@ -1229,14 +1229,15 @@
 					}
 				];
 
-				local aHit = this.m.Attributes.Hitpoints;
-				local aFat = this.m.Attributes.Stamina;
-				local aRes = this.m.Attributes.Bravery;
-				local aIni = this.m.Attributes.Initiative;
-				local aMS = this.m.Attributes.MeleeSkill;
-				local aRS = this.m.Attributes.RangedSkill;
-				local aMD = this.m.Attributes.MeleeDefense;
-				local aRD = this.m.Attributes.RangedDefense;
+				local attributes = this.getAttributes();
+				local aHit = attributes.Hitpoints;
+				local aFat = attributes.Stamina;
+				local aRes = attributes.Bravery;
+				local aIni = attributes.Initiative;
+				local aMS = attributes.MeleeSkill;
+				local aRS = attributes.RangedSkill;
+				local aMD = attributes.MeleeDefense;
+				local aRD = attributes.RangedDefense;
 
 				local bufferHealth;
 				local bufferStamina;
@@ -1823,7 +1824,168 @@
 	}
 
 
-	::mods_hookBaseClass("items/accessory/accessory", mod_AC_foundation);
+	///// companions of other mods (Pandora's Hobby's dreadwolf) keep their own class and grow in levels as ours do
+	local acMethods = null;
+	local mod_AC_foreign = function(o)
+	{
+		if (acMethods == null)
+		{
+			acMethods = {m = {}, setEntity = null};
+			mod_AC_foundation(acMethods);
+		}
+		foreach (name in ["getType", "getLevel", "setLevel", "getXP", "setXP", "addXP", "updateLevel", "getWounds",
+			"setWounds", "getQuirks", "setQuirks", "getXPToNextLevelPercentage", "getTooltip", "serializeCompanionName",
+			"deserializeCompanionName"])
+		{
+			o[name] <- acMethods[name];
+		}
+		o.m.Type <- null;
+		o.m.Level <- 1;
+		o.m.XP <- 0;
+		o.m.Wounds <- 0;
+		o.m.Quirks <- [];
+		o.m.Attributes <- null;  // gains, on top of the beast's own
+		o.setType <- function(_t)
+		{
+			this.m.Type = _t;
+		}
+		o.updateCompanion <- function()
+		{
+		}
+		o.getAttributes <- function()
+		{
+			local own = ::Const.Companions.baseAttributes(this.m.Script), out = {};
+			foreach (k, v in this.m.Attributes)
+				out[k] <- own[k] + v;
+			return out;
+		}
+
+		local create = o.create;
+		o.create = function()
+		{
+			create();
+			this.m.Type = ::Const.Companions.TypeList.Foreign;
+			foreach (entry in ::Const.Companions.Library)
+				if (entry.Type > ::Const.Companions.TypeList.Foreign && entry.ID == this.m.ID)
+					this.m.Type = entry.Type;
+			this.m.Quirks = clone ::Const.Companions.Library[this.m.Type].BasicQuirks;
+			this.m.Attributes = clone ::Const.Companions.NoGains;
+		}
+
+		// The other mod's save format stays: ours goes into the item's flags
+		local onSerialize = "onSerialize" in o ? o.onSerialize : @(_out) this.accessory.onSerialize(_out);
+		o.onSerialize <- function(_out)
+		{
+			this.getFlags().set("AC", this.serializeCompanionName());
+			onSerialize(_out);
+		}
+		local onDeserialize = "onDeserialize" in o ? o.onDeserialize : @(_in) this.accessory.onDeserialize(_in);
+		o.onDeserialize <- function(_in)
+		{
+			local fresh = this.m.Name;
+			onDeserialize(_in);
+			local name = this.m.Name, at = name.find("\nmod_AC=");
+			// An older AC rewrote these collars and kept its data, nothing worth it, in their name
+			if (at != null)
+				name = at > 0 ? name.slice(0, at) : fresh;
+			if (this.getFlags().has("AC"))
+				this.deserializeCompanionName(this.getFlags().get("AC"));
+			this.m.Name = name;
+		}
+
+		local setEntity = o.setEntity;
+		o.setEntity = function(_e)
+		{
+			setEntity(_e);
+			if (_e == null)
+				return;
+			local b = _e.getBaseProperties();
+			foreach (k, v in this.m.Attributes)
+				b[k] += v;
+			foreach (quirk in this.m.Quirks)
+			{
+				local skill = ::new(quirk);
+				if (!_e.getSkills().hasSkill(skill.getID()))
+					_e.getSkills().add(skill);
+			}
+			_e.getSkills().update();
+			_e.setHitpoints(_e.getHitpointsMax());
+		}
+	}
+
+	local ownScripts = ["scripts/entity/tactical/wardog", "scripts/entity/tactical/warhound",
+		"scripts/entity/tactical/warwolf", "scripts/entity/tactical/direwolf_pet"];
+	::mods_hookBaseClass("items/accessory/accessory", function(o)
+	{
+		if (!("Script" in o.m) || !("setEntity" in o))
+			return;
+		if (ownScripts.find(o.m.Script) != null)
+			mod_AC_foundation(o);
+		else
+			mod_AC_foreign(o);
+	});
+
+	///// a recipe eating companions passes a name, half the levels and an earned quirk on to the one it makes
+	local companionsIn = function(_stash)
+	{
+		local out = [];
+		foreach (item in _stash.getItems())
+			if (item != null && "setType" in item && item.getType() != null)
+				out.push(item);
+		return out;
+	}
+	local inheritCompanion = function(_made, _eaten)
+	{
+		local old = _eaten[::Math.rand(0, _eaten.len() - 1)];
+		local name = old.m.Name, the = name.find(" the ");
+		if (the != null)
+			name = name.slice(0, the);
+		local titles = ::Const.Companions.CraftTitles;
+		if (_made.getType() in titles && ::Math.rand(1, 100) <= titles[_made.getType()].Chance)
+		{
+			local options = titles[_made.getType()].Titles;
+			local titled = name + " " + options[::Math.rand(0, options.len() - 1)];
+			if (titled.len() <= ::Const.Companions.MaxNameLength)
+				name = titled;
+		}
+		_made.m.Name = name;
+
+		local level = 0;
+		foreach (e in _eaten)
+			level = ::Math.max(level, e.getLevel());
+		level = level / 2;
+		if (level > _made.getLevel())
+		{
+			_made.setXP(::Const.LevelXP[level - 1]);
+			_made.updateLevel();
+		}
+
+		local earned = [];
+		foreach (quirk in old.getQuirks())
+			if (::Const.Companions.Library[old.getType()].BasicQuirks.find(quirk) == null && _made.getQuirks().find(quirk) == null)
+				earned.push(quirk);
+		if (earned.len() != 0)
+			_made.getQuirks().push(earned[::Math.rand(0, earned.len() - 1)]);
+	}
+	::mods_hookExactClass("crafting/blueprint", function(o)
+	{
+		local craft = o.craft;
+		o.craft = function()
+		{
+			local stash = ::World.Assets.getStash();
+			local before = companionsIn(stash);
+			craft();
+			local after = companionsIn(stash), eaten = [];
+			foreach (c in before)
+				if (after.find(c) == null)
+					eaten.push(c);
+			if (eaten.len() != 0)
+				foreach (c in after)
+					if (before.find(c) == null)
+						inheritCompanion(c, eaten);
+		}
+	});
+
 	::mods_hookBaseClass("items/accessory/wardog_item", mod_AC_foundation);
 	::mods_hookBaseClass("items/accessory/warhound_item", mod_AC_foundation);
 });

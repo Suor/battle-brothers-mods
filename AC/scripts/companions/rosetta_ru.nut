@@ -7,6 +7,7 @@ local rosetta = {
 }
 local pairs = [
     // FILE: scripts/!mods_preload/mod_AC.nut
+    // en = " the "  // a title cut off a name
     {
         en = "Accessory Companions (fixed by hackflow)"
         ru = "Спутники-аксессуары (починил hackflow)"
@@ -201,6 +202,42 @@ local pairs = [
     // en = "Q="  // internal serialization key
 
     // FILE: scripts/companions/companions_library.nut
+    // Titles a recipe's companion takes: they show only glued to its name
+    // en = "the Wolf"
+    // en = "the Grey"
+    // en = "the Howler"
+    // en = "Greyfang"
+    // en = "the Dreadwolf"
+    {
+        mode = "pattern"
+        en = "<name:str> the Wolf"
+        ru = "<name:t> Волк"
+        skip_unmatched = true  // glued at runtime
+    }
+    {
+        mode = "pattern"
+        en = "<name:str> the Grey"
+        ru = "<name:t> Серый"
+        skip_unmatched = true  // glued at runtime
+    }
+    {
+        mode = "pattern"
+        en = "<name:str> the Howler"
+        ru = "<name:t> Ревун"
+        skip_unmatched = true  // glued at runtime
+    }
+    {
+        mode = "pattern"
+        en = "<name:str> Greyfang"
+        ru = "<name:t> Серый Клык"
+        skip_unmatched = true  // glued at runtime
+    }
+    {
+        mode = "pattern"
+        en = "<name:str> the Dreadwolf"
+        ru = "<name:t> Ужасный Волк"
+        skip_unmatched = true  // glued at runtime
+    }
     {
         en = "Wardog Collar"
         ru = "Ошейник боевого пса"
@@ -976,18 +1013,18 @@ local pairs = [
         // this.m.Name = "Unleash " + this.m.Item.m.Name;
         mode = "pattern"
         en = "Unleash <name:str>"
-        ru = "Выпустить: <name>"
+        ru = "Выпустить: <name:t>"
     }
     {
         // this.m.Description = "Unleash " + this.m.Item.m.Name + " and have them engage the enemy...";
         mode = "pattern"
         en = "Unleash <name:str> and have them engage the enemy. Needs a free adjacent tile. Can be used once per battle."
-        ru = "Выпустить <name> и направить против врага. Нужна свободная соседняя клетка. Можно использовать раз в бою."
+        ru = "Выпустить <name:t> и направить против врага. Нужна свободная соседняя клетка. Можно использовать раз в бою."
     }
     {
         mode = "pattern"
         en = "Unleash <name:str> and have them engage the enemy. Needs a free adjacent tile (and a free adjacent tile next to that one, for the tail). Can be used once per battle."
-        ru = "Выпустить <name> и направить против врага. Нужна свободная соседняя клетка (и ещё одна рядом — для хвоста). Можно использовать раз в бою."
+        ru = "Выпустить <name:t> и направить против врага. Нужна свободная соседняя клетка (и ещё одна рядом — для хвоста). Можно использовать раз в бою."
     }
     // FILE: scripts/companions/player/companions_tame.nut
     {

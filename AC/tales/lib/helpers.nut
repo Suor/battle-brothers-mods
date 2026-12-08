@@ -29,3 +29,11 @@
     local p = _g.getCurrentProperties();
     return [_g.getSize(), _g.getHitpointsMax(), "Reach" in p ? p.Reach : 0];
 }
+
+// What a companion collar keeps: [ID, name, type, level, XP, wounds, attributes, quirks].
+::ACT.describe <- function (_item) {
+    local a = _item.getAttributes();
+    return [_item.getID(), _item.getName(), _item.getType(), _item.getLevel(), _item.getXP(), _item.getWounds(),
+        [a.Hitpoints, a.Stamina, a.Bravery, a.Initiative, a.MeleeSkill, a.RangedSkill, a.MeleeDefense, a.RangedDefense],
+        _item.getQuirks()];
+}
