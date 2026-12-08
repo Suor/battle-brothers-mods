@@ -10,6 +10,7 @@ local function stayingPower(_bro) {
 // Badly wounded bros don't approach enemies while some other bro is fit to.
 // Stops at the first fit one, so it's all the bros only when all are wounded.
 local function isCareful(_bro, _allies) {
+    if (!::Autopilot.conf("playSafe")) return false;
     if (stayingPower(_bro) >= ::Autopilot.CarefulBelow) return false;
     foreach (a in _allies)
         if (::std.Util.isKindOf(a, "player") && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;

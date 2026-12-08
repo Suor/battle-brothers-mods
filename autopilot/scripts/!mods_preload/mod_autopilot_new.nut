@@ -49,6 +49,8 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
             + "\n[color=#1e468f]chase[/color] - only to run down fleeing foes"
             + "\n[color=#1e861e]defensive[/color] - when outnumbered or wounded"
             + "\n[color=#8f1e1e]at will[/color] - for use and fun"));
+    page.addElement(::MSU.Class.BooleanSetting("playSafe", true, "Play Safe",
+            "Badly wounded bros don't approach enemies while others are fit to fight"));
     page.addElement(::MSU.Class.BooleanSetting("nets", true, "Throw Nets",
             "Use Throwing Nets when in autopilot mode"));
     page.addElement(::MSU.Class.BooleanSetting("bombs", false, "Throw Bombs",

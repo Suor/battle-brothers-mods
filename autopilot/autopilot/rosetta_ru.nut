@@ -147,6 +147,14 @@ local pairs = [
         ru = "Требует Legends"
     }
     {
+        en = "Play Safe"
+        ru = "Беречь раненых"
+    }
+    {
+        en = "Badly wounded bros don't approach enemies while others are fit to fight"
+        ru = "Тяжелораненые бойцы не лезут к врагам, пока есть кому драться"
+    }
+    {
         en = "Throw Nets"
         ru = "Метать сети"
     }

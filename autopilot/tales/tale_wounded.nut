@@ -30,10 +30,8 @@ local function watchCareful(_st, t) {
 local function wasCareful(t, _name) {
     return "careful" in t.state && _name in t.state.careful;
 }
-local function carefulBelow(_value) {
-    local old = ::Autopilot.CarefulBelow;
-    ::Autopilot.CarefulBelow = _value;
-    return old;
+local function playSafe(_value) {
+    ::Autopilot.msu.ModSettings.getSetting("playSafe").set(_value, false, false);
 }
 
 local function woundedMelee(t) {
@@ -51,10 +49,10 @@ test("a wounded melee bro stays back while healthy allies fight", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("careful off: the same wounded bro engages", function (t) {
-    local old = carefulBelow(0);
+test("play safe off: the same wounded bro engages", function (t) {
+    playSafe(false);
     yield woundedMelee(t);
-    carefulBelow(old);
+    playSafe(true);
     t.eq([wasCareful(t, "Bertel"), chose("Bertel", "ai_engage_melee")], [false, true], "Bertel engages");
 });
 
