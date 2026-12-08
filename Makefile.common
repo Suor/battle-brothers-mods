@@ -1,3 +1,4 @@
+STAMP_BUILD := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/_scripts/stamp_build.sh
 include ../.env
 export
 
@@ -26,15 +27,7 @@ install: include check
 	@set -e;
 	FILENAME=${DATA_DIR}mod_$(MOD_NAME)_TMP.zip;
 	$(list_sources) | zip --filesync -@ "$${FILENAME}";
-	# A build stamp the game runs and keeps in ::_HackflowBuilds, the mod's own files untouched
-	DIRTY=$$(git diff --quiet HEAD -- $(SOURCES) && [ -z "$$(git ls-files --others --exclude-standard -- $(SOURCES))" ] || echo -dirty);
-	BUILD=tmp.$$(date +%Y%m%d.%H%M).$$(git rev-parse --short HEAD)$$DIRTY;
-	STAMP="scripts/!mods_preload/zz_build_mod_$(MOD_NAME).nut"; DIR=$$(mktemp -d);
-	mkdir -p "$$DIR/$$(dirname "$$STAMP")";
-	printf 'if (!("_HackflowBuilds" in getroottable())) ::_HackflowBuilds <- {};\n::_HackflowBuilds["%s"] <- "%s";\n::logInfo("%s build %s");\n' mod_$(MOD_NAME) $$BUILD mod_$(MOD_NAME) $$BUILD > "$$DIR/$$STAMP";
-	(cd "$$DIR" && zip -q "$$FILENAME" "$$STAMP");
-	rm -r "$$DIR";
-	echo "Build $$BUILD";
+	$(STAMP_BUILD) "$$FILENAME" $(SOURCES);
 
 check-compile:
 	@set -e
