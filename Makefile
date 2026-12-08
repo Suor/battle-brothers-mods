@@ -49,7 +49,13 @@ install:
 		touch "$$zip";  # zip --filesync leaves an unchanged zip as it was
 		installed+=($$(basename "$$zip"));
 	done
-	echo "Installed: $${installed[*]:-none}; up to date: $$fresh"
+	if [ $${#installed[@]} -gt 0 ]; then echo "Installed:"; printf '    %s\n' "$${installed[@]}"; fi;
+	mods() { echo "$$1 mod$$([ $$1 -eq 1 ] || echo s)"; };
+	summary=();
+	[ $${#installed[@]} -eq 0 ] || summary+=("$$(mods $${#installed[@]}) installed");
+	[ $$fresh -eq 0 ] || summary+=("$$(mods $$fresh) up to date");
+	summary=$$(printf '%s, ' "$${summary[@]}"); summary=$${summary%, };
+	echo "DONE$${summary:+: $$summary}."
 
 update-all: install
 
