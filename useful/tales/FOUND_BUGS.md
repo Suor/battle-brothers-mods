@@ -1,5 +1,11 @@
 # Useful Things — bugs found by the scenario tests
 
+## Reforged 0.9.3 (2026-12-07)
+
+- Under Reforged (Modular Vanilla) the named goblin falchion had no +10 accuracy and the named goblin bow didn't
+  poison, 0.7 too: Modular Vanilla copies a named item's values from its base item after our hooks, and equips it by
+  the base item's `onEquip`. Fixed; `tale_core.nut` passes with `-r mod_reforged`.
+
 ## Legends 19.4.23 (2026-11-12)
 
 - US-KB2 (Legends: `the index 'onUpdate' does not exist` hooking `hand_to_hand`): not reproduced on Legends 19.4.23.

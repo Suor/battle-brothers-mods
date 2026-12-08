@@ -6,6 +6,7 @@ zipped from this working tree; vanilla 1.5.2, seed `bbtest-battle`, `fresh=1`, o
 ```bash
 cd ~/projects/bbm/bbtales
 ./bbtales.py -j 4 ../mods/useful/tales/tale_*.nut   # 7 tests, ~8 s, all pass
+./bbtales.py -r mod_reforged ../mods/useful/tales/tale_{core,smoke}.nut   # also pass under Reforged
 ```
 
 - `tale_smoke.nut` — boot, a battle, days, save/load.

@@ -23,10 +23,10 @@ def.hookItem <- function (script, values) {
 }
 def.hookItemClass <- function (q, values) {
     // Reforged/MSU/ModularVanilla thing breaking named items
-    if (q.contains("setValuesBeforeRandomize")) {
-        q.setValuesBeforeRandomize = @(__original) function (_values) {
-            local overrides = Util.extend(_values || {}, values);
-            __original(overrides);
+    if (q.contains("setValuesBeforeRandomize", true)) {
+        q.setValuesBeforeRandomize = @(__original) function (_baseItem) {
+            __original(_baseItem);
+            Util.extend(this.m, values);
         }
     // Named items in vanilla
     } else if (q.contains("randomizeValues")) {

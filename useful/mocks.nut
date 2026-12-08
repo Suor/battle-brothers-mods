@@ -14,7 +14,7 @@ Const.Perks <- {
 
 // Modern Hooks mocks
 local q = {
-    function contains(_name) {return true}
+    function contains(_name, _checkAncestors = false) {return true}
 }.setdelegate({_set = @(k,v) null});
 local mod = {
     function require(...) {}

@@ -25,6 +25,15 @@ mod.hook("scripts/items/weapons/named/named_goblin_heavy_bow", function (q) {
     // The last two fix Reforged nerf
 })
 
+// Under Modular Vanilla a named item equips by its base item's onEquip
+mod.hook("scripts/items/weapons/greenskins/goblin_heavy_bow", function (q) {
+    q.onEquip = @(__original) function () {
+        __original();
+        if (this.isItemType(::Const.Items.ItemType.Named))
+            this.addSkill(::new("scripts/skills/racial/goblin_ambusher_racial"));
+    }
+})
+
 mod.hook("scripts/items/weapons/named/named_goblin_spear", function (q) {
     q.onEquip = @(__original) function () {
         __original();
