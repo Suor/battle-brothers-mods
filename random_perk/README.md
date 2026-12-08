@@ -1,7 +1,7 @@
 # Random Perk
 
-Adds a button to the perks screen, hotkey `P`: three lights run over the perks a brother could learn now and stop one
-by one, like a slot machine, then you pick one of the three with a click or `1`-`3`. The offer stays until you pick, reloading doesn't reroll it. In the stash
+Adds a button to the perks screen, hotkey `P`: three lights (by default) run over the perks a brother could learn now and stop one
+by one, like a slot machine, then you pick one of them with a click or `1`-`3`. Mod Options set the number, 1 to 4. The offer stays until you pick, reloading doesn't reroll it. In the stash
 `P` switches to perks first.
 
 Nine Lives and Underdog come up three times as often. For the player character (Lone Wolf, Gladiators) and

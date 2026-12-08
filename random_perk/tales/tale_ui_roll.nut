@@ -61,6 +61,24 @@ test("closing the screen mid-roll stops it, so the screen opens again", function
     t.eq(t.js("$('.random-perk-lit').length"), 3, "only the offer is lit");
 });
 
+test("the setting sets how many perks a roll offers, the cards in one row", function (t) {
+    t.roster()[0].setPerkPoints(1);
+    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(4);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".getRandomPerkCandidates().length > 0");
+    local count = ::Math.min(4, t.js(perks + ".getRandomPerkCandidates().length"));
+    t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
+    t.js("$('.random-perk-button .ui-control').click(), true");
+    yield t.untilJs("$('.random-perk-card').length > 0", 1200);
+    t.eq(t.js("$('.random-perk-card').length"), count);
+    t.eq(t.js("$('.random-perk-card:last').offset().top == $('.random-perk-card:first').offset().top"), true, "one row");
+    t.eq(t.js("$('.random-perk-card:first').offset().left >= 0 && $('.random-perk-card:last').offset().left + $('.random-perk-card:last').outerWidth() <= $(window).width()"),
+        true, "on the screen");
+    yield t.untilJs("(window.rpWait4 = (window.rpWait4 || 0) + 1) > 120", 200);
+    t.shot("four");
+    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(3);
+});
+
 local function weightOf(_t, _id) {
     return _t.js("(function (m) { return m.getRandomPerkWeight([].concat.apply([], m.mPerkTree)"
         + ".filter(function (p) { return p.ID == '" + _id + "' })[0]) })(" + perks + ")");

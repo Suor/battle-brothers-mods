@@ -1,6 +1,5 @@
 var RandomPerk = {
     ID: "mod_random_perk",
-    Choices: 3,
     // Multipliers for everyone, and on top of them for the player character and immortals
     Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.rf_promised_potential': 2, 'perk.hackflows.potential_0': 2,
         'perk.rf_discovered_talent': 2, 'perk.hackflows.flesh_on_the_bones': 2},
@@ -115,7 +114,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkOffer = function () {
     if (offer[0] != RandomPerk.offerKey(this.mDataSource, brother, candidates)) return null;
     var ids = offer[1].split(',');
     var kept = candidates.filter(function (c) { return ids.indexOf(c.Perk.ID) >= 0 });
-    return kept.length == Math.min(RandomPerk.Choices, candidates.length) ? kept : null;
+    return kept.length == Math.min(RandomPerk.choices(), candidates.length) ? kept : null;
 };
 
 RandomPerk.offerKey = function (_dataSource, _brother, _candidates) {
@@ -147,7 +146,7 @@ CharacterScreenPerksModule.prototype.rollRandomPerk = function (_noCards) {
 
     var brother = this.mDataSource.getSelectedBrother();
     var key = RandomPerk.offerKey(this.mDataSource, brother, candidates);
-    var count = Math.min(RandomPerk.Choices, candidates.length);
+    var count = Math.min(RandomPerk.choices(), candidates.length);
     var state = RandomPerk.state(brother);
 
     var self = this;
@@ -318,7 +317,7 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
         close(dialog);
         self.mDataSource.unlockPerk(null, _perk.ID);
     };
-    // 1-3 on the main row or the numpad
+    // Digits on the main row or the numpad
     var onKey = function (_event) {
         var i = _event.keyCode - (_event.keyCode >= 97 ? 97 : 49);
         if (i >= 0 && i < _chosen.length) pick(_chosen[i].Perk);
@@ -337,11 +336,21 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
         cards.append(card);
     });
     dialog.addPopupDialogContent(cards);
+    // All the cards in one row: narrower than a tooltip's 24rem when the screen is; a card adds 2.2rem around it
+    var rem = parseFloat($('html').css('font-size'));
+    var width = Math.min(24, ($(window).width() / rem - 6) / _chosen.length - 2.2), parchment = width + 1.5 + 'rem';
+    cards.children().css({width: width + 'rem', 'background-size': parchment + ' 100%'});
+    cards.find('.top-ornament').css({width: parchment, 'background-size': parchment + ' 1.3rem'});
+    dialog.find('.popup-dialog:first').css('width', Math.max(3, _chosen.length) * (width + 2.2) + 3.4 + 'rem');
     var height = Math.max.apply(null, cards.children().map(function () { return $(this).outerHeight() }).get());
     cards.children().css('min-height', height);
     dialog.find('.popup-dialog:first').centerPopupDialogWithinParent();
     dialog.addPopupDialogCancelButton(close);
     $(document).on('keyup', onKey);
+};
+
+RandomPerk.choices = function () {
+    return MSU.getSettingValue(RandomPerk.ID, 'choices');
 };
 
 RandomPerk.createCard = function (_perk) {

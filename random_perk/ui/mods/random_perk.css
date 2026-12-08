@@ -120,7 +120,8 @@
 
 .character-screen .ui-control.popup-dialog .random-perk-card .name
 {
-    line-height: 3.6rem;
+    line-height: 2.4rem;
+    padding: 0.6rem 0;
 }
 
 .character-screen .ui-control.popup-dialog .random-perk-card .description

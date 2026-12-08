@@ -9,10 +9,12 @@ mh.require("mod_msu >= 1.2.0");
 mh.queue(">mod_msu", function () {
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
     mod.Mod.Keybinds.addJSKeybind("roll", "p", "Roll a perk",
-        "On the perks screen, offers three random perks to choose one from.");
+        "On the perks screen, offers random perks to choose one from.");
+    mod.Mod.ModSettings.addPage("General").addRangeSetting("choices", 3, 1, 4, 1, "Perks to Choose From",
+        "How many perks a roll offers.");
     mod.Mod.Tooltips.setTooltips({
         RollButton = ::MSU.Class.BasicTooltip("Roll a Perk",
-            "Fate offers three perks this brother could learn now, pick one of them.")
+            "Fate offers perks this brother could learn now, pick one of them.")
     });
 
     // The current offer and the perks passed over in the last two picks, as JS formats them;
