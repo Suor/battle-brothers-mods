@@ -71,7 +71,8 @@ local Settings = {
                 onLootAllItemsButtonPressed = null,
                 onLeaveButtonPressed = null,
                 onSwapItem = null,
-                onDeserialize = null
+                onDeserialize = null,
+                onInit = null
             };
             _func(q);
             HooksByPath[_path] <- q;
@@ -404,6 +405,8 @@ local locks = {};
 ::Hooks.hasMod = function (_id) { return _id == "mod_pandoras_hobby"; }
 dofile("challenges/followers.nut", true);
 
+assertEq(locks.len(), 0);
+HooksByPath["scripts/root_state"].onInit(@() null)();
 assertEq("scripts/ui/screens/world/modules/world_campfire_screen/campfire_hire_dialog_module" in HooksByPath, false);
 assertEq(locks.len(), ::Challenges.Followers.len());
 foreach (id, reason in locks) assertEq(reason, "Pandora's Hobby has a retinue of its own");

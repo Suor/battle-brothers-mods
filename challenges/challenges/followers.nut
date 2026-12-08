@@ -41,7 +41,13 @@ if (lockReason != null) {
             s.lock(lockReason);
         }
     }
-    lockAll();
+    // Locked only once MSU has applied the persisted values: setting a locked one logs an error
+    mod.hook("scripts/root_state", function (q) {
+        q.onInit = @(__original) function () {
+            __original();
+            lockAll();
+        }
+    })
     mod.hook("scripts/states/world_state", function (q) {
         q.onDeserialize = @(__original) function (_in) {
             __original(_in);
