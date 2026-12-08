@@ -1,13 +1,14 @@
 "use strict";
 
-// Polls live.py's one-shot server on localhost for a command, runs it, posts the result back.
+// Polls live.py's one-shot servers for a command, runs it, posts the result back:
+// one on localhost and one on p1 behind Tailscale Funnel, which serves only the machine live.py --client names.
 var LiveConsole = function ()
 {
     this.mSQHandle = null;
-    this.mURL = "http://127.0.0.1:7779";
-    this.mIdleDelay = 500;    // no server: live.py isn't running a command
     this.mTimeout = 10000;
-    this.poll();
+    this.mClient = this.clientId();
+    this.poll("http://127.0.0.1:7779", 500, 10000);
+    this.poll("https://suor-p1.tail709420.ts.net:10000", 1000, 10000);
 };
 
 LiveConsole.prototype.onConnection = function (_handle)
@@ -20,7 +21,25 @@ LiveConsole.prototype.onDisconnection = function ()
     this.mSQHandle = null;
 };
 
-LiveConsole.prototype.request = function (_method, _path, _body, _done)
+// Cookies persist in the game's install dir, unlike savegames, which Steam Cloud shares between machines
+LiveConsole.prototype.clientId = function ()
+{
+    var m = /(?:^|; )live_console_client=(\w+)/.exec(document.cookie);
+    var id = "";
+    if (m)
+        id = m[1];
+    else
+    {
+        var bytes = new Uint8Array(8);
+        window.crypto.getRandomValues(bytes);
+        for (var i = 0; i < bytes.length; i++) id += (bytes[i] + 0x100).toString(16).slice(1);
+    }
+    // An expiry past 2038 drops the cookie, so a 3-year one is renewed on every start
+    document.cookie = "live_console_client=" + id + "; max-age=99999999";
+    return id;
+};
+
+LiveConsole.prototype.request = function (_method, _url, _body, _done)
 {
     var x = new XMLHttpRequest(), finished = false, timer;
     var finish = function ()
@@ -32,39 +51,42 @@ LiveConsole.prototype.request = function (_method, _path, _body, _done)
     };
     timer = setTimeout(function () { x.abort(); finish(); }, this.mTimeout);
     x.onreadystatechange = function () { if (x.readyState == 4) finish(); };
-    x.open(_method, this.mURL + _path);
+    x.open(_method, _url);
     x.send(_body);
 };
 
-LiveConsole.prototype.poll = function ()
+// _idleDelay: live.py is up with no command for us; with no live.py there the delay doubles up to _downDelay:
+// failing requests every half a second make the game drop sounds placed on the battlefield
+LiveConsole.prototype.poll = function (_base, _idleDelay, _downDelay, _lastDelay)
 {
     var self = this;
-    this.request("GET", "/poll", null, function (_status, _text)
+    this.request("GET", _base + "/poll?client=" + this.mClient, null, function (_status, _text)
     {
-        var got = false;
-        try
+        var delay = _status == 204 ? _idleDelay : Math.min(_downDelay, Math.max(_idleDelay, _lastDelay || 0) * 2);
+        if (_status == 200)
         {
-            if (_status == 200)
+            delay = 0;
+            try
             {
-                got = true;
-                self.run(JSON.parse(_text));
+                self.run(_base, JSON.parse(_text));
+            }
+            catch (e)
+            {
+                console.error("LiveConsole: " + e);
+                delay = _downDelay;
             }
         }
-        catch (e)
-        {
-            console.error("LiveConsole: " + e);
-        }
-        setTimeout(function () { self.poll(); }, got ? 0 : self.mIdleDelay);
+        setTimeout(function () { self.poll(_base, _idleDelay, _downDelay, delay); }, delay);
     });
 };
 
-LiveConsole.prototype.run = function (_cmd)
+LiveConsole.prototype.run = function (_base, _cmd)
 {
     var self = this;
     var reply = function (_res)
     {
         _res.id = _cmd.id;
-        self.request("POST", "/result", JSON.stringify(_res), function () {});
+        self.request("POST", _base + "/result", JSON.stringify(_res), function () {});
     };
     if (_cmd.lang == "sq")
     {

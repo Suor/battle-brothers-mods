@@ -5,12 +5,29 @@
     live.py sq '::World.Assets.getMoney()'
     echo 'foreach (b in ::World.getPlayerRoster().getAll()) ::logInfo(b.getName())' | live.py sq -
 
+    live.py --clients                   # games polling p1's Funnel: id, name, company
+    live.py --name 3fa2c1d0e5b6a798 bro
+    live.py --client bro sq '::World.Assets.getMoney()'
+    live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, errors
+    live.py --watch x1                  # only x1's
+
 Serves one command on 127.0.0.1:7779 until the game's page polls it and posts the result back.
+--client and --clients also serve 7780, the Funnel's backend on p1; --client serves only that machine.
 An expression's value is printed; Squirrel statements run as they are (`return x` for a value).
+--watch holds both ports and writes to watch.log; a command or another --watch run meanwhile goes through it.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
-import argparse, json, sys, time, uuid
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import argparse, json, os, sys, threading, time, uuid
+from collections import Counter, deque
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
+from urllib.error import URLError
+from urllib.parse import parse_qs, urlparse
+from urllib.request import urlopen
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NAMES = os.path.join(HERE, "clients.json")
+WATCH_LOG = os.path.join(HERE, "watch.log")
+LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -28,21 +45,294 @@ class Handler(BaseHTTPRequestHandler):
         self._send(204)
 
     def do_GET(self):
-        s = self.server
-        if self.path != "/poll" or s.taken:
+        url = urlparse(self.path)
+        client = parse_qs(url.query).get("client", [""])[0]
+        if url.path == "/watching":
+            return self._send(200 if isinstance(self.server.state, Watch) else 204)
+        cmd = self.server.state.take(client, self.server.server_port) if url.path == "/poll" else None
+        if cmd is None:
             return self._send(204)
-        s.taken = True
-        self._send(200, json.dumps(s.cmd).encode())
+        self._send(200, json.dumps(cmd).encode())
 
     def do_POST(self):
-        s = self.server
         res = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-        if self.path == "/result" and res.get("id") == s.cmd["id"]:
-            s.result = res
+        if self.path == "/result":
+            self.server.state.put(res)
+        elif self.path == "/run" and isinstance(self.server.state, Watch):
+            return self._send(200, json.dumps(self.server.state.run(res)).encode())
         self._send(204)
 
     def log_message(self, *args):
         pass
+
+
+class Run:
+    """One command for one poller: anyone, or the client named."""
+    def __init__(self, cmd, client):
+        self.cmd, self.client, self.taken, self.result = cmd, client, False, None
+        self.lock, self.done = threading.Lock(), threading.Event()
+
+    def take(self, client, port):
+        with self.lock:
+            if self.taken or self.client not in (None, client):
+                return None
+            self.taken = True
+            return self.cmd
+
+    def put(self, res):
+        if res.get("id") == self.cmd["id"]:
+            self.result = res
+            self.done.set()
+
+
+class Survey:
+    """Asks every polling client its company name."""
+    def __init__(self, names):
+        self.asked, self.labels, self.names = {}, {}, names
+        self.lock, self.done = threading.Lock(), threading.Event()
+
+    def take(self, client, port):
+        with self.lock:
+            if not client or client in self.asked:
+                return None
+            self.asked[client] = uuid.uuid4().hex
+            return {"id": self.asked[client], "lang": "sq", "code": LABEL}
+
+    def put(self, res):
+        with self.lock:
+            for client, id in self.asked.items():
+                if id == res.get("id") and client not in self.labels:
+                    self.labels[client] = res.get("value") if res.get("ok") else res.get("error")
+                    print(client, self.names.get(client, "-"), self.labels[client], sep="\t", flush=True)
+
+
+# Errors come from the game's log.html, which the page reads as coui://log.html: Squirrel's own errors never reach
+# a script, and its error handler can't be chained, only replaced
+LOG_ERRORS = r"""(function () {
+    var x = new XMLHttpRequest();
+    x.open("GET", "coui://log.html", false);
+    x.send(null);
+    var t = x.responseText || "", from = window.__lcLogAt || 0, seen = window.__lcLogSeen || "";
+    if (!t) return "NOLOG";
+    if (from > t.length) from = 0, seen = "";
+    // The last row may be still being written: it's read again next time, skipped if it was whole
+    var last = Math.max(from, t.lastIndexOf('<div class="row '));
+    window.__lcLogAt = last;
+    window.__lcLogSeen = t.slice(last);
+    var d = document.createElement("div");
+    d.innerHTML = t.slice(from);
+    var rows = d.querySelectorAll(".row"), out = [];
+    for (var i = seen && t.slice(from, from + seen.length) == seen ? 1 : 0; i < rows.length; i++) {
+        if (!rows[i].classList.contains("error")) continue;
+        var r = rows[i], q = function (s) { var e = r.querySelector(s); return e ? e.textContent : ""; };
+        var s = q(".tag") + ": " + q(".text"), fs = r.querySelectorAll(".function-container .value");
+        for (var j = 0; j < fs.length; j++) s += "\n    " + fs[j].textContent;
+        out.push(s);
+    }
+    return out.join("\n");
+})()"""
+STATE = r"""
+local campaign = "", day = "", origin = "", battle = "", fallen = "", roster = "";
+try {
+    campaign = ::World.Assets.getName(); day = ::World.getTime().Days; origin = ::World.Assets.getOrigin().getName();
+    foreach (i, f in ::World.Statistics.getFallen()) if (i < 10) fallen += (i ? "\x1e" : "") + f.Name + "\x1f" + f.KilledBy;
+    foreach (b in ::World.getPlayerRoster().getAll()) {
+        local perks = "";
+        foreach (p in b.getSkills().query(::Const.SkillType.Perk, true))
+            if (p.isSerialized()) perks += (perks == "" ? "" : "\x1d") + p.getName();
+        roster += (roster == "" ? "" : "\x1e") + b.getName() + " (" + b.getBackground().getNameOnly() + ")\x1f" + b.getLevel() + "\x1f" + perks;
+    }
+} catch (e) {}
+if ("State" in ::Tactical && !::std.Util.isNull(::Tactical.State)) {
+    local n = {};
+    foreach (a in ::Tactical.Entities.getAllInstancesAsArray())
+        if (a.isAlive() && !a.isAlliedWithPlayer()) n[a.getName()] <- (a.getName() in n ? n[a.getName()] : 0) + 1;
+    foreach (k, v in n) battle += (battle == "" ? "" : ", ") + k + (v > 1 ? " x" + v : "");
+    if (battle == "") battle = "?";
+}
+return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster;
+"""
+EVERY, GONE_AFTER = 10, 60
+
+
+class Client:
+    def __init__(self, id):
+        self.id, self.queue, self.seen, self.gone, self.asked = id, deque(), 0, False, 0
+        self.campaign = self.day = self.battle = self.roster = self.growth = None
+        self.fallen = 0
+
+
+class Watch:
+    """Holds the ports for good: tells what the games do, runs commands for live.py runs."""
+    def __init__(self, names, only):
+        self.names, self.only, self.clients, self.pending, self.local = names, only, {}, {}, deque()
+        self.lock = threading.Lock()
+        self.log = open(WATCH_LOG, "a", buffering=1)
+
+    def out(self, c, *a):
+        self.names = load_names()  # a --name takes effect without a restart
+        line = "\t".join([(self.names.get(c.id, c.id) if c else "-") + " " + time.strftime("%H:%M:%S"), *map(str, a)])
+        if shown(line, self.only):
+            print(paint(line), flush=True)
+        self.log.write(line + "\n")
+
+    def ask(self, c, lang, code, on):
+        id = uuid.uuid4().hex
+        self.pending[id] = on
+        cmd = {"id": id, "lang": lang, "code": code}
+        (c.queue if c else self.local).append(cmd)
+
+    def client(self, id):
+        if id not in self.clients:
+            self.clients[id] = Client(id)
+        return self.clients[id]
+
+    def take(self, client, port):
+        with self.lock:
+            if not client:
+                return None
+            now, c = time.monotonic(), self.client(client)
+            if not c.seen:
+                self.out(c, "game is up")
+            elif c.gone:
+                self.out(c, "game is back")
+            c.seen, c.gone = now, False
+            if now - c.asked > EVERY:
+                c.asked = now
+                self.ask(c, "sq", STATE, lambda r: self.state(c, r))
+                self.ask(c, "js", LOG_ERRORS, lambda r: self.errors(c, r))
+            if c.queue:
+                return c.queue.popleft()
+            # A command naming no client goes to the local game, as without --watch
+            return self.local.popleft() if self.local and port != 7780 else None
+
+    def state(self, c, r):
+        if not r["ok"]:
+            return self.out(c, "state failed", r["error"])
+        campaign, day, origin, battle, fallen, died, roster = r["value"].split("\t")
+        fallen, died = int(fallen), [d.split("\x1f") for d in died.split("\x1e") if d]
+        bros = [b.split("\x1f") for b in roster.split("\x1e") if b]
+        roster, growth = Counter(n for n, _, _ in bros), {n: (int(l), p.split("\x1d") if p else []) for n, l, p in bros}
+        grown = campaign == c.campaign and day.isdigit() and c.day.isdigit() and int(day) >= int(c.day)
+        if campaign != (c.campaign or ""):
+            if campaign:
+                self.out(c, "new campaign" if day == "1" else "loaded campaign", campaign + ", day " + day + ", " + origin)
+            elif c.campaign is not None:
+                self.out(c, "main menu")
+        elif day != c.day and campaign:
+            self.out(c, "day " + day if day.isdigit() and c.day.isdigit() and int(day) > int(c.day) else
+                        "loaded, day " + day)
+        # Its foes die out before it ends: "?"
+        if bool(battle) != bool(c.battle):
+            self.out(c, "battle with " + battle if battle else "battle over")
+        # A load within the campaign brings another roster: not hires and losses
+        if grown and c.roster is not None:
+            died = died[:max(0, fallen - c.fallen)]
+            for bro in (c.roster - roster).elements():
+                how = next((k for n, k in died if bro.startswith(n + " (")), None)
+                self.out(c, *(["died", bro + ": " + how] if how else ["left", bro]))
+            for bro in (roster - c.roster).elements():
+                self.out(c, "hired", bro)
+            # Mods lend perks for a battle: growth counts between battles only
+            for bro, (level, perks) in growth.items() if not battle else ():
+                was = c.growth.get(bro)
+                if was and level > was[0]:
+                    self.out(c, "level up", bro + ": level " + str(level))
+                new = [p for p in perks if was and p not in was[1]]
+                if new:
+                    self.out(c, "perk", bro + ": " + ", ".join(new))
+        c.campaign, c.day, c.battle, c.fallen, c.roster = campaign, day, battle, fallen, roster
+        if not battle:
+            c.growth = growth
+
+    def errors(self, c, r):
+        if not r["ok"] or r["value"] == "NOLOG":
+            return self.out(c, "can't read log.html", r.get("error", ""))
+        for line in r["value"].splitlines():
+            self.out(c, "ERROR" if not line.startswith("    ") else "", line)
+
+    def put(self, res):
+        with self.lock:
+            on = self.pending.pop(res.get("id"), None)
+        if on:
+            on(res)
+
+    def run(self, req):
+        done, box = threading.Event(), {}
+        def on(res):
+            box["res"] = res
+            done.set()
+        with self.lock:
+            self.ask(self.client(req["client"]) if req.get("client") else None, req["lang"], req["code"], on)
+        if not done.wait(req.get("timeout", 30)):
+            return {"ok": False, "error": "no answer from the game", "noanswer": True}
+        return box["res"]
+
+    def reap(self):
+        while True:
+            time.sleep(5)
+            with self.lock:
+                for c in self.clients.values():
+                    if c.seen and not c.gone and time.monotonic() - c.seen > GONE_AFTER:
+                        c.gone = True
+                        self.out(c, "game is gone")
+
+
+def shown(line, only):
+    return not only or line.startswith(only + " ")
+
+
+def paint(line):
+    """An error and its stack lines in red, on a terminal."""
+    line = line.rstrip("\n")
+    red = sys.stdout.isatty() and line.split("\t")[1:2] in (["ERROR"], [""])
+    return f"\033[31m{line}\033[0m" if red else line
+
+
+def watch(ports, only):
+    try:
+        servers = [ThreadingHTTPServer(("127.0.0.1", port), Handler) for port in ports]
+    except OSError:
+        servers = None
+    if servers is None:
+        return follow(only)
+    state = Watch(load_names(), only)
+    for server in servers:
+        server.state = state
+        threading.Thread(target=server.serve_forever, args=(0.1,), daemon=True).start()
+    print(f"live.py: watching on ports {', '.join(map(str, ports))}, also to {WATCH_LOG}", file=sys.stderr)
+    state.reap()
+
+
+def follow(only):
+    """Another --watch holds the ports: show its log as it grows."""
+    if not watching():
+        sys.exit("live.py: the ports are taken, not by live.py --watch")
+    print(f"live.py: another --watch is on, following {WATCH_LOG}", file=sys.stderr)
+    with open(WATCH_LOG) as f:
+        for line in deque((l for l in f if shown(l, only)), 20):
+            print(paint(line), flush=True)
+        while True:
+            line = f.readline()
+            if line and shown(line, only):
+                print(paint(line), flush=True)
+            else:
+                time.sleep(0.5)
+
+
+def watching():
+    try:
+        return urlopen("http://127.0.0.1:7780/watching", timeout=2).status == 200
+    except (URLError, OSError):
+        return False
+
+
+def relay(lang, code, client, timeout):
+    """Runs the command through a --watch, None when there is none."""
+    if not watching():
+        return None
+    body = json.dumps({"lang": lang, "code": code, "client": client, "timeout": timeout}).encode()
+    return json.load(urlopen("http://127.0.0.1:7780/run", body, timeout=timeout + 5))
 
 
 def bind(port, deadline):
@@ -56,29 +346,77 @@ def bind(port, deadline):
             time.sleep(0.1)
 
 
+def serve(state, ports, deadline):
+    servers = [bind(port, deadline) for port in ports]
+    for server in servers:
+        server.state = state
+        threading.Thread(target=server.serve_forever, args=(0.1,), daemon=True).start()
+    state.done.wait(max(0, deadline - time.monotonic()))
+    for server in servers:
+        server.shutdown()
+        server.server_close()
+
+
+def load_names():
+    try:
+        with open(NAMES) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("lang", choices=["js", "sq"])
-    p.add_argument("code", help="the code, - for stdin")
+    p.add_argument("lang", nargs="?", choices=["js", "sq"])
+    p.add_argument("code", nargs="?", help="the code, - for stdin")
+    p.add_argument("--client", help="a machine's name or id: serve only it, through the Funnel")
+    p.add_argument("--clients", action="store_true", help="list the machines polling the Funnel")
+    p.add_argument("--watch", nargs="?", const="", metavar="CLIENT",
+                   help="tell what the games do, as it happens; only CLIENT's, a name or id, when given")
+    p.add_argument("--name", nargs=2, metavar=("ID", "NAME"), help="name a machine")
     p.add_argument("--port", type=int, default=7779)
-    p.add_argument("--timeout", type=float, default=30, help="seconds to wait for the game")
+    p.add_argument("--timeout", type=float, help="seconds to wait for the game (30, --clients 12)")
     a = p.parse_args()
 
-    code = sys.stdin.read() if a.code == "-" else a.code
-    deadline = time.monotonic() + a.timeout
-    server = bind(a.port, deadline)
-    server.cmd = {"id": uuid.uuid4().hex, "lang": a.lang, "code": code}
-    server.taken = False
-    server.result = None
-    server.timeout = 0.2
-    with server:
-        while server.result is None and time.monotonic() < deadline:
-            server.handle_request()
+    names = load_names()
+    if a.name:
+        names[a.name[0]] = a.name[1]
+        with open(NAMES, "w") as f:
+            json.dump(names, f, indent=2)
+        return
 
-    res = server.result
+    # The local game polls 7779, the Funnel's ones come to 7780
+    ports = [a.port] + ([7780] if a.client is not None or a.clients else [])
+    timeout = a.timeout or (12 if a.clients else 30)
+    deadline = time.monotonic() + timeout
+
+    if a.watch is not None:
+        return watch([a.port, 7780], names.get(a.watch, a.watch))
+
+    if a.clients and watching():
+        return print(f"live.py: --watch holds the ports, its games are in {WATCH_LOG}", file=sys.stderr)
+    if a.clients:
+        survey = Survey(names)
+        print(f"live.py: listening {timeout:g} s on ports {', '.join(map(str, ports))} for games", file=sys.stderr)
+        serve(survey, ports, deadline)
+        if not survey.asked:
+            print("live.py: no game polled: is a game running? remote ones need p1 and its Funnel on", file=sys.stderr)
+        return
+
+    if not a.lang or a.code is None:
+        p.error("lang and code are required")
+    client = {name: id for id, name in names.items()}.get(a.client, a.client)
+    code = sys.stdin.read() if a.code == "-" else a.code
+    res = relay(a.lang, code, client, timeout)
     if res is None:
-        why = "took the command but sent no result" if server.taken else "didn't poll: not running or no mod?"
-        print(f"live.py: the game {why} ({a.timeout:g} s)", file=sys.stderr)
+        run = Run({"id": uuid.uuid4().hex, "lang": a.lang, "code": code}, client)
+        serve(run, ports, deadline)
+        res = run.result
+        why = "took the command but sent no result" if run.taken else "didn't poll: not running or no mod?"
+    elif res.get("noanswer"):
+        res, why = None, "didn't answer --watch"
+    if res is None:
+        print(f"live.py: the game {why} ({timeout:g} s)", file=sys.stderr)
         sys.exit(2)
     if not res.get("ok"):
         print(res.get("error"), file=sys.stderr)
@@ -87,4 +425,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

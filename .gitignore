@@ -1,4 +1,6 @@
 _images
+live_console/clients.json
+live_console/watch.log
 _screenshots
 .env
 *.zip
