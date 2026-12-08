@@ -8,7 +8,7 @@
     live.py --clients                   # games polling p1's Funnel: id, name, company
     live.py --name 3fa2c1d0e5b6a798 bro
     live.py --client bro sq '::World.Assets.getMoney()'
-    live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, errors
+    live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, our mods' builds, errors
     live.py --watch x1                  # only x1's
 
 Serves one command on 127.0.0.1:7779 until the game's page polls it and posts the result back.
@@ -150,7 +150,10 @@ if ("State" in ::Tactical && !::std.Util.isNull(::Tactical.State)) {
     foreach (k, v in n) battle += (battle == "" ? "" : ", ") + k + (v > 1 ? " x" + v : "");
     if (battle == "") battle = "?";
 }
-return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster;
+local builds = "";
+if ("_HackflowBuilds" in getroottable())
+    foreach (k, v in ::_HackflowBuilds) builds += (builds == "" ? "" : "\x1e") + k + " " + v;
+return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds;
 """
 EVERY, GONE_AFTER = 10, 60
 
@@ -158,7 +161,7 @@ EVERY, GONE_AFTER = 10, 60
 class Client:
     def __init__(self, id):
         self.id, self.queue, self.seen, self.gone, self.asked = id, deque(), 0, False, 0
-        self.campaign = self.day = self.battle = self.roster = self.growth = None
+        self.campaign = self.day = self.battle = self.roster = self.growth = self.builds = None
         self.fallen = 0
 
 
@@ -209,7 +212,13 @@ class Watch:
     def state(self, c, r):
         if not r["ok"]:
             return self.out(c, "state failed", r["error"])
-        campaign, day, origin, battle, fallen, died, roster = r["value"].split("\t")
+        campaign, day, origin, battle, fallen, died, roster, builds = r["value"].split("\t")
+        builds = dict(b.split(" ", 1) for b in builds.split("\x1e") if b)
+        # Our mods installed by make install stamp their builds
+        changed = {m: v for m, v in builds.items() if (c.builds or {}).get(m) != v}
+        if changed:
+            self.out(c, "builds" if c.builds is None else "updated", ", ".join(m + " " + v for m, v in sorted(changed.items())))
+        c.builds = builds
         fallen, died = int(fallen), [d.split("\x1f") for d in died.split("\x1e") if d]
         bros = [b.split("\x1f") for b in roster.split("\x1e") if b]
         roster, growth = Counter(n for n, _, _ in bros), {n: (int(l), p.split("\x1d") if p else []) for n, l, p in bros}
