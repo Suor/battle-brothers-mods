@@ -18,7 +18,7 @@ service/          # mod support service; data/ holds scraped Discord & Nexus thr
 3rdparty/         # third-party mods and libraries
   msu/            # MSU — Modding Standards & Utilities, mod compatibility library
   reforged/       # Reforged — a newer but smaller major overhaul mod
-  xbe/            # XBE — More Backgrounds and Events mod
+xbe/              # XBE — More Backgrounds and Events mod
 mods/             # THIS DIR, a collection of hackflow's (mine) mods
   _includes/      # Shared utils, may be auto-included by a mod during build
   <mod-name>/     # Individuals mods
