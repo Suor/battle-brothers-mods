@@ -303,7 +303,7 @@ local OldTitles = [
     {ru = "Отпрыск", en = "Offspring"}
     {ru = "Левый Сын", en = "Left-Hand Son"}
     {ru = "Случайный", en = "Accident"}
-    {ru = "Каблук", en = "Cobbler"}
+    {ru = "Сапожник", en = "Cobbler"}
     {ru = "Петля", en = "Noose"}
     {ru = "Знаменосец", en = "Standard Bearer"}
     {ru = "Дудочник", en = "Pied Piper"}

@@ -1736,7 +1736,7 @@ def.Titles <- [
     ], factors = [
         ["background.bastard"],
     ]}
-    {ru = "Каблук", en = "the Cobbler", factors = [
+    {ru = "Сапожник", en = "the Cobbler", factors = [
         ["background.hackflows_cobbler"],
         ["attr.Initiative.low"],
     ]}
