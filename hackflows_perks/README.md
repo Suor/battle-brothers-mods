@@ -16,7 +16,7 @@ So here we have:
 
 **Battle Flow:** The first kill each turn does not accumulate fatigue.
 
-**Promised Potential:** *(Reforged only)* A more granular and balanced Promised Potential perk for Reforged. Upgrades at levels 5, 8 and 11 progressively.
+**Promised Potential:** A more granular and balanced Promised Potential perk for Reforged. Upgrades at levels 5, 8 and 11 progressively. *Replaces Student in Vanilla, only for paupers*.
 
 Russian localization included - need to install [Rosetta][] and it's dependencies.
 
