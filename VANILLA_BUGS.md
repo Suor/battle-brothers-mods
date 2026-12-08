@@ -54,3 +54,12 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: Autopilot KB37 (`autopilot/tales/KNOWN_BUGS.md`), enemies lose the weapon too.
 - Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`, only unlocked slots counted); test
   `autopilot/tales/tale_bag_swap.nut`, KB37.
+
+## V6. A page polling a closed localhost port drops the battlefield's sounds — engine, seen under Proton
+
+- The UI page XHR-ing `http://127.0.0.1:<closed port>` every 0.5 s: sounds `Sound.play` places on the battlefield
+  (shots, hits, steps; the call with a position) are lost or come late in a burst, `Sound.play` without one and the
+  music play. `Sound.update()` lets the stuck ones out for a moment. The scripts ask for every sound as usual.
+- Seen on x1 (Proton Experimental, PipeWire 1.6.8), 2026-12-07: gone with the polling stopped, back with it on, gone
+  again with it backing off to 10 s. A request every 1 s that the server answers did no harm.
+- Hit: Live Console (`live_console/ui/mods/live_console.js`), worked around by that back-off.
