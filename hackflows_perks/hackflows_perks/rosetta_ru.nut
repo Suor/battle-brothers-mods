@@ -276,7 +276,7 @@ local pairs = [
     }
     {
         en = "Nimble and Battle Forged"
-        ru = "'Ловкач' и 'Закалёный в боях'"
+        ru = "'Ловкач' и 'Закалённый в боях'"
     }
     {
         en = "Nimble"
@@ -284,7 +284,7 @@ local pairs = [
     }
     {
         en = "Battle Forged"
-        ru = "'Закалёный в боях'"
+        ru = "'Закалённый в боях'"
     }
     {
         // text = format("Combined with %s you only receive %s damage to Hitpoints and %s damage to Armor", others, hp, armor)
