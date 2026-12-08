@@ -116,7 +116,7 @@ local pairs = [
     }
     {
         en = "Behaviors"
-        ru = "Поведение"
+        ru = "Управление ИИ"
     }
     {
         en = "Let The Dogs Out"
@@ -178,7 +178,7 @@ local pairs = [
     }
     {
         en = "Auto break free and wake up"
-        ru = "Авто-освобождение и пробуждение"
+        ru = "Рвать сети и будить"
     }
     {
         en = "Throw Bombs"
@@ -210,7 +210,7 @@ local pairs = [
     }
     {
         en = "Auto reload"
-        ru = "Авто-перезарядка"
+        ru = "Перезарядка"
     }
     {
         en = "Reload crossbows and firearms"

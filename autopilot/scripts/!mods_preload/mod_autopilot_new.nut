@@ -36,6 +36,11 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
 
     page.addElement(::MSU.Class.BooleanSetting("player", true, "Auto Player Characters",
             "Uncheck this for autopilot mode to skip Player Characters"));
+    page.addElement(::MSU.Class.SettingsSpacer("playerSpacer", "35rem", "4rem"));
+    page.addElement(::MSU.Class.BooleanSetting("freewake", true, "Auto break free and wake up",
+            "Break free out of nets and webs and wake up allies"));
+    page.addElement(::MSU.Class.BooleanSetting("reload", true, "Auto reload",
+            "Reload crossbows and firearms"));
 
     page.addElement(::MSU.Class.SettingsDivider("behaviorsDiv"));
     page.addElement(::MSU.Class.SettingsTitle("behaviorsTitle", "Behaviors"));
@@ -63,12 +68,8 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     if (!legends) throwBackup.lock("Requires Legends");
     // page.addElement(::MSU.Class.SettingsDivider("autoDiv"));
 
-    page.addElement(::MSU.Class.BooleanSetting("freewake", true, "Auto break free and wake up",
-            "Break free out of nets and webs and wake up allies"));
     page.addElement(::MSU.Class.BooleanSetting("bandages", true, "Use Bandages",
             "Use bandages on yourself and allies"));
-    page.addElement(::MSU.Class.BooleanSetting("reload", true, "Auto reload",
-            "Reload crossbows and firearms"));
     page.addElement(::MSU.Class.SettingsDivider("debugDiv"));
     page.addElement(::MSU.Class.BooleanSetting("verbose", false, "Verbose AI",
             "Show AI debugging for auto bros"));
