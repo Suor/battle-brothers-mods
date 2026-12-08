@@ -59,7 +59,7 @@ local pairs = [
         // Text.negative("ignored") + " - completely ignore the excluded list."));
         mode = "pattern"
         en = "How to treat background exclusions:\n\n<o1:tag>strict<c1:tag> - never get excluded talents,\n<o2:tag>relaxed<c2:tag> - get any other first, then may get excluded,\n<o3:tag>ignored<c3:tag> - completely ignore the excluded list."
-        ru = "Как учитывать запреты происхождения:\n\n<o1>строго<c1> - никогда не давать запретные таланты,\n<o2>мягко<c2> - сначала дать любые другие, потом можно запретные,\n<o3>игнор<c3> - полностью игнорировать список запретов."
+        ru = "Как учитывать запреты предыстории:\n\n<o1>строго<c1> - никогда не давать запретные таланты,\n<o2>мягко<c2> - сначала дать любые другие, потом можно запретные,\n<o3>игнор<c3> - полностью игнорировать список запретов."
     }
     {
         en = "Weighted Talents"
@@ -70,7 +70,7 @@ local pairs = [
         // "Plus higher chance to get 2 or 3 stars in those attributes too.\n\n" +
         // "The attributes not favored by background get talents rarer and " +
         en = "Better chances to get talent in attributes favored by background. Plus higher chance to get 2 or 3 stars in those attributes too.\n\nThe attributes not favored by background get talents rarer and have lower chance for 2 or 3 stars."
-        ru = "Больше шансов получить талант в характеристиках, подходящих происхождению. И выше шанс получить там 2 или 3 звезды.\n\nВ неподходящих характеристиках таланты встречаются реже, а шанс на 2 или 3 звезды ниже."
+        ru = "Больше шансов получить талант в характеристиках, подходящих предыстории. И выше шанс получить там 2 или 3 звезды.\n\nВ неподходящих характеристиках таланты встречаются реже, а шанс на 2 или 3 звезды ниже."
     }
     {
         en = "Randomize Starting Talents"
@@ -232,7 +232,7 @@ local pairs = [
     }
     {
         en = "Skip traits excluded by the background or other traits, e.g. no drunkard paladins"
-        ru = "Пропускать черты, несовместимые с происхождением или другими чертами — никаких паладинов-пьяниц"
+        ru = "Пропускать черты, несовместимые с предысторией или другими чертами — никаких паладинов-пьяниц"
     }
     {
         en = "Repeat each N-th level"

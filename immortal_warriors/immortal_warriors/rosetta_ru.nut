@@ -37,11 +37,11 @@ local pairs = [
     }
     {
         en = "Restore Background Upon Rebirth"
-        ru = "Возвращать происхождение при перерождении"
+        ru = "Возвращать предысторию при перерождении"
     }
     {
         en = "The reborn immortal takes the background of his previous life."
-        ru = "Переродившийся бессмертный получает происхождение из прошлой жизни."
+        ru = "Переродившийся бессмертный получает предысторию из прошлой жизни."
     }
     {
         en = "Restore Looks Upon Rebirth"

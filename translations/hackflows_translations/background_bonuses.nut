@@ -659,7 +659,7 @@ local pairs = [
     }
     {
         en = "If true, backgrounds with bonuses related to specific weapons will always roll that weapon's perk group in reforged (affected backgrounds: Juggler, Shepherd, Carpenter, Fletcher, Pirate)"
-        ru = "Если включено, происхождения с бонусами к определённому оружию в Reforged всегда получают группу навыков этого оружия (затронуты: Жонглёр, Пастух, Плотник, Мастер по изготовлению стрел, Пират)"
+        ru = "Если включено, предыстории с бонусами к определённому оружию в Reforged всегда получают группу навыков этого оружия (затронуты: Жонглёр, Пастух, Плотник, Мастер по изготовлению стрел, Пират)"
     }
     {
         en = "Any hit that deals HP damage and leaves the enemy below 10% max HP will kill with a fatality."
