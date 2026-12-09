@@ -258,3 +258,44 @@
         walk.evaluate <- function (_entity) { this.m.Score = 0; return true; };
     };
 }
+
+// Torkel alone with a hunting bow and an arming sword in the bag; a 1-HP thug next to him, so he draws the sword and
+// kills it, and two more rooted 3 tiles off: no foe adjacent after that, none coming. Kills the rest after round 6, so
+// a bro who never goes for them doesn't run the battle out. t.state.turns: [round, main hand, agent] per turn of his.
+::APT.archerDrawsSword <- function (_t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    local place = 18;
+    foreach (bro in _t.roster()) if (bro.getName() != "Torkel") bro.setPlaceInFormation(place++);
+    local bro = ::Tales.byName("Torkel");
+    ::Tales.equip(bro, "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(bro, "scripts/items/ammo/quiver_of_arrows");
+    ::APT.clearBag(bro);
+    ::APT.bag(bro, "scripts/items/weapons/arming_sword");
+    local turns = _t.state.turns <- [], last = {round = 0};
+    local p = _t.state.p <- ::APT.pilot({
+        before = function (_e, t) {
+            local nav = ::Tactical.getNavigator(), hs = ::Tales.hostiles(), home = bro.getTile();
+            hs[0].setHitpoints(1);
+            nav.teleport(hs[0], ::Tales.freeNear(bro), null, null, false);
+            local far = [];
+            for (local x = 0; x < 32; x++)
+                for (local y = 0; y < 32; y++) {
+                    local tile = ::Tactical.getTileSquare(x, y);
+                    if (tile.IsEmpty && tile.getDistanceTo(home) == 3) far.push(tile);
+                }
+            for (local i = 1; i < hs.len(); i++) {
+                nav.teleport(hs[i], far[i * 3], null, null, false);
+                hs[i].getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+            }
+        },
+        each = function (_st, t) {
+            if (::Time.getRound() > 6) { ::Tales.killAll(); return; }
+            local e = ::Tactical.TurnSequenceBar.getActiveEntity();
+            if (e == null || e.getID() != bro.getID() || last.round == ::Time.getRound()) return;
+            last.round = ::Time.getRound();
+            local main = bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+            turns.push([last.round, main.getID(), bro.getAIAgent().ClassName]);
+        }});
+    return _t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+}

@@ -111,3 +111,24 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     // Extra Keybinds has its own item swap (f1-f4), don't duplicate buttons/hotkeys
     if (::Hooks.hasMod("mod_extra_keybinds")) def.quickSwitch = false;
 })
+
+// Reforged keeps a bro from his bow while a melee foe can reach him within a turn,
+// and holding a sword the ranged agent neither walks up nor backs off: he idled to the end of battle.
+// Its hook is in the normal bucket, so the early one sees the evaluation it wraps.
+local vanillaSwitchToRanged;
+mod.queue(function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    mod.hook("scripts/ai/tactical/behaviors/ai_switchto_ranged", function (q) {
+        vanillaSwitchToRanged = q.onEvaluate;
+    });
+}, ::Hooks.QueueBucket.Early);
+mod.queue(">mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    mod.hook("scripts/ai/tactical/behaviors/ai_switchto_ranged", function (q) {
+        q.onEvaluate = @(__original) function (_entity) {
+            if (def.isUnderAIControl(_entity) && _entity.m._autopilot.agent == "military_ranged")
+                return vanillaSwitchToRanged.call(this, _entity);
+            return __original(_entity);
+        }
+    });
+});

@@ -214,3 +214,20 @@ test("KB35 fixed: tooltips of Autopilot's turn bar buttons under Reforged", func
     foreach (id, _ in ::Autopilot.Tooltips) want[id] <- ["title", "description"];
     t.eq(out, want, "title and description for each button");
 });
+
+// A ranged bro keeps the ranged agent with a melee weapon drawn from the bag; once no foe is adjacent he goes back to
+// the bow and shoots.
+test("archer draws a sword: back to the bow once no foe is adjacent", function (t) {
+    ::Tales.tolerateRfAI();
+    yield ::APT.archerDrawsSword(t);
+    local picks = ::APT.autoBehaviors("Torkel"), uses = ::APT.autoUses("Torkel").map(@(u) u.what);
+    t.probe("turns", t.state.turns);
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.probe("uses", uses);
+    t.eq(t.state.turns.map(@(x) x[2]), t.state.turns.map(@(_) "military_ranged_agent"), "the ranged agent all along");
+    local switched = picks.filter(@(_, b) b.what == "ai_switchto_ranged").len() > 0;
+    local shot = uses.filter(@(_, u) u == "actives.quick_shot" || u == "actives.aimed_shot").len() > 0;
+    t.eq([uses.filter(@(_, u) u == "actives.slash").len() > 0, switched, shot], [true, true, true],
+         "slashed, the bow back, shot");
+    t.eq(t.state.p.st.stuck, [], "no stuck turn");
+});
