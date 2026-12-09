@@ -149,6 +149,14 @@ mod.queue(">mod_msu", function () {
             __original(_ignoreDelay, _isNewCampaign);
         }
     })
+
+    // A movement callback scheduled by handleInvoluntaryMovement gets only the tag
+    mod.hook("scripts/skills/actives/hook", function (q) {
+        q.onHookingComplete = @(__original) function (_entity, _tag = null) {
+            if (_tag == null) _entity.Actor.setDirty(true);
+            else __original(_entity, _tag);
+        }
+    })
 })
 
 // Fix gaps and dups in ::Const.ProjectileType, could be done by say Fantasy Brotthers 4.2b

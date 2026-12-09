@@ -30,3 +30,28 @@ test("Nimble's tooltip shows the armor's total fatigue", function (t) {
     t.eq(lines, fat == 0 ? [] : ["Total fatigue of armor weared is " + ::std.Text.negative(::Math.abs(fat))], "the line");
     t.ok(fat != 0, "the bro wears armor with fatigue");
 });
+
+test("a hook pull completes without a script error", function (t) {
+    ::Tales.toughen();
+    local bro = t.roster()[0];
+    ::Tales.equip(bro, ::new("scripts/items/weapons/billhook"));
+    local id = t.state.id <- bro.getID(), out = t.state.out <- {};
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([function (t) {
+        local bro = ::Tactical.getEntityByID(t.state.id), tile = bro.getTile(), out = t.state.out;
+        for (local d = 0; d < 6 && !("target" in out); d++) {
+            if (!tile.hasNextTile(d)) continue;
+            local mid = tile.getNextTile(d);
+            if (!mid.IsEmpty || !mid.hasNextTile(d) || !mid.getNextTile(d).IsEmpty) continue;
+            local far = mid.getNextTile(d);
+            out.target <- ::Tales.spawn("scripts/entity/tactical/enemies/bandit_thug", far, ::Tales.hostiles()[0].getFaction());
+            out.mid <- mid.ID;
+            t.rolls([1], {range = [1, 100]});
+            out.success <- bro.getSkills().getSkillByID("actives.hook").onUse(bro, far);
+        }
+    }, ::Tales.wait(60), function (t) {
+        local out = t.state.out;
+        out.pulledTo <- out.target.getTile().ID;
+        delete out.target;
+    }], @(t) ::Tactical.getEntityByID(t.state.id))});
+    t.eq([out.success, out.pulledTo], [true, out.mid], "[hit, pulled next to the hooker]");
+});
