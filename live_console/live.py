@@ -10,6 +10,9 @@
     live.py --client bro sq '::World.Assets.getMoney()'
     live.py --watch                     # games coming and going, campaigns, days, battles, hires, losses, level ups and perks, our mods' builds, errors
     live.py --watch x1                  # only x1's
+    live.py --notify SESSION ad --match 'ERROR|game is' --skip 'activeEntity null'
+                                        # type ad's matching events into Claude Code session SESSION's herdr pane
+    live.py --notify SESSION --off
 
 Serves one command on 127.0.0.1:7779 until the game's page polls it and posts the result back.
 --client and --clients also serve 7780, the Funnel's backend on p1; --client serves only that machine.
@@ -17,15 +20,19 @@ An expression's value is printed; Squirrel statements run as they are (`return x
 --watch holds both ports and writes to watch.log; a command or another --watch run meanwhile goes through it.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
-import argparse, json, os, sys, threading, time, uuid
+import argparse, json, os, queue, re, subprocess, sys, threading, time, uuid
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlparse
 from urllib.request import urlopen
 
+sys.path.insert(0, os.path.expanduser("~/.claude/skills/report-dialog"))
+from server import typed_text  # noqa: E402  Claude Code's input box on a pane's screen
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = os.path.join(HERE, "clients.json")
+NOTIFY = os.path.join(HERE, "notify.json")
 BUILDS = os.path.join(HERE, "builds.json")
 WATCH_LOG = os.path.join(HERE, "watch.log")
 LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
@@ -172,6 +179,8 @@ class Watch:
         self.names, self.only, self.clients, self.pending, self.local = names, only, {}, {}, deque()
         self.lock = threading.Lock()
         self.log = open(WATCH_LOG, "a", buffering=1)
+        self.wake, self.hits = queue.Queue(), {}
+        threading.Thread(target=wake, args=(self.wake,), daemon=True).start()
 
     def out(self, c, *a):
         self.names = load_names()  # a --name takes effect without a restart
@@ -179,6 +188,17 @@ class Watch:
         if shown(line, self.only):
             print(paint(line), flush=True)
         self.log.write(line + "\n")
+        self.notify(line)
+
+    def notify(self, line):
+        """Queues the line for the sessions it matches; a stack line goes with the error before it."""
+        for session, sub in load_json(NOTIFY).items():
+            if not shown(line, sub["client"]):
+                continue
+            if line.split("\t")[1:2] != [""]:
+                self.hits[session] = bool(re.search(sub["match"], line)) and not (sub["skip"] and re.search(sub["skip"], line))
+            if self.hits.get(session):
+                self.wake.put((session, line))
 
     def ask(self, c, lang, code, on):
         id = uuid.uuid4().hex
@@ -306,6 +326,35 @@ def paint(line):
     return f"\033[{color}m{line}\033[0m" if color and sys.stdout.isatty() else line
 
 
+def wake(lines):
+    """Types each burst of a session's lines into its herdr pane, once nobody types there."""
+    pending = {}
+    while True:
+        try:
+            s, l = lines.get(timeout=10)
+            time.sleep(5)  # the rest of the burst: an error's stack
+            while True:
+                pending.setdefault(s, []).append(l)
+                s, l = lines.get_nowait()
+        except queue.Empty:
+            pass
+        for s in [s for s in pending if prompt(s, "[live watch]\n" + "\n".join(pending[s]))]:
+            del pending[s]
+
+
+def prompt(session, text):
+    def herdr(*args):
+        r = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=30)
+        return r.stdout if r.returncode == 0 else None
+
+    agents = json.loads(herdr("agent", "list") or '{"result": {"agents": []}}')["result"]["agents"]
+    agent = next((a for a in agents if (a.get("agent_session") or {}).get("value") == session), None)
+    if agent is None:
+        return False
+    screen = herdr("pane", "read", agent["pane_id"], "--source", "visible", "--ansi")
+    return screen is not None and typed_text(screen.splitlines()) == "" and herdr("agent", "prompt", agent["pane_id"], text) is not None
+
+
 def watch(ports, only):
     try:
         servers = [ThreadingHTTPServer(("127.0.0.1", port), Handler) for port in ports]
@@ -395,6 +444,11 @@ def main():
     p.add_argument("--watch", nargs="?", const="", metavar="CLIENT",
                    help="tell what the games do, as it happens; only CLIENT's, a name or id, when given")
     p.add_argument("--name", nargs=2, metavar=("ID", "NAME"), help="name a machine")
+    p.add_argument("--notify", nargs="+", metavar=("SESSION", "CLIENT"),
+                   help="have --watch type the events into this Claude Code session's herdr pane; only CLIENT's when given")
+    p.add_argument("--match", default="", help="--notify: only the events matching this regex (their stack lines go along)")
+    p.add_argument("--skip", default="", help="--notify: not the events matching this regex")
+    p.add_argument("--off", action="store_true", help="--notify: stop it")
     p.add_argument("--port", type=int, default=7779)
     p.add_argument("--timeout", type=float, help="seconds to wait for the game (30, --clients 12)")
     a = p.parse_args()
@@ -404,6 +458,16 @@ def main():
         names[a.name[0]] = a.name[1]
         with open(NAMES, "w") as f:
             json.dump(names, f, indent=2)
+        return
+    if a.notify:
+        subs = load_json(NOTIFY)
+        session, client = a.notify[0], a.notify[1] if len(a.notify) > 1 else ""
+        if a.off:
+            subs.pop(session, None)
+        else:
+            subs[session] = {"client": names.get(client, client), "match": a.match, "skip": a.skip}
+        with open(NOTIFY, "w") as f:
+            json.dump(subs, f, indent=2)
         return
 
     # The local game polls 7779, the Funnel's ones come to 7780
