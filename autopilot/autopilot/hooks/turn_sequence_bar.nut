@@ -91,7 +91,7 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
 
         local ts = Tactical.State, dialogs = [::DialogScreen, ts.m.TacticalDialogScreen];
         local willShow = dialogs.filter(@(_, d) d.isVisible() || d.isAnimating()).len() == 0;
-        ts.showDialogPopup("AI Control", "Turn control over to the AI?", function ()
+        ts.showDialogPopup("AI Control", "Hand over to the AI?", function ()
         {
             cancelAutoActions(false); // reset changes we may have made (except ignoring bros)
             Tactical.State.cancelCurrentAction(); // a skill left selected would stay armed under AI

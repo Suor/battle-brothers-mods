@@ -46,7 +46,7 @@ local pairs = [
     }
     {
         en = "Give control of the party to the AI."
-        ru = "Передаёт управление отрядом ИИ."
+        ru = "Передать управление отрядом ИИ."
     }
     // FILE: autopilot/hooks/turn_sequence_bar.nut — showDialogPopup, via Rosetta's dialog_screen hook
     {
@@ -70,8 +70,8 @@ local pairs = [
         ru = "Управление ИИ"
     }
     {
-        en = "Turn control over to the AI?"
-        ru = "Передать управление ИИ?"
+        en = "Hand over to the AI?"
+        ru = "Передать в управление ИИ?"
     }
     {
         en = "All"
@@ -79,7 +79,7 @@ local pairs = [
     }
     {
         en = "This one"
-        ru = "Только его"
+        ru = "Вот этого"
     }
     {
         // text = "Switch to " + item.getName()
