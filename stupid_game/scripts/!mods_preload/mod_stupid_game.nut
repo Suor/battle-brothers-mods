@@ -28,6 +28,16 @@ mod.queue(">mod_reforged", ">mod_backgrounds_reforged", "<mod_useful", function 
         }
     }
 
+    // A cook steward's daily cooking counts as crafted food, she barely levels up otherwise
+    if (::Hooks.hasMod("mod_pandoras_hobby")) {
+        mod.hook("scripts/retinue/ph_follower_steward", function (q) {
+            q.cookFood = @(__original) function (_result, _foods, _other, _amount) {
+                __original(_result, _foods, _other, _amount);
+                ::World.Statistics.getFlags().increment("PH_ItemsCrafted_Food");
+            }
+        })
+    }
+
     mod.hook("scripts/scenarios/world/raiders_scenario", function (q) {
         q.onSpawnPlayer = @(__original) function () {
             __original();
