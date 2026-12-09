@@ -13,6 +13,8 @@ cd ~/projects/bbm/bbtales
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
 - `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
+- `tale_free_perks.nut` — with `mod_fx_free_perks_stub/` doing as Background Bonuses and The Shorn: perks given to a bro
+  being made keep his perk points, a later unlock spends one.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
 settlement, Shield Expert halving Reforged shield damage, the schrat shield, `ProjectileType` repair.
