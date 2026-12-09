@@ -26,6 +26,7 @@ from urllib.request import urlopen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = os.path.join(HERE, "clients.json")
+BUILDS = os.path.join(HERE, "builds.json")
 WATCH_LOG = os.path.join(HERE, "watch.log")
 LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
 
@@ -188,6 +189,7 @@ class Watch:
     def client(self, id):
         if id not in self.clients:
             self.clients[id] = Client(id)
+            self.clients[id].builds = load_json(BUILDS).get(id)  # a restart doesn't announce them again
         return self.clients[id]
 
     def take(self, client, port):
@@ -216,8 +218,13 @@ class Watch:
         builds = dict(b.split(" ", 1) for b in builds.split("\x1e") if b)
         # Our mods installed by make install stamp their builds
         changed = {m: v for m, v in builds.items() if (c.builds or {}).get(m) != v}
+        for m, v in sorted(changed.items()):
+            self.out(c, "builds" if c.builds is None else "updated", m + " " + v)
         if changed:
-            self.out(c, "builds" if c.builds is None else "updated", ", ".join(m + " " + v for m, v in sorted(changed.items())))
+            known = load_json(BUILDS)
+            known[c.id] = builds
+            with open(BUILDS, "w") as f:
+                json.dump(known, f, indent=2)
         c.builds = builds
         fallen, died = int(fallen), [d.split("\x1f") for d in died.split("\x1e") if d]
         bros = [b.split("\x1f") for b in roster.split("\x1e") if b]
@@ -246,7 +253,7 @@ class Watch:
             for bro, (level, perks) in growth.items() if not battle else ():
                 was = c.growth.get(bro)
                 if was and level > was[0]:
-                    self.out(c, "level up", bro + ": level " + str(level))
+                    self.out(c, "level", bro + ": level " + str(level))
                 new = [p for p in perks if was and p not in was[1]]
                 if new:
                     self.out(c, "perk", bro + ": " + ", ".join(new))
@@ -292,10 +299,11 @@ def shown(line, only):
 
 
 def paint(line):
-    """An error and its stack lines in red, on a terminal."""
+    """An error and its stack lines in red, a mod update in green, a new day in blue, on a terminal."""
     line = line.rstrip("\n")
-    red = sys.stdout.isatty() and line.split("\t")[1:2] in (["ERROR"], [""])
-    return f"\033[31m{line}\033[0m" if red else line
+    kind = line.split("\t")[1] if "\t" in line else None
+    color = 31 if kind in ("ERROR", "") else 32 if kind == "updated" else 34 if kind and kind.startswith("day ") else None
+    return f"\033[{color}m{line}\033[0m" if color and sys.stdout.isatty() else line
 
 
 def watch(ports, only):
@@ -367,8 +375,12 @@ def serve(state, ports, deadline):
 
 
 def load_names():
+    return load_json(NAMES)
+
+
+def load_json(path):
     try:
-        with open(NAMES) as f:
+        with open(path) as f:
             return json.load(f)
     except FileNotFoundError:
         return {}
