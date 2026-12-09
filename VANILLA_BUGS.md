@@ -63,3 +63,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Seen on x1 (Proton Experimental, PipeWire 1.6.8), 2026-12-07: gone with the polling stopped, back with it on, gone
   again with it backing off to 10 s. A request every 1 s that the server answers did no harm.
 - Hit: Live Console (`live_console/ui/mods/live_console.js`), worked around by that back-off.
+
+## V8. Hook's pull callback takes two arguments, `scheduleEvent` passes one
+
+- `skills/actives/hook.nut:198` hands `onHookingComplete( _entity, _tag )` (`:211`) to `handleInvoluntaryMovement` as
+  the movement callback, which goes to `Time.scheduleEvent` (`states/tactical_state.nut:1109`); a scheduled callback
+  gets only the tag, as `onFollow( _tag )` of `line_breaker.nut` and `fling_back_skill.nut` expect.
+- Shows as: `Script Error: wrong number of parameters` after a successful hook pull, the hooker isn't marked dirty.
+  Under Reforged the stack ends in `wrapper -> mod_reforged/hooks/experimental_modules/onAnySkillExecutedFully.nut : 198`.
+  Seen at ad's game, 2026-12-09, an AI hooker (`ai_defend_knock_back`) — caught by a `scheduleEvent` arity trap.
+- Hit: Reforged 0.9.2's net pull and swordmaster kick, which 0.9.3 moved to `teleport` (commit 09053c0d).
+  Worked around in Fixes: `onHookingComplete` takes the lone tag too.
