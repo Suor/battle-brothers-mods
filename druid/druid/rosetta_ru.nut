@@ -31,8 +31,8 @@ local pairs = [
     }
     // FIX: extract Taking at closes ... into concat
     {
-        // Tooltip = "Knit an ally's wounds turn after turn, double for beasts and animals."
-        //         + " One bearer at a time."
+        // Tooltip = "Knit an ally's wounds for " + green(10) + " hitpoints per turn, double for"
+        //         + " beasts. One bearer at a time."
         //         + "\n" + red("Taking it closes the path of the Beast.")
         mode = "pattern"
         en = "Knit an ally's wounds for <o1:tag>10<c1:tag> hitpoints per turn, double for beasts. One bearer at a time.\n<o2:tag>Taking it closes the path of the Beast.<c2:tag>"
@@ -112,9 +112,9 @@ local pairs = [
         ru = "Яд"
     }
     {
-        // Tooltip = "Envenomed fang and sting: a weakening venom that blurs sight and slows the foe."
-        //         + " Your beasts hunt with it - but once you walk in Beastform it is yours"
-        //         + " alone, riding your own bite instead of theirs."
+        // Tooltip = "Your beasts bite with a weakening venom that blurs the foe's sight"
+        //         + " and slows it. In Beastform you carry it yourself instead."
+        //         + "\n" + red("Taking it closes off Beast Rage.")
         mode = "pattern"
         en = "Your beasts bite with a weakening venom that blurs the foe's sight and slows it. In Beastform you carry it yourself instead.\n<open:tag>Taking it closes off Beast Rage.<close:tag>"
         ru = "Укус ваших зверей несёт ослабляющий яд: мутит врагу зрение и замедляет его. В зверином облике яд несёте вы сами, а не звери.\n<open:tag>Взяв его, вы закроете Ярость зверя.<close:tag>"
@@ -177,21 +177,27 @@ local pairs = [
         ru = "Дальность - <range> клеток"
     }
     {
-        // text = "Recharges in " + ::std.Text.negative(this.m.Cooldown) + " turn" + Text.plural(this.m.Cooldown)
+        // text = this.m.Cooldown > 0
+        //     ? "Recharges in " + ::std.Text.negative(this.m.Cooldown)
+        //         + " turn" + ::std.Text.plural(this.m.Cooldown)
+        //     : "Ready"
         plural = "n"
-        en = "Recharges in <n:int_tag> turn<_:word>"
+        en = "Recharges in <n:int_tag> tur<_:word>"
         n1 = "Восстановится через <n> ход"
         n2 = "Восстановится через <n> хода"
         n5 = "Восстановится через <n> ходов"
     }
     {
-        // text = this.m.Cooldown > 0 ? "Recharges in ..." : "Ready"
+        // text = this.m.Cooldown > 0
+        //     ? "Recharges in " + ::std.Text.negative(this.m.Cooldown)
+        //         + " turn" + ::std.Text.plural(this.m.Cooldown)
+        //     : "Ready"
         en = "Ready"
         ru = "Готов"
     }
     // FILE: scripts/skills/actives/druid_regrowth.nut
     {
-        // this.m.Description = "Channel nature's vigor into an ally, mending their wounds turn"
+        // m.Description = "Channel nature's vigor into an ally, mending their wounds turn"
         //                    + " after turn, double for beasts and animals. One bearer at a"
         //                    + " time, and never the undead.";
         en = "Channel nature's vigor into an ally, mending their wounds turn after turn, double for beasts and animals. One bearer at a time, and never the undead."
@@ -225,30 +231,38 @@ local pairs = [
         ru = "Готов - один раз за бой"
     }
     {
-        // charge = "Has " + positive(Charges) + " charge" + plural + ", gains next turn"   (Hatch, has charges, next round)
+        // charge = "Has " + ::std.Text.positive(this.m.Charges) + " charge" + ::std.Text.plural(this.m.Charges)
+        //        + (away == 1 ? ", gains next turn"
+        //                     : ", gains next in " + ::std.Text.positive(away) + " turns");
         plural = "n"
-        en = "Has <n:int_tag> charge<_:word>, gains next turn"
+        en = "Has <n:int_tag> charg<_:word>, gains next turn"
         n1 = "Есть <n> заряд, ещё один в следующем ходу"
         n2 = "Есть <n> заряда, ещё один в следующем ходу"
         n5 = "Есть <n> зарядов, ещё один в следующем ходу"
     }
     {
-        // charge = "Has " + positive(Charges) + " charge" + plural + ", gains next in " + positive(away) + " turns"   (Hatch, has charges; away is 2..3)
+        // charge = "Has " + ::std.Text.positive(this.m.Charges) + " charge" + ::std.Text.plural(this.m.Charges)
+        //        + (away == 1 ? ", gains next turn"
+        //                     : ", gains next in " + ::std.Text.positive(away) + " turns");
         plural = "n"
-        en = "Has <n:int_tag> charge<_:word>, gains next in <m:int_tag> turns"
+        en = "Has <n:int_tag> charg<_:word>, gains next in <m:int_tag> turns"
         n1 = "Есть <n> заряд, следующий через <m> хода"
         n2 = "Есть <n> заряда, следующий через <m> хода"
         n5 = "Есть <n> зарядов, следующий через <m> хода"
     }
     {
-        // charge = "Next charge next turn"   (Hatch, spent, next round)
+        // charge = away == 1
+        //     ? "Next charge next turn"
+        //     : "Next charge in " + ::std.Text.positive(away) + " turn" + ::std.Text.plural(away);
         en = "Next charge next turn"
         ru = "Будет заряд в следующем ходу"
     }
     {
-        // charge = "Next charge in " + positive(away) + " turn" + Text.plural(away)   (Hatch, spent; away is 2..3)
+        // charge = away == 1
+        //     ? "Next charge next turn"
+        //     : "Next charge in " + ::std.Text.positive(away) + " turn" + ::std.Text.plural(away);
         plural = "n"
-        en = "Next charge in <n:int_tag> turn<_:word>"
+        en = "Next charge in <n:int_tag> tur<_:word>"
         n1 = "Следующий заряд через <n> ход"
         n2 = "Следующий заряд через <n> хода"
         n5 = "Следующий заряд через <n> ходов"
@@ -295,15 +309,15 @@ local pairs = [
     }
     // FILE: scripts/skills/effects/druid_regrowth_effect.nut
     {
-        // return "Nature mends this character, restoring " + Text.positive(heal) + " hitpoints at the start of each turn.";
+        // return "Nature mends this character, restoring " + heal + " hitpoints at the start of each turn.";
         mode = "pattern"
-        en = "Nature mends this character, restoring <n:int_tag> hitpoints at the start of each turn."
+        en = "Nature mends this character, restoring <n:int> hitpoints at the start of each turn."
         ru = "Природа исцеляет бойца, восстанавливая <n> ОЗ в начале каждого хода."
     }
     {
-        // return "Nature mends this beast, restoring " + Text.positive(heal) + " hitpoints at the start of each turn.";
+        // return "Nature mends this beast, restoring " + heal + " hitpoints at the start of each turn.";
         mode = "pattern"
-        en = "Nature mends this beast, restoring <n:int_tag> hitpoints at the start of each turn."
+        en = "Nature mends this beast, restoring <n:int> hitpoints at the start of each turn."
         ru = "Природа исцеляет зверя, восстанавливая <n> ОЗ в начале каждого хода."
     }
     {
@@ -338,7 +352,7 @@ local pairs = [
     //     ru = "<bonus> к максимуму ОЗ"
     // }
     {
-        // text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + (s * R.PerStackHpRegen) + "[/color] Hitpoints regenerated each turn"
+        // text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (s * R.PerStackHpRegen) + "[/color] Hitpoints regenerated each turn"
         mode = "pattern"
         en = "<bonus:val_tag> Hitpoints regenerated each turn"
         ru = "<bonus> ОЗ восстанавливается каждый ход"
@@ -350,7 +364,7 @@ local pairs = [
     //     ru = "<actor> приходит в ярость!"
     // }
     {
-        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_actor) + " tears off the shield with a roar!");
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_actor) + " tears off the shield with a roar!");
         mode = "pattern"
         en = "<actor:str_tag> tears off the shield with a roar!"
         ru = "<actor> с рыком срывает щит!"
