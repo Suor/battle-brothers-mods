@@ -64,6 +64,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   again with it backing off to 10 s. A request every 1 s that the server answers did no harm.
 - Hit: Live Console (`live_console/ui/mods/live_console.js`), worked around by that back-off.
 
+## V7. A refused repair in a shop throws in the page
+
+- `ui/screens/world/modules/world_town_screen/town_shop_dialog_module.nut:121`, `onRepairItem` returns `null` when
+  the shop offers no repair, the item is whole or there's not enough money; `world_town_screen_shop_dialog_module.js:995`
+  reads `_result.Item` without a check.
+- Shows as: `TypeError: null is not an object (evaluating '_result.Item')` in log.html, nothing else, the repair
+  just doesn't happen. Seen on x1, 2026-12-09.
+
 ## V8. Hook's pull callback takes two arguments, `scheduleEvent` passes one
 
 - `skills/actives/hook.nut:198` hands `onHookingComplete( _entity, _tag )` (`:211`) to `handleInvoluntaryMovement` as
