@@ -107,6 +107,9 @@ mod.queue(">mod_msu", function () {
     // A refused repair in a shop doesn't throw in the page
     ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
 
+    // A tall tooltip is placed again once its images load, to fit the window
+    if (::Hooks.hasMod("mod_nested_tooltips")) ::Hooks.registerJS("ui/mods/fixes/tooltip.js");
+
     // On the character screen P switches to perks, I back to the stash, and closes the screen from there;
     // only JS knows the open tab, so it decides
     foreach (state in ["world_state", "tactical_state"]) {
