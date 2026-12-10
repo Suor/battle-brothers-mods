@@ -1989,3 +1989,13 @@
 	::mods_hookBaseClass("items/accessory/wardog_item", mod_AC_foundation);
 	::mods_hookBaseClass("items/accessory/warhound_item", mod_AC_foundation);
 });
+
+// Reforged's tooltips link a skill as Skill+<ClassName>, Nested Tooltips knows only the ones in scripts/skills
+::mods_queue("mod_AC", ">mod_nested_tooltips", function () {
+	if (!("MSU" in getroottable()) || !("NestedTooltips" in ::MSU)) return;
+	local skills = ::MSU.NestedTooltips.SkillObjectsByFilename;
+	foreach (path in ::IO.enumerateFiles("scripts/companions/onequip")) {
+		local name = split(path, "/").top();
+		if (!(name in skills)) skills[name] <- path;
+	}
+});

@@ -15,7 +15,7 @@ Exit code 1 while AC-KB1 is open: `reforged::AC-KB1` and the Reach assert of `re
   retried on fresh wolves), keep the collar through a save, unleash it next battle, leash back;
   KB2 (a tamed Nachzehrer feasts and grows like a wild one).
 - `tale_smoke_reforged.nut` + `tale_reforged.nut` — Reforged 0.9.3: KB1 (Reach of every companion type
-  vs the Reforged beast of its kind), KB2 again (size, HP and Reach growth).
+  vs the Reforged beast of its kind), KB2 again (size, HP and Reach growth), Unleash's nested tooltip.
 - `tale_no_stdlib.nut` — KB3 (fixed in 2.1): Tame's hit chance without stdlib.
 - `tale_foreign.nut` + `mod_ac_foreign_pet/` — another mod's companion collar (as Pandora's Hobby's dreadwolf)
   keeps its own `create`: name, ID, value.
