@@ -10,6 +10,7 @@ check: test
 	rosetta -qc hackflows_translations/settlement_prices_tooltip.nut ~/projects/bbm/3rdparty/settlement_prices_tooltip
 	rosetta -qc hackflows_translations/background_bonuses.nut ~/projects/bbm/3rdparty/BackgroundBonuses
 	rosetta -qc hackflows_translations/swifter.nut ~/projects/bbm/3rdparty/swifter
+	rosetta -qc hackflows_translations/swifter.nut ~/projects/bbm/3rdparty/swifter_1.1.3
 	rosetta -qc hackflows_translations/prepare_for_battle.nut ~/projects/bbm/3rdparty/prepare_for_battle
 	rosetta -qc hackflows_translations/shield_damage.nut ~/projects/bbm/3rdparty/shield_damage
 	rosetta -qc hackflows_translations/the_shorn.nut ~/projects/bbm/3rdparty/the_shorn ~/projects/bbm/3rdparty/the_shorn_legends ~/projects/bbm/3rdparty/the_shorn_ssu

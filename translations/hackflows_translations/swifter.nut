@@ -1,11 +1,14 @@
-if (!("Rosetta" in getroottable())) return;
-if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.4.0")) return;
-
 local rosetta = {
     mod = {id = "mod_swifter", version = "1.3.2"}
     author = "hackflow"
     lang = "ru"
+    min_rosetta = "0.6.0"
 }
+
+if (!("Rosetta" in getroottable())) return;
+if ("checkVersion" in ::Rosetta) { if (!::Rosetta.checkVersion(rosetta)) return }
+else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
+
 local pairs = [
     // FILE: scripts/!mods_preload/mod_swifter.nut
     // en = "f1"
@@ -75,3 +78,15 @@ local pairs = [
     }
 ]
 ::Rosetta.add(rosetta, pairs);
+::Rosetta.add(rosetta, "<1.3.2", [
+    {
+        // text = "Very Fast Speed (" + ::getModSetting(::Swifter.ID, "veryfastTime").getValue() + ")"
+        mode = "pattern"
+        en = "Very Fast Speed (<v:val>)"
+        ru = "Очень быстро (<v>)"
+    }
+    {
+        en = "Set time to pass much faster than normal. (4x Speed)"
+        ru = "Время идёт намного быстрее обычного. (4x скорость)"
+    }
+]);
