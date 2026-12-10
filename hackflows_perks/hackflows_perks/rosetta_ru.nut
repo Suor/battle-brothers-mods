@@ -124,7 +124,7 @@ local pairs = [
         ru = "Капитан сказал, что рискнёт взять тебя, не подведи!"
     }
     {
-        // "Upon reaching level 5, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Promising Potential[/b] which will increase all attributes by " + Text.positive("+3") + ", and can be upgraded further at levels 8 and 11.",
+        // "Upon reaching level 5, this perk has a " + Text.positive("80%") + " chance of being replaced with [b]Promising Potential[/b] which will increase all attributes by " + Text.positive(reforged ? "+3" : "+2") + ", and can be upgraded further at levels 8 and 11.",
         mode = "pattern"
         en = "Upon reaching level 5, this perk has a <chance:val_tag> chance of being replaced with [b]Promising Potential[/b] which will increase all attributes by <attr:int_tag>, and can be upgraded further at levels 8 and 11."
         ru = "По достижении 5 уровня есть <chance> шанс, что этот навык заменится на [b]'Подающий надежды'[/b], который повысит все характеристики на <attr> и может быть улучшен на 8 и 11 уровнях"
@@ -134,7 +134,8 @@ local pairs = [
         ru = "В случае неудачи этот навык заменяется на [Нераскрытый потенциал|Perk+perk_rf_failed_potential], который ничего не даёт."
     }
     {
-        // Footer = Text.negative("This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.")
+        // Footer = Text.negative(reforged ? "This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded."
+        //                                 : "This perk cannot be picked after you have spent a perk point elsewhere.")
         mode = "pattern"
         en = "<open:tag>This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.<close:tag>"
         ru = "<open>Этот навык недоступен после выбора иного навыка. Этот навык не может быть возмещён.<close>"
@@ -144,13 +145,15 @@ local pairs = [
         ru = "Ты подаёшь надежды, не облажайся!"
     }
     {
-        // "Increase all attributes by " + Text.positive("+3") + "."
+        // Passive = ["Increase all attributes by " + Text.positive(reforged ? "+3" : "+2") + "."]
         mode = "pattern"
         en = "Increase all attributes by <bonus:int_tag>."
         ru = "<bonus> ко всем характеристикам."
     }
     {
-        // "Upon reaching level 8, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+4") + ", unlock a new weapon perk group, and can be upgraded further at lvl 11",
+        // "Upon reaching level 8, this perk has a " + Text.positive("60%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive(reforged ? "+4" : "+3")
+        //     + (reforged ? ", unlock a new weapon perk group, and can be upgraded further at lvl 11"
+        //                 : ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."),
         mode = "pattern"
         en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, unlock a new weapon perk group, and can be upgraded further at lvl 11"
         ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, откроет новую группу навыков оружия и может быть улучшен на 11 уровне"
@@ -160,34 +163,42 @@ local pairs = [
         ru = "При неудаче этот навык перестает развиваться."
     }
     {
-        // "Upon reaching level 8, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+3") + ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."
+        // "Upon reaching level 8, this perk has a " + Text.positive("60%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive(reforged ? "+4" : "+3")
+        //     + (reforged ? ", unlock a new weapon perk group, and can be upgraded further at lvl 11"
+        //                 : ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."),
         mode = "pattern"
         en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."
         ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, исцелит увечье или избавит от плохой черты и может быть улучшен на 11 уровне."
     }
     {
+        // reforged ? "Gain " + Text.positive("1") + " random Weapon Perk Group."
+        //          : "Cure a random permanent injury or lose a random bad trait."
         en = "Cure a random permanent injury or lose a random bad trait."
         ru = "Исцеляет случайное увечье или избавляет от случайной плохой черты."
     }
     {
-        // "Upon reaching level 11, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5") + " and grant a perk point."
+        // "Upon reaching level 11, this perk has a " + Text.positive("50%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5")
+        //     + (reforged ? ", unlock new perk groups and refund all perk points, including the one spent on this perk."
+        //                 : " and grant a perk point."),
         mode = "pattern"
         en = "Upon reaching level 11, this perk has a <chance:val_tag> chance of being replaced with [b]Realized Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag> and grant a perk point."
         ru = "По достижении 11 уровня есть <chance> шанс, что этот навык заменится на [b]'Раскрытый потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr> и даст очко навыков."
     }
     {
-        // text = ... ? "Cured " + name : "Got rid of " + name
+        // return flags.get("hackflows.potential_cured_injury") ? "Cured " + name : "Got rid of " + name;
         mode = "pattern"
         en = "Cured <name:str>"
         ru = "Исцелено: <name:t>"
     }
     {
+        // return flags.get("hackflows.potential_cured_injury") ? "Cured " + name : "Got rid of " + name;
         mode = "pattern"
         en = "Got rid of <name:str>"
         ru = "Избавился от черты: <name:t>"
     }
     {
-        // Footer = Text.negative(... : "This perk cannot be picked after you have spent a perk point elsewhere.")
+        // Footer = Text.negative(reforged ? "This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded."
+        //                                 : "This perk cannot be picked after you have spent a perk point elsewhere.")
         mode = "pattern"
         en = "<open:tag>This perk cannot be picked after you have spent a perk point elsewhere.<close:tag>"
         ru = "<open>Этот навык недоступен после выбора иного навыка.<close>"
@@ -197,7 +208,7 @@ local pairs = [
         ru = "При неудаче этот навык ничего не даёт."
     }
     {
-        // Footer = Text.negative("This perk cannot be refunded.")
+        // local refundFooter = reforged ? Text.negative("This perk cannot be refunded.") : null;
         mode = "pattern"
         en = "<open:tag>This perk cannot be refunded.<close:tag>"
         ru = "<open>Этот навык не может быть возмещён.<close>"
@@ -207,19 +218,22 @@ local pairs = [
         ru = "Твой потенциал растёт, но не расслабляйся!"
     }
     {
-        // "Require " + Text.negative("50%") + " more daily wage.",
+        // Wage = ["Require " + Text.negative("50%") + " more daily wage."]
         mode = "pattern"
         en = "Require <wage:val_tag> more daily wage."
         ru = "Требует на <wage> больше ежедневной платы."
     }
     {
-        // "Gain " + Text.positive("1") + " random Weapon Perk Group.",
+        // reforged ? "Gain " + Text.positive("1") + " random Weapon Perk Group."
+        //          : "Cure a random permanent injury or lose a random bad trait."
         mode = "pattern"
         en = "Gain <num:int_tag> random Weapon Perk Group."
         ru = "Получить <num> случайную группу оружейных навыков."
     }
     {
-        // "Upon reaching level 11, this perk has a " + Text.positive("75%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5") + ", unlock new perk groups and refund all perk points, including the one spent on this perk.",
+        // "Upon reaching level 11, this perk has a " + Text.positive("50%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5")
+        //     + (reforged ? ", unlock new perk groups and refund all perk points, including the one spent on this perk."
+        //                 : " and grant a perk point."),
         mode = "pattern"
         en = "Upon reaching level 11, this perk has a <chance:val_tag> chance of being replaced with [b]Realized Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, unlock new perk groups and refund all perk points, including the one spent on this perk."
         ru = "По достижении 11 уровня есть <chance> шанс, что этот навык заменится на [b]'Раскрытый потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr:int_tag>, откроет новые группы навыков и вернёт все потраченные очки навыков, включая потраченное на этот навык."
@@ -233,19 +247,19 @@ local pairs = [
         ru = "Возмещает все потраченные очки навыков."
     }
     {
-        // "Gain " + Text.positive("+1") + " Perk Point.",
+        // "Gain " + Text.positive("+1") + " Perk Point."
         mode = "pattern"
         en = "Gain <num:int_tag> Perk Point."
         ru = "Даёт <num> очко навыков."
     }
     {
-        // "Gain " + Text.positive("1") + " random Shared Perk Group.",
+        // "Gain " + Text.positive("1") + " random Shared Perk Group."
         mode = "pattern"
         en = "Gain <num:int_tag> random Shared Perk Group."
         ru = "Даёт <num> случайную группу общих навыков."
     }
     {
-        // "Gain " + Text.positive("2") + " random Weapon Perk Groups.",
+        // "Gain " + Text.positive("2") + " random Weapon Perk Groups."
         mode = "pattern"
         en = "Gain <num:int_tag> random Weapon Perk Groups."
         ru = "Даёт <num> случайные группы оружейных навыков."
@@ -294,18 +308,24 @@ local pairs = [
     }
     {
         // local fatDesc = bonus == this.m.BonusMax ? Text.positive("is perfect") + ", i.e. " :
+        //                                bonus > 0 ? Text.negative("is not perfect") + ", i.e. " :
+        //                                Text.negative("disables Stabilized") + ", get back to ";
         mode = "pattern"
         en = "<open:tag>is perfect<close:tag>, i.e. "
         ru = "<open>идеально<close>, т.е. "
     }
     {
-        // bonus > 0 ? Text.negative("is not perfect") + ", i.e. " :
+        // local fatDesc = bonus == this.m.BonusMax ? Text.positive("is perfect") + ", i.e. " :
+        //                                bonus > 0 ? Text.negative("is not perfect") + ", i.e. " :
+        //                                Text.negative("disables Stabilized") + ", get back to ";
         mode = "pattern"
         en = "<open:tag>is not perfect<close:tag>, i.e. "
         ru = "<open>не идеально<close>, т.е. "
     }
     {
-        // Text.negative("disables Stabilized") + ", get back to ";
+        // local fatDesc = bonus == this.m.BonusMax ? Text.positive("is perfect") + ", i.e. " :
+        //                                bonus > 0 ? Text.negative("is not perfect") + ", i.e. " :
+        //                                Text.negative("disables Stabilized") + ", get back to ";
         mode = "pattern"
         en = "<open:tag>disables Stabilized<close:tag>, get back to "
         ru = "делает Стабилизацию <open>бесполезной<close>, вернитесь к "

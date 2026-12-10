@@ -444,43 +444,43 @@ local pairs = [
         ru = "Здесь бушует огонь, пожирающий броню и плоть"
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in water, " + getColorizedEntityName(actor) + " regains 10 HP.");
+        // this.Tactical.EventLog.log("For starting the turn in water, " + this.Const.UI.getColorizedEntityName(actor) + " regains 10 HP.");
         mode = "pattern"
         en = "For starting the turn in water, <actor:str_tag> regains 10 HP."
         ru = "Начав ход в воде, <actor> восстанавливает 10 ОЗ."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in snow, " + getColorizedEntityName(actor) + "'s first attack will chill on hit.");
+        // this.Tactical.EventLog.log("For starting the turn in snow, " + this.Const.UI.getColorizedEntityName(actor) + "'s first attack will chill on hit.");
         mode = "pattern"
         en = "For starting the turn in snow, <actor:str_tag>'s first attack will chill on hit."
         ru = "Начав ход на снегу, первая атака <actor> при попадании замораживает цель."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in swamp, " + getColorizedEntityName(actor) + "'s first attack will poison on hit.");
+        // this.Tactical.EventLog.log("For starting the turn in swamp, " + this.Const.UI.getColorizedEntityName(actor) + "'s first attack will poison on hit.");
         mode = "pattern"
         en = "For starting the turn in swamp, <actor:str_tag>'s first attack will poison on hit."
         ru = "Начав ход на болоте, первая атака <actor> при попадании отравляет цель."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in desert, " + getColorizedEntityName(actor) + "'s first attack will ignite the target tile on hit.");
+        // this.Tactical.EventLog.log("For starting the turn in desert, " + this.Const.UI.getColorizedEntityName(actor) + "'s first attack will ignite the target tile on hit.");
         mode = "pattern"
         en = "For starting the turn in desert, <actor:str_tag>'s first attack will ignite the target tile on hit."
         ru = "Начав ход в пустыне, первая атака <actor> при попадании поджигает клетку цели."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn on stone, " + getColorizedEntityName(actor) + "'s attacks have a 50% lowered threshold to inflict injuries.");
+        // this.Tactical.EventLog.log("For starting the turn on stone, " + this.Const.UI.getColorizedEntityName(actor) + "'s attacks have a 50% lowered threshold to inflict injuries.");
         mode = "pattern"
         en = "For starting the turn on stone, <actor:str_tag>'s attacks have a 50% lowered threshold to inflict injuries."
         ru = "Начав ход на камне, атаки <actor> имеют порог нанесения травм ниже на 50%."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in plains, " + getColorizedEntityName(actor) + " gains melee and ranged defense equal to 15% of initiative.");
+        // this.Tactical.EventLog.log("For starting the turn in plains, " + this.Const.UI.getColorizedEntityName(actor) + " gains melee and ranged defense equal to 15% of initiative.");
         mode = "pattern"
         en = "For starting the turn in plains, <actor:str_tag> gains melee and ranged defense equal to 15% of initiative."
         ru = "Начав ход на равнине, <actor> получает защиту в ближнем и дальнем бою, равную 15% инициативы."
     }
     {
-        // this.Tactical.EventLog.log("For starting the turn in forest, " + getColorizedEntityName(actor) + "'s first attack will root the target on hit");
+        // this.Tactical.EventLog.log("For starting the turn in forest, " + this.Const.UI.getColorizedEntityName(actor) + "'s first attack will root the target on hit");
         mode = "pattern"
         en = "For starting the turn in forest, <actor:str_tag>'s first attack will root the target on hit"
         ru = "Начав ход в лесу, первая атака <actor> при попадании обездвиживает цель."
@@ -494,7 +494,7 @@ local pairs = [
         ru = "Снаряжённый колчан пополняется на одну стрелу в начале каждого хода."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(this.getContainer().getActor()) + " regains 1 ammo.");
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " regains 1 ammo.");
         mode = "pattern"
         en = "<actor:str_tag> regains 1 ammo."
         ru = "<actor> восстанавливает 1 заряд."
@@ -510,25 +510,25 @@ local pairs = [
         ru = "+1 к навыку ближнего боя, защите в ближнем бою, выносливости или решимости за убийство в контрактах обороны поселений. Текущие бонусы: <ms> навык, <md> защита в ближнем бою, <st> выносливость, <br> решимость."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(actor) + " gains +1 permanent max fatigue.");
+        // case 0 : this.getContainer().getActor().m.Flags.increment("mod_background_bonuses.FH_stamina"); this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " gains +1 permanent max fatigue."); break;
         mode = "pattern"
         en = "<actor:str_tag> gains +1 permanent max fatigue."
         ru = "<actor> навсегда получает +1 к выносливости."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(actor) + " gains +1 permanent max resolve.");
+        // case 1 : this.getContainer().getActor().m.Flags.increment("mod_background_bonuses.FH_bravery"); this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " gains +1 permanent max resolve."); break;
         mode = "pattern"
         en = "<actor:str_tag> gains +1 permanent max resolve."
         ru = "<actor> навсегда получает +1 к максимальной решимости."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(actor) + " gains +1 permanent melee skill.");
+        // case 2 : this.getContainer().getActor().m.Flags.increment("mod_background_bonuses.FH_meleeSkill"); this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " gains +1 permanent melee skill."); break;
         mode = "pattern"
         en = "<actor:str_tag> gains +1 permanent melee skill."
         ru = "<actor> навсегда получает +1 к навыку ближнего боя."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(actor) + " gains +1 permanent melee defense.");
+        // case 3 : this.getContainer().getActor().m.Flags.increment("mod_background_bonuses.FH_meleeDefense"); this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " gains +1 permanent melee defense."); break;
         mode = "pattern"
         en = "<actor:str_tag> gains +1 permanent melee defense."
         ru = "<actor> навсегда получает +1 к защите в ближнем бою."
@@ -554,7 +554,7 @@ local pairs = [
         ru = "В начале хода наносит 10% от максимальных ОЗ всем соседним юнитам (только юнитам, способным истекать кровью)."
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(actor) + " deals " + Math.floor(actor.getHitpointsMax() * 0.1) + " damage to all adjacent units.");
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " deals " + Math.floor(actor.getHitpointsMax() * 0.1) + " damage to all adjacent units.");
         mode = "pattern"
         en = "<actor:str_tag> deals <n:int> damage to all adjacent units."
         ru = "<actor> наносит <n> урона всем соседним юнитам."

@@ -139,8 +139,7 @@ local pairs = [
         ru = "В этом кувшине заключена душа воина по имени <name>, что прошёл бессчётные битвы и сразил несметных врагов за минувшие века. <rest:t>"
     }
     {
-        // the description is glued from fragments at runtime
-        skip_unmatched = true
+        skip_unmatched = true  // the description is glued from fragments at runtime
         mode = "pattern"
         en = "He did not do much after that though and died being level <level:int_tag>. <rest:str>"
         ru = "С тех пор он мало чем отличился и погиб на <level> уровне. <rest:t>"

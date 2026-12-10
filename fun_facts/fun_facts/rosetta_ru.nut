@@ -81,12 +81,12 @@ local pairs = [
         n5 = "Умер <deaths> раз<end:t>"
     }
     {
-        // text += fromBros == 1 ? " from a hand of a bro" : " from his bros hands."
+        // text += fromBros == 1 ? " from a hand of a bro" : " with some help from his bros"
         en = " from a hand of a bro"
         ru = " от руки товарища"
     }
     {
-        // text += fromBros == 1 ? " from a hand of a bro" : " from his bros hands."
+        // text += fromBros == 1 ? " from a hand of a bro" : " with some help from his bros"
         en = " with some help from his bros"
         ru = " c братской помощью"
     }
@@ -308,13 +308,17 @@ local pairs = [
         ru = "Потратил <spent>"
     }
     {
-        // S.Temple.len() == 1 ? format("Healed for %s%d.", ...)
+        // local text = S.Temple.len() == 1
+        //     ? format("Healed for %s%d.", moneyImg, templeTotal)
+        //     : format("Healed %d times, %s%d total.", S.Temple.len(), moneyImg, templeTotal);
         mode = "pattern"
         en = "Healed for <money:img><total:int>."
         ru = "Полечился за <money><total>."
     }
     {
-        // : format("Healed for %s%d at temple (%d times).", ...)
+        // local text = S.Temple.len() == 1
+        //     ? format("Healed for %s%d.", moneyImg, templeTotal)
+        //     : format("Healed %d times, %s%d total.", S.Temple.len(), moneyImg, templeTotal);
         plural = "n"
         en = "Healed <n:int> times, <money:img><total:int> total."
         n1 = "Лечился <n> раз, спустил <money><total>."

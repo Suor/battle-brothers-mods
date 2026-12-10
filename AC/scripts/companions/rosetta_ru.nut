@@ -982,7 +982,7 @@ local pairs = [
         ru = "Поводок: <name>"
     }
     {
-        // this.m.Description = "Leash " + this.m.Item.m.Name + " and remove them from the battlefield...";
+        // this.m.Description = "Leash " + this.m.Item.m.Name + " and remove them from the battlefield. They must not be charmed, stunned, rooted nor fleeing.";
         mode = "pattern"
         en = "Leash <name:str> and remove them from the battlefield. They must not be charmed, stunned, rooted nor fleeing."
         ru = "Взять <name> на поводок и убрать с поля боя. Цель не должна быть очарована, оглушена, обездвижена или отступать."
@@ -997,13 +997,13 @@ local pairs = [
         ru = "Поднять мертвеца и направить против врага. Требуется воскрешаемый труп на пустой клетке. Можно использовать дважды за бой."
     }
     {
-        // text = "Has a max range of [color=...]" + this.m.MaxRange + "[/color] tiles"
+        // text = "Has a max range of [color=" + this.Const.UI.Color.PositiveValue + "]" + this.m.MaxRange + "[/color] tiles"
         mode = "pattern"
         en = "Has a max range of <range:int_tag> tiles"
         ru = "Максимальная дальность — <range> клеток"
     }
     {
-        // this.Tactical.EventLog.log(getColorizedEntityName(_user) + " reanimates the dead");
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " reanimates the dead");
         mode = "pattern"
         en = "<user:str_tag> reanimates the dead"
         ru = "<user> поднимает мертвеца"
@@ -1016,7 +1016,7 @@ local pairs = [
         ru = "Выпустить: <name:t>"
     }
     {
-        // this.m.Description = "Unleash " + this.m.Item.m.Name + " and have them engage the enemy...";
+        // this.m.Description = "Unleash " + this.m.Item.m.Name + " and have them engage the enemy. Needs a free adjacent tile. Can be used once per battle."
         mode = "pattern"
         en = "Unleash <name:str> and have them engage the enemy. Needs a free adjacent tile. Can be used once per battle."
         ru = "Выпустить <name:t> и направить против врага. Нужна свободная соседняя клетка. Можно использовать раз в бою."
@@ -1071,7 +1071,7 @@ local pairs = [
         ru = "Ярость."
     }
     {
-        // getColorizedEntityName(actor) + " gains rage!"
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " gains rage!");
         mode = "pattern"
         en = "<actor:str_tag> gains rage!"
         ru = "<actor> впадает в ярость!"
@@ -1104,7 +1104,7 @@ local pairs = [
         ru = "Ядовитый."
     }
     {
-        // getColorizedEntityName(_targetEntity) + " is poisoned"
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is poisoned");
         mode = "pattern"
         en = "<target:str_tag> is poisoned"
         ru = "<target> отравлен"
@@ -1119,7 +1119,7 @@ local pairs = [
         ru = "Восстанавливает здоровье"
     }
     {
-        // getColorizedEntityName(actor) + " heals for " + healthAdded + " points"
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " heals for " + healthAdded + " points");
         mode = "pattern"
         en = "<actor:str_tag> heals for <hp:int> points"
         ru = "<actor> восстанавливает <hp> ОЗ"
@@ -1144,7 +1144,7 @@ local pairs = [
         ru = "Проглотить целиком"
     }
     {
-        // getColorizedEntityName(_user) + " devours " + getColorizedEntityName(target)
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " devours " + this.Const.UI.getColorizedEntityName(target));
         mode = "pattern"
         en = "<user:str_tag> devours <target:str_tag>"
         ru = "<user> пожирает <target>"
@@ -1218,7 +1218,7 @@ local pairs = [
         ru = "Хвост линдворма"
     }
     {
-        // getColorizedEntityName(this) + "\'s natural armor is hit for [b]" + dmg + "[/b] damage"
+        // this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(this) + "\'s natural armor is hit for [b]" + this.Math.floor(_hitInfo.DamageArmor) + "[/b] damage");
         mode = "pattern"
         en = "<entity:str_tag>'s natural armor is hit for [b]<dmg:int_tag>[/b] damage"
         ru = "Природная броня <entity> получила <dmg> урона"
@@ -1228,13 +1228,13 @@ local pairs = [
         ru = "Получил увечье"
     }
     {
-        // getColorizedEntityName(this) + "\'s " + BodyPartName[part] + " is hit for [b]" + dmg + "[/b] damage and suffers " + injury + "!"
+        // this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(this) + "\'s " + this.Const.Strings.BodyPartName[_hitInfo.BodyPart] + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and suffers " + injury.getNameOnly() + "!");
         mode = "pattern"
         en = "<entity:str_tag>'s <part:str> is hit for [b]<dmg:int_tag>[/b] damage and suffers <inj:str>!"
         ru = "<entity> — <part> получает <dmg> урона и получает увечье: <inj>!"
     }
     {
-        // getColorizedEntityName(this) + "\'s " + BodyPartName[part] + " is hit for [b]" + dmg + "[/b] damage"
+        // this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(this) + "\'s " + this.Const.Strings.BodyPartName[_hitInfo.BodyPart] + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage");
         mode = "pattern"
         en = "<entity:str_tag>'s <part:str> is hit for [b]<dmg:int_tag>[/b] damage"
         ru = "<entity> — <part> получает <dmg> урона"
