@@ -25,7 +25,6 @@ Mods without Russian translation (rosetta_ru.nut).
 ## 3rdparty (installed, no source — zip only)
 
 - clever_recruiter — 32 strings
-- crockpot (partially translated from Dimon) — 286 strings
 - stronghold — 378 strings
 - tnf_ammoThrowSpear — 8 strings
 - tnf_expandedRetinue — 7 strings
