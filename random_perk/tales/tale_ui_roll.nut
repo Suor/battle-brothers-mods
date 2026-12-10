@@ -192,3 +192,19 @@ test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
     local weights = ids.map(@(id) weightOf(t, id));
     foreach (i, w in [2, 2, 2, 1.5, 1.5, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });
+
+test("settings turn off special weights and favored groups", function (t) {
+    if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
+    t.roster()[0].unlockPerk("perk.dodge");
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local potential = @() t.js(perks + ".getRandomPerkWeight({ID: 'perk.rf_promised_potential', PerkGroupIDs: []})");
+    local settings = ::RandomPerk.Mod.ModSettings;
+    settings.getSetting("special").set(false);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [1, 1, 2]);
+    settings.getSetting("groups").set(false);
+    t.eq(weightOf(t, "perk.nimble"), 1);
+    settings.getSetting("special").set(true);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [3, 8, 1]);
+    settings.getSetting("groups").set(true);
+});

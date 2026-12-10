@@ -388,12 +388,12 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     });
     var state = RandomPerk.state(this.mDataSource.getSelectedBrother());
     var weight = 1;
-    RandomPerk.groupsOf(_perk).forEach(function (g) {
+    if (MSU.getSettingValue(RandomPerk.ID, 'groups')) RandomPerk.groupsOf(_perk).forEach(function (g) {
         var strong = RandomPerk.StrongGroups.indexOf(g) >= 0;
         weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
     });
 
-    weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices() : RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+    if (MSU.getSettingValue(RandomPerk.ID, 'special')) weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices() : RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
 
     // Passed over in the last pick: a third as likely, in the one before: half
     var rejected = state.Rejected.split(';');

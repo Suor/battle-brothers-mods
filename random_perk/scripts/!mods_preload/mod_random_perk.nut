@@ -10,8 +10,12 @@ mh.queue(">mod_msu", function () {
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
     mod.Mod.Keybinds.addJSKeybind("roll", "p", "Roll a perk",
         "On the perks screen, offers random perks to choose one from.");
-    mod.Mod.ModSettings.addPage("General").addRangeSetting("choices", 3, 1, 4, 1, "Perks to Choose From",
-        "How many perks a roll offers.");
+    local page = mod.Mod.ModSettings.addPage("General");
+    page.addRangeSetting("choices", 3, 1, 4, 1, "Perks to Choose From", "How many perks a roll offers.");
+    page.addBooleanSetting("special", true, "Special Weights",
+        "Some perks come up more often: Nine Lives, Underdog, potential perks, armor perks for the player character, Quick Hands after a ranged mastery and so on.");
+    page.addBooleanSetting("groups", true, "Favor Groups",
+        "Each perk a brother has makes the rest of its group likelier.");
     mod.Mod.Tooltips.setTooltips({
         RollButton = ::MSU.Class.BasicTooltip("Roll a Perk",
             "Fate offers perks this brother could learn now, pick one of them.")
