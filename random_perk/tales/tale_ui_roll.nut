@@ -155,6 +155,16 @@ test("some perks are favored, more so for the player character", function (t) {
     t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 2, 3, 3, 3]);
 });
 
+test("potential perks weigh 24 / cards in a roll", function (t) {
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local weight = @() t.js(perks + ".getRandomPerkWeight({ID: 'perk.rf_promised_potential', PerkGroupIDs: []})");
+    t.eq(weight(), 8);
+    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(4);
+    t.eq(weight(), 6);
+    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(3);
+});
+
 test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     ::World.State.showCharacterScreen();
