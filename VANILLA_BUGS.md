@@ -71,6 +71,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   reads `_result.Item` without a check.
 - Shows as: `TypeError: null is not an object (evaluating '_result.Item')` in log.html, nothing else, the repair
   just doesn't happen. Seen on x1, 2026-12-09.
+- Worked around in Fixes: the page skips a null repair result.
 
 ## V8. Hook's pull callback takes two arguments, `scheduleEvent` passes one
 

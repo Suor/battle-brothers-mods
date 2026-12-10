@@ -4,7 +4,7 @@ Through `~/projects/bbm/bbtales`. `FX<n>` fails while open, see `FOUND_BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut    # 5 tests, 3 launches, ~8 s
+./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut    # 14 tests, ~7 s
 ```
 
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
@@ -14,6 +14,7 @@ cd ~/projects/bbm/bbtales
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
 - `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
+- `tale_ui_shop.nut` — V7: Alt+click repair of a whole stash item in a shop changes nothing and throws nothing.
 - `tale_free_perks.nut` — with `mod_fx_free_perks_stub/` doing as Background Bonuses and The Shorn: perks given to a bro
   being made keep his perk points, a later unlock spends one.
 

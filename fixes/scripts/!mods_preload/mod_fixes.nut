@@ -104,6 +104,9 @@ mod.queue(">mod_msu", function () {
     // Esc in a character screen popup closes only the popup
     ::Hooks.registerJS("ui/mods/fixes/character_screen.js");
 
+    // A refused repair in a shop doesn't throw in the page
+    ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
+
     // On the character screen P switches to perks, I back to the stash, and closes the screen from there;
     // only JS knows the open tab, so it decides
     foreach (state in ["world_state", "tactical_state"]) {
