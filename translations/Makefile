@@ -12,6 +12,6 @@ check: test
 	rosetta -qc hackflows_translations/swifter.nut ~/projects/bbm/3rdparty/swifter
 	rosetta -qc hackflows_translations/prepare_for_battle.nut ~/projects/bbm/3rdparty/prepare_for_battle
 	rosetta -qc hackflows_translations/shield_damage.nut ~/projects/bbm/3rdparty/shield_damage
-	rosetta -qc hackflows_translations/the_shorn.nut ~/projects/bbm/3rdparty/the_shorn
+	rosetta -qc hackflows_translations/the_shorn.nut ~/projects/bbm/3rdparty/the_shorn ~/projects/bbm/3rdparty/the_shorn_legends ~/projects/bbm/3rdparty/the_shorn_ssu
 	rosetta -qc hackflows_translations/resist_fx_resilient.nut ~/projects/bbm/3rdparty/tnf_resistFXResilient
 	rosetta -qc hackflows_translations/crock_pot.nut ~/projects/bbm/3rdparty/crock_pot
