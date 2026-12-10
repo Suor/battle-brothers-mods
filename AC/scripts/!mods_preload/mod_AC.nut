@@ -1807,19 +1807,6 @@
 					this.m.Name = _cn;
 				}
 			}
-
-			o.onSerialize <- function(_out)
-			{
-				this.accessory.onSerialize(_out);
-				_out.writeString(this.serializeCompanionName());
-			}
-
-			o.onDeserialize <- function(_in)
-			{
-				this.accessory.onDeserialize(_in);
-				this.deserializeCompanionName(_in.readString());
-				this.updateCompanion();
-			}
 		}
 	}
 
@@ -1872,27 +1859,6 @@
 			this.m.Attributes = clone ::Const.Companions.NoGains;
 		}
 
-		// The other mod's save format stays: ours goes into the item's flags
-		local onSerialize = "onSerialize" in o ? o.onSerialize : @(_out) this.accessory.onSerialize(_out);
-		o.onSerialize <- function(_out)
-		{
-			this.getFlags().set("AC", this.serializeCompanionName());
-			onSerialize(_out);
-		}
-		local onDeserialize = "onDeserialize" in o ? o.onDeserialize : @(_in) this.accessory.onDeserialize(_in);
-		o.onDeserialize <- function(_in)
-		{
-			local fresh = this.m.Name;
-			onDeserialize(_in);
-			local name = this.m.Name, at = name.find("\nmod_AC=");
-			// An older AC rewrote these collars and kept its data, nothing worth it, in their name
-			if (at != null)
-				name = at > 0 ? name.slice(0, at) : fresh;
-			if (this.getFlags().has("AC"))
-				this.deserializeCompanionName(this.getFlags().get("AC"));
-			this.m.Name = name;
-		}
-
 		local setEntity = o.setEntity;
 		o.setEntity = function(_e)
 		{
@@ -1923,6 +1889,32 @@
 			mod_AC_foundation(o);
 		else
 			mod_AC_foreign(o);
+
+		// The class's save format stays: ours goes into the item's flags
+		local onSerialize = ::mods_getMember(o, "onSerialize");
+		o.onSerialize <- function(_out)
+		{
+			this.getFlags().set("AC", this.serializeCompanionName());
+			onSerialize(_out);
+		}
+		local onDeserialize = ::mods_getMember(o, "onDeserialize");
+		o.onDeserialize <- function(_in)
+		{
+			local fresh = this.m.Name;
+			onDeserialize(_in);
+			local name = this.m.Name, tail = "\nmod_AC=", at = name.find(tail);
+			// An older AC kept the data in the name, other mods' collars got it too, with a null type
+			if (at != null)
+			{
+				if (split(name.slice(at + tail.len()), ",")[0] != "null")
+					this.deserializeCompanionName(name);
+				name = at > 0 ? name.slice(0, at) : fresh;
+			}
+			else if (this.getFlags().has("AC"))
+				this.deserializeCompanionName(this.getFlags().get("AC"));
+			this.m.Name = name;
+			this.updateCompanion();
+		}
 	});
 
 	///// a recipe eating companions passes a name, half the levels and an earned quirk on to the one it makes

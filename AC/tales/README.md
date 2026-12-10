@@ -25,7 +25,8 @@ Exit code 1 while AC-KB1 is open: `reforged::AC-KB1` and the Reach assert of `re
 - `tale_saves.nut` — companions saved under AC 1.26, 2.0, 2.1 and 2.2 load under this one as they were
   (`// stages:`).
 - `tale_saves_pandora.nut` — a dreadwolf an older AC broke loads named, a companion of level 1.
-- `tale_saves_without.nut` — a dreadwolf grown under AC loads with AC removed.
+- `tale_saves_without.nut` — a dreadwolf grown under AC loads with AC removed, our direwolf as a vanilla wardog
+  with a clean name.
 - `probe_names.nut` — shots of a collar's tooltip with long names (`--env app`): 24 letters fit its title's line.
 - `lib/helpers.nut` — `::ACT`: collars made as Tame makes them (`wardog_item.setType`), unleashed
   through the real `actives.unleash_companion` skill.
