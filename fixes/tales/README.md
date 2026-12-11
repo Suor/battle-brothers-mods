@@ -23,4 +23,4 @@ cd ~/projects/bbm/bbtales
   after the arena fight, a load between or not: the same dog goes back on, not one like it; under Legends it stays off.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
-settlement, Shield Expert halving Reforged shield damage, the schrat shield, `ProjectileType` repair.
+settlement, Shield Expert halving Reforged shield damage, the schrat shield.
