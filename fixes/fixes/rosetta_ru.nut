@@ -25,5 +25,24 @@ local pairs = [
         en = "Total fatigue of armor weared is <fat:int_tag>"
         ru = "Суммарный штраф от брони <fat>"
     }
+    {
+        mode = "pattern"
+        en = "<name:str> (<n:int> day)"
+        ru = "<name> (<n> день)"
+    }
+    {
+        plural = "n"
+        en = "<name:str> (<n:int> days)"
+        n1 = "<name> (<n> день)"
+        n2 = "<name> (<n> дня)"
+        n5 = "<name> (<n> дней)"
+    }
+    {
+        plural = "max"
+        en = "<name:str> (<min:int>-<max:int> days)"
+        n1 = "<name> (<min>-<max> день)"
+        n2 = "<name> (<min>-<max> дня)"
+        n5 = "<name> (<min>-<max> дней)"
+    }
 ]
 ::Rosetta.add(rosetta, pairs);

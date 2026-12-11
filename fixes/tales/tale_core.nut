@@ -31,6 +31,13 @@ test("Nimble's tooltip shows the armor's total fatigue", function (t) {
     t.ok(fat != 0, "the bro wears armor with fatigue");
 });
 
+test("the roster tooltip tells when sickness passes, as for an injury", function (t) {
+    local bro = t.roster()[0];
+    bro.getSkills().add(::new("scripts/skills/injury/sickness_injury"));
+    local lines = bro.getRosterTooltip().filter(@(_, l) l.id == 90).map(@(l) l.text);
+    t.eq(lines, ["Sick (1-3 days)"]);
+});
+
 test("a hook pull completes without a script error", function (t) {
     ::Tales.toughen();
     local bro = t.roster()[0];

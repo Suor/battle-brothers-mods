@@ -48,6 +48,21 @@ mod.queue(">mod_msu", function () {
     // A tall tooltip is placed again once its images load, to fit the window
     if (::Hooks.hasMod("mod_nested_tooltips")) ::Hooks.registerJS("ui/mods/fixes/tooltip.js");
 
+    // Sickness heals as a temporary injury does, so the roster tooltip tells when, as for one
+    mod.hook("scripts/entity/tactical/player", function (q) {
+        q.getRosterTooltip = @(__original) function () {
+            local ret = __original();
+            local sick = this.getSkills().getSkillByID("injury.sickness");
+            if (sick == null || sick.isType(::Const.SkillType.TemporaryInjury)) return ret;
+            local ht = sick.getHealingTime();
+            foreach (line in ret)
+                if (line.id == 90 && line.text == sick.getName())
+                    line.text = ht.Min != ht.Max ? format("%s (%i-%i days)", line.text, ht.Min, ht.Max)
+                        : ht.Min > 1 ? format("%s (%i days)", line.text, ht.Min) : format("%s (%i day)", line.text, ht.Min);
+            return ret;
+        }
+    })
+
     // A movement callback scheduled by handleInvoluntaryMovement gets only the tag
     mod.hook("scripts/skills/actives/hook", function (q) {
         q.onHookingComplete = @(__original) function (_entity, _tag = null) {

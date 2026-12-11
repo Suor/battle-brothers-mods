@@ -8,7 +8,8 @@ cd ~/projects/bbm/bbtales
 ```
 
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
-  pull completing without a script error.
+  pull completing without a script error, sickness in the roster tooltip with its days left.
+- `tale_ru.nut` — `--lang ru`: sickness's days left in Russian.
 - `tale_reforged.nut` — with the newest Reforged (+ mod_hooks shim): vanilla shield conditions restored.
 - `tale_reforged_noshim.nut` — FX1: the same without Adam's mod_hooks.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
