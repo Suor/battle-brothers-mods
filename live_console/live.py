@@ -476,7 +476,8 @@ def main():
     deadline = time.monotonic() + timeout
 
     if a.watch is not None:
-        return watch([a.port, 7780], names.get(a.watch, a.watch))
+        only = a.watch or a.client or ""
+        return watch([a.port, 7780], names.get(only, only))
 
     if a.clients and watching():
         return print(f"live.py: --watch holds the ports, its games are in {WATCH_LOG}", file=sys.stderr)
