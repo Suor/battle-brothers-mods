@@ -8,8 +8,9 @@ TacticalScreenTurnSequenceBarModule.prototype.createDIV = function (_parentDiv)
 {
     AutopilotNew.TacticalScreenTurnSequenceBarModule_createDIV.call(this, _parentDiv);
 
-    // Disable Reforged copy of Wait All button
+    // Disable Reforged and Legends copies of Wait All button
     if (this.mWaitTurnAllButtonContainer) this.mWaitTurnAllButtonContainer.css("display", "none");
+    if (this.mWaitTurnAllButton) this.mWaitTurnAllButton.closest(".l-button-container").css("display", "none");
 
     // Need to move active skills left to make space for autopilot buttons
     this.mSkillsContainer.css("position", "relative").css("left", "-18.3rem")
