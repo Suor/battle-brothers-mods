@@ -10,7 +10,8 @@ if hash=$(git rev-parse --short HEAD 2>/dev/null); then
     dirty=$(git diff --quiet HEAD -- "$@" && [ -z "$(git ls-files --others --exclude-standard -- "$@")" ] || echo -dirty)
     build=$build.$hash$dirty
 fi
-stamp="scripts/!mods_preload/zz_build_$id.nut"
+# The game takes all after the first dot for the extension
+stamp="scripts/!mods_preload/zz_build_${id//./_}.nut"
 dir=$(mktemp -d)
 mkdir -p "$dir/$(dirname "$stamp")"
 printf 'if (!("_HackflowBuilds" in getroottable())) ::_HackflowBuilds <- {};\n::_HackflowBuilds["%s"] <- "%s";\n::logInfo("%s build %s");\n' \
