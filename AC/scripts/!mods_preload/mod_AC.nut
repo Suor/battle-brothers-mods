@@ -1986,8 +1986,9 @@
 ::mods_queue("mod_AC", ">mod_nested_tooltips", function () {
 	if (!("MSU" in getroottable()) || !("NestedTooltips" in ::MSU)) return;
 	local skills = ::MSU.NestedTooltips.SkillObjectsByFilename;
-	foreach (path in ::IO.enumerateFiles("scripts/companions/onequip")) {
-		local name = split(path, "/").top();
-		if (!(name in skills)) skills[name] <- path;
-	}
+	foreach (dir in ["scripts/companions/onequip", "scripts/companions/quirks", "scripts/companions/skills", "scripts/companions/player"])
+		foreach (path in ::IO.enumerateFiles(dir)) {
+			local name = split(path, "/").top();
+			if (!(name in skills)) skills[name] <- path;
+		}
 });

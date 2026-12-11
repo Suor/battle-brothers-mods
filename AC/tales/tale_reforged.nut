@@ -34,8 +34,10 @@ test("AC-KB2 reforged: a tamed Nachzehrer grows from a feast like a wild one (an
     t.eq(g[0][2], g[1][2], "AC-KB1 Reach growth: tame vs wild");
 });
 
-// Reforged's actor tooltip links Unleash as Skill+companions_unleash, outside scripts/skills
-test("Unleash's nested tooltip is found by its class name", function (t) {
-    local tip = ::TooltipEvents.general_querySkillNestedTooltipData({filename = "companions_unleash"});
-    t.eq(tip[0].type, "title", "a title");
+// Reforged's actor tooltip links a skill as Skill+<class name>, AC's live outside scripts/skills
+test("AC skills' nested tooltips are found by their class names", function (t) {
+    foreach (name in ["companions_unleash", "companions_regenerative", "companions_swallow_whole", "companions_tame"]) {
+        local tip = ::TooltipEvents.general_querySkillNestedTooltipData({filename = name});
+        t.eq(tip[0].type, "title", name);
+    }
 });
