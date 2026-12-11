@@ -1976,6 +1976,27 @@
 					if (before.find(c) == null)
 						inheritCompanion(c, eaten);
 		}
+
+		// The recipe shows the name its companion will get from the one it eats
+		local getName = o.getName;
+		o.getName = function()
+		{
+			if (!("setType" in this.m.PreviewCraftable) || this.m.PreviewCraftable.getType() == null)
+				return getName();
+			if ("PH_pickVariants" in this.blueprint)
+				this.PH_pickVariants();
+			local stash = ::World.Assets.getStash();
+			foreach (c in this.m.PreviewComponents)
+			{
+				local item = stash.getItemByID(c.Instance.getID());
+				if (item != null && "setType" in item && item.getType() != null)
+				{
+					local name = item.m.Name, the = name.find(" the ");
+					return the == null ? name : name.slice(0, the);
+				}
+			}
+			return getName();
+		}
 	});
 
 	::mods_hookBaseClass("items/accessory/wardog_item", mod_AC_foundation);

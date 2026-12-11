@@ -32,6 +32,12 @@ local function earned(_dog) {
     return out;
 }
 
+test("a recipe is named after the companion it eats", function (t) {
+    local bp = ::new("scripts/crafting/blueprints/pandora/misc/ph_warwolf_01_blueprint");
+    ritter(bp);
+    t.eq(bp.getName(), "Ritter");
+});
+
 test("a recipe passes on the name, half the levels and an earned quirk", function (t) {
     local bp = ::new("scripts/crafting/blueprints/pandora/misc/ph_warwolf_01_blueprint");
     local dog = ritter(bp), quirks = earned(dog);
