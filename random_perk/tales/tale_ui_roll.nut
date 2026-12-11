@@ -185,6 +185,7 @@ test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     local bro = t.roster()[0];
     foreach (id in ["perk.dodge", "perk.brawny", "perk.quick_hands"]) bro.unlockPerk(id);
+    bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
     local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
@@ -207,4 +208,29 @@ test("settings turn off special weights and favored groups", function (t) {
     settings.getSetting("special").set(true);
     t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [3, 8, 1]);
     settings.getSetting("groups").set(true);
+});
+
+test("a ranged bro gets melee perks half as often, a melee bro ranged ones", function (t) {
+    local perksJs = ["{ID: 'perk.mastery.bow'}", "{ID: 'perk.rf_target_practice', PerkGroupIDs: ['pg.rf_bow']}",
+        "{ID: 'perk.mastery.throwing', PerkGroupIDs: []}", "{ID: 'perk.mastery.sword'}",
+        "{ID: 'perk.rf_tempo', PerkGroupIDs: ['pg.rf_sword']}", "{ID: 'perk.quick_hands', PerkGroupIDs: []}",
+        "{ID: 'perk.overwhelm', PerkGroupIDs: ['pg.rf_ranged']}"];
+    // Melee and ranged skills, the style they make, weights
+    local cases = [[40, 50, "ranged", [1, 1, 1, 0.5, 0.5, 1, 1]], [60, 50, "melee", [0.5, 0.5, 0.5, 1, 1, 1, 1]],
+        [55, 50, "", [1, 1, 1, 1, 1, 1, 1]]];
+    local bro = t.roster()[1];
+    ::RandomPerk.Mod.ModSettings.getSetting("groups").set(false);
+    foreach (c in cases) {
+        bro.getBaseProperties().MeleeSkill = c[0];
+        bro.getBaseProperties().RangedSkill = c[1];
+        ::World.State.showCharacterScreen();
+        yield t.untilJs(perks + ".mDataSource.getSelectedBrother()");
+        t.js(perks + ".mDataSource.selectedBrotherById(" + bro.getID() + "), true");
+        t.js(perks + ".mDataSource.getSelectedBrother().random_perk.Rejected = '', true");
+        t.eq(t.js(perks + ".mDataSource.getSelectedBrother().random_perk.Style"), c[2], c[2]);
+        t.eq(perksJs.map(@(p) t.js(perks + ".getRandomPerkWeight(" + p + ")")), c[3], c[2]);
+        ::World.State.m.CharacterScreen.hide();
+        yield t.frames(30);
+    }
+    ::RandomPerk.Mod.ModSettings.getSetting("groups").set(true);
 });

@@ -22,6 +22,7 @@ local function weightOf(_t, _id) {
 
 test("taken perks make their group likelier: +100% for weapons, +50% otherwise", function (t) {
     local bro = t.roster()[0];
+    bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
     ::World.State.showCharacterScreen();
     yield t.untilJs("$('.random-perk-button').length > 0 && " + perks + ".mPerkTree");
     local weapon = groupPerks(t, true, 3), other = groupPerks(t, false, 2);

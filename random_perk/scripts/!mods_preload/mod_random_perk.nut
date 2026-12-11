@@ -13,7 +13,7 @@ mh.queue(">mod_msu", function () {
     local page = mod.Mod.ModSettings.addPage("General");
     page.addRangeSetting("choices", 3, 1, 4, 1, "Perks to Choose From", "How many perks a roll offers.");
     page.addBooleanSetting("special", true, "Special Weights",
-        "Some perks come up more often: Nine Lives, Underdog, potential perks, armor perks for the player character, Quick Hands after a ranged mastery and so on.");
+        "Some perks come up more often: Nine Lives, Underdog, potential perks, armor perks for the player character, Quick Hands after a ranged mastery and so on; melee perks are rarer for ranged bros and vice versa.");
     page.addBooleanSetting("groups", true, "Favor Groups",
         "Each perk a brother has makes the rest of its group likelier.");
     mod.Mod.Tooltips.setTooltips({
@@ -24,6 +24,13 @@ mh.queue(">mod_msu", function () {
     // The current offer and the perks passed over in the last two picks, as JS formats them;
     // kept in the save, so a reload neither rerolls nor forgets.
     local Flags = ["RandomPerk.Offer", "RandomPerk.Rejected"];
+    // Melee or ranged by base skills 10 apart, mixed ones are neither
+    local function styleOf(_entity) {
+        local p = _entity.getBaseProperties();
+        local diff = p.RangedSkill - p.MeleeSkill;
+        return diff >= 10 ? "ranged" : diff <= -10 ? "melee" : "";
+    }
+
     mh.hook("scripts/ui/global/data_helper", function (q) {
         q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
             local result = __original(_entity, _activeEntity);
@@ -34,6 +41,7 @@ mh.queue(">mod_msu", function () {
                     Rejected = flags.has(Flags[1]) ? flags.get(Flags[1]) : ""
                     Special = flags.get("IsPlayerCharacter") || _entity.getSkills().hasSkill("trait.player")
                         || _entity.getSkills().hasSkill("trait.immortal_warrior")
+                    Style = styleOf(_entity)
                 };
             }
             return result;

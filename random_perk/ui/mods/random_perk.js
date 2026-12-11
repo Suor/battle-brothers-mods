@@ -24,6 +24,25 @@ var RandomPerk = {
         'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm', 'pg.rf_spear', 'pg.rf_sword', 'pg.rf_throwing',
         'pg.rf_light_armor', 'pg.rf_medium_armor', 'pg.rf_heavy_armor', 'rp.light_armor', 'rp.heavy_armor',
     ],
+    // Half as likely for a bro of the other style, by perk or by Reforged group
+    Melee: [
+        'perk.mastery.axe', 'perk.mastery.cleaver', 'perk.mastery.dagger', 'perk.mastery.flail', 'perk.mastery.hammer',
+        'perk.mastery.mace', 'perk.mastery.polearm', 'perk.mastery.spear', 'perk.mastery.sword',
+        'perk.duelist', 'perk.reach_advantage', 'perk.shield_expert', 'perk.backstabber',
+        'perk.rf_between_the_eyes', 'perk.rf_death_dealer', 'perk.rf_bolster', 'perk.rf_bully', 'perk.rf_double_strike',
+        'perk.rf_feral_rage', 'perk.rf_follow_up', 'perk.rf_leverage', 'perk.rf_line_breaker',
+        'perk.rf_pattern_recognition', 'perk.rf_phalanx', 'perk.rf_sweeping_strikes', 'perk.rf_formidable_approach',
+        'perk.rf_bear_down', 'perk.rf_wear_them_down', 'perk.rf_trip_artist', 'perk.rf_bloodlust',
+        'pg.rf_axe', 'pg.rf_cleaver', 'pg.rf_dagger', 'pg.rf_flail', 'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm',
+        'pg.rf_spear', 'pg.rf_sword', 'pg.rf_shield',
+    ],
+    Ranged: [
+        'perk.mastery.bow', 'perk.mastery.crossbow', 'perk.mastery.throwing', 'perk.legend_mastery_slings', 'perk.bullseye',
+        'perk.rf_entrenched', 'perk.rf_marksmanship', 'perk.rf_nailed_it', 'perk.rf_through_the_ranks',
+        'pg.rf_bow', 'pg.rf_crossbow', 'pg.rf_throwing', 'pg.rf_ranged',
+    ],
+    // In a style's group, but good for both
+    AnyStyle: ['perk.overwhelm'],
     // Vanilla has no perk groups, these stand in; Reforged's own already pair these perks
     VanillaGroups: {
         'rp.light_armor': ['perk.nimble', 'perk.dodge', 'perk.relentless'],
@@ -393,7 +412,11 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
         weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
     });
 
-    if (MSU.getSettingValue(RandomPerk.ID, 'special')) weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices() : RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+    if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
+        weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices() : RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+        var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
+        if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
+    }
 
     // Passed over in the last pick: a third as likely, in the one before: half
     var rejected = state.Rejected.split(';');
