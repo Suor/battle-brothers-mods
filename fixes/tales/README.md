@@ -17,7 +17,7 @@ cd ~/projects/bbm/bbtales
 - `tale_ui_tooltip.nut` — with MSU's nested tooltips: a tooltip too tall for either side of its element once its
   images load moves to the window's top.
 - `tale_ui_shop.nut` — V7: Alt+click repair of a whole stash item in a shop changes nothing and throws nothing.
-- `tale_free_perks.nut` — with `mod_fx_free_perks_stub/` doing as Background Bonuses and The Shorn: perks given to a bro
+- `tale_free_perks.nut` — Background Bonuses 1.16.1 and our The Shorn, a Shorn campaign: perks given to a bro
   being made keep his perk points, a later unlock spends one.
 - `tale_arena_collar.nut` — vanilla, Reforged, Hardened, Legends: an arena collar put on over a dog, taken off or gone
   after the arena fight, a load between or not: the same dog goes back on, not one like it; under Legends it stays off.

@@ -329,8 +329,8 @@ mod.queue(">mod_hardened", function () {
 });
 
 // Perks given to a bro being made are free, whoever gives them: The Shorn spent the point Background Bonuses added.
-// The latest bucket wraps the other mods' setStartValuesEx hooks.
-mod.queue(function () {
+// The latest bucket wraps the other mods' setStartValuesEx hooks, The Shorn's is in it too.
+mod.queue(">mod_the_shorn", function () {
     local making = 0;
     mod.hook("scripts/entity/tactical/player", function (q) {
         q.setStartValuesEx = @(__original) function (...) {
