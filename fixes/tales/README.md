@@ -4,7 +4,7 @@ Through `~/projects/bbm/bbtales`. `FX<n>` fails while open, see `FOUND_BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut    # 15 tests, ~7 s
+./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut    # 31 tests, ~13 s
 ```
 
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
@@ -19,6 +19,8 @@ cd ~/projects/bbm/bbtales
 - `tale_ui_shop.nut` — V7: Alt+click repair of a whole stash item in a shop changes nothing and throws nothing.
 - `tale_free_perks.nut` — with `mod_fx_free_perks_stub/` doing as Background Bonuses and The Shorn: perks given to a bro
   being made keep his perk points, a later unlock spends one.
+- `tale_arena_collar.nut` — vanilla, Reforged, Hardened, Legends: an arena collar put on over a dog, taken off or gone
+  after the arena fight, a load between or not: the same dog goes back on, not one like it; under Legends it stays off.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
 settlement, Shield Expert halving Reforged shield damage, the schrat shield, `ProjectileType` repair.
