@@ -4,14 +4,14 @@ local Debug = ::std.Debug.with({prefix = "loot: "});
 // Settings
 local add = def.addPage("Loot");
 add(::MSU.Class.SliderSetting("weaponDropChance", 1.0,
-    [1.0, 0.5, 0.25, 0.1, 0.05, 0.0],
-    ["100%" "50%" "25%" "10%" "5%" "0%"],
+    [1.0, 0.5, 0.25, 0.2, 0.15, 0.1, 0.05, 0.0],
+    ["100%" "50%" "25%" "20%" "15%" "10%" "5%" "0%"],
     "Weapon & Shield Drop Chance",
     "Chance for weapons and shields to drop when enemies die. "
     + "Does not affect other item types."));
 add(::MSU.Class.SliderSetting("armorDropChance", 1.0,
-    [1.0, 0.5, 0.25, 0.1, 0.05, 0.0],
-    ["100%" "50%" "25%" "10%" "5%" "0%"],
+    [1.0, 0.5, 0.25, 0.2, 0.15, 0.1, 0.05, 0.0],
+    ["100%" "50%" "25%" "20%" "15%" "10%" "5%" "0%"],
     "Armor & Helmet Drop Chance",
     "Chance for armor and helmets to drop when enemies die. "
     + "Does not affect other item types."));
