@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_fixes@dev mod_hooks stdlib@dev
+// mods: mod_reforged mod_fixes@dev mod_hooks stdlib@dev
 
 // Reforged's bigger shields brought back to their vanilla condition.
 test("reforged: shields keep vanilla condition", function (t) {

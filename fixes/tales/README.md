@@ -9,7 +9,7 @@ cd ~/projects/bbm/bbtales
 
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
   pull completing without a script error.
-- `tale_reforged.nut` — with Reforged 0.9.3 (+ mod_hooks shim): vanilla shield conditions restored.
+- `tale_reforged.nut` — with the newest Reforged (+ mod_hooks shim): vanilla shield conditions restored.
 - `tale_reforged_noshim.nut` — FX1: the same without Adam's mod_hooks.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
