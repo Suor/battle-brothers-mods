@@ -16,14 +16,8 @@ var RandomPerk = {
         'perk.mastery.throwing': {'perk.quick_hands': 2},
         'perk.legend_mastery_slings': {'perk.quick_hands': 2},
     },
-    // Each taken perk of a Reforged group makes the rest of the group likelier, by more for these
-    GroupBonus: 0.5,
-    StrongGroupBonus: 1,
-    StrongGroups: [
-        'pg.rf_axe', 'pg.rf_bow', 'pg.rf_cleaver', 'pg.rf_crossbow', 'pg.rf_dagger', 'pg.rf_flail',
-        'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm', 'pg.rf_spear', 'pg.rf_sword', 'pg.rf_throwing',
-        'pg.rf_light_armor', 'pg.rf_medium_armor', 'pg.rf_heavy_armor', 'rp.light_armor', 'rp.heavy_armor',
-    ],
+    // Each taken perk of a Reforged group makes the rest of the group likelier
+    GroupBonus: 1,
     // Half as likely for a bro of the other style, by perk or by Reforged group
     Melee: [
         'perk.mastery.axe', 'perk.mastery.cleaver', 'perk.mastery.dagger', 'perk.mastery.flail', 'perk.mastery.hammer',
@@ -408,8 +402,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     var state = RandomPerk.state(this.mDataSource.getSelectedBrother());
     var weight = 1;
     if (MSU.getSettingValue(RandomPerk.ID, 'groups')) RandomPerk.groupsOf(_perk).forEach(function (g) {
-        var strong = RandomPerk.StrongGroups.indexOf(g) >= 0;
-        weight += (taken[g] || 0) * (strong ? RandomPerk.StrongGroupBonus : RandomPerk.GroupBonus);
+        weight += (taken[g] || 0) * RandomPerk.GroupBonus;
     });
 
     if (MSU.getSettingValue(RandomPerk.ID, 'special')) {

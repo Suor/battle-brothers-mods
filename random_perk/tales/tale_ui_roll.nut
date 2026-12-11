@@ -181,7 +181,7 @@ test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", fu
     foreach (i, k in [2, 2, 1]) t.near(after[i], t.state.before[i] * k, 0.001, ids[i]);
 });
 
-test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
+test("vanilla stand-in groups: +100%", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     local bro = t.roster()[0];
     foreach (id in ["perk.dodge", "perk.brawny", "perk.quick_hands"]) bro.unlockPerk(id);
@@ -191,7 +191,7 @@ test("vanilla stand-in groups: armor +100%, others +50%", function (t) {
     local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
         "perk.rally_the_troops", "perk.pathfinder"];
     local weights = ids.map(@(id) weightOf(t, id));
-    foreach (i, w in [2, 2, 2, 1.5, 1.5, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+    foreach (i, w in [2, 2, 2, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });
 
 test("settings turn off special weights and favored groups", function (t) {
