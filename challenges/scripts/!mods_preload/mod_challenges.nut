@@ -10,7 +10,7 @@ local def = ::Challenges <- {
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("stdlib", "mod_msu >= 1.6.0");
+mod.require("stdlib", "mod_msu >= 1.9.0");
 // ">mod_necro": wrap outside necro's isDroppedAsLoot, which briefly stamps Player then restores it.
 // ">mod_pandoras_hobby", ">mod_legends": they replace vanilla methods wholesale, we wrap on top.
 mod.queue(">mod_msu", ">mod_EIMO", ">mod_consume", ">mod_smartLoot", ">mod_necro",
@@ -42,7 +42,6 @@ mod.queue(">mod_msu", ">mod_EIMO", ">mod_consume", ">mod_smartLoot", ">mod_necro
     def.add <- def.addPage("General");
     def.addGear <- def.addPage("Hiring & Gear");
 
-    ::include("challenges/slider_setting");
     ::include("challenges/loot");
     ::include("challenges/hiring");
     ::include("challenges/gear");

@@ -55,6 +55,7 @@ local Settings = {
     Class = {
         function SettingsTitle(...) { return {Data = {}}; }
         function BooleanSetting(...) { return {Data = {}}; }
+        function SliderSetting(...) { return {Data = {}}; }
     }
 }
 
@@ -80,7 +81,6 @@ local Settings = {
         function hookTree(_path, _func) { this.hook(_path, _func); }
     }
     function addPage(...) { return function (_elem) { return _elem; }; }
-    function SliderSetting(...) { return {Data = {}}; }
     function conf(_name) { return Settings[_name]; }
 }
 

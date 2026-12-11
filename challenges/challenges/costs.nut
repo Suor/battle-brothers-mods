@@ -2,12 +2,12 @@ local def = ::Challenges, mod = def.mh;
 
 // Settings
 def.add(::MSU.Class.SettingsTitle("costsTitle", "Costs"));
-def.add(::Challenges.SliderSetting("foodPriceMult", 1,
+def.add(::MSU.Class.SliderSetting("foodPriceMult", 1,
     [1, 2, 3, 5, 10, 20],
     ["1x" "2x" "3x" "5x" "10x" "20x"],
     "Food Price Multiplier",
     "Multiply the price of all food items by this amount."));
-def.add(::Challenges.SliderSetting("wageMult", 1,
+def.add(::MSU.Class.SliderSetting("wageMult", 1,
     [1, 2, 3, 5, 10],
     ["1x" "2x" "3x" "5x" "10x"],
     "Wages Multiplier",

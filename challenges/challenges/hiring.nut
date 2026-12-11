@@ -4,7 +4,7 @@ local add = def.addGear;
 
 // Settings
 add(::MSU.Class.SettingsTitle("hiringTitle", "Hiring"));
-add(::Challenges.SliderSetting("hiringRequirement", 0,
+add(::MSU.Class.SliderSetting("hiringRequirement", 0,
     [0, 5, 10, 20],
     ["off" "5x" "10x" "20x"],
     "Hiring Requirement",

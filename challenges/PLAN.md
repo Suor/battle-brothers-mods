@@ -8,7 +8,7 @@ Initial implementation done. Needs testing.
 
 Bro Studio style: each domain file (`loot.nut`, `hiring.nut`, `costs.nut`) owns
 both its MSU settings and its hooks. Settings are on a single "General" page.
-Uses a copied `SliderSetting` from Bro Studio (renamed to `Challenges_Slider`).
+Uses `::MSU.Class.SliderSetting` (MSU 1.9.0+).
 
 ## Settings
 

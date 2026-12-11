@@ -3,7 +3,7 @@ local def = ::Challenges, mod = def.mh;
 // Settings
 def.add(::MSU.Class.SettingsDivider("enemiesDiv"));
 def.add(::MSU.Class.SettingsTitle("enemiesTitle", "Enemies"));
-def.add(::Challenges.SliderSetting("enemyScale", 1.0,
+def.add(::MSU.Class.SliderSetting("enemyScale", 1.0,
     [1.0, 1.25, 1.5, 2.0, 3.0],
     ["1x" "1.25x" "1.5x" "2x" "3x"],
     "Enemy Scaling",

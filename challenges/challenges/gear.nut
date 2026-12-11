@@ -4,7 +4,7 @@ local add = def.addGear;
 // Settings
 add(::MSU.Class.SettingsDivider("gearDiv"));
 add(::MSU.Class.SettingsTitle("gearTitle", "Gear"));
-add(::Challenges.SliderSetting("shieldsAllowed", "all",
+add(::MSU.Class.SliderSetting("shieldsAllowed", "all",
     ["all", "light", "bucklers", "none"],
     ["All" "Light" "Bucklers" "None"],
     "Allowed Shields",

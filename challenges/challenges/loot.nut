@@ -3,25 +3,25 @@ local Debug = ::std.Debug.with({prefix = "loot: "});
 
 // Settings
 local add = def.addPage("Loot");
-add(::Challenges.SliderSetting("weaponDropChance", 1.0,
+add(::MSU.Class.SliderSetting("weaponDropChance", 1.0,
     [1.0, 0.5, 0.25, 0.1, 0.05, 0.0],
     ["100%" "50%" "25%" "10%" "5%" "0%"],
     "Weapon & Shield Drop Chance",
     "Chance for weapons and shields to drop when enemies die. "
     + "Does not affect other item types."));
-add(::Challenges.SliderSetting("armorDropChance", 1.0,
+add(::MSU.Class.SliderSetting("armorDropChance", 1.0,
     [1.0, 0.5, 0.25, 0.1, 0.05, 0.0],
     ["100%" "50%" "25%" "10%" "5%" "0%"],
     "Armor & Helmet Drop Chance",
     "Chance for armor and helmets to drop when enemies die. "
     + "Does not affect other item types."));
-add(::Challenges.SliderSetting("maxItemsPerBattle", -1,
+add(::MSU.Class.SliderSetting("maxItemsPerBattle", -1,
     [-1, 5, 4, 3, 2, 1, 0],
     ["off" "5" "4" "3" "2" "1" "none"],
     "Max Equipment Drops Per Battle",
     "Maximum number of weapons/shields and armor/helmets that can drop in a single battle. "
     + "Additional drops are blocked and may be compensated in gold."));
-add(::Challenges.SliderSetting("lootGoldComp", 1.0,
+add(::MSU.Class.SliderSetting("lootGoldComp", 1.0,
     [1.0, 0.5, 0.0],
     ["full" "half" "none"],
     "Gold Compensation",
