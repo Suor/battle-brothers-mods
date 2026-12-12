@@ -1,4 +1,6 @@
 ::mods_registerMod("mod_AC", 2.2, "Accessory Companions (fixed by hackflow)");
+if ("Hooks" in getroottable())
+	::Hooks.getMod("mod_AC").conflictWith("mod_legends [use the Legends version of Accessory Companions from the Legends Discord]");
 ::mods_queue("mod_AC", null, function()
 {
 	if (::mods_getRegisteredMod("stupid_game")) {
