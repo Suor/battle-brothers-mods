@@ -3,11 +3,12 @@ local sg = ::StupidGame <- {
     Flag = "sg."
     TraitID = "trait.sg_tempered"
     CultistMax = 5
+    ImmortalID = "trait.immortal_warrior"
     Battle = null
 }
 
 sg.newBattle <- function () {
-    this.Battle = {Started = {}, Dead = 0, MainDied = false, TeamKills = {}};
+    this.Battle = {Started = {}, Dead = 0, ImmortalDied = false, TeamKills = {}};
 }
 
 sg.award <- function (_bro, _key, _value = null) {
@@ -48,9 +49,9 @@ sg.checkBattle <- function (_bro, _end) {
     if (!this.has(_bro, "Quickness") && life.Kills >= 100 && life.Kills >= 2 * life.Battles)
         added.push(this.award(_bro, "Quickness"));
 
-    if (fought && B.Started.len() >= 12) {
+    if (fought && B.Started.len() >= 10) {
         local started = B.Started.len();
-        local mainOk = !B.Started[id].Main || B.MainDied;
+        local mainOk = !_bro.getSkills().hasSkill(this.ImmortalID) || B.ImmortalDied;
         if (!this.has(_bro, "Resolve") && B.Dead * 2 >= started && mainOk) {
             added.push(this.award(_bro, "Resolve"));
             _bro.m.LevelUps += 1;
@@ -97,7 +98,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
     q.onCombatStart = @(__original) function () {
         if (!this.isGuest()) {
             if (sg.Battle == null) sg.newBattle();
-            sg.Battle.Started[this.getID()] <- {Main = this.getFlags().get("IsPlayerCharacter") == true};
+            sg.Battle.Started[this.getID()] <- true;
         }
         return __original();
     }
@@ -106,7 +107,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         local B = sg.Battle;
         if (B != null && this.getID() in B.Started && _fatalityType != ::Const.FatalityType.Unconscious) {
             B.Dead++;
-            if (B.Started[this.getID()].Main) B.MainDied = true;
+            if (this.getSkills().hasSkill(sg.ImmortalID)) B.ImmortalDied = true;
         }
         return __original(_killer, _skill, _tile, _fatalityType);
     }

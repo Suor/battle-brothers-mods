@@ -126,7 +126,7 @@ test("quickness: 100+ kills, 2 a battle", function (t) {
 });
 
 test("a massacre: resolve, mad, team player", function (t) {
-    while (t.roster().len() < 12) ::Tales.hireTough();
+    while (t.roster().len() < 10) ::Tales.hireTough();
     ::Tales.toughen();
     local levelUps = {};
     foreach (bro in t.roster()) levelUps[bro.getID()] <- bro.m.LevelUps;
@@ -141,12 +141,36 @@ test("a massacre: resolve, mad, team player", function (t) {
     t.eq(newOnes(last), ["Resolve", "Mad"], "new");
 });
 
-test("half dead is not enough with fewer than 12 in battle", function (t) {
-    while (t.roster().len() > 11) ::World.getPlayerRoster().remove(t.roster().top());
-    while (t.roster().len() < 11) ::Tales.hireTough();
+test("half dead is not enough with fewer than 10 in battle", function (t) {
+    while (t.roster().len() > 9) ::World.getPlayerRoster().remove(t.roster().top());
+    while (t.roster().len() < 9) ::Tales.hireTough();
     ::Tales.toughen();
     yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([massacre(3, false)], butcher)});
     t.eq(t.roster().map(@(b) bonuses(b)), [{}, {}, {}], "bonuses");
+});
+
+test("an immortal needs one of them dead for resolve, a player character doesn't", function (t) {
+    while (t.roster().len() < 10) ::Tales.hireTough();
+    ::Tales.toughen();
+    foreach (bro in t.roster()) {
+        local trait = ::new("scripts/skills/traits/iron_jaw_trait");
+        trait.m.ID = "trait.immortal_warrior";
+        bro.getSkills().add(trait);
+        bro.getFlags().set("IsPlayerCharacter", true);
+    }
+    // Only the butcher stays immortal, so no immortal dies
+    local mortalize = function () {
+        local butcher = ::Tactical.TurnSequenceBar.getActiveEntity();
+        if (butcher == null || !butcher.isPlayerControlled()) return false;
+        local others = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player)
+            .filter(@(_, b) b.getID() != butcher.getID());
+        foreach (bro in others) bro.getSkills().removeByID("trait.immortal_warrior");
+        return massacre(2, false)();
+    }
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([mortalize], butcher)});
+
+    local b = butcher(), last = t.roster().filter(@(_, x) x.getID() != Butcher.id)[0];
+    t.eq([bonuses(b), bonuses(last)], [{Mad = day()}, {Resolve = day(), Mad = day()}], "immortal, mortal");
 });
 
 test("finger and ear: no other scars, kept after they're gone", function (t) {
