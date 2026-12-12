@@ -30,7 +30,7 @@ this.autopilot_leap <- ::inherit("scripts/ai/tactical/behaviors/ai_darkflight", 
         if (skill == null) return 0;
         local range = _entity.getIdealRange();
         if (queryTargetsInMeleeRange(1, range).len() > 0) return 0;
-        local swingAP = cheapestSwing(_entity);
+        local swingAP = ::Autopilot.cheapestSwing(_entity);
         if (swingAP == null) return 0;
         local swings = @(_ap) _ap < 0 ? -1 : _ap / swingAP;
 
@@ -76,13 +76,4 @@ this.autopilot_leap <- ::inherit("scripts/ai/tactical/behaviors/ai_darkflight", 
             * (leapSwings > 0 ? B.EngageAndAttackMult : 1.0);
     }
 
-    // AP of the cheapest melee attack the bro has, null if none
-    function cheapestSwing( _entity )
-    {
-        local ap = null;
-        foreach (s in _entity.getSkills().queryActives())
-            if (s.isAttack() && !s.isRanged() && s.isUsable())
-                ap = ap == null ? s.getActionPointCost() : ::Math.min(ap, s.getActionPointCost());
-        return ap;
-    }
 });

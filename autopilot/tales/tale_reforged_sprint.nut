@@ -5,8 +5,8 @@
 // Reforged's Sprint used by a bro on AI, with an arming sword (4 AP a swing). One thug, put where the bro
 // whose turn comes first walks up with AP left, but too few to swing, and sprints up with enough.
 
-// Sprint saves 1 AP a tile, every tile costing 2 AP or more
-local function sprintSwingTile(_e) {
+// Sprint saves 1 AP a tile, every tile costing 2 AP or more. A tile 3+ tiles off the walk to which leaves AP _left
+local function sprintSwingTile(_e, _left = @(left, tiles) left < 4 && left + tiles >= 4) {
     local from = _e.getTile(), seen = {}, ring = [from];
     seen[from.ID] <- true;
     for (local d = 1; d <= 5; d++) {
@@ -20,7 +20,7 @@ local function sprintSwingTile(_e) {
             local cost = ::Autopilot.walkCost(_e, t, 1);
             if (cost == null || !cost.IsComplete) continue;
             local left = _e.getActionPoints() - cost.ActionPointsRequired;
-            if (left >= 0 && left < 4 && left + cost.Tiles >= 4) return {tile = t, tiles = cost.Tiles};
+            if (left >= 0 && _left(left, cost.Tiles)) return {tile = t, tiles = cost.Tiles};
         }
     }
     return null;
@@ -31,10 +31,10 @@ local function sprintBattle(_t, _opts = {}) {
     local seen = _t.state.seen <- {};
     local p = ::APT.pilot({before = [function (_e, t) {
         t.state.seen.bro <- _e.getName();
-        ::Tales.equip(_e, "scripts/items/weapons/arming_sword");
+        ::Tales.equip(_e, "weapon" in _opts ? _opts.weapon : "scripts/items/weapons/arming_sword");
         _e.getSkills().add(::new("scripts/skills/actives/rf_sprint_skill"));
         _e.setFatigue(0);
-        local spot = sprintSwingTile(_e);
+        local spot = "left" in _opts ? sprintSwingTile(_e, _opts.left) : sprintSwingTile(_e);
         t.state.seen.tile <- spot.tile;
         t.state.seen.tiles <- spot.tiles;
         ::Tactical.getNavigator().teleport(::Tales.hostiles()[0], spot.tile, null, null, false);
@@ -65,5 +65,21 @@ test("sprint: sprints up and swings the same turn", function (t) {
     t.probe("round 1 picks", ::APT.autoBehaviors(bro).filter(@(_, b) b.round == 1).map(@(b) b.what));
     t.probe("round 1 skills", round1(bro));
     t.eq(round1(bro).slice(0, 2), ["actives.rf_sprint", "actives.slash"], "sprints, then swings");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("sprint: walks up when the walk leaves AP for a swing too", function (t) {
+    yield sprintBattle(t, {left = @(left, tiles) left >= 4});
+    local bro = t.state.seen.bro;
+    t.probe("round 1 skills", round1(bro));
+    t.eq(round1(bro).filter(@(_, s) s == "actives.rf_sprint"), [], "no sprint");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("sprint: sprints up for two dagger stabs where the walk leaves one", function (t) {
+    yield sprintBattle(t, {weapon = "scripts/items/weapons/dagger", left = @(left, tiles) left >= 3 && left < 6 && left + tiles >= 6});
+    local bro = t.state.seen.bro;
+    t.probe("round 1 skills", round1(bro));
+    t.eq(round1(bro)[0], "actives.rf_sprint", "sprints first");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });

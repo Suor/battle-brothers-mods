@@ -22,8 +22,20 @@ this.autopilot_move_engage <- ::inherit("scripts/ai/tactical/behaviors/ai_engage
                 p.MovementFatigueCostMult = _saved[1];
                 _entity.m.Fatigue = _saved[2];
             }
-            // An AP saved a tile, for a third of the sprinted path's fatigue, which is x1.5 the walk's
+            // An AP saved a tile, for a third of the sprinted path's fatigue, which is x1.5 the walk's.
+            // Worth it only for more swings this turn than walking to the same tile gives
             function adjustScore(_entity, _behavior, _score, _path) {
+                local b = _behavior, swingAP = ::Autopilot.cheapestSwing(_entity);
+                if (swingAP == null || !_path.IsComplete || _path.End.getDistanceTo(b.m.TargetTile) > b.m.TargetDistance)
+                    return 0;
+                local foe = false;
+                foreach (o in b.getAgent().getKnownOpponents())
+                    if (!::std.Util.isNull(o.Actor) && o.Actor.isAttackable()
+                        && _path.End.getDistanceTo(o.Actor.getTile()) <= _entity.getIdealRange()) foe = true;
+                if (!foe) return 0;
+                local walkLeft = ::Autopilot.apLeftAfterWalk(_entity, b.m.TargetTile, b.m.TargetDistance);
+                local sprintLeft = _entity.getActionPoints() - _path.ActionPointsRequired;
+                if (sprintLeft / swingAP <= (walkLeft < 0 ? -1 : walkLeft / swingAP)) return 0;
                 local fatigue = _behavior.m.MoveSkill.getFatigueCost() + _path.Fatigue / 3.0;
                 return _score * ::Autopilot.fatigueScoreMult(_entity, fatigue)
                     * (1.0 + _path.Tiles.tofloat() / _entity.getActionPointsMax());

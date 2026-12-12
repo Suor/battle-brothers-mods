@@ -25,6 +25,14 @@
     if (_entity.getCurrentProperties().FatigueEffectMult == 0) return 1.0;
     return 0.4 + 0.6 * (1.0 - ::Math.maxf(0, _fatigue) / (_entity.getFatigueMax() - _entity.getFatigue()));
 }
+// AP of the cheapest melee attack the bro has, null if none
+::Autopilot.cheapestSwing <- function (_entity) {
+    local ap = null;
+    foreach (s in _entity.getSkills().queryActives())
+        if (s.isAttack() && !s.isRanged() && s.isUsable())
+            ap = ap == null ? s.getActionPointCost() : ::Math.min(ap, s.getActionPointCost());
+    return ap;
+}
 // AP left after walking to within _range of _tile this turn, -1 if out of reach
 ::Autopilot.apLeftAfterWalk <- function (_entity, _tile, _range = 0) {
     local cost = ::Autopilot.walkCost(_entity, _tile, _range);
