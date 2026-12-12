@@ -1,7 +1,8 @@
 local mod = ::Hooks.register("mod_stupid_game", "0.3.0", "Stupid Game");
-mod.queue(">mod_reforged", ">mod_backgrounds_reforged", "<mod_useful", function () {
+mod.queue(">mod_rosetta", ">mod_reforged", ">mod_backgrounds_reforged", "<mod_useful", function () {
     this.logInfo("sg: loading");
     ::include("stupid_game/tempered");
+    ::include("stupid_game/rosetta_ru");
 
     local discoveredTalent = ::Const.Perks.findById("perk.rf_discovered_talent");
     if (discoveredTalent != null) {
