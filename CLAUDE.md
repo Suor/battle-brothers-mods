@@ -13,7 +13,7 @@ base/
   data_014/       # Russian translation unpacked
 legends/          # Legends mod — a major overhaul mod
 stdlib/           # shared utility library used by mods
-rosetta/          # localization framework; rosetta.py CLI, AGENTS_TRANSLATING.md
+rosetta/          # localization framework; rosetta.py CLI, TRANSLATING.md
 service/          # mod support service; data/ holds scraped Discord & Nexus threads, sources/ collected mod zips
 3rdparty/         # third-party mods and libraries
   msu/            # MSU — Modding Standards & Utilities, mod compatibility library
@@ -24,8 +24,6 @@ mods/             # THIS DIR, a collection of hackflow's (mine) mods
   <mod-name>/     # Individuals mods
   ...
 ```
-
-Can compare data_014 .nut and .js files to their english counterparts in data_001 to find out established term translations to russian.
 
 ## Build Commands
 
@@ -135,11 +133,7 @@ When reproducing or fixing a bug, add a failing assertion to the project's exist
 
 ### Rosetta (Translations)
 
-Mods include translation files like `mod_name/rosetta_ru.nut` in SOURCES if they support localization. The rosetta framework intercepts strings at the Squirrel/JS boundary. See [`../rosetta/AGENTS_TRANSLATING.md`](../rosetta/AGENTS_TRANSLATING.md) for a detailed guide on creating and updating translations.
-
-**Before translating any term, consult the "Terminology & Conventions" section of [`../rosetta/AGENTS_TRANSLATING.md`](../rosetta/AGENTS_TRANSLATING.md)** — it holds the EN→RU glossary (e.g. background → происхождение, Fatigue → выносливость) and log-style rules. Always verify against `../base/data_014/` rather than guessing.
-
-**IMPORTANT — Translation style:** These are strings from Battle Brothers game, set in middle age Europe, it also has some fantasy elements like witches, weidegangers and greenskins. Follow the game setting. Prefer fun and concise translations over literal or formal ones.
+Mods include translation files like `mod_name/rosetta_ru.nut` in SOURCES if they support localization. The rosetta framework intercepts strings at the Squirrel/JS boundary. See [`../rosetta/TRANSLATING.md`](../rosetta/TRANSLATING.md) for a detailed guide on creating and updating translations, with the terminology and style rules; Russian glossary and conventions: [`../rosetta/TRANSLATING_RU.md`](../rosetta/TRANSLATING_RU.md).
 
 To verify a rosetta translation file, run:
 

@@ -4,8 +4,6 @@ This directory is the `hackflows_translations` mod — a collection of Russian R
 
 ## Adding a New Mod Translation
 
-If the mod has no source dir in `~/projects/bbm/3rdparty/`, find its ZIP in `DATA_DIR` (from root `.env`) and unzip it there first.
-
 1. Generate boilerplate: `cd ~/projects/bbm/3rdparty/<mod_dir> && rosetta -lru . > ~/projects/bbm/mods/translations/hackflows_translations/<name>.nut`
 2. Fill translations in the generated file.
 3. Add `::include("hackflows_translations/<name>");` to `scripts/!mods_preload/mod_hackflows_translations.nut`.
@@ -15,6 +13,6 @@ To validate a single file: `rosetta -qc hackflows_translations/<file>.nut ~/proj
 
 ## Resources
 
-- `RULES.md` — terminology conventions and translation style rules
 - `TODO.md` — mods that still need translation and their string counts
-- `AGENTS.md` — full Rosetta guide (patterns, plural forms, capture types)
+- [`../../rosetta/TRANSLATING.md`](../../rosetta/TRANSLATING.md) — full Rosetta guide (patterns, plural forms, capture types, terminology and style)
+- [`../../rosetta/TRANSLATING_RU.md`](../../rosetta/TRANSLATING_RU.md) — Russian glossary and conventions
