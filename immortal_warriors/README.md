@@ -16,8 +16,11 @@ Should be highly compatible with other mods.
 
 Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks], [stdlib][] and [MSU][].
 
+Russian localization included — need to install [Rosetta][] and its dependencies.
+
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/763
 [modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
 [msu]: https://www.nexusmods.com/battlebrothers/mods/479
+[Rosetta]: https://www.nexusmods.com/battlebrothers/mods/802
