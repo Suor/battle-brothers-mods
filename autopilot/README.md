@@ -20,6 +20,7 @@ Press Esc -> Mod Options -> Autopilot New. Consult field tooltips there for more
 - whether they use bandages
 - whether they free themselves and other bros from nets, webs and sleep
 - whether they auto reload
+- whether badly wounded bros stay back
 - AI debug for auto bros
 
 
