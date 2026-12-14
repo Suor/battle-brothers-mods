@@ -1,3 +1,8 @@
+0.3.1
+- added Russian translation, needs Rosetta
+- fixed a soul jar duplicated on an immortal death sometimes
+- Legends 20 support
+
 0.3.0
 - options to restore the background and the looks of the previous life upon rebirth
 - the soul keeps special traits, anatomist mutations, arena fights and other flags
