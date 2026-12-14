@@ -8,7 +8,7 @@ this.sg_tempered_trait <- this.inherit("scripts/skills/traits/character_trait", 
         this.character_trait.create();
         this.m.ID = "trait.sg_tempered";
         this.m.Name = "Tempered";
-        this.m.Icon = "ui/perks/perk_18.png";
+        this.m.Icon = "ui/traits/sg_tempered.png";
         this.m.Description = "Things this character went through would have broken anyone else. They made him.";
         this.m.Order = ::Const.SkillOrder.Trait - 9;
         this.m.IsSerialized = false;
