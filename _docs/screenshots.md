@@ -16,7 +16,8 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
 - `--show` keeps the window open after the tests: close it (kill the `target/release/bb` process) once the PNGs
   are in `work/runs/<run>/1/logs/`. The window takes the real mouse: keep yours off it, or it moves the cursor.
 - `--config` sets the engine's `settings.txt` keys. 1920x1080 at UI scale 1.0 (the default) is what a vanilla
-  player sees at 1080p; `video.ui_scale=1.3` matches 130% in the game's options.
+  player sees at 1080p; `video.ui_scale=1.3` matches 130% in the game's options. `--env game` writes the same keys
+  into the game's `config.cfg`.
 - `--env game` (the original under Proton) is no reference for text: it mounts every `.dat` of the Steam install,
   a Russian translation's `data_014.dat` included, whose FreeUniversal (a 2017 edit with Cyrillic, also copied
   loose to `data/gfx/fonts/`) has narrower capitals. The engine leaves
@@ -28,7 +29,9 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
 - A full company (12), each with background, level (`updateLevel` + `setAttributeLevelUpValues` per level, three
   attributes by role), perks fitting the weapon, equipment by role, a formation: shields and one-handers in the
   front row (slots 0-8), two-tile weapons, bows and crossbows in the second (9-17).
-- Nothing at 100%: `item.setCondition(max * k)`; the front row's gear wears more.
+- Gear fits the level, and a ranged bro carries a spare melee weapon and extra ammo in his bag.
+- Worn gear in the stash (`item.setCondition(max * k)`), not on the bro the shot is of: his doesn't look half-broken.
+  Legends' layered armor takes the whole of it: max is `getArmorMax()`, `getConditionMax()` is its base's alone.
 - The stash as players have it (see the user's own shots in `~/Pictures`): cheap grain in stacks of 25, used
   quivers (`setAmmo`), nets, bandages, beast trophies, and the last enemy's gear to sell: armor and helmets at
   25-100% (vanilla drops loot armor only above 30 and 25% of its max), its weapons and painted shields
