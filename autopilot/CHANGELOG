@@ -1,3 +1,11 @@
+3.1.1
+- "Play Safe" setting, off lets badly wounded bros fight on
+- Sprint only when it gives more attacks this turn, no stamina wasted on plain moves (Reforged)
+- break free and reload settings next to the bro switches
+- fixed a ranged bro idling after drawing a melee weapon (Reforged)
+Compatibility:
+- one Wait All button under Legends 20
+
 3.1.0
 - throw bombs and flasks, also from the bag or a Reforged sling (setting)
 - use poisons - goblin and spider (setting, off by default)
