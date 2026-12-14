@@ -104,7 +104,9 @@ def read_text(text):
 def changelog_entry(version, path="CHANGELOG"):
     lines = open(path).read().split("\n")
     start = lines.index(version) + 1
-    return "\n".join(lines[start:lines.index("", start)])
+    # Subheaders may follow a blank line, the entry ends at the next version
+    end = next((i for i in range(start, len(lines)) if re.match(r"\d+\.\d+", lines[i])), len(lines))
+    return "\n".join(lines[start:end]).strip("\n")
 
 
 def announcement(version):

@@ -94,7 +94,9 @@ def changelog_text(text, version):
     if os.path.isfile(text):  # extract this version's entry from a CHANGELOG file
         lines = open(text).read().split("\n")
         start = lines.index(version) + 1
-        text = "\n".join(lines[start:lines.index("", start)])
+        # Subheaders may follow a blank line, the entry ends at the next version
+        end = next((i for i in range(start, len(lines)) if re.match(r"\d+\.\d+", lines[i])), len(lines))
+        text = "\n".join(lines[start:end]).strip("\n")
     # NexusMods renders each line as a bullet itself
     return "\n".join(re.sub(r"^- ", "", l) for l in text.split("\n"))
 
