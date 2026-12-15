@@ -175,6 +175,17 @@ Numbering continues the list above.
 - Repro: if SSU is loadable, Legends + SSU 8 new campaign; iterate all factions, run `update()` 50 times; assert no
   error; enter one C&A location.
 
+### 18. Legends: a cultist bro in artifact armor or helmet makes the save unloadable — open (found 2026-12-15)
+- Source: Breaky on the Legends Discord, 2026-12-15 ("has a high chance of bricking your game"); the 2024-02-04
+  report above (lost save after clearing late camps) and the 2024-03-23 Nexus log with `'Upgrades' does not exist` in
+  `perk_legend_specialist_cult_hood.nut` may be this.
+- Cause: Legends' cultist perks read `item.m.Upgrades` of the worn head/body item in `onAfterUpdate`, assuming layered
+  armor: `perk_legend_specialist_cult_hood` / `_cult_armor` (19.4), `perk_legend_dedication` / `perk_legend_penance` (20).
+  An artifact item has no `Upgrades`; the error leaves `skill_container.m.IsUpdating` true, so the bro's skills stop
+  updating; on load it throws out of `skill_container.onDeserialize` and `loadCampaign` fails.
+- Symptoms: the game: "Class/Structure with key ... is not registered", "the save is probably corrupt".
+- Repro: `legends_bugs_ca::CA-KB18` (fails on Legends 19.4.23 and 20.0.0; `--env game` confirms the load failure).
+
 ### Extends existing
 
 - **#3 (arena floor on entering a location) — root cause found; fixed in C&A: the four set `Template[0]` to the camp map of their vanilla kin (goblin_camp, human_camp, barbarian_camp, ruins).**

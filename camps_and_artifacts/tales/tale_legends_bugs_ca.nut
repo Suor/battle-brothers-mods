@@ -82,3 +82,49 @@ test("CA-KB4 legends: battles against barbarians with Barbarian Fury end without
     }
     t.ok(true, "no errors");
 });
+
+// #18: Legends' cultist perks read the layers of the worn head/body item; an artifact one has none. The error leaves
+// the bro's skill container mid-update, and a save with him in them doesn't load.
+local cultPerks = function () {
+    return "LegendDedication" in ::Legends.Perk ? ["LegendDedication", "LegendPenance"] : ["LegendSpecCultHood", "LegendSpecCultArmor"];
+};
+local cultBro = function (t, name) {
+    local bro = ::Tales.hire("farmhand_background", null, name);
+    // no game path hands a bro a given perk but the perk tree's UI
+    foreach (p in cultPerks()) ::Legends.Perks.grant(bro, ::Legends.Perk[p]);
+    return bro;
+};
+local stuck = function (bro) {
+    bro.getSkills().add(::new("scripts/skills/traits/strong_trait"));
+    return {updating = bro.getSkills().m.IsUpdating, strongAdded = bro.getSkills().hasSkill("trait.strong")};
+};
+
+test("CA-KB18 legends: a cultist bro takes artifact armor and helmet without errors", function (t) {
+    t.probe("perks", cultPerks());
+    local control = cultBro(t, "Control");
+    t.eq(stuck(control), {updating = false, strongAdded = true}, "a cultist bro in Legends armor updates");
+
+    t.expectErrors("Upgrades");
+    local bro = cultBro(t, "Cultist");
+    local errs = [];
+    foreach (s in ["scripts/items/helmets/artifact/artifact_wolf_helmet", "scripts/items/armor/artifact/artifact_black_leather_armor"]) {
+        try { ::Tales.equip(bro, s); } catch (e) { errs.push(e); }
+    }
+    t.probe("equip errors", errs);
+    t.eq(errs, [], "CA-KB18: equipping artifacts on a cultist bro");
+    t.eq(stuck(bro), {updating = false, strongAdded = true}, "CA-KB18: the bro's skills still update");
+
+    t.save("ca_kb18_lg");
+    yield t.load("ca_kb18_lg");
+    local loaded = ::Tales.byName("Cultist");
+    t.ok(loaded != null, "the save loads with the bro");
+    t.probe("after load", stuck(loaded));
+    foreach (slot in ["Head", "Body"]) {
+        local e = null;
+        try { loaded.getItems().unequip(loaded.getItems().getItemAtSlot(::Const.ItemSlot[slot])); } catch (err) { e = err; }
+        t.probe("unequip " + slot, e);
+    }
+    t.probe("after unequip", stuck(loaded));
+    yield t.days(2, {quiet = true});
+    t.probe("after days", stuck(loaded));
+});

@@ -143,6 +143,16 @@ Packed and `--isolate` give the same statuses.
   type is -1. So camp-dropped attachments are unusable (a script error in the real game) under Legends.
 - The garrison part (camps using static vanilla spawn lists) isn't tested.
 
+### CA-KB18 (Legends) — reproduced, the save doesn't load (2026-12-15)
+
+- `legends_bugs_ca::CA-KB18 legends: a cultist bro takes artifact armor and helmet without errors` fails on Legends
+  19.4.23 and 20.0.0: equipping `artifact_wolf_helmet` and `artifact_black_leather_armor` on a bro with the cultist
+  head/body perks throws `the index 'Upgrades' does not exist` and leaves his skill container `IsUpdating`, so a
+  trait added after it never lands. Loading the save then throws from `skill_container.onDeserialize`: in code out of
+  `loadCampaign`, in engine the load never ends, in the game a critical error "the save is probably corrupt".
+- A bro without these perks in the same items isn't tested; Legends' `perk_legend_small_target` (with Fashionable)
+  calls `getUpgrade()` of the worn items too, not tested.
+
 ### CA-KB7 (Legends) — not reproduced
 
 - `legends_bugs_ca::CA-KB7 legends: a plain Handgonne isn't Famed` passes: no Named/Artifact flag, no "Famed" in the
