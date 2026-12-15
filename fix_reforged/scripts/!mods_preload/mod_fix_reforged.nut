@@ -1,39 +1,49 @@
-local mod = ::FixReforged <- {
-    ID = "mod_reforged_fix_custom_backgrounds"
+local def = ::FixReforged <- {
+    ID = "mod_fix_reforged"
     Name = "Reforged Fix"
-    Version = 0.1
-    // Debug = ::std.Debug.with({prefix = "fr: "})
+    Version = "0.1.0"
 }
-// local Util = ::std.Util;
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
+local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
+mod.require("mod_reforged");
 
-::mods_queue(mod.ID, "mod_reforged, >mod_hackflows_perks, >mod_msu", function () {
-    // Make vanilla backgrounds get dynamic perks
-    ::mods_hookExactClass("skills/backgrounds/character_background", function (cls) {
-        local create = cls.create;
-        cls.create = function () {
-            this.m.PerkTreeMultipliers = {
-                // "pg.rf_resilient": 3,
-                // "pg.rf_trained": 2,
-            };
-            this.m.PerkTree = ::new(::DynamicPerks.Class.PerkTree).init({
-                DynamicMap = {
-                    "pgc.rf_exclusive_1": [],
-                    "pgc.rf_shared_1": [],
-                    "pgc.rf_weapon": [],
-                    "pgc.rf_armor": [],
-                    "pgc.rf_fighting_style": []
-                }
-            });
-            create();
+// Fix huge Reforged shields
+local conds = {};
+
+// Hooked before Reforged, so its own create hooks wrap ours and we see vanilla values
+mod.queue("<mod_reforged", function () {
+    foreach (file in ::IO.enumerateFiles("scripts/items/shields")) {
+        local name = split(file, "/").top();
+        mod.hook(file, function (q) {
+            q.create = @(__original) function () {
+                __original();
+                // A parent's create runs inside the child's, before the child sets its own values
+                if (ClassName == name && m.Condition > 1)
+                    conds[ClassName] <- {cond = m.Condition, condMax = m.ConditionMax};
+            }
+        })
+    }
+})
+mod.queue(">mod_reforged", function () {
+    mod.hookTree("scripts/items/shields/shield", function (q) {
+        q.create = @(__original) function () {
+            __original();
+            if (ClassName in conds) {
+                m.Condition = conds[ClassName].cond;
+                m.ConditionMax = conds[ClassName].condMax;
+            }
         }
     })
+    // Shield Expert will reduce shield damage again
+    mod.hook("scripts/items/shields/shield", function (q) {
+        q.applyShieldDamage = @(__original) function(_damage, _playHitSound = true) {
+            if (getContainer().getActor().getCurrentProperties().IsSpecializedInShields)
+                _damage /= 2;
 
-    // ::mods_hookExactClass("entity/world/player_party", function (cls) {
-    //     local updateStrength = cls.updateStrength;
-    //     cls.updateStrength = function () {
-    //         updateStrength();
-    //         this.m.Strength *= 1.5;
-    //     }
-    // })
+            __original(_damage, _playHitSound);
+        }
+    })
+    mod.hook("scripts/items/shields/special/craftable_schrat_shield", function(q) {
+        q.m.SpawnSaplingConditionThreshold = 30;
+        q.m.SpawnSaplingConditionLoss = 15;
+    })
 })

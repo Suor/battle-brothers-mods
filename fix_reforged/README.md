@@ -1,22 +1,15 @@
 # Fix Reforged
 
-- make backgrounds not-aware of reforged still have reforged dynamic perks
-- make enemies 1.5x stronger (feels way too easy otherwise)
-
-
-## Compatibility
-
-Tested with reforged 0.36
+- Shields keep their vanilla condition, Reforged makes them several times bigger.
+- Shield Expert halves damage to shields again.
+- The schrat shield spawns saplings at its vanilla thresholds.
 
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][].
+Requires [Reforged][], [Modern Hooks][ModernHooks] and [MSU][].
 
 
-[NexusMods]: https://www.nexusmods.com/battlebrothers/mods/...
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
-[stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
-
-[sato-balance]: https://github.com/jcsato/sato_balance_mod
-[tnf]: https://www.nexusmods.com/battlebrothers/mods/69
+[Reforged]: https://www.nexusmods.com/battlebrothers/mods/765
+[ModernHooks]: https://www.nexusmods.com/battlebrothers/mods/685
+[MSU]: https://www.nexusmods.com/battlebrothers/mods/479

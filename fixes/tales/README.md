@@ -4,14 +4,12 @@ Through `~/projects/bbm/bbtales`. `FX<n>` fails while open, see `FOUND_BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut    # 31 tests, ~13 s
+./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut
 ```
 
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
   pull completing without a script error, sickness in the roster tooltip with its days left.
 - `tale_ru.nut` — `--lang ru`: sickness's days left in Russian.
-- `tale_reforged.nut` — with the newest Reforged (+ mod_hooks shim): vanilla shield conditions restored.
-- `tale_reforged_noshim.nut` — FX1: the same without Adam's mod_hooks.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
 - `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
@@ -24,4 +22,4 @@ cd ~/projects/bbm/bbtales
   after the arena fight, a load between or not: the same dog goes back on, not one like it; under Legends it stays off.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
-settlement, Shield Expert halving Reforged shield damage, the schrat shield.
+settlement.
