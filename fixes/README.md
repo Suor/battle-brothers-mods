@@ -1,27 +1,32 @@
 # Hackflow's Fixes
 
-A collection of bug fixes and minor UI tweaks to smooth the game:
+A collection of bug fixes and minor UI tweaks to smooth the game.
 
-1. Show enemies immediately after game load, no need to unpause first.
-2. Show how much ammo we are short of.
-3. The New Campaign screen remembers its settings (difficulty, crisis) across game restarts (with MSU).
-4. Esc in a popup on the character screen (unlock a perk, dismiss, rename) closes only the popup, not the screen.
-5. P opens perks on the character screen, I goes back to the stash, and closes the screen from there.
-6. A refused repair in a shop doesn't break the shop screen.
-7. A tall tooltip moves to fit the window once its images load (with nested tooltips).
-8. Sickness in the roster tooltip tells the days left, as an injury does.
-9. A hook pull doesn't throw a script error.
-10. Units of a faction with no settlement left despawn instead of breaking the faction's updates.
-11. Nimble and Poise tell the total fatigue of armor worn (Reforged 0.9.3+ does it itself).
-12. The accessory an arena collar replaced goes back on once the collar is off, the same dog, not another one.
-13. Perks given to a bro as he is made are free, no perk point spent (The Shorn with Background Bonuses).
-14. With "Restore equipment" on, a weapon or shield dropped in a battle and looted goes back on the bro who wore it,
-    a broken shield once repaired a bit.
+Fixed bugs:
 
-Cook and blacksmith speed and delayed events are fixed in separate mods for now: [Cook and Blacksmith Fix][cook] and
+1. Show enemies right after loading a game, without unpausing first.
+2. Perk points lost on starting perks (helps with any mod giving starting perks).
+3. Tall tooltip over bottom (with Nested Tooltips).
+4. Do not error out when roaming group has nowhere to return to.
+5. Do not error out on hook pull.
+6. Do not error out when a shop refuses a repair.
+
+Fixed annoyances:
+
+1. Put back dropped weapons and shields after battle if "Restore equipment" is on. A broken shield goes back on once repaired a bit.
+2. Put back the accessory an arena collar replaced once the collar is off: the same dog, not another one.
+3. Esc in a character screen popup (level up or rename) closes only the popup.
+4. Remember New Campaign settings (difficulty, crisis) across game restarts (with MSU).
+
+Improvements:
+
+1. Show how much ammo needed when at 0 ans still need to resuply bros.
+2. Show the total armor fatigue in Nimble and Poise tooltips.
+3. Show the days left of sickness in the roster tooltip, as for injuries.
+4. P opens perks on the character screen, I goes back to the stash and closes the screen from there.
+
+Cook and blacksmith speed and delayed events are fixed in separate mods: [Cook and Blacksmith Fix][cook] and
 [Events and Ambitions Delayed Fix][events].
-
-Russian localization included - need to install [Rosetta][] and it's dependencies.
 
 
 ## Compatibility
@@ -31,9 +36,11 @@ Is safe to add and remove midgame. Compatible with most other mods.
 
 ## Install
 
-<!-- Download a zip from [NexusMods][] and put it into `data` dir. Requires [stdlib][], [Modern Hooks][ModernHooks] and [msu][]. -->
+Download a zip from [NexusMods][] and put it into the `data` dir. Requires [Modern Hooks][ModernHooks]; with [MSU][] the
+New Campaign screen also remembers its settings.
 
-To use built-in russian translation will also need to install [Rosetta][] and the translation of the game itself, i.e.data_014 and fonts. Once this is done the mod will switch to Russian automatically.
+To use the built-in Russian translation also install [Rosetta][] and the Russian translation of the game itself
+(data_014 and fonts). Once that is done the mod switches to Russian automatically.
 
 
 ## More ...
@@ -45,6 +52,5 @@ To use built-in russian translation will also need to install [Rosetta][] and th
 [cook]: https://www.nexusmods.com/battlebrothers/mods/668
 [events]: https://www.nexusmods.com/battlebrothers/mods/666
 [ModernHooks]: https://www.nexusmods.com/battlebrothers/mods/685
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
-[stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
+[MSU]: https://www.nexusmods.com/battlebrothers/mods/479
 [Rosetta]: https://www.nexusmods.com/battlebrothers/mods/802
