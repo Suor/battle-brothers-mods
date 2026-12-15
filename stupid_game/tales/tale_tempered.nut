@@ -15,9 +15,9 @@ local function newOnes(_bro) {
 local function resultIcons(_bro) {
     return ::UIDataHelper.convertStatisticsEntityToUIData(_bro).injuries.map(@(i) i.id);
 }
-local function smash(_victim, _killer) {
+local function smash(_victim, _killer, _fatality = ::Const.FatalityType.Smashed) {
     local skill = _killer == null ? null : ::Tales.attack(_killer);
-    _victim.kill(_killer, skill, ::Const.FatalityType.Smashed);
+    _victim.kill(_killer, skill, _fatality);
 }
 local function plain(_text) {
     local re = regexp(@"\[/?color[^\]]*\]"), m;
@@ -29,17 +29,24 @@ local function day() { return ::World.getTime().Days }
 local function byId(_id) { return @() ::Tales.byId(_id) }
 // The bro on turn kills all bros but `_keep - 1` others, or they just die; he can't die mid-turn
 local Butcher = {id = null};
-local function massacre(_keep, _byButcher) {
+local Stood = {ids = []};
+local function massacre(_keep, _byButcher, _fatality = ::Const.FatalityType.Smashed) {
     return function () {
         local butcher = ::Tactical.TurnSequenceBar.getActiveEntity();
         if (butcher == null || !butcher.isPlayerControlled()) return false;
         Butcher.id = butcher.getID();
         local others = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player)
             .filter(@(_, b) b.getID() != Butcher.id);
-        foreach (bro in others.slice(_keep - 1)) smash(bro, _byButcher ? butcher : null);
+        foreach (bro in others.slice(_keep - 1)) smash(bro, _byButcher ? butcher : null, _fatality);
     }
 }
 local butcher = @() ::Tales.byId(Butcher.id);
+// Half the company struck down, they'll live
+local function strikeDown() {
+    local ret = massacre(5, false, ::Const.FatalityType.None)();
+    Stood.ids = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player).filter(@(_, b) b.isAlive()).map(@(b) b.getID());
+    return ret;
+}
 local function smashEach(_killerIds) {
     return function () {
         foreach (i, enemy in ::Tales.hostiles()) smash(enemy, ::Tales.byId(_killerIds[i]));
@@ -139,6 +146,19 @@ test("a massacre: resolve, mad, team player", function (t) {
     t.eq(bonuses(last), {Resolve = day(), Mad = day()}, "the other one");
     t.eq(last.m.LevelUps, levelUps[last.getID()] + 1, "gifted");
     t.eq(newOnes(last), ["Resolve", "Mad"], "new");
+});
+
+test("the struck down count as fallen", function (t) {
+    while (t.roster().len() < 10) ::Tales.hireTough();
+    ::Tales.toughen();
+    ::World.Assets.m.IsSurvivalGuaranteed = true;
+    yield t.battle({entities = ::Tales.thugs(1),
+        player = ::Tales.scripted([strikeDown], butcher)});
+    t.eq(t.roster().len(), 10, "all back");
+    local resolved = t.roster().filter(@(_, b) ::StupidGame.has(b, "Resolve")).map(@(b) b.getID());
+    resolved.sort();
+    Stood.ids.sort();
+    t.eq(resolved, Stood.ids, "those who stood got resolve, the struck down didn't");
 });
 
 test("half dead is not enough with fewer than 10 in battle", function (t) {

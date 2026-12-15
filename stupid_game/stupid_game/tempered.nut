@@ -52,7 +52,7 @@ sg.checkBattle <- function (_bro, _end) {
     if (fought && B.Started.len() >= 10) {
         local started = B.Started.len();
         local mainOk = !_bro.getSkills().hasSkill(this.ImmortalID) || B.ImmortalDied;
-        if (!this.has(_bro, "Resolve") && B.Dead * 2 >= started && mainOk) {
+        if (!struckDown && !this.has(_bro, "Resolve") && B.Dead * 2 >= started && mainOk) {
             added.push(this.award(_bro, "Resolve"));
             _bro.m.LevelUps += 1;
             _bro.fillAttributeLevelUpValues(1, true);
@@ -105,7 +105,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
 
     q.onDeath = @(__original) function (_killer, _skill, _tile, _fatalityType) {
         local B = sg.Battle;
-        if (B != null && this.getID() in B.Started && _fatalityType != ::Const.FatalityType.Unconscious) {
+        if (B != null && this.getID() in B.Started) {
             B.Dead++;
             if (this.getSkills().hasSkill(sg.ImmortalID)) B.ImmortalDied = true;
         }
