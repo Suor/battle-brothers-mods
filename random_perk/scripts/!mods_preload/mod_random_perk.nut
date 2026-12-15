@@ -31,6 +31,26 @@ mh.queue(">mod_msu", function () {
         return diff >= 10 ? "ranged" : diff <= -10 ? "melee" : "";
     }
 
+    local mods = [];
+    foreach (id, _ in ::Hooks.getMods()) mods.push(id);
+    local function weaponOf(_entity) {
+        local weapon = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+        if (weapon == null || !weapon.isItemType(::Const.Items.ItemType.Weapon)) return "";
+        return weapon.isItemType(::Const.Items.ItemType.RangedWeapon) ? "ranged" : weapon.getRangeMax() >= 2 ? "backrow" : "";
+    }
+    // Weapon types of the weapon at hand, and "shield"
+    local function wieldedOf(_entity) {
+        local items = _entity.getItems(), result = [];
+        local weapon = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+        if (weapon != null && weapon.isItemType(::Const.Items.ItemType.Weapon)) {
+            foreach (name, type in ::Const.Items.WeaponType)
+                if (type != 0 && weapon.isWeaponType(type)) result.push(name.tolower());
+        }
+        local offhand = items.getItemAtSlot(::Const.ItemSlot.Offhand);
+        if (offhand != null && offhand.isItemType(::Const.Items.ItemType.Shield)) result.push("shield");
+        return result;
+    }
+
     mh.hook("scripts/ui/global/data_helper", function (q) {
         q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
             local result = __original(_entity, _activeEntity);
@@ -42,6 +62,9 @@ mh.queue(">mod_msu", function () {
                     Special = flags.get("IsPlayerCharacter") || _entity.getSkills().hasSkill("trait.player")
                         || _entity.getSkills().hasSkill("trait.immortal_warrior")
                     Style = styleOf(_entity)
+                    Mods = mods
+                    Weapon = weaponOf(_entity)
+                    Wielded = wieldedOf(_entity)
                 };
             }
             return result;

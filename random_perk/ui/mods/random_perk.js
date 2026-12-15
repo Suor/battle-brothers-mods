@@ -9,6 +9,30 @@ var RandomPerk = {
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
     },
+    // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand;
+    // wielded is added to the multiplier of the perks of the weapon and shield at hand
+    FavoredWith: {
+        mod_stupid_game: {
+            any: {
+                'perk.underdog': 7, 'perk.nine_lives': 7, 'perk.colossus': 5, 'perk.rf_survival_instinct': 5,
+                'perk.rf_fruits_of_labor': 2,
+            },
+            ranged: {'perk.footwork': 5, 'perk.rf_ghostlike': 5, 'perk.bullseye': 9},
+            backrow: {'perk.footwork': 5, 'perk.rf_ghostlike': 5},
+            wielded: 1,
+        },
+    },
+    // Perks and Reforged groups of a weapon type or a shield
+    Wielded: {
+        axe: ['perk.mastery.axe', 'pg.rf_axe'], bow: ['perk.mastery.bow', 'pg.rf_bow'],
+        cleaver: ['perk.mastery.cleaver', 'pg.rf_cleaver'], crossbow: ['perk.mastery.crossbow', 'pg.rf_crossbow'],
+        dagger: ['perk.mastery.dagger', 'pg.rf_dagger'], firearm: ['perk.mastery.crossbow', 'pg.rf_crossbow'],
+        flail: ['perk.mastery.flail', 'pg.rf_flail'], hammer: ['perk.mastery.hammer', 'pg.rf_hammer'],
+        mace: ['perk.mastery.mace', 'pg.rf_mace'], polearm: ['perk.mastery.polearm', 'pg.rf_polearm'],
+        sling: ['perk.legend_mastery_slings'], spear: ['perk.mastery.spear', 'pg.rf_spear'],
+        sword: ['perk.mastery.sword', 'pg.rf_sword'], throwing: ['perk.mastery.throwing', 'pg.rf_throwing'],
+        shield: ['perk.shield_expert', 'pg.rf_shield'],
+    },
     // A taken perk makes these likelier; of several such perks the biggest multiplier counts
     FavoredAfter: {
         'perk.mastery.bow': {'perk.quick_hands': 2, 'perk.bags_and_belts': 2, 'perk.rf_tricksters_purses': 2},
@@ -392,6 +416,18 @@ RandomPerk.light = function (_perk, _on, _chosen) {
     _perk.Image.attr('src', Path.GFX + (_on || _perk.Unlocked ? _perk.Icon : _perk.IconDisabled));
 };
 
+RandomPerk.favored = function (_perk, _state) {
+    var result = RandomPerk.Favored[_perk.ID] || 1;
+    $.each(RandomPerk.FavoredWith, function (mod, with_) {
+        if (_state.Mods.indexOf(mod) < 0) return;
+        [with_.any, with_[_state.Weapon]].forEach(function (m) { if (m && m[_perk.ID]) result = m[_perk.ID] });
+        var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
+        if (_state.Wielded.some(function (w) { return (RandomPerk.Wielded[w] || []).some(function (id) { return ids.indexOf(id) >= 0 }) }))
+            result += with_.wielded || 0;
+    });
+    return result;
+};
+
 CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     var taken = {}, after = 1;
     [].concat.apply([], this.mPerkTree).forEach(function (p) {
@@ -406,7 +442,8 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     });
 
     if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
-        weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices() : RandomPerk.Favored[_perk.ID] || 1) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+        weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices()
+            : RandomPerk.favored(_perk, state)) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
         var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
         if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
     }

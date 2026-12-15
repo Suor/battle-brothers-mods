@@ -145,14 +145,41 @@ test("some perks are favored, more so for the player character", function (t) {
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("a fixed perk tree");
     local ids = ["perk.nine_lives", "perk.underdog", "perk.colossus", "perk.dodge", "perk.nimble", "perk.battle_forged"];
-    t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 1, 1, 1, 1]);
+    local sg = ::Hooks.hasMod("mod_stupid_game");
+    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 5, 1, 1, 1] : [3, 3, 1, 1, 1, 1]);
 
     ::World.State.m.CharacterScreen.hide();
     t.roster()[0].getFlags().set("IsPlayerCharacter", true);
     yield t.frames(30);
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mDataSource.getSelectedBrother().random_perk.Special");
-    t.eq(ids.map(@(id) weightOf(t, id)), [3, 3, 2, 3, 3, 3]);
+    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 3, 3] : [3, 3, 2, 3, 3, 3]);
+});
+
+test("stupid game favors perks by the weapon at hand", function (t) {
+    if (!::Hooks.hasMod("mod_stupid_game")) return t.skip("no Stupid Game");
+    local bro = t.roster()[0], items = bro.getItems();
+    local props = bro.getBaseProperties();
+    props.RangedSkill = props.MeleeSkill;
+    // Vanilla perks and Reforged ones by group, as Reforged has no masteries
+    local tests = ["perk.bullseye", "perk.footwork", "perk.mastery.bow", "perk.mastery.polearm", "perk.shield_expert",
+        "pg.rf_bow", "pg.rf_polearm", "pg.rf_shield"];
+    local weightOf = @(t, id) t.js(perks + ".getRandomPerkWeight("
+        + (id.find("pg.") == 0 ? "{ID: 'perk.test', PerkGroupIDs: ['" + id + "']})" : "{ID: '" + id + "', PerkGroupIDs: []})"));
+    local weights = [];
+    foreach (gear in [["weapons/short_bow"], ["weapons/pike"], ["weapons/arming_sword", "shields/wooden_shield"]]) {
+        ::World.State.m.CharacterScreen.hide();
+        foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand]) {
+            local item = items.getItemAtSlot(slot);
+            if (item != null) items.unequip(item);
+        }
+        foreach (path in gear) items.equip(::new("scripts/items/" + path));
+        yield t.frames(30);
+        ::World.State.showCharacterScreen();
+        yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+        weights.push(tests.map(@(id) weightOf(t, id)));
+    }
+    t.eq(weights, [[9, 5, 2, 1, 1, 2, 1, 1], [1, 5, 1, 2, 1, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
 });
 
 test("potential perks weigh 24 / cards in a roll", function (t) {
@@ -206,7 +233,7 @@ test("settings turn off special weights and favored groups", function (t) {
     settings.getSetting("groups").set(false);
     t.eq(weightOf(t, "perk.nimble"), 1);
     settings.getSetting("special").set(true);
-    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [3, 8, 1]);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, 8, 1]);
     settings.getSetting("groups").set(true);
 });
 

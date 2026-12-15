@@ -23,6 +23,11 @@ local function weightOf(_t, _id) {
 test("each taken perk makes its group +100% likelier", function (t) {
     local bro = t.roster()[0];
     bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
+    // Stupid Game favors the groups of the gear at hand
+    foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand]) {
+        local item = bro.getItems().getItemAtSlot(slot);
+        if (item != null) bro.getItems().unequip(item);
+    }
     ::World.State.showCharacterScreen();
     yield t.untilJs("$('.random-perk-button').length > 0 && " + perks + ".mPerkTree");
     local weapon = groupPerks(t, true, 3), other = groupPerks(t, false, 2);
