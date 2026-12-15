@@ -83,3 +83,11 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   Seen at ad's game, 2026-12-09, an AI hooker (`ai_defend_knock_back`) — caught by a `scheduleEvent` arity trap.
 - Hit: Reforged 0.9.2's net pull and swordmaster kick, which 0.9.3 moved to `teleport` (commit 09053c0d).
   Worked around in Fixes: `onHookingComplete` takes the lone tag too.
+
+## V10. A faction left with only unique locations throws each update — not reproduced
+
+- `factions/faction.nut:680` sends a unit with no orders home: `home = getNearestSettlement(u.getTile())`, then
+  `home.getTile()`. `getNearestSettlement` (`:563`) skips `LocationType.Unique`, so when every settlement the faction
+  has left is unique it returns null and `update()` throws while `m.Settlements` is not empty.
+- Shows as: a script error from `faction.update` (the reason a fix exists; the error itself not seen in a log here).
+- Worked around: Hackflow's Fixes (`fixes/fixes/despawn_homeless.nut`): such a unit is despawned. No test.
