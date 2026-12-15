@@ -54,4 +54,8 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
 - The drawn cursor goes where `::UI.setCursorPosition(x, y)` puts it, in window pixels: put it on what's hovered.
 - The engine measures the obituary tooltip before its text wraps and places it off-screen; place it as vanilla's
   `setupUITooltip` would (centered over the row, above or below) before the shot.
+- A world map entity's tooltip: no mouse moves over the engine's window, and `::Cursor` stays apart from
+  `::UI.setCursorPosition`. Center the camera on it, swap `::Cursor` for a table answering the window's center
+  (`getX`/`getY`, `isOverUI`/`wasOverUI` false) delegating to the real one, restore it after the shot
+  (`translations/tales/probe_shots.nut`).
 - `yield` takes only a wait (`t.frames`, `t.until...`): no helper generators.
