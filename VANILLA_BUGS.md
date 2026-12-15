@@ -102,6 +102,18 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: a script error from `faction.update` (the reason a fix exists; the error itself not seen in a log here).
 - Worked around: Hackflow's Fixes (`fixes/fixes/despawn_homeless.nut`): such a unit is despawned. No test.
 
+## V11. Greenskin and bandit defence contracts throw when one of their two enemy factions has no camps left
+
+- The offer wants a camp of either faction near, the contract then takes the nearest camp of both and reads its tile:
+  `contracts/contracts/marauding_greenskins_contract.nut:46-49` (`start()`, orcs and goblins),
+  `defend_settlement_bandits_contract.nut:62-65` (the offer's `end()`, bandits and undead),
+  `free_greenskin_prisoners_contract.nut:360-364`, `:471-475`, `:688-689` (screens' options).
+  `faction.getNearestSettlement()` and `contract.getNearestLocationTo()` give null for a faction without camps.
+- Shows as: "the index 'getTile' does not exist" opening such a contract, once the player has razed every camp
+  of one faction.
+- Fixed: fixes (`fixes/fixes/no_camps.nut`, the campless faction's camp is at the map's far corner); test
+  `fixes/tales/tale_no_camps.nut`. Legends fixes it in its hooks on these contracts.
+
 ## V12. A reach-2 melee AI stands behind a fleeing ally instead of engaging
 
 - `ai/tactical/behaviors/ai_engage_melee.nut:203-230`: not engaged and with no target, a reach-2 unit gathers the
