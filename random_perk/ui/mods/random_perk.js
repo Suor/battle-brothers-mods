@@ -2,6 +2,8 @@ var RandomPerk = {
     ID: "mod_random_perk",
     // Multipliers for everyone, and on top of them for the player character and immortals
     Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2},
+    // The same by the start of a perk id, for all of a mod's perks
+    FavoredPrefix: {'perk.druid.': 3, 'perk.necro.': 3},
     // Weigh 24 / cards in a roll
     Potential: ['perk.rf_promised_potential', 'perk.hackflows.potential_0', 'perk.rf_discovered_talent'],
     FavoredSpecial: {
@@ -418,6 +420,7 @@ RandomPerk.light = function (_perk, _on, _chosen) {
 
 RandomPerk.favored = function (_perk, _state) {
     var result = RandomPerk.Favored[_perk.ID] || 1;
+    $.each(RandomPerk.FavoredPrefix, function (prefix, mult) { if (_perk.ID.indexOf(prefix) == 0) result = mult });
     $.each(RandomPerk.FavoredWith, function (mod, with_) {
         if (_state.Mods.indexOf(mod) < 0) return;
         [with_.any, with_[_state.Weapon]].forEach(function (m) { if (m && m[_perk.ID]) result = m[_perk.ID] });

@@ -156,6 +156,13 @@ test("some perks are favored, more so for the player character", function (t) {
     t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 3, 3] : [3, 3, 2, 3, 3, 3]);
 });
 
+test("druid and necro perks are favored", function (t) {
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local weightOf = @(id) t.js(perks + ".getRandomPerkWeight({ID: '" + id + "', PerkGroupIDs: []})");
+    t.eq(["perk.druid.regrowth", "perk.necro.possess", "perk.druidic"].map(weightOf), [3, 3, 1]);
+});
+
 test("stupid game favors perks by the weapon at hand", function (t) {
     if (!::Hooks.hasMod("mod_stupid_game")) return t.skip("no Stupid Game");
     local bro = t.roster()[0], items = bro.getItems();
