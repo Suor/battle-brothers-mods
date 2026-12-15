@@ -27,6 +27,10 @@ mod.queue(">mod_reforged", function () {
         }
         return ret;
     }
+    // Reforged shows the armor's weight itself since 0.9.3
+    if (::Hooks.hasMod("mod_reforged") && ::MSU.SemVer.compareVersionWithOperator(::Reforged.Version, ">=", "0.9.3"))
+        return;
+
     mod.hook("scripts/skills/perks/perk_nimble", function (q) {
         q.getTooltip = pushArmorFatLine;
     })

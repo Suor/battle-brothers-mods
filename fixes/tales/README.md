@@ -10,6 +10,8 @@ cd ~/projects/bbm/bbtales
 - `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
   pull completing without a script error, sickness in the roster tooltip with its days left.
 - `tale_ru.nut` — `--lang ru`: sickness's days left in Russian.
+- `tale_reforged.nut` — Reforged 0.8.18 and 0.9.3: Nimble's and Poise's armor fatigue line is added only before 0.9.3,
+  which shows it itself.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
 - `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
