@@ -10,7 +10,7 @@ Autopilot's and none was handed over by the runner. Tests named `KB<n>: ...` (KN
 
 ```bash
 cd ~/projects/bbm/bbtales
-./bbtales.py -j 8 ../mods/autopilot/tales/tale_*.nut               # all: 178 tests, ~75 s
+./bbtales.py -j 8 ../mods/autopilot/tales/tale_*.nut               # all, ~75 s
 ./bbtales.py --isolate -j 12 ../mods/autopilot/tales/tale_*.nut    # one launch per test, ~160 s
 ./bbtales.py -k A2 ../mods/autopilot/tales/tale_known_bugs.nut     # tests whose name has "A2"
 ./bbtales.py -j 8 -r mod_autopilot_new==2.9.0 ../mods/autopilot/tales/tale_*.nut   # the same against the released 2.9.0
@@ -60,6 +60,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   tooltips).
 - `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
   another; kept while fresh.
+- `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a
+  rooted marksman (before Shieldwall); not on a foe next to the taunter alone.
 - `tale_stress_a.nut`, `tale_stress_b.nut`, `tale_stress_c.nut` — six bros on Autopilot against 25 kinds of foes
   (`::Const.World.Spawn` keys, resources 120): each battle must end with no script error and no turn
   longer than 40 s of game time. All pass.

@@ -62,7 +62,6 @@ AI mode uses military melee and ranged agents to control your bros. Some behavio
 
 So, what auto bros won't do currently (probably, not an exhaustive list):
 
-- taunt
 - use active skills from other mods, unless added here (many skills are added though),
 - same for custom weapon skills
 

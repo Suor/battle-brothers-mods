@@ -14,6 +14,8 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
     ::Const.AI.Behavior.Order.ThrowBomb, ::Const.AI.Behavior.Score.ThrowBomb);
 ::MSU.AI.addBehavior("AP_VoiceOfDavkul", "AP.VoiceOfDavkul",
     ::Const.AI.Behavior.Order.BoostStamina, ::Const.AI.Behavior.Score.Rally);
+::MSU.AI.addBehavior("AP_Taunt", "AP.Taunt",
+    ::Const.AI.Behavior.Order.Shieldwall, ::Const.AI.Behavior.Score.Shieldwall);
 ::MSU.AI.addBehavior("AP_BestialVigor", "AP.BestialVigor",
     ::Const.AI.Behavior.Order.Recover, ::Const.AI.Behavior.Score.Recover);
 ::MSU.AI.addBehavior("AP_AttackAlternate", "AP.AttackAlternate",
