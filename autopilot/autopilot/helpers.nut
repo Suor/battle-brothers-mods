@@ -33,6 +33,30 @@
             ap = ap == null ? s.getActionPointCost() : ::Math.min(ap, s.getActionPointCost());
     return ap;
 }
+// The ammo type a weapon shoots from the Ammo slot, null if it needs none
+::Autopilot.ammoTypeFor <- function (_weapon) {
+    if (_weapon == null || !_weapon.isItemType(::Const.Items.ItemType.RangedWeapon) || _weapon.getAmmoMax() > 0)
+        return null;
+    local W = ::Const.Items.WeaponType, A = ::Const.Items.AmmoType;
+    if (_weapon.isWeaponType(W.Bow)) return A.Arrows;
+    if (_weapon.isWeaponType(W.Crossbow)) return A.Bolts;
+    if (_weapon.isWeaponType(W.Firearm)) return A.Powder;
+    return null;
+}
+// Non-empty ammo of _type in the bag
+::Autopilot.bagAmmo <- function (_entity, _type) {
+    // Throwing weapons and firelances are Ammo too, but have no getAmmoType()
+    return _entity.getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag).filter(
+        @(_, item) item.getSlotType() == ::Const.ItemSlot.Ammo && item.getAmmo() > 0 && item.getAmmoType() == _type);
+}
+// _weapon needs no ammo, or non-empty ammo of its type is in the Ammo slot or the bag
+::Autopilot.hasAmmoFor <- function (_entity, _weapon) {
+    local type = ::Autopilot.ammoTypeFor(_weapon);
+    if (type == null) return true;
+    local ammo = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Ammo);
+    if (ammo != null && ammo.getAmmo() > 0 && ammo.getAmmoType() == type) return true;
+    return ::Autopilot.bagAmmo(_entity, type).len() > 0;
+}
 // AP left after walking to within _range of _tile this turn, -1 if out of reach
 ::Autopilot.apLeftAfterWalk <- function (_entity, _tile, _range = 0) {
     local cost = ::Autopilot.walkCost(_entity, _tile, _range);

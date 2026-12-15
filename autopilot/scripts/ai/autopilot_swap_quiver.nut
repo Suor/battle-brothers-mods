@@ -18,15 +18,16 @@ this.autopilot_swap_quiver <- this.inherit("scripts/ai/tactical/behavior", {
 
         if (this.queryTargetsInMeleeRange().len() != 0) return 0;
 
-        local ammoItem = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Ammo);
-        if (ammoItem == null || ammoItem.getAmmo() != 0) return 0;
+        local items = _entity.getItems();
+        local ammoItem = items.getItemAtSlot(::Const.ItemSlot.Ammo);
+        local ammoType = ::Autopilot.ammoTypeFor(items.getItemAtSlot(::Const.ItemSlot.Mainhand));
+        if (ammoType == null) {
+            if (ammoItem == null) return 0;
+            ammoType = ammoItem.getAmmoType();
+        }
+        if (ammoItem != null && ammoItem.getAmmo() > 0 && ammoItem.getAmmoType() == ammoType) return 0;
 
-        local items = _entity.getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag);
-        local ammoType = ammoItem.getAmmoType();
-        // Throwing weapons and firelances are Ammo too, but have no getAmmoType()
-        local quivers = items.filter(
-            @(_, item) item.getSlotType() == ::Const.ItemSlot.Ammo && item.getAmmo() > 0
-                && item.getAmmoType() == ammoType);
+        local quivers = ::Autopilot.bagAmmo(_entity, ammoType);
         if (quivers.len() == 0) return 0;
 
         quivers.sort(@(a, b) a.getAmmo() <=> b.getAmmo());

@@ -123,12 +123,39 @@ mod.queue(function () {
     });
 }, ::Hooks.QueueBucket.Early);
 mod.queue(">mod_reforged", function () {
-    if (!::Hooks.hasMod("mod_reforged")) return;
     mod.hook("scripts/ai/tactical/behaviors/ai_switchto_ranged", function (q) {
-        q.onEvaluate = @(__original) function (_entity) {
+        if (::Hooks.hasMod("mod_reforged")) q.onEvaluate = @(__original) function (_entity) {
             if (def.isUnderAIControl(_entity) && _entity.m._autopilot.agent == "military_ranged")
                 return vanillaSwitchToRanged.call(this, _entity);
             return __original(_entity);
+        }
+
+        // Vanilla takes bows, crossbows and handgonnes for always usable, whatever is in the Ammo slot
+        q.onEvaluate = @(__original) function (_entity) {
+            if (!def.isUnderAIControl(_entity)) return __original(_entity);
+            // Vanilla never switches away from a ranged weapon in hand; one that can't shoot is evaluated as no weapon
+            local hands = _entity.getItems().m.Items[::Const.ItemSlot.Mainhand], hand = hands[0];
+            local dead = !::Autopilot.hasAmmoFor(_entity, hand) && !("isLoaded" in hand && hand.isLoaded());
+            if (dead) hands[0] = null;
+            local score;
+            try {
+                score = __original(_entity);
+            } catch (e) {
+                if (dead) hands[0] = hand;
+                throw e;
+            }
+            if (dead) hands[0] = hand;
+            if (m.WeaponToEquip != null && !::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)) {
+                m.WeaponToEquip = null;
+                return 0;
+            }
+            return score;
+        }
+        q.selectBestRangedWeapon = @(__original) function (_weapons) {
+            local actor = getAgent().getActor();
+            if (!def.isUnderAIControl(actor)) return __original(_weapons);
+            local armed = _weapons.filter(@(_, w) ::Autopilot.hasAmmoFor(actor, w));
+            return __original(armed.len() > 0 ? armed : _weapons);
         }
     });
 });
