@@ -170,6 +170,34 @@ test("druid perks together are in half the offers, necro ones too", function (t)
     ::RandomPerk.Mod.ModSettings.getSetting("special").set(true);
 });
 
+test("banner perks together are in 3/4 of the offers for a bro with a banner, Supporter, Command and polearm ones x3", function (t) {
+    local bro = t.roster()[0], items = bro.getItems();
+    bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
+    local weights = @(t) t.js("(function (perks) { var w = " + perks + ".getRandomPerkWeights(perks.map(function (p) {"
+        + " return {Perk: p} }), 3); return perks.map(function (p) { return Math.round(w[p.ID] * 100) }) })(["
+        + "{ID: 'perk.rally_the_troops', PerkGroupIDs: []}, {ID: 'perk.fortified_mind', PerkGroupIDs: []},"
+        + " {ID: 'perk.mastery.polearm', PerkGroupIDs: ['pg.special.rf_leadership', 'pg.rf_polearm']},"
+        + " {ID: 'perk.inspiring_presence', PerkGroupIDs: ['pg.special.rf_leadership']},"
+        + " {ID: 'perk.rf_supporter', PerkGroupIDs: ['pg.special.rf_leadership']},"
+        + " {ID: 'perk.rf_polearm_test', PerkGroupIDs: ['pg.rf_polearm']},"
+        + " {ID: 'perk.a', PerkGroupIDs: []}, {ID: 'perk.b', PerkGroupIDs: []}])");
+    local result = [];
+    foreach (banner in [false, true]) {
+        ::World.State.m.CharacterScreen.hide();
+        foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand]) {
+            local item = items.getItemAtSlot(slot);
+            if (item != null) items.unequip(item);
+        }
+        if (banner) items.equip(::new("scripts/items/tools/player_banner"));
+        yield t.frames(30);
+        ::World.State.showCharacterScreen();
+        yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+        result.push(weights(t));
+    }
+    // 4 * 1.17 / (4 * 1.17 + 8) = 1 - 0.25 ^ (1 / 3)
+    t.eq(result, [[100, 100, 100, 100, 100, 100, 100, 100], [117, 117, 117, 117, 300, 300, 100, 100]]);
+});
+
 test("the weapon at hand favors its perks, and more with Stupid Game", function (t) {
     local bro = t.roster()[0], items = bro.getItems();
     local props = bro.getBaseProperties();

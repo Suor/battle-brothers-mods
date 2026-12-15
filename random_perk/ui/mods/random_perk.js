@@ -2,8 +2,14 @@ var RandomPerk = {
     ID: "mod_random_perk",
     // Multipliers for everyone, and on top of them for the player character and immortals
     Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2},
-    // All of a mod's perks, by the start of an id, are in about this share of the offers
-    Share: {'perk.druid.': 0.5, 'perk.necro.': 0.5},
+    // Perks by the start of an id, together in about this share of the offers;
+    // with Wielded only for a bro holding that
+    Shares: [
+        {Perks: ['perk.druid.'], Share: 0.5},
+        {Perks: ['perk.necro.'], Share: 0.5},
+        {Perks: ['perk.fortified_mind', 'perk.rally_the_troops', 'perk.mastery.polearm', 'perk.inspiring_presence'],
+            Wielded: 'banner', Share: 0.75},
+    ],
     // Weigh 24 / cards in a roll
     Potential: ['perk.rf_promised_potential', 'perk.hackflows.potential_0', 'perk.rf_discovered_talent'],
     FavoredSpecial: {
@@ -24,6 +30,8 @@ var RandomPerk = {
     },
     // Added to the multiplier of the perks of the weapon and shield at hand
     WieldedBonus: 1,
+    // Multipliers of perks and groups by a weapon type at hand, at least
+    FavoredWielded: {banner: {'perk.rf_supporter': 3, 'perk.rf_command': 3, 'pg.rf_polearm': 3}},
     // Perks and Reforged groups of a weapon type or a shield
     Wielded: {
         axe: ['perk.mastery.axe', 'pg.rf_axe'], bow: ['perk.mastery.bow', 'pg.rf_bow'],
@@ -427,6 +435,9 @@ RandomPerk.favored = function (_perk, _state) {
     var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
     if (_state.Wielded.some(function (w) { return (RandomPerk.Wielded[w] || []).some(function (id) { return ids.indexOf(id) >= 0 }) }))
         result += RandomPerk.WieldedBonus;
+    _state.Wielded.forEach(function (w) {
+        $.each(RandomPerk.FavoredWielded[w] || {}, function (id, m) { if (ids.indexOf(id) >= 0) result = Math.max(result, m) });
+    });
     return result;
 };
 
@@ -457,17 +468,21 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     return weight;
 };
 
-// Weights by perk id, a share's perks scaled to land in its share of the offers
+// Weights by perk id, a share's perks equal and together landing in its share of the offers
 CharacterScreenPerksModule.prototype.getRandomPerkWeights = function (_candidates, _count) {
     var self = this, weights = {};
     _candidates.forEach(function (c) { weights[c.Perk.ID] = self.getRandomPerkWeight(c.Perk) });
-    if (MSU.getSettingValue(RandomPerk.ID, 'special')) $.each(RandomPerk.Share, function (prefix, share) {
+    if (!MSU.getSettingValue(RandomPerk.ID, 'special')) return weights;
+    var wielded = RandomPerk.state(this.mDataSource.getSelectedBrother()).Wielded;
+    RandomPerk.Shares.forEach(function (share) {
+        if (share.Wielded && wielded.indexOf(share.Wielded) < 0) return;
+        var mine = Object.keys(weights).filter(function (id) { return share.Perks.some(function (p) { return id.indexOf(p) == 0 }) });
         var own = 0, total = 0;
-        $.each(weights, function (id, w) { total += w; if (id.indexOf(prefix) == 0) own += w });
+        $.each(weights, function (id, w) { total += w; if (mine.indexOf(id) >= 0) own += w });
         if (own == 0 || own == total) return;
         // None of them in _count draws is about (1 - part) ^ _count
-        var part = 1 - Math.pow(1 - share, 1 / _count), scale = (total - own) * part / (1 - part) / own;
-        $.each(weights, function (id) { if (id.indexOf(prefix) == 0) weights[id] *= scale });
+        var part = 1 - Math.pow(1 - share.Share, 1 / _count);
+        mine.forEach(function (id) { weights[id] = (total - own) * part / (1 - part) / mine.length });
     });
     return weights;
 };
