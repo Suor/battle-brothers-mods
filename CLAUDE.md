@@ -131,6 +131,9 @@ Tests pass if no stderr output. `mocks.nut` provides fake `::Hooks`, `::Const`, 
 
 When reproducing or fixing a bug, add a failing assertion to the project's existing `test.nut` (or `test_rosetta.py` for Rosetta) — don't create throwaway scripts in `/tmp`. Run `make test` (or `pytest`) to watch it flip from fail→pass. The same applies to framework fixes in `../rosetta/`, `../stdlib/`, etc.
 
+A mod's `tales/README.md` and `tales/FOUND_BUGS.md` are kept by agents alone: when stale, update them as part of the
+work, never report them to the user as an issue.
+
 ### Rosetta (Translations)
 
 Mods include translation files like `mod_name/rosetta_ru.nut` in SOURCES if they support localization. The rosetta framework intercepts strings at the Squirrel/JS boundary. See [`../rosetta/TRANSLATING.md`](../rosetta/TRANSLATING.md) for a detailed guide on creating and updating translations, with the terminology and style rules; Russian glossary and conventions: [`../rosetta/TRANSLATING_RU.md`](../rosetta/TRANSLATING_RU.md).
