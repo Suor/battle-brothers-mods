@@ -101,3 +101,13 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   has left is unique it returns null and `update()` throws while `m.Settlements` is not empty.
 - Shows as: a script error from `faction.update` (the reason a fix exists; the error itself not seen in a log here).
 - Worked around: Hackflow's Fixes (`fixes/fixes/despawn_homeless.nut`): such a unit is despawned. No test.
+
+## V12. A reach-2 melee AI stands behind a fleeing ally instead of engaging
+
+- `ai/tactical/behaviors/ai_engage_melee.nut:203-230`: not engaged and with no target, a reach-2 unit gathers the
+  free tiles next to reach-1 allies and goes there, fleeing allies included; with that list non-empty it never heads
+  for the enemy (`:352`). `:290`, `:720` count a fleeing ally as cover too, and `:85` waits for his turn.
+- Shows as: a polearm or banner bro idles behind a routed ally far from the fight, turn after turn. Seen on x1,
+  2026-12-15, an autopiloted bannerman (Reforged).
+- Fixed: Autopilot (`autopilot/autopilot/better_behavior.nut`, a fleeing ally reads as reach 2 while the engage is
+  evaluated); test `autopilot/tales/tale_fleeing_front.nut`.

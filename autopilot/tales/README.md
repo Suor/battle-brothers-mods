@@ -48,6 +48,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   hotkey during an Autopilot turn (KB36).
 - `tale_ammo.nut` — ranged weapons and the ammo they shoot (Torkel alone, foes rooted 2 tiles off): bolts swapped in for
   powder, a crossbow without bolts never drawn, a dead crossbow traded for a handgonne with powder.
+- `tale_fleeing_front.nut` — a pike bro with a fleeing ally between him and rooted foes advances on them; behind a
+  steady ally he keeps the spot.
 - `tale_known_bugs.nut` — swap quiver, KB2, KB5, KB6, A1, A2, KB8, KB9, KB10 (+ control), KB4, KB29, A4, A5.
 - `tale_kb1_throwing.nut`, `tale_kb1_firelance.nut` — KB1, in a launch of their own (`kb1`): while the bug is there,
   each battle runs to its frame limit.
