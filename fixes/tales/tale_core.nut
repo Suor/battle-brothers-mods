@@ -1,5 +1,9 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_fixes@dev mod_hooks mod_msu stdlib@dev
+// matrix: std, nostd
+// mods: mod_fixes@dev mod_hooks mod_msu
+//       std: stdlib@dev
+
+local neg = @(_v) ::Const.UI.getColorized(_v + "", ::Const.UI.Color.NegativeValue);
 
 test("the Ammunition tooltip tells how much ammo is short", function (t) {
     local bro = t.roster()[0];
@@ -14,7 +18,7 @@ test("the Ammunition tooltip tells how much ammo is short", function (t) {
     local short = (quiver.getAmmoMax() - 2) * quiver.getAmmoCost();
     local tip = ::new("scripts/ui/screens/tooltip/tooltip_events").general_queryUIElementTooltipData(null, "assets.Ammo", null);
     local text = tip.top().text;
-    t.eq(text.slice(text.find("\n\n")), "\n\nShort of " + ::std.Text.negative(short) + " ammo to refill.", "the added line");
+    t.eq(text.slice(text.find("\n\n")), "\n\nShort of " + neg(short) + " ammo to refill.", "the added line");
 });
 
 test("Nimble's tooltip shows the armor's total fatigue", function (t) {
@@ -27,7 +31,7 @@ test("Nimble's tooltip shows the armor's total fatigue", function (t) {
         if (it != null) fat += it.getStaminaModifier();
     }
     local lines = perk.getTooltip().filter(@(_, e) e.id == 108).map(@(e) e.text);
-    t.eq(lines, fat == 0 ? [] : ["Total fatigue of armor weared is " + ::std.Text.negative(::Math.abs(fat))], "the line");
+    t.eq(lines, fat == 0 ? [] : ["Total fatigue of armor weared is " + neg(::Math.abs(fat))], "the line");
     t.ok(fat != 0, "the bro wears armor with fatigue");
 });
 

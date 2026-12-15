@@ -15,7 +15,7 @@ local pairs = [
     // en = "ironman"
     {
         // ret.top().text += format("\n\nShort of %s ammo to refill.",
-        //                          ::std.Text.negative(ammoReq));
+        //                          ::HackFixes.Text.negative(ammoReq));
         mode = "pattern"
         en = "<prefix:str>\n\nShort of <n:int_tag> ammo to refill."
         ru = "<prefix>\n\nНе хватает <n> боеприпасов для полного пополнения."

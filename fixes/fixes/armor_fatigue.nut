@@ -22,7 +22,7 @@ mod.queue(">mod_reforged", function () {
                 type = "text",
                 icon = "ui/icons/fatigue.png",
                 text = format("Total fatigue of armor weared is %s",
-                              ::std.Text.negative(totalArmorFat))
+                              ::HackFixes.Text.negative(totalArmorFat))
             })
         }
         return ret;

@@ -10,6 +10,12 @@ local def = ::HackFixes <- {
 
     Corpses = []
     Items = []
+
+    // stdlib is optional
+    Text = {
+        negative = @(_v) "std" in getroottable() ? ::std.Text.negative(_v)
+            : ::Const.UI.getColorized(_v + "", ::Const.UI.Color.NegativeValue)
+    }
 }
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.queue(">mod_msu", function () {

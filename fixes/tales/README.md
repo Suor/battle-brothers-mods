@@ -1,13 +1,13 @@
 # Hackflow's Fixes — headless game-scenario tests
 
-Through `~/projects/bbm/bbtales`. `FX<n>` fails while open, see `FOUND_BUGS.md`.
+Through `~/projects/bbm/bbtales`.
 
 ```bash
 cd ~/projects/bbm/bbtales
 ./bbtales.py -j 4 ../mods/fixes/tales/tale_*.nut
 ```
 
-- `tale_core.nut` (vanilla) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
+- `tale_core.nut` (vanilla, with stdlib and without) — the Ammunition tooltip's "Short of N ammo" line, Nimble's armor fatigue line, a hook
   pull completing without a script error, sickness in the roster tooltip with its days left.
 - `tale_ru.nut` — `--lang ru`: sickness's days left in Russian.
 - `tale_reforged.nut` — Reforged 0.8.18 and 0.9.3: Nimble's and Poise's armor fatigue line is added only before 0.9.3,

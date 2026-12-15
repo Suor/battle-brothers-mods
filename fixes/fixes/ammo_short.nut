@@ -26,7 +26,7 @@ mod.queue(">mod_msu", function () {
                 local ammoReq = getAmmoRequired();
                 if (ammoReq >= 1) {
                     ret.top().text += format("\n\nShort of %s ammo to refill.",
-                                             ::std.Text.negative(ammoReq));
+                                             ::HackFixes.Text.negative(ammoReq));
                 }
             }
             return ret;
