@@ -213,26 +213,28 @@ def readme_bbcode(md):
             if not lists or lists[-1][0] < indent:
                 while out and not out[-1]:
                     out.pop()
+                if out and not lists:
+                    out.append("")
                 out.append("[list=1]" if item[2] else "[list]")
                 lists.append((indent, "[/list]"))
-            out.append(f"[*]{inline(item[3])}")
+            out.append(f"[*]{inline(item[3])}[/*]")
             continue
         close()
         if head := re.match(r"#+ (.*)", line):
             while out and not out[-1]:
                 out.pop()
+            if out:
+                out.append("")
             out.append(f"[heading]{inline(head[1])}[/heading]")
         elif not line.strip():
-            if out and out[-1] and not re.search(r"\[/(heading|list)\]$", out[-1]):
+            if out and out[-1] and not out[-1].endswith("[/heading]"):
                 out.append("")
         elif out and out[-1] and not re.search(r"<br>$|\[/(heading|list)\]$", out[-1]):
             out[-1] += " " + inline(line)  # a wrapped paragraph
         else:
             out.append(inline(line))
     close()
-    text = "\n".join(out).replace("<br>", "").strip()
-    # Nexus turns each newline into <br>, which spaces out list items and headings
-    return re.sub(r"\n(?=\[(\*|/?list))|(?<=\[/heading\])\n", "", text)
+    return "\n".join(out).replace("<br>", "").strip()
 
 
 def cmd_describe(args):
