@@ -26,8 +26,7 @@ clean:
 install: include check
 	@set -e;
 	FILENAME=${DATA_DIR}mod_$(MOD_NAME)_TMP.zip;
-	$(list_sources) | zip --filesync -@ "$${FILENAME}";
-	$(STAMP_BUILD) "$$FILENAME" $(SOURCES);
+	$(list_sources) | $(STAMP_BUILD) "$$FILENAME" $(SOURCES);
 
 check-compile:
 	@set -e
