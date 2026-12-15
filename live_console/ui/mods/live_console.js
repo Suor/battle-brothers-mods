@@ -13,7 +13,9 @@ var LiveConsole = function ()
 
 LiveConsole.prototype.onConnection = function (_handle)
 {
+    var self = this;
     this.mSQHandle = _handle;
+    SQ.call(_handle, "clientId", this.mClient, function (_id) { self.mClient = self.keepClientId(_id); });
 };
 
 LiveConsole.prototype.onDisconnection = function ()
@@ -21,7 +23,7 @@ LiveConsole.prototype.onDisconnection = function ()
     this.mSQHandle = null;
 };
 
-// Cookies persist in the game's install dir, unlike savegames, which Steam Cloud shares between machines
+// The id to poll with until Squirrel gives the one it keeps: a cookie lost when the game is killed mid-write
 LiveConsole.prototype.clientId = function ()
 {
     var m = /(?:^|; )live_console_client=(\w+)/.exec(document.cookie);
@@ -34,9 +36,14 @@ LiveConsole.prototype.clientId = function ()
         window.crypto.getRandomValues(bytes);
         for (var i = 0; i < bytes.length; i++) id += (bytes[i] + 0x100).toString(16).slice(1);
     }
+    return this.keepClientId(id);
+};
+
+LiveConsole.prototype.keepClientId = function (_id)
+{
     // An expiry past 2038 drops the cookie, so a 3-year one is renewed on every start
-    document.cookie = "live_console_client=" + id + "; max-age=99999999";
-    return id;
+    document.cookie = "live_console_client=" + _id + "; max-age=99999999";
+    return _id;
 };
 
 LiveConsole.prototype.request = function (_method, _url, _body, _done)

@@ -8,6 +8,7 @@ local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_msu >= 1.6.0", "stdlib >= 2.7");
 mod.queue(">mod_msu", function () {
     ::Hooks.registerJS("ui/mods/live_console.js");
+    def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
 
     // The page's side (ui/mods/live_console.js) polls live.py and hands Squirrel code to run()
     local Connection = class {
@@ -15,6 +16,14 @@ mod.queue(">mod_msu", function () {
 
         function connect() {
             this.JSHandle = ::UI.connect("LiveConsole", this);
+        }
+
+        // Kept with the savegames, so Steam Cloud gives the player's machines one id; the page's first one wins
+        function clientId(_id) {
+            local data = ::LiveConsole.msu.PersistentData;
+            if (data.hasFile("client")) return data.readFile("client");
+            data.createFile("client", _id);
+            return _id;
         }
 
         function run(_code) {
