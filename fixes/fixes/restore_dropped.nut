@@ -2,7 +2,7 @@ local def = ::HackFixes, mod = def.mh;
 
 // With "Restore equipment" on, gear dropped in a battle and looted goes back on the bro who wore it. A broken shield
 // can't be worn: it goes to repair and back on once it has some condition.
-mod.queue(">mod_msu", ">mod_legends", function () {
+mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
     local Key = "fx_RestoreTo";
     local repaired = false, toRestore = [];
 

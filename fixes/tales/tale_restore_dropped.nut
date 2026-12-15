@@ -1,9 +1,10 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // needs: worldgen saves
-// matrix: vanilla, reforged, legends
+// matrix: vanilla, reforged, hardened, legends
 // mods: mod_fixes@dev mod_msu
 //       vanilla: mod_hooks
 //       reforged: mod_reforged
+//       hardened: mod_reforged mod_hardened
 //       legends: mod_legends
 
 // With "Restore equipment" on, a weapon dropped in a battle and looted goes back on its bro, the one he picked up
