@@ -59,3 +59,33 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
   (`getX`/`getY`, `isOverUI`/`wasOverUI` false) delegating to the real one, restore it after the shot
   (`translations/tales/probe_shots.nut`).
 - `yield` takes only a wait (`t.frames`, `t.until...`): no helper generators.
+
+## Banner
+
+A banner is the Nexus page header: a thin wide strip with no text, the page lays the title over it (Accessory
+Companions' is 1300x372), its source kept as `_images/<mod>-header.png`. The first gallery image, 1536x1024, shows in
+search results and may carry the title and the mod's points: `_images/<mod>-banner.png`.
+
+The user makes them in the ChatGPT web chat, which keeps BB style best. Codex does it too, from a prompt naming the mod,
+what to show (looked up in BB, not made up) and what not, the style spelled out, the size, and the mod's README pasted
+in with its link refs at the bottom left out:
+
+```sh
+cd ~/projects/bbm/mods  # codex refuses to run outside a git repo
+codex exec --sandbox workspace-write "$(cat prompt.txt)" < /dev/null
+```
+
+```
+Create a banner for a Battle Brothers mod named Accessory Companions, a 3.5:1 strip with no text, at the image tool's
+native size. Do not show dogs, start with Direwolves, Webknechts and Serpents (look up how they look in BB) continue to
+Lindwurms. Style: Battle Brothers' own key art (its loading screens): a clean detailed digital painting, low camera,
+big figures in front cropped by the frame, a crowd and fog behind, strong backlight, muted palette with a few
+saturated accents. Save it as a PNG to <absolute path>, do not modify any other files.
+Here is its README:
+
+<README>
+```
+
+- Codex's image tool draws a wide strip at 2172x724 (3:1), whatever is asked; codex crops or upscales it to the size asked.
+- A reference image (`-i ref.png`) only to fix an existing banner, a new one comes out copying it.
+- `codex exec resume --last --sandbox workspace-write "<fix>" < /dev/null` iterates on the same picture.
