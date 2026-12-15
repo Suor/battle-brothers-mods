@@ -16,6 +16,16 @@ local def = ::HackFixes <- {
         negative = @(_v) "std" in getroottable() ? ::std.Text.negative(_v)
             : ::Const.UI.getColorized(_v + "", ::Const.UI.Color.NegativeValue)
     }
+
+    // entity IDs don't survive a load
+    function broUID(_bro) {
+        local flags = _bro.getFlags();
+        if (!flags.has("fx_UID")) {
+            ::World.Statistics.getFlags().increment("fx_LastUID");
+            flags.set("fx_UID", ::World.Statistics.getFlags().getAsInt("fx_LastUID"));
+        }
+        return flags.get("fx_UID");
+    }
 }
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.queue(">mod_msu", function () {
@@ -79,4 +89,4 @@ mod.queue(">mod_msu", function () {
 })
 
 foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "armor_fatigue",
-    "arena_collar", "free_perks"]) ::include("fixes/" + fix);
+    "arena_collar", "free_perks", "restore_dropped"]) ::include("fixes/" + fix);

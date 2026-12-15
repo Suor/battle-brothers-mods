@@ -8,16 +8,6 @@ mod.queue(">mod_hardened", function () {
     local Collar = "accessory.arena_collar", Key = "fx_ArenaReplaced";
     local replaced = null;  // the accessory just taken off, a collar may be going on in its place
 
-    // entity IDs don't survive a load
-    local function broUID(_bro) {
-        local flags = _bro.getFlags();
-        if (!flags.has("fx_UID")) {
-            ::World.Statistics.getFlags().increment("fx_LastUID");
-            flags.set("fx_UID", ::World.Statistics.getFlags().getAsInt("fx_LastUID"));
-        }
-        return flags.get("fx_UID");
-    }
-
     local function restore(_bro) {
         local uid = _bro.getFlags().get("fx_UID"), stash = ::World.Assets.getStash();
         if (uid == false) return;
@@ -43,7 +33,7 @@ mod.queue(">mod_hardened", function () {
             replaced = null;
             local ret = __original(_item);
             if (ret == true && _item.getID() == Collar && prev != null && prev.items == this)
-                prev.item.getFlags().set(Key, broUID(getActor()));
+                prev.item.getFlags().set(Key, ::HackFixes.broUID(getActor()));
             return ret;
         }
     });

@@ -12,6 +12,9 @@ cd ~/projects/bbm/bbtales
 - `tale_ru.nut` — `--lang ru`: sickness's days left in Russian.
 - `tale_reforged.nut` — Reforged 0.8.18 and 0.9.3: Nimble's and Poise's armor fatigue line is added only before 0.9.3,
   which shows it itself.
+- `tale_restore_dropped.nut` — vanilla, Reforged, Legends: with Restore equipment on, a sword dropped in a battle and
+  looted goes back on, the spear picked up instead to the stash; a broken shield goes back on once repaired, a load
+  between; under Legends it's lost.
 - `tale_smoke.nut` — boot, AI battle, days, save/load.
 - `tale_new_campaign.nut` — the New Campaign screen restores the settings the last campaign started with.
 - `tale_ui_popup.nut` — Esc in the perk unlock popup leaves the character screen open.
