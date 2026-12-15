@@ -156,11 +156,18 @@ test("some perks are favored, more so for the player character", function (t) {
     t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 3, 3] : [3, 3, 2, 3, 3, 3]);
 });
 
-test("druid and necro perks are favored", function (t) {
+test("druid perks together are in half the offers, necro ones too", function (t) {
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
-    local weightOf = @(id) t.js(perks + ".getRandomPerkWeight({ID: '" + id + "', PerkGroupIDs: []})");
-    t.eq(["perk.druid.regrowth", "perk.necro.possess", "perk.druidic"].map(weightOf), [3, 3, 1]);
+    local ids = "['perk.druid.regrowth', 'perk.druid.hatch', 'perk.necro.possess', 'perk.druidic', 'perk.a', 'perk.b', 'perk.c', 'perk.d', 'perk.e']";
+    local weights = @() t.js("(function (ids) { var w = " + perks + ".getRandomPerkWeights(ids.map(function (id) {"
+        + " return {Perk: {ID: id, PerkGroupIDs: []}} }), 3);"
+        + " return ids.map(function (id) { return Math.round(w[id] * 100) }) })(" + ids + ")");
+    // 1 - (1 - part) ^ 3 = 50%, part = own / total: 1.82 / (1.82 + 7), then 2.03 / (2.03 + 7.82)
+    t.eq(weights(), [91, 91, 203, 100, 100, 100, 100, 100, 100]);
+    ::RandomPerk.Mod.ModSettings.getSetting("special").set(false);
+    t.eq(weights(), [100, 100, 100, 100, 100, 100, 100, 100, 100]);
+    ::RandomPerk.Mod.ModSettings.getSetting("special").set(true);
 });
 
 test("the weapon at hand favors its perks, and more with Stupid Game", function (t) {

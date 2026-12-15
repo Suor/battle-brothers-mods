@@ -2,8 +2,8 @@ var RandomPerk = {
     ID: "mod_random_perk",
     // Multipliers for everyone, and on top of them for the player character and immortals
     Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2},
-    // The same by the start of a perk id, for all of a mod's perks
-    FavoredPrefix: {'perk.druid.': 3, 'perk.necro.': 3},
+    // All of a mod's perks, by the start of an id, are in about this share of the offers
+    Share: {'perk.druid.': 0.5, 'perk.necro.': 0.5},
     // Weigh 24 / cards in a roll
     Potential: ['perk.rf_promised_potential', 'perk.hackflows.potential_0', 'perk.rf_discovered_talent'],
     FavoredSpecial: {
@@ -194,7 +194,7 @@ CharacterScreenPerksModule.prototype.rollRandomPerk = function (_noCards) {
     RandomPerk.dimTaken(this.mPerkTree, true);
     RandomPerk.sound(this.mDataSource, RandomPerk.Tune.StartSound);
 
-    var sampled = RandomPerk.sample(candidates, count, this.getRandomPerkWeight.bind(this));
+    var sampled = RandomPerk.sample(candidates, count, this.getRandomPerkWeights(candidates, count));
     var finalists = candidates.filter(function (c) { return sampled.indexOf(c) >= 0 });
     state.Offer = key + '|' + finalists.map(function (c) { return c.Perk.ID }).join(',');
     RandomPerk.save(this.mDataSource, brother);
@@ -420,7 +420,6 @@ RandomPerk.light = function (_perk, _on, _chosen) {
 
 RandomPerk.favored = function (_perk, _state) {
     var result = RandomPerk.Favored[_perk.ID] || 1;
-    $.each(RandomPerk.FavoredPrefix, function (prefix, mult) { if (_perk.ID.indexOf(prefix) == 0) result = mult });
     $.each(RandomPerk.FavoredWith, function (mod, with_) {
         if (_state.Mods.indexOf(mod) < 0) return;
         [with_.any, with_[_state.Weapon]].forEach(function (m) { if (m && m[_perk.ID]) result = m[_perk.ID] });
@@ -458,6 +457,21 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     return weight;
 };
 
+// Weights by perk id, a share's perks scaled to land in its share of the offers
+CharacterScreenPerksModule.prototype.getRandomPerkWeights = function (_candidates, _count) {
+    var self = this, weights = {};
+    _candidates.forEach(function (c) { weights[c.Perk.ID] = self.getRandomPerkWeight(c.Perk) });
+    if (MSU.getSettingValue(RandomPerk.ID, 'special')) $.each(RandomPerk.Share, function (prefix, share) {
+        var own = 0, total = 0;
+        $.each(weights, function (id, w) { total += w; if (id.indexOf(prefix) == 0) own += w });
+        if (own == 0 || own == total) return;
+        // None of them in _count draws is about (1 - part) ^ _count
+        var part = 1 - Math.pow(1 - share, 1 / _count), scale = (total - own) * part / (1 - part) / own;
+        $.each(weights, function (id) { if (id.indexOf(prefix) == 0) weights[id] *= scale });
+    });
+    return weights;
+};
+
 RandomPerk.groupsOf = function (_perk) {
     if (_perk.PerkGroupIDs) return _perk.PerkGroupIDs;
     var groups = RandomPerk.VanillaGroups;
@@ -476,8 +490,8 @@ RandomPerk.save = function (_dataSource, _brother) {
 };
 
 // Weighted, without replacement
-RandomPerk.sample = function (_candidates, _count, _weight) {
-    var pool = _candidates.map(function (c) { return {C: c, W: _weight(c.Perk)} });
+RandomPerk.sample = function (_candidates, _count, _weights) {
+    var pool = _candidates.map(function (c) { return {C: c, W: _weights[c.Perk.ID]} });
     var result = [];
     while (result.length < _count) {
         var total = 0;
