@@ -84,6 +84,16 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Hit: Reforged 0.9.2's net pull and swordmaster kick, which 0.9.3 moved to `teleport` (commit 09053c0d).
   Worked around in Fixes: `onHookingComplete` takes the lone tag too.
 
+## V9. The camera doesn't wait to show an AI action's target, nor its actor with AlwaysFocusCamera off
+
+- `ai/tactical/agent.nut:185-196`, `isReady`: the camera counts as ready when it's centered on the actor, or with
+  AlwaysFocusCamera ("Always Focus AI Movement" in the options) off when the actor is inside the screen; the target
+  is never checked. A camera not ready but standing still lets the action go anyway (`:190`), and only `think`
+  (`:221`) moves it to the actor, with the setting on.
+- Shows as: zoomed in, AI shots and blows land off-screen, with the setting off the actor acts off-screen too.
+  Seen on x1, 2026-12-14 (zoom 0.77): 7 of 10 caught cases had the target off-screen.
+- Not worked around yet: `PLAN_camera_focus.md`.
+
 ## V10. A faction left with only unique locations throws each update — not reproduced
 
 - `factions/faction.nut:680` sends a unit with no orders home: `home = getNearestSettlement(u.getTile())`, then
