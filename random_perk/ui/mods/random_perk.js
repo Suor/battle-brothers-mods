@@ -11,8 +11,7 @@ var RandomPerk = {
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
     },
-    // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand;
-    // wielded is added to the multiplier of the perks of the weapon and shield at hand
+    // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand
     FavoredWith: {
         mod_stupid_game: {
             any: {
@@ -21,9 +20,10 @@ var RandomPerk = {
             },
             ranged: {'perk.footwork': 5, 'perk.rf_ghostlike': 5, 'perk.bullseye': 9},
             backrow: {'perk.footwork': 5, 'perk.rf_ghostlike': 5},
-            wielded: 1,
         },
     },
+    // Added to the multiplier of the perks of the weapon and shield at hand
+    WieldedBonus: 1,
     // Perks and Reforged groups of a weapon type or a shield
     Wielded: {
         axe: ['perk.mastery.axe', 'pg.rf_axe'], bow: ['perk.mastery.bow', 'pg.rf_bow'],
@@ -424,10 +424,10 @@ RandomPerk.favored = function (_perk, _state) {
     $.each(RandomPerk.FavoredWith, function (mod, with_) {
         if (_state.Mods.indexOf(mod) < 0) return;
         [with_.any, with_[_state.Weapon]].forEach(function (m) { if (m && m[_perk.ID]) result = m[_perk.ID] });
-        var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
-        if (_state.Wielded.some(function (w) { return (RandomPerk.Wielded[w] || []).some(function (id) { return ids.indexOf(id) >= 0 }) }))
-            result += with_.wielded || 0;
     });
+    var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
+    if (_state.Wielded.some(function (w) { return (RandomPerk.Wielded[w] || []).some(function (id) { return ids.indexOf(id) >= 0 }) }))
+        result += RandomPerk.WieldedBonus;
     return result;
 };
 

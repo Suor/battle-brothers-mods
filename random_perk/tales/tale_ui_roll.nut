@@ -163,8 +163,7 @@ test("druid and necro perks are favored", function (t) {
     t.eq(["perk.druid.regrowth", "perk.necro.possess", "perk.druidic"].map(weightOf), [3, 3, 1]);
 });
 
-test("stupid game favors perks by the weapon at hand", function (t) {
-    if (!::Hooks.hasMod("mod_stupid_game")) return t.skip("no Stupid Game");
+test("the weapon at hand favors its perks, and more with Stupid Game", function (t) {
     local bro = t.roster()[0], items = bro.getItems();
     local props = bro.getBaseProperties();
     props.RangedSkill = props.MeleeSkill;
@@ -186,7 +185,8 @@ test("stupid game favors perks by the weapon at hand", function (t) {
         yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
         weights.push(tests.map(@(id) weightOf(t, id)));
     }
-    t.eq(weights, [[9, 5, 2, 1, 1, 2, 1, 1], [1, 5, 1, 2, 1, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
+    local sg = ::Hooks.hasMod("mod_stupid_game");
+    t.eq(weights, [[sg ? 9 : 1, sg ? 5 : 1, 2, 1, 1, 2, 1, 1], [1, sg ? 5 : 1, 1, 2, 1, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
 });
 
 test("potential perks weigh 24 / cards in a roll", function (t) {
