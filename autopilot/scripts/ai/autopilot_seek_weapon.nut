@@ -1,4 +1,11 @@
-// An unarmed bro walks to a melee weapon on the ground within this turn's walk; ai_pickup_weapon picks it up there
+// An unarmed melee bro walks to the best melee weapon on the ground within this turn's walk; ai_pickup_weapon picks it up
+local function weaponScore(_entity, _item) {
+    local skills = _entity.getSkills();
+    foreach (cat in split(_item.getCategories(), ",/ "))
+        if (skills.hasSkill("perk.mastery." + cat.tolower())) return _item.getValue() * 2;
+    return _item.getValue();
+}
+
 this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
     m = {
         TargetTile = null
@@ -14,12 +21,14 @@ this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
         local props = _entity.getCurrentProperties();
         if (_entity.isArmed() || props.IsRooted || props.IsStunned || "_apSkipPickup" in _entity.m
             || _entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
+        local meleeID = ::Const.AI.Behavior.ID.EngageMelee;
+        if (this.getAgent().getBehavior(meleeID) == null || this.getProperties().BehaviorMult[meleeID] == 0) return 0;
         local home = _entity.getTile();
         // Leaving a zone of control is a free hit for the foe
         if (home.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) return 0;
 
         local isOffhandFree = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Offhand) == null;
-        local best = null, bestAP = 99;
+        local best = null, bestScore = null;
         local seen = {}, front = [home];
         seen[home.ID] <- true;
         // A tile takes 2 AP at least
@@ -31,15 +40,21 @@ this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
             front = next;
             foreach (tile in front) {
                 if (!tile.IsEmpty || !tile.IsContainingItems) continue;
-                local fits = false;
+                local value = null;
                 foreach (item in tile.Items)
                     if (item.isItemType(::Const.Items.ItemType.MeleeWeapon)
-                        && (isOffhandFree || item.getBlockedSlotType() == null)) fits = true;
-                if (!fits) continue;
+                        && (isOffhandFree || item.getBlockedSlotType() == null)) {
+                        local s = weaponScore(_entity, item);
+                        if (value == null || s > value) value = s;
+                    }
+                if (value == null) continue;
                 local cost = ::Autopilot.walkCost(_entity, tile);
-                if (cost != null && cost.IsComplete && cost.Tiles > 0 && cost.ActionPointsRequired < bestAP) {
+                if (cost == null || !cost.IsComplete || cost.Tiles == 0) continue;
+                // The walk only breaks ties
+                local score = value - cost.ActionPointsRequired;
+                if (bestScore == null || score > bestScore) {
                     best = tile;
-                    bestAP = cost.ActionPointsRequired;
+                    bestScore = score;
                 }
             }
         }

@@ -49,7 +49,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_ammo.nut` — ranged weapons and the ammo they shoot (Torkel alone, foes rooted 2 tiles off): bolts swapped in for
   powder, a crossbow without bolts never drawn, a dead crossbow traded for a handgonne with powder.
 - `tale_seek_weapon.nut` — a bro with an empty main hand (Bertel alone, foes rooted 6 tiles off) walks to his axe on the
-  ground 2 tiles behind him and picks it up; one in the bag he draws.
+  ground 2 tiles behind him and picks it up, passing a knife next to him; with Engage Melee zeroed he stays; one in the
+  bag he draws.
 - `tale_minstrel.nut` — a minstrel with a lute and a dagger in the bag (Torkel alone, foes rooted 3 tiles off) keeps the
   lute out; a foe next to him, he draws the dagger and goes back to the lute once the foe is gone.
 - `tale_fleeing_front.nut` — a pike bro with a fleeing ally between him and rooted foes advances on them; behind a

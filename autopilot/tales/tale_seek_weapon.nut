@@ -57,6 +57,48 @@ test("his axe on the ground 2 tiles behind him: he walks over and picks it up", 
     report(t);
 });
 
+test("a knife next to him, his axe 2 tiles behind: he goes for the axe", function (t) {
+    yield unarmed(t, function (_bro, _home, _foe) {
+        // The cheapest walk of 2 tiles leaves him the AP to pick the axe up
+        local back = null, side = null, backAP = 99;
+        foreach (tile in tilesAt(_home, 2)) {
+            local cost = ::Autopilot.walkCost(_bro, tile);
+            if (cost != null && cost.IsComplete && cost.ActionPointsRequired < backAP) {
+                back = tile;
+                backAP = cost.ActionPointsRequired;
+            }
+        }
+        foreach (tile in tilesAt(_home, 1))
+            if (side == null || tile.getDistanceTo(_foe) < side.getDistanceTo(_foe)) side = tile;
+        local items = _bro.getItems(), knife = ::new("scripts/items/weapons/knife");
+        items.getItemAtSlot(::Const.ItemSlot.Mainhand).drop(back);
+        items.addToBag(knife);
+        knife.drop(side);
+    });
+    report(t);
+});
+
+test("his axe on the ground, Engage Melee zeroed: he stays unarmed", function (t) {
+    yield unarmed(t, function (_bro, _home, _foe) {
+        local back = null, enable = _bro.enableAIControl;
+        _bro.enableAIControl <- function () {
+            enable();
+            local agent = this.getAIAgent(), onUpdate = agent.onUpdate;
+            agent.onUpdate = function () {
+                onUpdate();
+                this.m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
+            };
+        };
+        foreach (tile in tilesAt(_home, 2))
+            if (back == null || tile.getDistanceTo(_foe) > back.getDistanceTo(_foe)) back = tile;
+        _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).drop(back);
+    });
+    t.state.restore();
+    t.probe("picks", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
+    t.eq(t.state.main, [null], "Bertel's main hand");
+    t.eq(t.state.p.st.stuck, [], "no stuck turn");
+});
+
 test("his axe in the bag: he draws it", function (t) {
     yield unarmed(t, function (_bro, _home, _foe) {
         local items = _bro.getItems(), axe = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
