@@ -132,6 +132,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_disengage"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_adrenaline"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_pickup_weapon"));
+        agent.addBehavior(::new("scripts/ai/autopilot_seek_weapon"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_line_breaker"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_rally"));
         // Reforged's Encourage (Supporter perk), a goblin overseer behavior in vanilla
@@ -208,6 +209,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         // Legends before 2025-01-18 names it mastery_fist
         if (getSkills().hasSkill("perk.legend_mastery_unarmed") || getSkills().hasSkill("perk.legend_mastery_fist")) {
             agent.removeBehavior(Const.AI.Behavior.ID.PickupWeapon);
+            agent.removeBehavior(Const.AI.Behavior.ID.AP_SeekWeapon);
         }
 
         agent.finalizeBehaviors();

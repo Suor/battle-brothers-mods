@@ -28,6 +28,8 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // Scored as engage_melee is, ordered before it to leave agent intentions to the walk
 ::MSU.AI.addBehavior("AP_MoveEngage", "AP.MoveEngage",
     ::Const.AI.Behavior.Order.EngageMelee - 1, ::Const.AI.Behavior.Score.Engage);
+// Order and score of ai_pickup_weapon
+::MSU.AI.addBehavior("AP_SeekWeapon", "AP.SeekWeapon", 35, 1000);
 
 // When a 2-tile bro evaluates ai_engage_melee, make longer-reach non-ranged allies of the
 // same faction report ideal range 2. The PreferCarefulEngage orbit-around-ally branch
