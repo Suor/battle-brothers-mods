@@ -64,10 +64,12 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             for (local i = 0; i < this.autopilot_mults.len(); i++) {
                 m.Properties.BehaviorMult[i] *= this.autopilot_mults[i];
             }
-            // A minstrel is kept for his lute's party buff, not for charging in with it
-            local main = m.Actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
-            if (main != null && main.getID() == "weapon.lute")
-                m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
+            // A minstrel is kept for his lute's party buff, not for charging in, with it or the weapon he drew instead
+            local items = m.Actor.getItems(), main = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+            local minstrel = main != null && main.getID() == "weapon.lute";
+            foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
+                if (item.getID() == "weapon.lute" && "_apPutAway" in item.m) minstrel = true;
+            if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
             local mode = m.Actor.m._autopilot;
             mode.careful <- isCareful(m.Actor, m.KnownAllies);

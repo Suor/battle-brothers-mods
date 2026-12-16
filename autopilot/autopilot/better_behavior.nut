@@ -72,6 +72,32 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
     }
 });
 
+// A minstrel plays his lute for the party buff: a melee weapon only while a foe holds him in his zone of control
+local function isLute(_item) { return _item != null && _item.getID() == "weapon.lute"; }
+mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
+    q.onEvaluate = @(__original) function (_entity) {
+        local score = __original(_entity);
+        if (!("_autopilot" in _entity.m)) return score;
+        local items = _entity.getItems();
+        local held = _entity.getTile().hasZoneOfControlOtherThan(_entity.getAlliedFactions());
+        if (isLute(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;
+        if (held || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || _entity.getCurrentProperties().IsStunned
+            || _entity.getActionPoints() < ::Const.Tactical.Settings.SwitchItemAPCost) return score;
+        foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
+            if (isLute(item) && "_apPutAway" in item.m) {
+                this.m.WeaponToEquip = item;
+                return ::Const.AI.Behavior.Score.SwitchToMelee * this.getProperties().BehaviorMult[this.m.ID];
+            }
+        return score;
+    }
+    q.onExecute = @(__original) function (_entity) {
+        local main = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand), next = this.m.WeaponToEquip;
+        if (isLute(main) && next != null && !isLute(next)) main.m._apPutAway <- true;
+        if (isLute(next) && "_apPutAway" in next.m) delete next.m._apPutAway;
+        return __original(_entity);
+    }
+});
+
 mod.hook("scripts/ai/tactical/behaviors/ai_attack_default", function (q) {
     q.m.PossibleSkills.extend([
         // Vanilla Legendary 1.5.1
