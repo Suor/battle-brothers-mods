@@ -46,7 +46,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   (cut a netted ally free, bandage a bleeding one).
 - `tale_edge.nut` — charm on AI and after (one thug, unkillable until Bertel has acted again, next to him), `V` while charmed, retreat while on AI (KB34), a skill
   hotkey during an Autopilot turn (KB36), a bro bleeding to death while idle with "Verbose AI" on (off the roster and the
-  turn bar, the battle goes on).
+  turn bar, the battle goes on), a bro dying on a Wait while not player controlled (left on the roster by vanilla: gone
+  after the battle, the save loads).
 - `tale_ammo.nut` — ranged weapons and the ammo they shoot (Torkel alone, foes rooted 2 tiles off): bolts swapped in for
   powder, a crossbow without bolts never drawn, a dead crossbow traded for a handgonne with powder.
 - `tale_seek_weapon.nut` — a bro with an empty main hand (Bertel alone, foes rooted 6 tiles off) walks to his axe on the

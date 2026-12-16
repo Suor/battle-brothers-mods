@@ -136,3 +136,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `World.getPlayerRoster().remove` (`entity/tactical/actor.nut:3511-3521`), the game kept the corpse on the map and
   the turn bar, and the battle hung on "Failed to query entity data" when his slot came up; test
   `autopilot/tales/tale_edge.nut`, "verbose AI: a bro bleeding to death while idle …".
+- Such a dead bro left on the roster: `world_state.onCombatFinished` runs his `player.onCombatFinished`
+  (`entity/tactical/player.nut:778-801`), which sets him alive and errors on his items (no actor), and a save counts him
+  but writes no record of him. Autopilot drops him at the battle's end and before a save
+  (`autopilot/autopilot/hooks/world_state.nut`); test `autopilot/tales/tale_edge.nut`, "a dead bro left on the roster …".

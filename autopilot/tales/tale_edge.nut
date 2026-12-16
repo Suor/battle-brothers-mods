@@ -157,3 +157,39 @@ test("verbose AI: a bro bleeding to death while idle leaves the roster and the t
     t.eq(t.result.survivors.enemies, 0, "company wins");
     t.eq(errors, [], "no errors");
 });
+
+// A bro dying while not player controlled skips vanilla's roster remove, as Verbose AI's idle wait once did
+test("a dead bro left on the roster is dropped after the battle, the save loads", {needs = ["saves"]}, function (t) {
+    ::Tales.toughen(null, true);
+    t.expectErrors("activeEntity null");  // Reforged's log of a death between turns
+    local seen = t.state.seen <- {};
+    local p = ::APT.pilot({
+        press = false,
+        before = function (_e, t) {
+            local cur = ::Tactical.TurnSequenceBar.m.CurrentEntities;
+            if (_e.getName() != "Bertel" || cur.top().getID() == _e.getID()) return "pass";  // the last can't wait
+            t.state.seen.bro <- _e;
+            _e.getBaseProperties().SurviveWithInjuryChanceMult = 0.0;
+            _e.getSkills().add(::new("scripts/skills/effects/bleeding_effect"));
+            _e.setHitpoints(1);
+            _e.m.IsControlledByPlayer = false;
+            t.state.seen.waited <- ::Tactical.TurnSequenceBar.entityWaitTurn(_e);
+            _e.m.IsControlledByPlayer = true;
+        },
+        each = function (_st, t) {
+            local seen = t.state.seen;
+            if (!("ghost" in seen) && !seen.bro.isAlive())
+                seen.ghost <- ::World.getPlayerRoster().getAll().find(seen.bro) != null;
+            if ("ghost" in seen) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 6000});
+    t.eq([seen.waited, seen.ghost], [true, true], "[waited, dead and on the roster]");
+    local names = t.roster().map(@(b) b.getName());
+    names.sort();
+    t.eq(names, ["Torkel", "Wendel"], "after the battle");
+    t.save("ghost");
+    yield t.load("ghost");
+    names = t.roster().map(@(b) b.getName());
+    names.sort();
+    t.eq(names, ["Torkel", "Wendel"], "loaded");
+});
