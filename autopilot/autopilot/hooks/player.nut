@@ -7,13 +7,17 @@ local function stayingPower(_bro) {
     local max = _bro.getHitpointsMax() + _bro.getArmorMax(B.Head) + _bro.getArmorMax(B.Body);
     return now.tofloat() / max;
 }
-// Badly wounded bros don't approach enemies while some other bro is fit to.
+// Badly wounded bros don't approach enemies while some other bro is fit to hold the line in melee.
 // Stops at the first fit one, so it's all the bros only when all are wounded.
+local function holdsLine(_bro) {
+    local main = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+    return _bro.isArmedWithMeleeWeapon() && _bro.getIdealRange() == 1 && main.getID() != "weapon.lute";
+}
 local function isCareful(_bro, _allies) {
     if (!::Autopilot.conf("playSafe")) return false;
     if (stayingPower(_bro) >= ::Autopilot.CarefulBelow) return false;
     foreach (a in _allies)
-        if (::std.Util.isKindOf(a, "player") && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
+        if (::std.Util.isKindOf(a, "player") && holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
     return false;
 }
 

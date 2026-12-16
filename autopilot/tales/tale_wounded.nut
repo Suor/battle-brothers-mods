@@ -79,6 +79,22 @@ test("all bros wounded: none is careful, they fight", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
+test("only an archer and a minstrel are fit: the wounded melee bro fights, nobody else holds the line", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::Tales.equip(::Tales.byName("Wendel"), "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(::Tales.byName("Torkel"), "scripts/items/weapons/lute");
+    // Nothing to switch to: a minstrel with a knife at hand would hold the line
+    foreach (name in ["Wendel", "Torkel"]) {
+        local items = ::Tales.byName(name).getItems();
+        foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) items.removeFromBag(item);
+    }
+    wound(::Tales.byName("Bertel"));
+    local p = ::APT.pilot({each = watchCareful});
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    t.eq([wasCareful(t, "Bertel"), chose("Bertel", "ai_engage_melee")], [false, true], "not careful, engages");
+});
+
 test("a wounded bro in full armor counts as fine", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
