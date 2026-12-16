@@ -104,10 +104,10 @@ local pairs = [
     }
     // en = "Mad"
     {
-        // add("Mad", "One of the last two standing" + day("Mad"),
+        // add("Mad", "The last one standing" + day("Mad"),
         mode = "pattern"
-        en = "One of the last two standing<day:str>"
-        ru = "Один из двоих, кто устоял<day:t>"
+        en = "The last one standing<day:str>"
+        ru = "Последний устоявший<day:t>"
     }
     // en = "special"
     {

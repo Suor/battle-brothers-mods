@@ -238,7 +238,7 @@ test("trait gives what flags say", function (t) {
         ["ui/icons/melee_defense.png", "+5 Melee Defense"],
         ["ui/icons/ranged_defense.png", "+5 Ranged Defense"],
         ["ui/icons/morale.png", "Not affected by fresh injuries"],
-        ["ui/icons/ambition_tooltip.png", "One of the last two standing on day 1"],
+        ["ui/icons/ambition_tooltip.png", "The last one standing on day 1"],
         ["ui/icons/special.png", "+5 to all attributes"],
         ["ui/icons/morale.png", "Immune to mental attacks"],
         ["ui/icons/ambition_tooltip.png", "Lost a finger on day 1"],

@@ -52,7 +52,7 @@ this.sg_tempered_trait <- this.inherit("scripts/skills/traits/character_trait", 
             [["action_points", "Regains 1 Action Point upon killing an enemy on his turn"]]);
         add("Resolve", "Survived a battle where half the company fell" + day("Resolve"),
             [["morale", "Re-rolls every failed morale check"], ["level", "Got an extra level up"]]);
-        add("Mad", "One of the last two standing" + day("Mad"),
+        add("Mad", "The last one standing" + day("Mad"),
             [["special", green("+5") + " to all attributes"], ["morale", "Immune to mental attacks"]]);
         add("TeamPlayer", "Killed two brothers in one battle" + day("TeamPlayer"),
             [["special", "50% lower chance to inflict friendly fire"]]);
