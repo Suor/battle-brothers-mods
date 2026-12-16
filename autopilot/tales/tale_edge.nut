@@ -122,3 +122,38 @@ test("KB36: a skill hotkey during an autopilot turn does nothing", function (t) 
     t.eq(p.st.stuck, [], "no stuck turn");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
+
+// A bro on 1 HP bleeding, no foe in reach: idling with "Verbose AI" on, he bleeds to death on his own turn.
+local function bleedOut(_bro) {
+    ::APT.noWalk(_bro);
+    _bro.getBaseProperties().SurviveWithInjuryChanceMult = 0.0;
+    _bro.getSkills().add(::new("scripts/skills/effects/bleeding_effect"));
+    _bro.setHitpoints(1);
+}
+
+test("verbose AI: a bro bleeding to death while idle leaves the roster and the turn bar", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.setting("verbose", true);
+    local errors = [], restore = ::Tales.catchErrors(errors);
+    local seen = t.state.seen <- {};
+    local p = ::APT.pilot({
+        before = function (_e, t) {
+            if (_e.getName() != "Bertel") return "pass";
+            t.state.seen.bro <- _e;
+            bleedOut(_e);
+        },
+        each = function (_st, t) {
+            local seen = t.state.seen, bar = ::Tactical.TurnSequenceBar;
+            if (!("dead" in seen) && !seen.bro.isAlive())
+                seen.dead <- [bar.findEntityByID(bar.m.AllEntities, seen.bro.getID()) != null,
+                              ::World.getPlayerRoster().getAll().find(seen.bro) != null];
+            if ("dead" in seen && ::Time.getRound() >= 2) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 6000});
+    restore();
+    ::APT.resetSettings();
+    t.eq(seen.dead, [false, false], "dead: [on the turn bar, on the roster]");
+    t.eq(p.st.stuck, [], "no stuck turn");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+    t.eq(errors, [], "no errors");
+});

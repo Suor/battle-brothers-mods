@@ -123,3 +123,16 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   2026-12-15, an autopiloted bannerman (Reforged).
 - Fixed: Autopilot (`autopilot/autopilot/better_behavior.nut`, a fleeing ally reads as reach 2 while the engage is
   evaluated); test `autopilot/tales/tale_fleeing_front.nut`.
+
+## V13. A bro who dies of his own Wait is added to the turn bar twice
+
+- `ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar.nut:488-494`, `initNextTurnBecauseOfWait`: removes
+  the waiter from the page, moves him to the end of `CurrentEntities`, then `activeEntity.wait()` runs
+  `skills.onWaitTurn` (`skills/effects/bleeding_effect.nut:89`). If that kills him, `removeEntity` (`:243-302`)
+  drops him from both lists, and `:493-494` then add `CurrentEntities`' last entry, already on the bar, to the page.
+- Shows as: the page's "Entity (…) is about to get removed. Be patient!" and "Failed to add entity … already added"
+  errors on a human Wait with lethal bleeding; the battle goes on.
+- Worse in Autopilot before its fix: Verbose AI made an idle bro wait as a non-player one, his death skipped
+  `World.getPlayerRoster().remove` (`entity/tactical/actor.nut:3511-3521`), the game kept the corpse on the map and
+  the turn bar, and the battle hung on "Failed to query entity data" when his slot came up; test
+  `autopilot/tales/tale_edge.nut`, "verbose AI: a bro bleeding to death while idle …".

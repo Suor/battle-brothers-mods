@@ -33,7 +33,3 @@ mod.rawHook("scripts/ai/tactical/agent", function (p) {
     p.onTurnStarted = wrap(p.onTurnStarted, false, true);
     p.onTurnResumed = wrap(p.onTurnResumed, false, true);
 });
-// Need to do this separately because it is executed outside of those above sometimes
-mod.rawHook("scripts/ai/tactical/behaviors/ai_idle", function (p) {
-    p.onExecute = wrap(p.onExecute, true, true);
-});
