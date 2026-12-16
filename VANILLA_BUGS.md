@@ -138,5 +138,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `autopilot/tales/tale_edge.nut`, "verbose AI: a bro bleeding to death while idle …".
 - Such a dead bro left on the roster: `world_state.onCombatFinished` runs his `player.onCombatFinished`
   (`entity/tactical/player.nut:778-801`), which sets him alive and errors on his items (no actor), and a save counts him
-  but writes no record of him. Autopilot drops him at the battle's end and before a save
-  (`autopilot/autopilot/hooks/world_state.nut`); test `autopilot/tales/tale_edge.nut`, "a dead bro left on the roster …".
+  but writes no record of his native entity `die()` destroyed (`entity/tactical/actor.nut:3565`): the game can't load
+  it, as after a `die()` of a live bro on the world map, while unhooking a bro's items alone saves fine. No Squirrel call
+  tells a destroyed entity; kill() unhooks the items in the same branch as `die()`, the items' actor a `WeakTableRef`
+  to null that compares `!= null`. Autopilot drops him by it at the battle's end and before a save
+  (`autopilot/autopilot/hooks/world_state.nut`); test `autopilot/tales/tale_dead_bro.nut`.
