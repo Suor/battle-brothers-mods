@@ -620,11 +620,163 @@ local pairs = [
     // en = "randomname"
     // en = "randomsouthernname"
     // en = "randomtown"
+    // en = "<this.getRandomCharacterName(::Const.Strings.KnightNames)>'s <::MSU.Array.rand(this.m.NameList)>"
+    // en = "<this.getRandomCharacterName(::Const.Strings.BanditLeaderNames)>'s <::MSU.Array.rand(this.m.NameList)>"
     {
-        // return this.getRandomCharacterName(::Const.Strings.KnightNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
         mode = "pattern"
-        en = "<name:str>'s <item:str>"
-        ru = "<item:t> <name>"
+        en = "<name:str>'s Fur Cloak"
+        ru = "Меховой Плащ <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Pelt Mantle"
+        ru = "Шкурная Накидка <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Scale Cloak"
+        ru = "Плащ из Чешуи <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Horn Plate"
+        ru = "Роговые Пластины <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Bone Plating"
+        ru = "Костяные Пластины <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Skin Mantle"
+        ru = "Накидка из Кожи <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Silk Padding"
+        ru = "Шёлковая Подкладка <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Fur Mantle"
+        ru = "Меховая Накидка <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " +  this.m.DefaultName;
+        mode = "pattern"
+        en = "<name:str>'s Trophy Necklace"
+        ru = "Ожерелье из Трофеев <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Shield"
+        ru = "Щит <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Protector"
+        ru = "Покровитель <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Board"
+        ru = "Тарч <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Wall"
+        ru = "Вал <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Cover"
+        ru = "Покров <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Bark"
+        ru = "Кора <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Guardian"
+        ru = "Хранитель <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Defender"
+        ru = "Защитник <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Barricade"
+        ru = "Заслон <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Barrier"
+        ru = "Рубеж <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Bastion"
+        ru = "Бастион <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Fortress"
+        ru = "Утёс <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Guard"
+        ru = "Стражник <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Rampart"
+        ru = "Оплот <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Keeper"
+        ru = "Хранитель <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Warden"
+        ru = "Страж <name>"
+    }
+    {
+        // this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Carapace"
+        ru = "Панцирь <name>"
     }
     // FILE: scripts/items/accessory/named/nggh_mod_named_alp_trophy_item.nut
     {

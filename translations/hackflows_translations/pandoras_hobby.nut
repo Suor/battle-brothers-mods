@@ -1602,21 +1602,29 @@ local pairs = [
     {
         // return ::MSU.Array.rand(this.m.CreatureNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
         mode = "pattern"
-        en = "<creature:str>'s <item:str>"
-        ru = "<item:t> <creature:t>"
+        en = "<name:str>'s Pelt Mantle"
+        ru = "Накидка из шкур <name:t>"
     }
     {
-        // return ::MSU.Array.rand(::Const.Strings.KnightNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        // return ::MSU.Array.rand(this.m.CreatureNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
         mode = "pattern"
-        en = "<knight:str>'s <item:str>"
-        ru = "<item:t> <knight:t>"
+        en = "<name:str>'s Emerald Scale Mantle"
+        ru = "Накидка из изумрудной чешуи <name:t>"
     }
     {
-        // return ::MSU.Array.rand(::Const.Strings.BanditLeaderNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        // return ::MSU.Array.rand(this.m.CreatureNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
         mode = "pattern"
-        en = "<leader:str>'s <item:str>"
-        ru = "<item:t> <leader:t>"
+        en = "<name:str>'s Spidersilk Padding"
+        ru = "Подбой из паучьего шёлка <name:t>"
     }
+    {
+        // return ::MSU.Array.rand(this.m.CreatureNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Schrat Liver Paste"
+        ru = "Паста из печени лешего <name:t>"
+    }
+    // en = "<::MSU.Array.rand(::Const.Strings.BanditLeaderNames)>'s <::MSU.Array.rand(this.m.NameList)>"
+    // en = "<::MSU.Array.rand(::Const.Strings.KnightNames)>'s <::MSU.Array.rand(this.m.NameList)>"
     // FILE: scripts/items/armor_upgrades/named/ph_named_direwolf_mantle_upgrade.nut
     {
         en = "Pelts taken from terrible albino direwolves, cured and sewn together to be worn as a beast hunter's trophy around the neck. Donning the skin of these beasts turns one into a terrifying figure."
@@ -1787,8 +1795,20 @@ local pairs = [
     {
         // return ::MSU.Array.rand(::Const.Strings.AncientDeadNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
         mode = "pattern"
-        en = "<priest:str>'s <item:str>"
-        ru = "<item:t> <priest:t>"
+        en = "<name:str>'s Diadem"
+        ru = "Обруч <name:t>"
+    }
+    {
+        // return ::MSU.Array.rand(::Const.Strings.AncientDeadNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Crown"
+        ru = "Венец <name:t>"
+    }
+    {
+        // return ::MSU.Array.rand(::Const.Strings.AncientDeadNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+        mode = "pattern"
+        en = "<name:str>'s Coronet"
+        ru = "Ободок <name:t>"
     }
     // FILE: scripts/items/helmets/ph_adventurers_headgear.nut
     {
@@ -1824,8 +1844,38 @@ local pairs = [
     {
         // return this.m.BrothersName + "\'s " + this.m.Name;
         mode = "pattern"
-        en = "<bro:str>'s <item:str>"
-        ru = "<item:t> <bro>"
+        en = "<name:str>'s Contract"
+        ru = "Контракт <name>"
+    }
+    {
+        // return this.m.BrothersName + "\'s " + this.m.Name;
+        mode = "pattern"
+        en = "<name:str>'s (Un)Lucky Copper"
+        ru = "(Не)счастливый медяк <name>"
+    }
+    {
+        // return this.m.BrothersName + "\'s " + this.m.Name;
+        mode = "pattern"
+        en = "<name:str>'s Lucky Silver"
+        ru = "Счастливый серебряк <name>"
+    }
+    {
+        // return this.m.BrothersName + "\'s " + this.m.Name;
+        mode = "pattern"
+        en = "<name:str>'s Gold Coin"
+        ru = "Золотая монета <name>"
+    }
+    {
+        // return this.m.BrothersName + "\'s " + this.m.Name;
+        mode = "pattern"
+        en = "<name:str>'s Favorite Spoon"
+        ru = "Любимая ложка <name>"
+    }
+    {
+        // return this.m.BrothersName + "\'s " + this.m.Name;
+        mode = "pattern"
+        en = "<name:str>'s Davkul's Favor"
+        ru = "Милость Давкула <name>"
     }
     {
         // this.m.Description = "Barely knew " + this.m.BrothersName + ".";
@@ -2949,6 +2999,12 @@ local pairs = [
         ru = "Достичь союзных отношений с благородным домом или городом-государством"
     }
     {
+        mode = "pattern"
+        en = "Have allied relations with a noble house or city state [+<cost:int>]"
+        ru = "Достичь союзных отношений с благородным домом или городом-государством [+<cost>]"
+        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
+    }
+    {
         en = "Joro"
         ru = "Джоро"
     }
@@ -2968,8 +3024,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Treated " + ::Math.min(5, ::World.Statistics.getFlags().getAsInt("InjuriesTreatedAtTemple")) + "/5 men with injuries at a Temple";
         mode = "pattern"
-        en = "Treated <n:int>/5 men with injuries at a Temple"
-        ru = "Вылечить <n>/5 бойцов с ранениями в храме"
+        en = "Treated <n:int>/5 men with injuries at a Temple<rest:str>"
+        ru = "Вылечить <n>/5 бойцов с ранениями в храме<rest>"
     }
     {
         en = "Foundling"
@@ -3007,14 +3063,14 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Treated " + ::Math.min(10, numTreated) + "/10 men with injuries at a Temple or with Bandages in the field";
         mode = "pattern"
-        en = "Treated <n:int>/10 men with injuries at a Temple or with Bandages in the field"
-        ru = "Вылечить <n>/10 бойцов с ранениями в храме или бинтами в походе"
+        en = "Treated <n:int>/10 men with injuries at a Temple or with Bandages in the field<rest:str>"
+        ru = "Вылечить <n>/10 бойцов с ранениями в храме или бинтами в походе<rest>"
     }
     {
         // this.m.Requirements[0].Text = "Treated " + ::Math.min(10, numTreated) + "/10 men with injuries at a Temple";
         mode = "pattern"
-        en = "Treated <n:int>/10 men with injuries at a Temple"
-        ru = "Вылечить <n>/10 бойцов с ранениями в храме"
+        en = "Treated <n:int>/10 men with injuries at a Temple<rest:str>"
+        ru = "Вылечить <n>/10 бойцов с ранениями в храме<rest>"
     }
     {
         en = "Quack"
@@ -3044,12 +3100,18 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Have a Moral Reputation of " + ::Const.Strings.MoralReputation[3] + " or darker. [" + ::World.Assets.getMoralReputationAsText() + "]";
         mode = "pattern"
-        en = "Have a Moral Reputation of <rep:str> or darker. [<cur:str>]"
-        ru = "Иметь репутацию <rep:t> или хуже. [<cur:t>]"
+        en = "Have a Moral Reputation of <rep:str> or darker. [<cur:str>]<rest:str>"
+        ru = "Иметь репутацию <rep:t> или хуже. [<cur:t>]<rest>"
     }
     {
         en = "Have at least one cultist or converted cultist on your roster"
         ru = "Иметь в отряде хотя бы одного культиста или обращённого культиста"
+    }
+    {
+        mode = "pattern"
+        en = "Have at least one cultist or converted cultist on your roster [+<cost:int>]"
+        ru = "Иметь в отряде хотя бы одного культиста или обращённого культиста [+<cost>]"
+        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "Spook"
@@ -3071,8 +3133,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Recruited " + ::Math.min(10, ::World.Statistics.getFlags().getAsInt("BrosHired")) + "/10 men";
         mode = "pattern"
-        en = "Recruited <n:int>/10 men"
-        ru = "Нанять <n>/10 человек"
+        en = "Recruited <n:int>/10 men<rest:str>"
+        ru = "Нанять <n>/10 человек<rest>"
     }
     {
         en = "Brat"
@@ -3116,6 +3178,12 @@ local pairs = [
         ru = "Убить чемпиона"
     }
     {
+        mode = "pattern"
+        en = "Slay a Champion [+<cost:int>]"
+        ru = "Убить чемпиона [+<cost>]"
+        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
+    }
+    {
         en = "The Collector"
         ru = "Коллекционер"
     }
@@ -3147,6 +3215,12 @@ local pairs = [
     {
         en = "Retired a man with a permanent injury that isn't indebted"
         ru = "Отправить в отставку бойца с увечьем, не из непрощённых"
+    }
+    {
+        mode = "pattern"
+        en = "Retired a man with a permanent injury that isn't indebted [+<cost:int>]"
+        ru = "Отправить в отставку бойца с увечьем, не из непрощённых [+<cost>]"
+        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "Ol' Wardog"
@@ -3213,8 +3287,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Completed " + ::Math.min(5, numCaravans) + "/5 caravan escort contracts";
         mode = "pattern"
-        en = "Completed <n:int>/5 caravan escort contracts"
-        ru = "Завершить <n>/5 контрактов на сопровождение каравана"
+        en = "Completed <n:int>/5 caravan escort contracts<rest:str>"
+        ru = "Завершить <n>/5 контрактов на сопровождение каравана<rest>"
     }
     {
         en = "Rambler"
@@ -3265,8 +3339,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Used a port to travel " + ::Math.min(5, ::World.Statistics.getFlags().getAsInt("PH_PortFastTravelUsed")) + "/5 times";
         mode = "pattern"
-        en = "Used a port to travel <n:int>/5 times"
-        ru = "Отплыть из порта <n>/5 раз"
+        en = "Used a port to travel <n:int>/5 times<rest:str>"
+        ru = "Отплыть из порта <n>/5 раз<rest>"
     }
     {
         en = "Fish"
@@ -3304,8 +3378,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Have " + ::Math.min(6, numGrains) + "/6 grains or rice in your stash";
         mode = "pattern"
-        en = "Have <n:int>/6 grains or rice in your stash"
-        ru = "Иметь в обозе <n>/6 зерна или риса"
+        en = "Have <n:int>/6 grains or rice in your stash<rest:str>"
+        ru = "Иметь в обозе <n>/6 зерна или риса<rest>"
     }
     {
         en = "Cookie"
@@ -3339,8 +3413,8 @@ local pairs = [
     {
         // this.m.Requirements[0].Text = "Had " + this.Math.min(5, ::World.Statistics.getFlags().getAsInt("ItemsRepaired")) + "/5 items repaired at a town\'s smith";
         mode = "pattern"
-        en = "Had <n:int>/5 items repaired at a town's smith"
-        ru = "Отремонтировать <n>/5 предметов у кузнеца в поселении"
+        en = "Had <n:int>/5 items repaired at a town's smith<rest:str>"
+        ru = "Отремонтировать <n>/5 предметов у кузнеца в поселении<rest>"
     }
     {
         en = "Tinker"
@@ -3982,12 +4056,6 @@ local pairs = [
         mode = "pattern"
         en = "Daily XP Odds: (<odds:int>/<max:int>) = <pct:int>%"
         ru = "Шанс опыта за день: (<odds>/<max>) = <pct>%"
-    }
-    {
-        mode = "pattern"
-        en = "<req:str> [+<cost:int>]"
-        ru = "<req:t> [+<cost>]"
-        skip_unmatched = true  // an unmet requirement's extra cost is glued on at runtime
     }
     {
         en = "Followers update XP & levels daily."
