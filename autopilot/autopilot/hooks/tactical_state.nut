@@ -12,6 +12,7 @@ mod.hook("scripts/ui/global/data_helper", function (q) {
 
 mod.hook("scripts/states/tactical_state", function (q) {
     q.m.autopilot_IsInputLocked <- false;
+    q.m.autopilot_IsTurnEnding <- false;
 
     q.helper_handleContextualKeyInput = @(__original) function (key) {
         if (helper_handleDeveloperKeyInput(key)) return true;
@@ -85,6 +86,8 @@ mod.hook("scripts/states/tactical_state", function (q) {
         return this.m.autopilot_IsInputLocked || __original()
     }
     q.updateCurrentEntity = @(__original) function () {
+        // A turn is already ending: a skill ending it again (Legends 20's Recover) would end the next one too
+        if (this.m.autopilot_IsTurnEnding) return;
         if (this.m.IsGameFinishable && this.isBattleEnded()) {return;}
         if (this.m.IsGamePaused) {return;}
 

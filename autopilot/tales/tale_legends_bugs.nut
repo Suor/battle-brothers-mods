@@ -154,3 +154,16 @@ if (::Tales.factor("legends20")) test("A6 Legends: an archer on AI draws Full Dr
     t.eq([first.what, first.ok], ["actives.legend_full_draw", true], "draws first");
     t.eq([draw.m.Prepared, p.st.stuck], [false, []], "the drawn shot resolves on his next turn, no stuck turn");
 });
+
+// Legends 20's Recover ends the turn itself through updateCurrentEntity(), which reenters actor.onTurnEnd
+test("Legends: a tired bro on AI recovers on ending his turn, the battle goes on", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::Tales.byName("Bertel").getSkills().add(::new("scripts/skills/perks/perk_recover"));
+    local p = ::APT.pilot({each = function (_st) {
+        if (::Time.getRound() == 1) ::Tales.byName("Bertel").setFatigue(40);
+    }});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    local recovers = ::APT.autoUses("Bertel").filter(@(_, u) u.what == "actives.recover");
+    t.eq([recovers.len() > 0, p.st.stuck, t.result.survivors.enemies], [true, [], 0], "recovered, not stuck, won");
+});
