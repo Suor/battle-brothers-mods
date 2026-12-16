@@ -18,14 +18,17 @@ local function tilesAt(_home, _dist) {
 }
 
 // Wendel's nearest distance to a thug goes to s.start when set up and s.least over 3 rounds
-local function behindBertel(s, _fleeing) {
+local function behindBertel(s, _fleeing, _lute = false) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::Tales.byName("Torkel").setPlaceInFormation(19);
     local wendel = ::Tales.byName("Wendel"), bertel = ::Tales.byName("Bertel");
     ::Tales.equip(wendel, "scripts/items/weapons/pike");
     wendel.getItems().unequip(wendel.getItems().getItemAtSlot(::Const.ItemSlot.Offhand));
-    bertel.m._isIgnored <- true;
+    if (_lute) {
+        ::Tales.equip(bertel, "scripts/items/weapons/lute");
+        bertel.getBaseProperties().Initiative = 300;
+    } else bertel.m._isIgnored <- true;
     s.restore <- ::Tales.tolerateRfAI();
     local nearest = @() ::Tales.hostiles().map(@(h) h.getTile().getDistanceTo(wendel.getTile()))
         .reduce(@(a, b) a < b ? a : b);
@@ -63,6 +66,13 @@ local function report(t, p) {
 
 test("a fleeing ally in front of a reach-2 bro: he advances on the foes, not stays behind him", function (t) {
     local p = behindBertel(t.state, true);
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+    report(t, p);
+    t.eq([t.state.start, t.state.least <= 3], [6, true], "Wendel came within 3 tiles of a thug");
+});
+
+test("a minstrel with a lute in front of a reach-2 bro: he advances on the foes, not stays behind him", function (t) {
+    local p = behindBertel(t.state, false, true);
     yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
     report(t, p);
     t.eq([t.state.start, t.state.least <= 3], [6, true], "Wendel came within 3 tiles of a thug");

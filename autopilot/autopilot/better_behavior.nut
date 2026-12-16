@@ -33,14 +33,19 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // same faction report ideal range 2. The PreferCarefulEngage orbit-around-ally branch
 // (ai_engage_melee.nut:207) then skips them via its `a.getIdealRange() == 2` clause — without
 // this, a 2-tile bro orbits a whip wielder and ends up at a spot where nothing is in reach.
-// A fleeing ally too: he holds no line to stand behind.
+// A fleeing ally too, or one of ours not going to melee (a minstrel, a careful bro): he holds no line to stand behind.
 local mimicReach2Faction = -1;
+local function noMelee(_actor) {
+    if (!("_autopilot" in _actor.m)) return false;
+    local ID = ::Const.AI.Behavior.ID.EngageMelee, agent = _actor.getAIAgent();
+    return agent.getBehavior(ID) == null || agent.m.Properties.BehaviorMult[ID] == 0;
+}
 
 mod.hook("scripts/entity/tactical/actor", function (q) {
     q.getIdealRange = @(__original) function () {
         local r = __original();
         if (mimicReach2Faction == this.getFaction() && (r > 2 && !this.hasRangedWeapon()
-                || r == 1 && this.getMoraleState() == ::Const.MoraleState.Fleeing)) return 2;
+                || r == 1 && (this.getMoraleState() == ::Const.MoraleState.Fleeing || noMelee(this)))) return 2;
         return r;
     }
 });
