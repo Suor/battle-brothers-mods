@@ -17,3 +17,4 @@ check: test
 	rosetta -qc hackflows_translations/the_shorn.nut ~/projects/bbm/3rdparty/the_shorn ~/projects/bbm/3rdparty/the_shorn_legends ~/projects/bbm/3rdparty/the_shorn_ssu
 	rosetta -qc hackflows_translations/resist_fx_resilient.nut ~/projects/bbm/3rdparty/tnf_resistFXResilient
 	rosetta -qc hackflows_translations/crock_pot.nut ~/projects/bbm/3rdparty/crock_pot
+	rosetta -qc hackflows_translations/pandoras_hobby.nut ~/projects/bbm/3rdparty/pandoras_hobby

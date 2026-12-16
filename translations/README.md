@@ -11,6 +11,7 @@
 - [Passive Shield Damage][psd]
 - [Resist FX Resilient][tnf] из Tweaks and Fixes
 - [The Shorn][shorn], включая сборки для Legends и SSU
+- [Pandora's Hobby][ph]
 
 **Это переводы без самих модов, нужно ставить совместно с ними!** Переводы модов, которых у вас нет, безвредно пропускаются. 
 
@@ -36,6 +37,7 @@
 [cb]: https://www.nexusmods.com/battlebrothers/mods/697
 [crock]: https://github.com/Darxo/Crock_Pot
 [pfb]: https://www.nexusmods.com/battlebrothers/mods/557
+[ph]: https://www.nexusmods.com/battlebrothers/mods/992
 [psd]: https://www.nexusmods.com/battlebrothers/mods/746
 [tnf]: https://www.nexusmods.com/battlebrothers/mods/69
 [spt]: https://www.nexusmods.com/battlebrothers/mods/311

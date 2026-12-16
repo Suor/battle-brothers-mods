@@ -16,4 +16,5 @@ mh.queue(function() {
     ::include("hackflows_translations/the_shorn");
     ::include("hackflows_translations/resist_fx_resilient");
     ::include("hackflows_translations/crock_pot");
+    ::include("hackflows_translations/pandoras_hobby");
 });
