@@ -24,15 +24,19 @@ local function foeDefends() {
     }
     return false;
 }
+local function lineHeld(_bro, _allies) {
+    foreach (a in _allies)
+        if (a.getID() != _bro.getID() && ::std.Util.isKindOf(a, "player")
+            && holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
+    return false;
+}
 local function isCareful(_bro, _allies) {
     if (!::Autopilot.conf("playSafe")) return false;
     if (stayingPower(_bro) >= ::Autopilot.CarefulBelow) return false;
+    if (lineHeld(_bro, _allies)) return true;
     local fight = engaged(_bro);
-    foreach (a in _allies) {
-        if (!::std.Util.isKindOf(a, "player")) continue;
-        if (holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
-        if (engaged(a)) fight = true;
-    }
+    foreach (a in _allies)
+        if (::std.Util.isKindOf(a, "player") && engaged(a)) fight = true;
     // No line to stand behind: let the foes come rather than charge them
     return !fight && !foeDefends();
 }
@@ -87,13 +91,15 @@ mod.hook("scripts/entity/tactical/player", function (q) {
                 if (item.getID() == "weapon.lute" && "_apPutAway" in item.m) minstrel = true;
             if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
-            local mode = m.Actor.m._autopilot;
+            local mode = m.Actor.m._autopilot, ID = ::Const.AI.Behavior.ID;
             mode.careful <- isCareful(m.Actor, m.KnownAllies);
             if (mode.careful) {
-                local ID = ::Const.AI.Behavior.ID;
                 foreach (id in [ID.EngageMelee, ID.AP_StepNHit, ID.AP_Leap])
                     m.Properties.BehaviorMult[id] = 0.0;
             }
+            // Out of the foes' reach behind the line; with no line to stand behind he'd only run
+            if (!(minstrel || mode.careful) || m.Actor.isArmedWithRangedWeapon() || !lineHeld(m.Actor, m.KnownAllies))
+                m.Properties.BehaviorMult[ID.KeepSafe] = 0.0;
         }
 
         // Make backrow more active
@@ -148,6 +154,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         if (mode.agent == "military_melee") agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_bow"));
         // Military agents don't have this
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_disengage"));
+        agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_keep_safe"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_adrenaline"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_pickup_weapon"));
         agent.addBehavior(::new("scripts/ai/autopilot_seek_weapon"));

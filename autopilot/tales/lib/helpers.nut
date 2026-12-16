@@ -259,6 +259,31 @@
     };
 }
 
+// _name kept back, the rest of the company fit, three thugs coming. At the end of each of his turns t.state.ends gets
+// [round, foes in no zone of control who can reach him next turn, all who can, tiles to the nearest ally].
+::APT.behindLine <- function (_t, _name) {
+    ::APT.probeReset();
+    local last = {who = null}, keepSafe = ::new("scripts/ai/tactical/behaviors/ai_keep_safe");
+    local ends = _t.state.ends <- [];
+    local p = ::APT.pilot({each = function (_st, t) {
+        local e = ::Tactical.TurnSequenceBar.getActiveEntity(), who = e == null ? null : e.getName();
+        local bro = ::Tales.byName(_name);
+        if (last.who == _name && who != _name && bro.isAlive() && bro.isPlacedOnMap()) {
+            local free = 0, reach = 0, ally = 99, tile = bro.getTile();
+            foreach (h in ::Tales.hostiles()) {
+                local d = keepSafe.queryActorTurnsNearTarget(h, tile, bro);
+                if (d.Turns <= 1.0) reach++;
+                if (d.Turns <= 1.0 && d.InZonesOfControl == 0) free++;
+            }
+            foreach (a in ::APT.company())
+                if (a.getID() != bro.getID()) ally = ::Math.min(ally, a.getTile().getDistanceTo(tile));
+            ends.push([::Time.getRound(), free, reach, ally]);
+        }
+        last.who = who;
+    }});
+    return _t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+}
+
 // Torkel alone with a hunting bow and an arming sword in the bag; a 1-HP thug next to him, so he draws the sword and
 // kills it, and two more rooted 3 tiles off: no foe adjacent after that, none coming. Kills the rest after round 6, so
 // a bro who never goes for them doesn't run the battle out. t.state.turns: [round, main hand, agent] per turn of his.

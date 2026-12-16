@@ -107,3 +107,16 @@ test("a wounded bro in full armor counts as fine", function (t) {
     t.eq([t.state.first.Bertel, chose("Bertel", "ai_engage_melee")], [false, true], "not careful, engages");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
+
+test("a wounded bro behind a fit one keeps out of the foes' reach", function (t) {
+    ::Tales.toughen(null, true);
+    wound(::Tales.byName("Bertel"));
+    yield ::APT.behindLine(t, "Bertel");
+    t.probe("turn ends", t.state.ends);
+    t.probe("Bertel's picks", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
+    t.eq([chose("Bertel", "ai_keep_safe"), t.state.ends.filter(@(_, e) e[1] > 0)], [true, []],
+         "steps back, no turn ends within a foe's reach");
+    t.eq([chose("Wendel", "ai_engage_melee"), chose("Wendel", "ai_keep_safe")], [true, false],
+         "fit Wendel engages, not keeps safe");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});

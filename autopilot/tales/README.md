@@ -53,7 +53,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   ground 2 tiles behind him and picks it up, passing a knife next to him; with Engage Melee zeroed he stays; one in the
   bag he draws.
 - `tale_minstrel.nut` — a minstrel with a lute and a dagger in the bag (Torkel alone, foes rooted 3 tiles off) keeps the
-  lute out; a foe next to him, he draws the dagger and goes back to the lute once the foe is gone.
+  lute out; a foe next to him, he draws the dagger and goes back to the lute once the foe is gone; behind fit bros, with
+  thugs coming, he ends his turns out of their reach (`::APT.behindLine`, as a wounded bro does in `tale_wounded.nut`).
 - `tale_fleeing_front.nut` — a pike bro with a fleeing ally between him and rooted foes advances on them; behind a
   steady ally he keeps the spot.
 - `tale_known_bugs.nut` — swap quiver, KB2, KB5, KB6, A1, A2, KB8, KB9, KB10 (+ control), KB4, KB29, A4, A5.

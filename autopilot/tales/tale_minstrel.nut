@@ -59,3 +59,18 @@ test("a foe next to a minstrel: he draws the dagger, back to the lute once the f
     t.eq([t.state.held, t.state.p.st.stuck], [["weapon.lute", "weapon.dagger", "weapon.lute"], []],
         "lute, dagger, lute, no stuck turn");
 });
+
+test("a minstrel behind fit bros keeps out of the foes' reach", function (t) {
+    ::Tales.toughen(null, true);
+    local bro = ::Tales.byName("Torkel");
+    ::Tales.equip(bro, "scripts/items/weapons/lute");
+    ::APT.clearBag(bro);
+    yield ::APT.behindLine(t, "Torkel");
+    t.probe("turn ends", t.state.ends);
+    t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
+    local chose = @(_who, _what) ::APT.autoBehaviors(_who).filter(@(_, b) b.what == _what).len() > 0;
+    t.eq([chose("Torkel", "ai_keep_safe"), t.state.ends.filter(@(_, e) e[1] > 0)], [true, []],
+         "steps back, no turn ends within a foe's reach");
+    t.eq([chose("Bertel", "ai_engage_melee"), chose("Bertel", "ai_keep_safe")], [true, false],
+         "fit Bertel engages, not keeps safe");
+});
