@@ -225,7 +225,7 @@ this.fun_facts <- {
             Skill = _skill ? _skill.getID() : null
             // v3
             Self = _target.getID() == this.m.Player.getID()
-            Charmed = this.m.Player.m.Flags.has("Charmed")
+            Charmed = this.m.Player.getFlags().get("Charmed") == true
             // about this player
             // Self = {
             //     Faction = this.m.Player.getFaction()

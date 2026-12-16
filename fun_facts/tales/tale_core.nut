@@ -80,9 +80,50 @@ test("battle ids go up battle by battle", function (t) {
     yield t.battle({entities = ::Tales.thugs(2), player = ::Tales.scripted(@(t) ::Tales.killAll(t.roster()[1]))});
     local a = ::FFT.stats(t.roster()[0]), b = ::FFT.stats(t.roster()[1]);
     t.eq(a.BattlesLog.map(@(r) r.Id), [1, 2], "first bro's battle ids");
-    t.eq(a.Kills.map(@(r) r.BattleId), [1, 1], "first bro's kills");
-    t.eq(b.Kills.map(@(r) r.BattleId), [2, 2], "second bro's kills");
+    t.eq(a.Kills.map(@(r) [r.BattleId, r.Charmed]), [[1, false], [1, false]], "first bro's kills");
+    // The game leaves every bro's "Charmed" flag at false after a battle
+    t.eq(b.Kills.map(@(r) [r.BattleId, r.Charmed]), [[2, false], [2, false]], "second bro's kills");
     t.eq([a.Battles, b.Battles], [2, 2], "battles");
+});
+
+// Hexe's charm lands when both of the bro's resolve checks fail: each draws a roll and a reroll check.
+test("a kill while charmed is recorded as charmed, after the charm as not", function (t) {
+    ::FFT.reset();
+    t.state.a <- ::Tales.byName("Wendel");
+    t.state.b <- ::Tales.byName("Bertel");
+    t.state.c <- ::Tales.byName("Torkel");
+    local seen = t.state.seen <- {};
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([
+        function (t) {
+            local thug = ::Tales.hostiles()[0];
+            local hexe = t.state.hexe <- ::Tales.spawn("scripts/entity/tactical/enemies/hexe", ::Tales.freeNear(thug), thug.getFaction());
+            t.rolls([100, 100, 100, 100], {range = [1, 100]});
+            hexe.getSkills().getSkillByID("actives.charm").onUse(hexe, t.state.a.getTile());
+        },
+        ::Tales.wait(120),
+        function (t) {
+            local a = t.state.a, b = t.state.b;
+            t.state.seen.charmed <- [a.getSkills().hasSkill("effects.charmed"), a.getFlags().get("Charmed")];
+            ::Tactical.getNavigator().teleport(b, ::Tales.freeNear(a), null, null, false);
+            ::FFT.setSurvival(b, false);
+            b.setHitpoints(1);
+            t.rolls([1], {range = [1, 100]});
+            ::Tales.attack(a).onUse(a, b.getTile());
+        },
+        ::Tales.wait(120),
+        function (t) {
+            t.state.seen.bDead <- !t.state.b.isAlive();
+            t.state.hexe.kill(t.state.c, ::Tales.attack(t.state.c));
+        },
+        ::Tales.wait(60),
+        function (t) {
+            t.state.seen.freed <- [t.state.a.getSkills().hasSkill("effects.charmed"), t.state.a.getFlags().get("Charmed")];
+            ::Tales.killAll(t.state.a);
+        }
+    ])});
+    t.eq(seen, {charmed = [true, true], bDead = true, freed = [false, false]}, "charmed, kills, freed");
+    t.eq(::FFT.stats(t.state.a).Kills.map(@(r) [r.Name, r.Charmed]), [["Bertel", true], ["Brigand Thug", false]],
+         "kills while charmed and after");
 });
 
 test("a bro killed in battle: casualty, obituary, death record", function (t) {

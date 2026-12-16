@@ -25,7 +25,7 @@ Vanilla 1.5.2 + Modern Hooks + MSU + stdlib + mod_hooks shim, seed `bbtest-battl
 
 - `tale_core.nut` — accounting in battles against the game's own counters: an AI battle (each
   bandit's death recorded per instance and matched to the killer's records, LifetimeStats,
-  CombatStats, XP, battle ids), battle ids across battles, a bro killed in battle (casualty
+  CombatStats, XP, battle ids), battle ids across battles, kills while charmed by a Hexe and after, a bro killed in battle (casualty
   stub, obituary entry, death record, tooltips), save/load of the living and the fallen (twice),
   friendly fire (PlayerKills, KilledByBros), suicide, injuries suffered and inflicted, nine
   lives saved / used and died, effects added in battle, reserve bros (slacked, drunk), fleeing
