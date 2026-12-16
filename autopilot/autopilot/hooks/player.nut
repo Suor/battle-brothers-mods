@@ -13,12 +13,28 @@ local function holdsLine(_bro) {
     local main = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
     return _bro.isArmedWithMeleeWeapon() && _bro.getIdealRange() == 1 && main.getID() != "weapon.lute";
 }
+local function engaged(_bro) {
+    return _bro.getTile().hasZoneOfControlOtherThan(_bro.getAlliedFactions());
+}
+// A foe holding its ground never comes, waiting for him is a stalemate
+local function foeDefends() {
+    foreach (e in ::Tactical.Entities.getAllHostilesAsArray()) {
+        local strategy = ::Tactical.Entities.getStrategy(e.getFaction());
+        if (strategy != null && strategy.isDefending()) return true;
+    }
+    return false;
+}
 local function isCareful(_bro, _allies) {
     if (!::Autopilot.conf("playSafe")) return false;
     if (stayingPower(_bro) >= ::Autopilot.CarefulBelow) return false;
-    foreach (a in _allies)
-        if (::std.Util.isKindOf(a, "player") && holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
-    return false;
+    local fight = engaged(_bro);
+    foreach (a in _allies) {
+        if (!::std.Util.isKindOf(a, "player")) continue;
+        if (holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
+        if (engaged(a)) fight = true;
+    }
+    // No line to stand behind: let the foes come rather than charge them
+    return !fight && !foeDefends();
 }
 
 mod.hook("scripts/entity/tactical/player", function (q) {

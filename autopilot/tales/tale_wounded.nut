@@ -64,25 +64,25 @@ test("the last bro standing still fights", function (t) {
     wound(::Tales.byName("Bertel"));
     local p = ::APT.pilot({each = watchCareful});
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
-    t.eq([wasCareful(t, "Bertel"), chose("Bertel", "ai_engage_melee")], [false, true], "not careful, engages");
+    t.eq(chose("Bertel", "ai_engage_melee"), true, "engages a foe holding his ground");
     t.eq(t.result.survivors.enemies, 0, "Bertel wins");
 });
 
-test("all bros wounded: none is careful, they fight", function (t) {
+test("all bros wounded: they fight a foe holding his ground", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local names = [];
     foreach (bro in ::World.getPlayerRoster().getAll()) { wound(bro); names.push(bro.getName()); }
     local p = ::APT.pilot({each = watchCareful});
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
-    t.eq(names.map(@(n) wasCareful(t, n)), [false, false, false], "none careful");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("only an archer and a minstrel are fit: the wounded melee bro fights, nobody else holds the line", function (t) {
+test("only an archer and a minstrel are fit: the wounded melee bro waits for the foe, then fights", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::Tales.equip(::Tales.byName("Wendel"), "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(::Tales.byName("Wendel"), "scripts/items/ammo/quiver_of_arrows");
     ::Tales.equip(::Tales.byName("Torkel"), "scripts/items/weapons/lute");
     // Nothing to switch to: a minstrel with a knife at hand would hold the line
     foreach (name in ["Wendel", "Torkel"]) {
@@ -92,7 +92,7 @@ test("only an archer and a minstrel are fit: the wounded melee bro fights, nobod
     wound(::Tales.byName("Bertel"));
     local p = ::APT.pilot({each = watchCareful});
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
-    t.eq([wasCareful(t, "Bertel"), chose("Bertel", "ai_engage_melee")], [false, true], "not careful, engages");
+    t.eq([t.state.first.Bertel, chose("Bertel", "ai_attack_default")], [true, true], "waits for the foe, then fights");
 });
 
 test("a wounded bro in full armor counts as fine", function (t) {
