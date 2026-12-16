@@ -224,6 +224,13 @@ local pairs = [
         en = "Show AI debugging for auto bros"
         ru = "Показывать отладку ИИ для автоматических бойцов"
     }
+    // FILE: autopilot/better_behavior.nut
+    {
+        // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
+        mode = "pattern"
+        en = "<actor:str_tag> draws the bow to it's maximum and prepares a shot"
+        ru = "<actor> натягивает лук до предела и готовит выстрел"
+    }
     // Setting value id, only its label is shown.
     // FILE: scripts/!mods_preload/mod_autopilot_new.nut
     // en = "atwill"

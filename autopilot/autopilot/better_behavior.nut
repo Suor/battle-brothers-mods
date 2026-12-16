@@ -293,4 +293,18 @@ if (::Hooks.hasMod("mod_legends")) {
     // Legends 20+
     hookBackupThrow("legend_throw_backup_axe_skill", null);
     hookBackupThrow("legend_throw_backup_spear_skill", null);
+
+    // Legends 20+: for a player-controlled bro, Full Draw ends his turn and switches entities right inside onUse,
+    // which re-enters his AI's attack in progress; a bro on AI takes Legends' AI branch instead
+    mod.hook("scripts/skills/actives/legend_full_draw_skill", function (q) {
+        q.onUse = @(__original) function (_user, _targetTile) {
+            if (!::Autopilot.isUnderAIControl(_user)) return __original(_user, _targetTile);
+            m.Prepared = true;
+            m.TargetTile = _targetTile;
+            _targetTile.spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
+            ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
+            _user.setActionPoints(0);
+            return true;
+        }
+    });
 }

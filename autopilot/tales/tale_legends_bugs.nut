@@ -126,3 +126,31 @@ test("Legends: Legends' quick-switch input swaps a bro's bag item by number key 
     t.eq(seen.key, {error = null, inHand = true, oldInBag = true, spent = seen.key.cost, cost = seen.key.cost}, "key: dagger in hand, AP paid");
     t.eq(seen.click, {error = null, inHand = true, oldInBag = true, spent = seen.click.cost, cost = seen.click.cost}, "click: back, AP paid");
 });
+
+// A6: Legends 20's Full Draw for a player-controlled bro ends his turn inside onUse and re-enters his AI's
+// ai_attack_bow.onExecute, which then throws "the index 'getDelay' does not exist". Legends 19 has no Full Draw.
+if (::Tales.factor("legends20")) test("A6 Legends: an archer on AI draws Full Draw without an error", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    local archer = ::Tales.byName("Wendel");
+    ::Tales.equip(archer, "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(archer, "scripts/items/ammo/quiver_of_arrows");
+    ::Tales.equip(::Tales.byName("Torkel"), "scripts/items/weapons/lute");
+    foreach (name in ["Wendel", "Torkel"]) {
+        local items = ::Tales.byName(name).getItems();
+        foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) items.removeFromBag(item);
+    }
+    // Bertel wounded and the minstrel unarmed keep the archer shooting the lone thug as he comes: he picks Full Draw
+    local bertel = ::Tales.byName("Bertel");
+    foreach (slot in [::Const.ItemSlot.Head, ::Const.ItemSlot.Body]) {
+        local item = bertel.getItems().getItemAtSlot(slot);
+        if (item != null) bertel.getItems().unequip(item);
+    }
+    bertel.setHitpoints((bertel.getHitpointsMax() * 0.2).tointeger());
+    local p = ::APT.pilot();
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    local draw = archer.getSkills().getSkillByID("actives.legend_full_draw");
+    local first = ::APT.autoUses("Wendel")[0];
+    t.eq([first.what, first.ok], ["actives.legend_full_draw", true], "draws first");
+    t.eq([draw.m.Prepared, p.st.stuck], [false, []], "the drawn shot resolves on his next turn, no stuck turn");
+});
