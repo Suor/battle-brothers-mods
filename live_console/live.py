@@ -158,10 +158,12 @@ if ("State" in ::Tactical && !::std.Util.isNull(::Tactical.State)) {
     foreach (k, v in n) battle += (battle == "" ? "" : ", ") + k + (v > 1 ? " x" + v : "");
     if (battle == "") battle = "?";
 }
+// The root table lives as long as the game process: a new token is a restart
+if (!("_LiveConsoleRun" in getroottable())) ::_LiveConsoleRun <- ::Time.getRealTime() + "-" + ::Math.rand(0, 1000000000);
 local builds = "";
 if ("_HackflowBuilds" in getroottable())
     foreach (k, v in ::_HackflowBuilds) builds += (builds == "" ? "" : "\x1e") + k + " " + v;
-return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds;
+return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds + "\t" + ::_LiveConsoleRun;
 """
 EVERY, GONE_AFTER = 10, 60
 
@@ -169,6 +171,7 @@ EVERY, GONE_AFTER = 10, 60
 class Client:
     def __init__(self, id):
         self.id, self.queue, self.seen, self.gone, self.asked = id, deque(), 0, False, 0
+        self.back, self.run = False, None
         self.campaign = self.day = self.battle = self.roster = self.growth = self.builds = None
         self.fallen = 0
 
@@ -220,7 +223,7 @@ class Watch:
             if not c.seen:
                 self.out(c, "game is up")
             elif c.gone:
-                self.out(c, "game is back")
+                c.back, c.asked = True, 0  # STATE tells a restart from a reconnect
             c.seen, c.gone = now, False
             if now - c.asked > EVERY:
                 c.asked = now
@@ -233,8 +236,16 @@ class Watch:
 
     def state(self, c, r):
         if not r["ok"]:
+            if c.back:
+                c.back = False
+                self.out(c, "game is back")
             return self.out(c, "state failed", r["error"])
-        campaign, day, origin, battle, fallen, died, roster, builds = r["value"].split("\t")
+        campaign, day, origin, battle, fallen, died, roster, builds, run = r["value"].split("\t")
+        if c.run and run != c.run:
+            self.out(c, "game is up again")
+        elif c.back:
+            self.out(c, "game is back")
+        c.back, c.run = False, run
         builds = dict(b.split(" ", 1) for b in builds.split("\x1e") if b)
         # Our mods installed by make install stamp their builds
         changed = {m: v for m, v in builds.items() if (c.builds or {}).get(m) != v}
