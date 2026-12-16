@@ -1,14 +1,14 @@
 # Proper Druid — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
-zipped from this working tree. `DR-KB<n>` = `KNOWN_BUGS.md`.
+zipped from this working tree. `DR-KB<n>` = `BUGS.md` #<n>.
 
 ```bash
 cd ~/projects/bbm/bbtales
 ./bbtales.py -j 4 ../mods/druid/tales/tale_*.nut       # 10 tests, 3 launches, ~20 s
 ```
 
-All pass: KB1 doesn't reproduce here (see `FOUND_BUGS.md`).
+All pass: KB1 doesn't reproduce here (see `BUGS.md`).
 
 - `tale_smoke.nut` + `tale_known_bugs.nut` — vanilla + frameworks, `fresh=1`. A druid joins the company and
   summons in the first player turn (`::Tales.scripted`); the company ends its turns for two rounds

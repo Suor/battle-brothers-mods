@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_legacy==2.13 mod_perma_hackflow@dev mod_hooks stdlib@dev
 
-// KNOWN_BUGS perma "unclear, likely not ours": MSU's "Tried to read data beyond (0) the length (0) of the
+// BUGS.md "Legacy bridge" (unclear, likely not ours): MSU's "Tried to read data beyond (0) the length (0) of the
 // Deserialization Emulator" on every load with MSU + Permanent Injuries + Legacy, right after
 // "MSU Serialization: Loading Legacy × Perma Hackflow (mod_legacy_perma_hook)". Legacy 2.13 bundles that bridge
 // (mod_legacy_perma_hook 1.1.9). Control without Perma: tale_legacy_control_perma.nut. Errors in a test fail it.

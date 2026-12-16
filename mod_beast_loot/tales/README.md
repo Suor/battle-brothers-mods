@@ -13,6 +13,6 @@ cd ~/projects/bbm/bbtales
   checked for all 16 origins; the bonus survives a reset of the assets (hiring a follower) and a
   load.
 
-The Nexus report "doesn't work in latest version or vanilla" (KNOWN_BUGS, others) is not
+The Nexus report "doesn't work in latest version or vanilla" (`BUGS.md` #1) is not
 reproduced: under vanilla 1.5.2 the chance the beasts' `onDeath` rolls against is set as
 intended. Not covered: actual loot counts from beast kills (random), Legends.

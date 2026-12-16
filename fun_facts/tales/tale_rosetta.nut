@@ -33,13 +33,13 @@ test("Rosetta is loaded with the mod's Russian", function (t) {
     t.eq(::FFT.ru({Deaths = [::FFT.death(false)]}), ["Помер разок"], "died once");
 });
 
-// KNOWN_BUGS #5, unclear: struck down twice, once by a bro (the reporter's tooltip broke).
+// BUGS.md #5, unclear: struck down twice, once by a bro (the reporter's tooltip broke).
 test("KB5: died twice, once from a bro, in Russian", function (t) {
     t.eq(::FFT.ru({Deaths = [::FFT.death(false), ::FFT.death(true)]}),
          ["Умер " + red(2) + " раза. Один из них от руки товарища."], "tooltip");
 });
 
-// KNOWN_BUGS #9 (HEAD): the hint parts are joined with commas, as are the names within a part.
+// BUGS.md #9 (HEAD): the hint parts are joined with commas, as are the names within a part.
 test("KB9: friendly-fire hint in Russian, parts joined with commas", function (t) {
     local F = ::Const.FatalityType;
     t.eq(::FFT.ru({Kills = [::FFT.kill("Hans", F.Decapitated), ::FFT.kill("Bob", F.None, "actives.thrust")]}),

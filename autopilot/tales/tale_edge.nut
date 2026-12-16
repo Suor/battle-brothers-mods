@@ -66,7 +66,7 @@ test("V while a bro is charmed: the player's own when the charm ends", function 
     t.eq(seen.freed, ["player_agent", false], "the charm ends after the cancel");
 });
 
-// KNOWN_BUGS #34 (fixed in 2.4.0) and the flee hook: retreating while on AI hands the bros to
+// BUGS.md #34 (fixed in 2.4.0) and the flee hook: retreating while on AI hands the bros to
 // vanilla's auto-retreat, and ending their turns then uses no end-of-turn skills.
 test("KB34 fixed: retreat while on AI: no end-of-turn skills, the company leaves", function (t) {
     ::Tales.toughen(null, true);
@@ -105,7 +105,7 @@ test("KB34 fixed: retreat while on AI: no end-of-turn skills, the company leaves
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 
-// KNOWN_BUGS #36: a skill hotkey while an autopilot bro's turn runs (input locked)
+// BUGS.md #36: a skill hotkey while an autopilot bro's turn runs (input locked)
 test("KB36: a skill hotkey during an autopilot turn does nothing", function (t) {
     ::Tales.toughen(null, true);
     local seen = t.state.seen <- {};

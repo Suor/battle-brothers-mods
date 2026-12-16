@@ -2,7 +2,7 @@
 // mods: mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS #2, open: in the main menu's tactical scenarios (no campaign, no ::World.Statistics)
+// BUGS.md #2, open: in the main menu's tactical scenarios (no campaign, no ::World.Statistics)
 // a bro's kill goes through Fun Facts' hooks.
 test("KB2: a kill in a main-menu scenario", function (t) {
     ::RootState.get("MainMenuState").scenario_menu_module_onPlayPressed(0);

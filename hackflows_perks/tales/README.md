@@ -1,7 +1,7 @@
 # Hackflow's Perks — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
-zipped from this working tree. `HP-KB<n>` = `KNOWN_BUGS.md`; `HP<n>`
+zipped from this working tree. `HP-KB<n>` = `BUGS.md` #<n>; `HP<n>`
 found here.
 
 ```bash

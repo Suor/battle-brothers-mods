@@ -2,7 +2,7 @@
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md repros (KB<n>) and regression tests of the fixed ones (KB<n> fixed), vanilla.
+// BUGS.md repros (KB<n>) and regression tests of the fixed ones (KB<n> fixed), vanilla.
 // A KB test describes the correct behaviour and fails while the bug is open.
 
 test("swap quiver: an empty quiver is swapped for a full one from the bag", function (t) {

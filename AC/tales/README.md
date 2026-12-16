@@ -1,7 +1,7 @@
 # Accessory Companions — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
-zipped from this working tree. `AC-KB<n>` = `KNOWN_BUGS.md`.
+zipped from this working tree. `AC-KB<n>` = `BUGS.md` #<n>.
 
 ```bash
 cd ~/projects/bbm/bbtales

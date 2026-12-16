@@ -14,7 +14,7 @@ local function equipped(_bro) {
     return n;
 }
 
-// KNOWN_BUGS background_perks #4: Legends' supposed_witch_event calls
+// BUGS.md #4: Legends' supposed_witch_event calls
 // setStartValuesEx(::Const.SupposedWitchBackgrounds, true, 1): the 2-param wrapper drops the gender.
 test("BP-KB4: setStartValuesEx keeps Legends' gender and addEquipment args", function (t) {
     t.probe("GenderEquality", ::Legends.Mod.ModSettings.getSetting("GenderEquality").getValue());

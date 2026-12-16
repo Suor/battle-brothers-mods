@@ -2,7 +2,7 @@
 // mods: mod_AC@dev mod_msu stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md: "Discord deep search" entries (KB5).
+// BUGS.md: "Discord deep search" entries (KB5).
 
 // Vanilla 1.5.2 has no alp_shadow script (the alp's onDeath only checks for one), so no shadows here.
 local function alps(_used, _n) {

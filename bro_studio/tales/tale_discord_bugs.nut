@@ -4,7 +4,7 @@
 // allow-errors: Errors occured when validating mod compatibility, the game was therefore not loaded correctly
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md #1 extended (Discord deep search): max-only rows (Gifted) on a veteran.
+// BUGS.md #1 extended (Discord deep search): max-only rows (Gifted) on a veteran.
 
 
 local function gift(_bro) {

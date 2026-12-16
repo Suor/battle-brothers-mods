@@ -24,14 +24,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `defend_holy_site_contract.nut:323-330` does the same with `tactical.southern_ruins`.
 - Vanilla's own victims: the locations that leave `Template[0]` at the global's default, all of `legendary/` and
   `abandoned_fortress`, `battlefield`, `undead_monolith` (Darxo's repro: the Black Monolith).
-- Shows as: C&A CA-KB3 (`camps_and_artifacts/tales/FOUND_BUGS.md`), and in vanilla `abandoned_fortress`,
+- Shows as: C&A CA-KB3 (`camps_and_artifacts/tales/BUGS.md`), and in vanilla `abandoned_fortress`,
   `battlefield`, `undead_monolith`.
 
 ## V3. Unguarded division in the AI's fatigue score — latent
 
 - `ai/tactical/behavior.nut`, `getFatigueScoreMult`: `fatigue / (max - current)` divides by zero at full fatigue.
   Vanilla's `getFatigueMax()` is a float (NaN, score 0, no error); a mod making it an integer turns it into a crash.
-- Shows as: Autopilot KB31 with Hardened (`autopilot/tales/FOUND_BUGS.md`).
+- Shows as: Autopilot KB31 with Hardened (`autopilot/tales/BUGS.md`).
 
 ## V4. Esc in a character screen popup closes the whole screen
 
@@ -51,7 +51,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - `ai/tactical/behaviors/ai_switchto_melee.nut:242` (`ai_switchto_ranged.nut:230` alike): drawing a two-hander from
   a full bag with a shield on, the check passes, the shield takes the freed slot and `addToBag(oldWeapon)` (`:257`)
   fails: the old weapon is gone. `ui/screens/character/character_screen.nut:1287` makes the same check.
-- Shows as: Autopilot KB37 (`autopilot/tales/KNOWN_BUGS.md`), enemies lose the weapon too.
+- Shows as: Autopilot KB37 (`autopilot/tales/BUGS.md`), enemies lose the weapon too.
 - Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`, only unlocked slots counted); test
   `autopilot/tales/tale_bag_swap.nut`, KB37.
 

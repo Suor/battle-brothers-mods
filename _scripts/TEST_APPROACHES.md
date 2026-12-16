@@ -30,7 +30,7 @@ merged into the scenarios then.
 
 ## Nicknames for Everyone
 
-Bugs from `nicknames/tales/FOUND_BUGS.md` and `KNOWN_BUGS.md`. "caught" = a test fails on
+Bugs from `nicknames/tales/BUGS.md`. "caught" = a test fails on
 the open bug (or fails on the old release for a fixed one). Mocks: the existing `test.nut`;
 "targeted" = a mock test could be written for it, but only knowing the bug.
 
@@ -57,7 +57,7 @@ long titles in the roster).
 
 ## Fun Facts
 
-Engine results from `fun_facts/tales/FOUND_BUGS.md` (another agent's suite, run here:
+Engine results from `fun_facts/tales/BUGS.md` (another agent's suite, run here:
 51 tests, 16 failures/problems). Mocks: `fun_facts/mocktests/test.nut` (new, ~15 min to write,
 roughly; it needed two extra rounds of mocks when `buys.nut` reached `::mods_getMember`). Since deleted as
 a duplicate of the scenarios, archived in `~/projects/bbm/fun_facts_mocktests.tgz`.
@@ -88,7 +88,7 @@ hovers the row, and reads "Remembered | Died once | Chopped 3 heads" from the dr
 
 ## Autopilot New
 
-Engine results from `autopilot/tales/FOUND_BUGS.md` (another agent's suite, run here: 80
+Engine results from `autopilot/tales/BUGS.md` (another agent's suite, run here: 80
 tests, 17 failures/problems, same on the released 2.9.0). Mocks: `autopilot/mocktests/test.nut`
 (new). Code: `autopilot/codetests/` — `core.nut` (behaviors instantiate and register,
 `enableAIControl()` builds the ranged agent with Autopilot's behaviors on a real archer, the
@@ -119,8 +119,8 @@ those queries); the rest is the engine's. Only UI testing reaches (`ui/mods/auto
 `slider_setting.js`): the five turn bar buttons the JS adds and the skills bar it shifts left
 (`-18.3rem`, which other mods' buttons can overlap), their tooltips' bind/unbind, the
 visibility toggles (`setAIButtonVisible`, `setWaitTurnAllButtonVisible`), the keyup handler it
-adds to `DialogScreen` (Enter/Esc; KNOWN_BUGS #10, an unresponsive wait-all popup), the status
-bar fix in `showEntityStatusEffectbar` (KNOWN_BUGS #4, the previous actor's icons shown), and the
+adds to `DialogScreen` (Enter/Esc; BUGS.md #10, an unresponsive wait-all popup), the status
+bar fix in `showEntityStatusEffectbar` (BUGS.md #4, the previous actor's icons shown), and the
 slider setting element in MSU's settings. Demonstrated: `bbui/examples/autopilot_buttons.sh`
 starts a battle, finds the AI, wait-all and shield-wall buttons in the DOM, hovers AI and reads
 "AI Control (Q) | Give control of the party to the AI." from the drawn tooltip.

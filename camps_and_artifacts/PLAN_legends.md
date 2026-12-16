@@ -21,7 +21,7 @@
 4. A save with such a bro doesn't load: the error rises from `skill_container.onDeserialize` out of
    `world_state.loadCampaign`. Code env: exception; engine: the load never ends; the game (`--env game`, Legends
    20.0.0): "Class/Structure with key … is not registered", "the save is probably corrupt". Test: CA-KB18, same tale;
-   write-up in `tales/KNOWN_BUGS.md` #18, `tales/FOUND_BUGS.md`.
+   write-up in `tales/BUGS.md` #18.
 5. Not tested: a bro without those perks wearing artifacts across a save; `perk_legend_small_target.nut:88-105`
    (with Fashionable) also calls `getUpgrade()` on the worn body/head item.
 6. The 8 vanilla `armor_upgrades/*` C&A camps drop (e.g. `bandit_usurper_location.nut:81-88`) throw

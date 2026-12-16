@@ -176,7 +176,7 @@ local function dogBattle(_t, _mode, _seen) {
     ::APT.setting("dogsMode", _mode);
     ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/accessory/wardog_item");
     local p = ::APT.pilot({each = function (_st) {
-        // The dog's own turns go through the turn bar's UI data (KNOWN_BUGS #28)
+        // The dog's own turns go through the turn bar's UI data (BUGS.md #28)
         foreach (u in ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.PlayerAnimals))
             if (u.isAlive()) _seen.dogUI <- ::Tactical.TurnSequenceBar.convertEntitySkillsToUIData(u) != null;
     }});

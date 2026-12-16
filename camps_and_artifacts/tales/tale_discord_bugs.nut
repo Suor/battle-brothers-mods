@@ -2,7 +2,7 @@
 // mods: mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md: "Discord deep search" entries (KB3 extended).
+// BUGS.md: Discord deep search entries (KB3 extended).
 
 local CaLocations = ["bandit_usurper", "barbarian_sacred_grove", "citystate_barracks", "citystate_stronghold",
     "citystate_tower", "goblin_warrens", "noble_barracks", "noble_stronghold", "noble_tower", "nomad_heretic",

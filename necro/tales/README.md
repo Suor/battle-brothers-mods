@@ -2,8 +2,8 @@
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
 zipped from this working tree. Tests named `NE<n>: ...` (found here) or `NE-KB<n>: ...`
-(`KNOWN_BUGS.md`) describe correct behaviour and
-fail while the bug is open: see `FOUND_BUGS.md`.
+(`BUGS.md` #<n>) describe correct behaviour and
+fail while the bug is open: see `BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales

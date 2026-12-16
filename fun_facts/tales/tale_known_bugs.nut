@@ -2,11 +2,11 @@
 // mods: mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// Reproductions of KNOWN_BUGS.md entries on vanilla: open ones fail, fixed ones guard against
+// Reproductions of BUGS.md entries on vanilla: open ones fail, fixed ones guard against
 // regressions. #1, #11, #12 (Reforged) are in tale_reforged.nut, #2 in tale_scenario_mode.nut, #5 and
 // #9 in Russian in tale_rosetta.nut, #6 in tale_no_stdlib.nut; #5 and #9 in English in tale_tooltips.nut.
 
-// KNOWN_BUGS #3, open: a hit with no attacker injures a bro.
+// BUGS.md #3, open: a hit with no attacker injures a bro.
 test("KB3: a bro injured by an attacker-less hit", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);
@@ -25,7 +25,7 @@ test("KB3: a bro injured by an attacker-less hit", function (t) {
          [[got.injuries[0].slice("injury.".len()), null, null]], "injury recorded with no attacker");
 });
 
-// KNOWN_BUGS #11, fixed in 1.0.2: the same hit on an enemy (corpse explosion in Reforged).
+// BUGS.md #11, fixed in 1.0.2: the same hit on an enemy (corpse explosion in Reforged).
 test("KB11: an enemy injured by an attacker-less hit", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);
@@ -43,7 +43,7 @@ test("KB11: an enemy injured by an attacker-less hit", function (t) {
     t.eq(t.roster().map(@(b) ::FFT.stats(b).InjuriesDealt.len()), [0, 0, 0], "nobody inflicted it");
 });
 
-// KNOWN_BUGS #4, unclear: fallen who died before Fun Facts was installed.
+// BUGS.md #4, unclear: fallen who died before Fun Facts was installed.
 test("KB4: fallen without fun facts load without errors", function (t) {
     local fallen = ::World.Statistics.getFallen();
     foreach (name in ["Old One", "Old Two"])
@@ -63,7 +63,7 @@ test("KB4: fallen without fun facts load without errors", function (t) {
          ["Old Two", "Noone remembers anything fun about this dude."], "obituary tooltip");
 });
 
-// KNOWN_BUGS #10, fixed in 1.0.0: a FunFacts blob over one flag string (64000 chars).
+// BUGS.md #10, fixed in 1.0.0: a FunFacts blob over one flag string (64000 chars).
 test("KB10: a huge fun facts blob survives save/load", function (t) {
     local bro = t.roster()[0], ff = bro.m.FunFacts;
     for (local i = 0; i < 3000; i++)
@@ -80,7 +80,7 @@ test("KB10: a huge fun facts blob survives save/load", function (t) {
     t.eq(::FFT.snapshot(bro.m.FunFacts), before, "stats after load");
 });
 
-// KNOWN_BUGS #7, unclear: saves growing with history. Linear growth, the size per record.
+// BUGS.md #7, unclear: saves growing with history. Linear growth, the size per record.
 test("KB7: packed size grows linearly with history", function (t) {
     local sizes = [];
     foreach (n in [100, 200, 400]) {
@@ -99,7 +99,7 @@ test("KB7: packed size grows linearly with history", function (t) {
     t.ok(sizes[2] - sizes[1] <= 2.1 * (sizes[1] - sizes[0]), "linear growth: " + ::Tales.repr(sizes));
 });
 
-// KNOWN_BUGS #13, fixed in 1.0.1: Fun Facts added to a running campaign. The save is made
+// BUGS.md #13, fixed in 1.0.1: Fun Facts added to a running campaign. The save is made
 // with Fun Facts' packing switched off, as one made without the mod would be.
 test("KB13: adding the mod to an existing campaign", function (t) {
     ::FFT.reset();

@@ -2,7 +2,7 @@
 // mods: mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md: KB1, KB7, KB8, KB9 under vanilla.
+// BUGS.md: KB1, KB7, KB8, KB9 under vanilla.
 
 test("CA-KB7: a plain handgonne is not Famed", function (t) {
     local gun = ::new("scripts/items/weapons/oriental/handgonne");

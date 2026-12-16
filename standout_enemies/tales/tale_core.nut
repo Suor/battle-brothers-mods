@@ -53,7 +53,7 @@ test("Cursed: stacks, debuffs and wears off after its turns", function (t) {
     t.eq(bro.getSkills().getSkillByID("standout_enemies.effects.cursed"), null, "removed after the battle");
 });
 
-// KNOWN_BUGS #1: setBrightness scales the sprite's current color (the native keeps nothing
+// BUGS.md #1: setBrightness scales the sprite's current color (the native keeps nothing
 // else), so 0.1 then 1.0 leaves hair and beard at a tenth; head and body are reset to plain
 // white, dropping the tint the background rolled for them.
 test("SE-KB1: a brother's look comes back after the curse", function (t) {
@@ -74,7 +74,7 @@ test("SE-KB1: a brother's look comes back after the curse", function (t) {
     t.eq(::SET.look(bro, Sprites), before, "sprites as before the curse");
 });
 
-// KNOWN_BUGS #2: checkResist() refers to an undeclared `actor`, so a resisted curse throws.
+// BUGS.md #2: checkResist() refers to an undeclared `actor`, so a resisted curse throws.
 test("SE-KB2: a status-resistant target resists the curse without an error", function (t) {
     ::Tales.toughen();
     local bro = t.state.bro <- t.roster()[0], errors = t.state.errors <- [];

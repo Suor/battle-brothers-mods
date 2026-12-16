@@ -5,8 +5,8 @@ zipped from this working tree (HEAD, 8 unreleased commits after 2.9.0). The AI b
 the way the turn bar's button and `Q` do (`onAIButtonPressed` + the popup's Ok), so the bros are
 played by **Autopilot's own agents**, not by the runner's `military_melee_agent` hand-over:
 `t.battle({player = ...})` with `fight` off, and `tale_core.nut` asserts every bro's agent is
-Autopilot's and none was handed over by the runner. Tests named `KB<n>: ...` (KNOWN_BUGS.md) or
-`A<n>: ...` (FOUND_BUGS.md) describe correct behaviour and fail while the bug is open.
+Autopilot's and none was handed over by the runner. Tests named `KB<n>: ...` or `A<n>: ...`
+(BUGS.md) describe correct behaviour and fail while the bug is open.
 
 ```bash
 cd ~/projects/bbm/bbtales

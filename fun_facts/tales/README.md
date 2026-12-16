@@ -3,7 +3,7 @@
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
 zipped from this working tree (HEAD + the uncommitted `setPlayer` change). Tests named
 `F<n>: ...` or `KB<n>: ...` describe correct behaviour and fail while the bug is open: see
-`FOUND_BUGS.md` and `KNOWN_BUGS.md`.
+`BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales
@@ -37,18 +37,18 @@ Vanilla 1.5.2 + Modern Hooks + MSU + stdlib + mod_hooks shim, seed `bbtest-battl
 - `tale_tooltips.nut` + `tale_known_bugs.nut` — tooltip texts from stats set as a load sets them (kills,
   deaths, injuries, nine lives, fled, slacked, effects, costs and TCO), the roster tooltip,
   the obituary tooltip with and without facts, MSU's `Fallen` tooltip, the obituary screen's
-  data; F6, KNOWN_BUGS #3, #4, #5 (English), #7, #9 (English), #10, #11, #13.
+  data; F6, BUGS.md #3, #4, #5 (English), #7, #9 (English), #10, #11, #13.
 
 Own launches:
 
-- `tale_reforged.nut` — Reforged 0.8.18, as in the reports: KNOWN_BUGS #1 (the vanilla event from the
+- `tale_reforged.nut` — Reforged 0.8.18, as in the reports: BUGS.md #1 (the vanilla event from the
   user logs fired for real).
 - `tale_reforged9.nut` — Reforged 0.9.3: #12 (scripted and AI battles).
 - `tale_rosetta.nut` — Rosetta 0.4.0, Russian switched on by hand: #5, #9 in Russian.
-- `tale_scenario_mode.nut` — KNOWN_BUGS #2: a kill in the main menu's Combat Basics scenario.
-- `tale_no_stdlib.nut` — KNOWN_BUGS #6: the mod without stdlib.
+- `tale_scenario_mode.nut` — BUGS.md #2: a kill in the main menu's Combat Basics scenario.
+- `tale_no_stdlib.nut` — BUGS.md #6: the mod without stdlib.
 - `tale_ui_page.nut`, `tale_ui_career_stats.nut` — in the real UI page, in jsdom and in Chromium (`// needs: ui`, the runner's
-  README): the obituary rows' hover tooltips; KNOWN_BUGS #8 in the page (Reforged 0.9.3 + Career Stats).
+  README): the obituary rows' hover tooltips; BUGS.md #8 in the page (Reforged 0.9.3 + Career Stats).
 - `lib/helpers.nut` — `::FFT` helpers, included by the `// include:` header; the shared ones are the runner's
   `::Tales` (its README, "Helpers"): `::Tales.scripted` plays the company in `t.battle`.
 
@@ -58,7 +58,7 @@ the engine's randomness, see the runner README). Checked 2026-11-12.
 
 The same scenarios against the released zip (`mod_fun_facts_1.0.3.zip` in the `// mods:` line)
 show which bugs are HEAD's: F1 passes on 1.0.3, F2 and the HEAD-only features (temple list,
-buys) don't apply; KB1 fails there with the users' stack. See `FOUND_BUGS.md`.
+buys) don't apply; KB1 fails there with the users' stack. See `BUGS.md`.
 
 Not covered: UI/JS (obituary screen, tooltip rendering), real Legends (#13's Vala), Career Stats
 (#8, not installed), Pandora's Hobby compat (not installed), Reforged's corpse explosion (#11 is

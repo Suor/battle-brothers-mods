@@ -1,7 +1,7 @@
 # Challenges — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales`, the mod zipped from this
-working tree. No bugs found (`FOUND_BUGS.md`).
+working tree. Bugs: `BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales

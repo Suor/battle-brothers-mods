@@ -2,7 +2,7 @@
 // mods: mod_reforged==0.9.3 mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// Reforged 0.9.3: KNOWN_BUGS KB1, KB2, KB3, KB6.
+// Reforged 0.9.3: BUGS.md KB1, KB2, KB3, KB6.
 
 local function serialize(_item) {
     local out = ::MSU.Class.SerializationEmulator(::MSU.Class.MetaDataEmulator());

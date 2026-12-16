@@ -11,7 +11,7 @@ cd ~/projects/bbm/bbtales
 
 - `tale_smoke.nut` — boot, a battle, days, save/load.
 - `tale_core.nut` — 2H flail values; Flail Mastery on 2H flails: -25% fatigue (ceil, as vanilla's
-  `getFatigueCost`) and +20/+10 stun on Pound/Thresh (KNOWN_BUGS useful #1, fixed in 0.7:
+  `getFatigueCost`) and +20/+10 stun on Pound/Thresh (`BUGS.md` #1, fixed in 0.7:
   `US-KB1`); named goblin spear 3 AP Thrust and Spearwall, falchion accuracy, goblin bow
   poison; hand to hand damage at levels 1/6/11; a throwing net thrown in battle (stays in hand
   as used, its skill unusable, the target netted), restored after the battle for 6 ammo;

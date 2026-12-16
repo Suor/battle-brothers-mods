@@ -4,7 +4,7 @@
 
 // Fun Facts with the current Reforged 0.9.3 (its loot rules).
 
-// KNOWN_BUGS #1 on the current Reforged: its nested tooltips still wrap getName with getID during events.
+// BUGS.md #1 on the current Reforged: its nested tooltips still wrap getName with getID during events.
 test("KB1: the vanilla event that crashed", function (t) {
     ::Tales.Autoplay = false;
     local event = ::World.Events.getEvent("event.master_no_use_apprentice");
@@ -22,7 +22,7 @@ test("KB1: the vanilla event that crashed", function (t) {
     t.eq(hired[0].m.FunFacts.m.Name, hired[0].getName(), "FunFacts name after setTitle");
 });
 
-// KNOWN_BUGS #12, fixed in 1.0.0: Reforged's loot rules pass a null killer to actor.onDeath.
+// BUGS.md #12, fixed in 1.0.0: Reforged's loot rules pass a null killer to actor.onDeath.
 test("KB12: kills tracked in a Reforged battle", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);

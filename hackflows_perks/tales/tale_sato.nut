@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: sato_balance_mod==2.3.1 mod_hackflows_perks@dev mod_hooks mod_msu stdlib@dev
 
-// KNOWN_BUGS #2: with Sato's Balance Mod 2.3.1 (compiled .cnut). Sato
+// BUGS.md #2: with Sato's Balance Mod 2.3.1 (compiled .cnut). Sato
 // patches perk tooltips by fixed tree positions (`::Const.Perks.Perks[4][2]` must be Lone Wolf, `[5][2]` Nimble).
 
 test("Sato's mod is loaded", function (t) {

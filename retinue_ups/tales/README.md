@@ -2,8 +2,7 @@
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
 zipped from this working tree. Tests named `RU<n>: ...` / `RU-KB<n>: ...` describe correct
-behaviour and fail while the bug is open: see `FOUND_BUGS.md` and
-`KNOWN_BUGS.md`.
+behaviour and fail while the bug is open: see `BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales

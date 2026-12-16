@@ -2,8 +2,8 @@
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README), the mod
 zipped from this working tree. Tests named `CA-KB<n>: ...` follow
-`KNOWN_BUGS.md` (#n) and fail while the bug
-is open: see `FOUND_BUGS.md`.
+`BUGS.md` (#n) and fail while the bug
+is open.
 
 ```bash
 cd ~/projects/bbm/bbtales

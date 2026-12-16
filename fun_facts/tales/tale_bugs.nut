@@ -2,7 +2,7 @@
 // mods: mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// Bugs found by these scenarios (FOUND_BUGS.md): each test describes the correct behaviour
+// Bugs found by these scenarios (BUGS.md): each test describes the correct behaviour
 // and fails while the bug is open.
 
 test("F1: a bro struck down who survives counts the battle once", function (t) {

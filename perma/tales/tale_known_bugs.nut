@@ -2,7 +2,7 @@
 // mods: mod_perma_hackflow@dev mod_hooks mod_msu stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md: #1 (fixed in 2.0.3/2.0.4) a weapon vanishing when a bro loses a
+// BUGS.md: #1 (fixed in 2.0.3/2.0.4) a weapon vanishing when a bro loses a
 // hand, #2 (fixed in 2.0.2) onShieldHit with a non-WeakTableRef attacker. Plus Missing Hand basics.
 
 test("PE-KB1: out of battle a crossbow goes to the bag, with a full bag to the stash", function (t) {
@@ -67,7 +67,7 @@ test("PE-KB1: restore equipment after a swap keeps the greatsword", function (t)
     t.eq([::PeT.whereIs(great), ::PeT.whereIs(arming)], ["bag", "bag"], "after battle [greatsword, arming sword]");
 });
 
-// KNOWN_BUGS #2: Lunge passes the attacker as a plain instance, not a WeakTableRef.
+// BUGS.md #2: Lunge passes the attacker as a plain instance, not a WeakTableRef.
 test("PE-KB2: a shield hit from a plain-instance attacker", function (t) {
     ::Tales.toughen();
     local bro = t.roster()[0], id = t.state.id <- bro.getID();

@@ -2,7 +2,7 @@
 // mods: mod_retinue_ups@dev mod_hooks mod_msu stdlib@dev
 
 // Promotions through the campfire screen's handler, their effects, and how they survive
-// replacing a follower and loading saves. Bug tests are named RU-KB<n> after KNOWN_BUGS.md.
+// replacing a follower and loading saves. Bug tests are named RU-KB<n> after BUGS.md.
 
 local R = @() ::World.Retinue;
 local function hire(_slot, _id) {

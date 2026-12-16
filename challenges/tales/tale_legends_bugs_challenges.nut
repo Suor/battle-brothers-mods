@@ -7,7 +7,7 @@
 
 // Challenges on real Legends 19.4.23 and 20.0.0.
 
-// KNOWN_BUGS "Others": "can't level up bros, no button" with Legends. The button is the character screen's JS;
+// BUGS.md #1: "can't level up bros, no button" with Legends. The button is the character screen's JS;
 // headless only the UI data it is built from can be checked (same values in tale_legends_control_challenges.nut).
 test("CH-KB1 legends: a bro with level-ups gets level-up data for the UI", function (t) {
     local d = ::CHL_levelUpData();

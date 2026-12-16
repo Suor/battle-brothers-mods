@@ -1,8 +1,8 @@
 # Standout Enemies — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales` (see its README). Tests
-named `SE-KB<n>` reproduce `KNOWN_BUGS.md` and fail while the bug is
-open; see `FOUND_BUGS.md`.
+named `SE-KB<n>` reproduce `BUGS.md` #<n> and fail while the bug is
+open.
 
 ```bash
 cd ~/projects/bbm/bbtales

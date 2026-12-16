@@ -1,5 +1,5 @@
 // Clever Recruiter 2.1.8 (2026-11-01) + Elite Few, shared by tale_cr218_cr_bugs_elite_few.nut (vanilla) and
-// tale_legends_cr_bugs_elite_few.nut (Legends 19.4.23). KNOWN_BUGS.md #8: CR swaps ::Math.rand while building its temp
+// tale_legends_cr_bugs_elite_few.nut (Legends 19.4.23). BUGS.md #8: CR swaps ::Math.rand while building its temp
 // player; Elite Few may add the master trait then. And EF2 (new): CR 2.1.8 runs a recruit's buildAttributes twice
 // (clever_recruiter/character_background.nut: once with every roll pinned to its maximum, then for real), so Elite
 // Few's master roll inside it runs twice per recruit.

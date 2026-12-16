@@ -1,4 +1,4 @@
-// KNOWN_BUGS #31, shared by tale_kb31.nut, tale_kb31_vanilla.nut (no Autopilot) and tale_kb31_reforged.nut: an enemy at
+// BUGS.md #31, shared by tale_kb31.nut, tale_kb31_vanilla.nut (no Autopilot) and tale_kb31_reforged.nut: an enemy at
 // full fatigue with a 0-fatigue attack and a bro next to him evaluates ai_attack_default.
 
 ::KB31 <- function (t) {

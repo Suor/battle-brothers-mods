@@ -2,7 +2,7 @@
 // mods: mod_hardened==1.26.3 mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// Fun Facts with the current Reforged 0.9.3 + Hardened 1.26.3 (KNOWN_BUGS #1 was reported with
+// Fun Facts with the current Reforged 0.9.3 + Hardened 1.26.3 (BUGS.md #1 was reported with
 // Reforged ± Hardened; tale_reforged.nut runs 0.8.18 without Hardened).
 
 test("Reforged and Hardened are loaded", function (t) {
@@ -10,7 +10,7 @@ test("Reforged and Hardened are loaded", function (t) {
     t.eq(ids.map(@(id) ::Hooks.hasMod(id)), [true, true, true], "registered");
 });
 
-// KNOWN_BUGS #1, fixed in the working tree: 1.0.3 threw `the index 'getID' does not exist`
+// BUGS.md #1, fixed in the working tree: 1.0.3 threw `the index 'getID' does not exist`
 // from Reforged's nested tooltips creating a bro during an event screen.
 test("KB1: the vanilla event that crashed, under Hardened", function (t) {
     ::Tales.Autoplay = false;
@@ -27,7 +27,7 @@ test("KB1: the vanilla event that crashed, under Hardened", function (t) {
     t.eq(hired[0].m.FunFacts.m.Name, hired[0].getName(), "FunFacts name after setTitle");
 });
 
-// KNOWN_BUGS #11, fixed in 1.0.2: an attacker-less hit injures an enemy (corpse explosion).
+// BUGS.md #11, fixed in 1.0.2: an attacker-less hit injures an enemy (corpse explosion).
 test("KB11: an enemy injured by an attacker-less hit", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);
@@ -45,7 +45,7 @@ test("KB11: an enemy injured by an attacker-less hit", function (t) {
     t.eq(t.roster().map(@(b) ::FFT.stats(b).InjuriesDealt.len()), [0, 0, 0], "nobody inflicted it");
 });
 
-// KNOWN_BUGS #12, fixed in 1.0.0: kills tracked in a Reforged (+ Hardened) AI battle.
+// BUGS.md #12, fixed in 1.0.0: kills tracked in a Reforged (+ Hardened) AI battle.
 test("KB12: an AI battle under Reforged 0.9.3 + Hardened", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);

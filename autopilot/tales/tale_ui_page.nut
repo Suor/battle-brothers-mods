@@ -4,7 +4,7 @@
 // include: lib/helpers.nut lib/ui_page_body.nut
 
 // The mod's JS in the real UI page, in Chromium and the original (`needs: ui`; runner README): the buttons
-// Autopilot adds to the turn bar with their tooltips, and KNOWN_BUGS #4. Page errors fail the test they happen in.
+// Autopilot adds to the turn bar with their tooltips, and BUGS.md #4. Page errors fail the test they happen in.
 
 local BAR = "Screens.TacticalScreen.getModule('TurnSequenceBarModule')";
 local BUTTONS = [["mWaitAll", "WaitTurnAllButton"], ["mCancel", "CancelButton"], ["mShieldWall", "ShieldWallButton"],

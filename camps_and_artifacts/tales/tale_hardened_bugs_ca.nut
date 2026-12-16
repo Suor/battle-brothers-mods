@@ -2,7 +2,7 @@
 // mods: mod_hardened==1.26.3 mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// KNOWN_BUGS.md #2: `the index 'ca_getCamps' does not exist` at
+// BUGS.md #2: `the index 'ca_getCamps' does not exist` at
 // build_citystate_camp_action.nut:12, seen with Reforged + Hardened (+ Crock Pot per Darxo). Real Hardened 1.26.3 on Reforged 0.9.3.
 
 local function updateCampActions() {

@@ -1,7 +1,7 @@
 # Bro Studio — headless game-scenario tests
 
 Real game scripts on modern-bb-engine through `~/projects/bbm/bbtales`, the mod zipped from this
-working tree. `BS<n>` / `BS-KB<n>` tests fail while the bug is open: see `FOUND_BUGS.md`.
+working tree. `BS<n>` / `BS-KB<n>` tests fail while the bug is open: see `BUGS.md`.
 
 ```bash
 cd ~/projects/bbm/bbtales

@@ -2,7 +2,7 @@
 // mods: mod_hardened==1.26.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut lib/legends_helpers.nut lib/kb31_body.nut
 
-// Autopilot with the real Reforged 0.9.3 + Hardened 1.26.3: KNOWN_BUGS #31, #32, #33.
+// Autopilot with the real Reforged 0.9.3 + Hardened 1.26.3: BUGS.md #31, #32, #33.
 
 test("KB32: AI battle under Reforged 0.9.3 + Hardened: autopilot plays it through", function (t) {
     ::Tales.toughen(null, true);

@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_necro@dev mod_hooks stdlib@dev
 
-// KNOWN_BUGS.md: #1 possess on enemy undead, #2 Mind Meld, #5 possess after a
+// BUGS.md: #1 possess on enemy undead, #2 Mind Meld, #5 possess after a
 // battle (regression). A necro joins the company; the steps run in the first player turn.
 
 local function setup(t) {
