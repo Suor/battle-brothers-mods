@@ -41,11 +41,13 @@ local function massacre(_keep, _byButcher, _fatality = ::Const.FatalityType.Smas
     }
 }
 local butcher = @() ::Tales.byId(Butcher.id);
-// Half the company struck down, they'll live
-local function strikeDown() {
-    local ret = massacre(5, false, ::Const.FatalityType.None)();
-    Stood.ids = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player).filter(@(_, b) b.isAlive()).map(@(b) b.getID());
-    return ret;
+// All but _keep struck down, they'll live
+local function strikeDown(_keep) {
+    return function () {
+        local ret = massacre(_keep, false, ::Const.FatalityType.None)();
+        Stood.ids = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player).filter(@(_, b) b.isAlive()).map(@(b) b.getID());
+        return ret;
+    }
 }
 local function smashEach(_killerIds) {
     return function () {
@@ -153,12 +155,25 @@ test("the struck down count as fallen", function (t) {
     ::Tales.toughen();
     ::World.Assets.m.IsSurvivalGuaranteed = true;
     yield t.battle({entities = ::Tales.thugs(1),
-        player = ::Tales.scripted([strikeDown], butcher)});
+        player = ::Tales.scripted([strikeDown(5)], butcher)});
     t.eq(t.roster().len(), 10, "all back");
     local resolved = t.roster().filter(@(_, b) ::StupidGame.has(b, "Resolve")).map(@(b) b.getID());
     resolved.sort();
     Stood.ids.sort();
     t.eq(resolved, Stood.ids, "those who stood got resolve, the struck down didn't");
+});
+
+test("mad: only for those who stood, not the struck down", function (t) {
+    while (t.roster().len() < 10) ::Tales.hireTough();
+    ::Tales.toughen();
+    ::World.Assets.m.IsSurvivalGuaranteed = true;
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([strikeDown(2)], butcher)});
+    ::World.Assets.m.IsSurvivalGuaranteed = false;
+    t.eq(t.roster().len(), 10, "all back");
+    local mad = t.roster().filter(@(_, b) ::StupidGame.has(b, "Mad")).map(@(b) b.getID());
+    mad.sort();
+    Stood.ids.sort();
+    t.eq(mad, Stood.ids, "mad");
 });
 
 test("half dead is not enough with fewer than 10 in battle", function (t) {

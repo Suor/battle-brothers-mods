@@ -57,7 +57,7 @@ sg.checkBattle <- function (_bro, _end) {
             _bro.m.LevelUps += 1;
             _bro.fillAttributeLevelUpValues(1, true);
         }
-        if (!this.has(_bro, "Mad") && started - B.Dead <= 2)
+        if (!struckDown && !this.has(_bro, "Mad") && started - B.Dead <= 2)
             added.push(this.award(_bro, "Mad"));
     }
 
