@@ -18,7 +18,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
 
 ## Open / unclear
 
-### 1. Crash creating an event bro with Reforged nested tooltips: `getID` does not exist — open in 1.0.3, fixed in working tree (uncommitted)
+### 1. Crash creating an event bro with Reforged nested tooltips: `getID` does not exist — fixed
 - Sources: logs `service/data/logs/Reforged/1498684242287268021/log.html`, `.../1499517118150869013/log.html`,
   `.../1501835667401998416/log.html` (Reforged help, "Black Pyramid" thread, Fun Facts 1.0.3); job
   `service/jobs/broke-reforged-nested-tooltips/request/log.digest.txt` (hackflow's own TMP builds, Reforged 0.8.x).
@@ -40,7 +40,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
   nesting for events" and creates a player). Assert no script error, bro has `m.FunFacts != null`, and after
   `setName`/`setTitle` `m.FunFacts.m.Name == bro.getName()`.
 
-### 2. Scenario mode: killed enemies stay alive, unarmed and untargetable — fixed in the working tree (uncommitted)
+### 2. Scenario mode: killed enemies stay alive, unarmed and untargetable — fixed
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/764?tab=posts&jump_to_comment=147333916
   (OrbitalOverdose, 2024-12-10, Fun Facts 0.5.0/1.0.0 era; "possibly with Autopilot New"). Author asked for a log; none
   given.
@@ -57,7 +57,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
   no script error, enemy `!isAlive()`, `!isPlacedOnMap()`, and it is gone from the turn sequence. Control: the same
   kill in a campaign battle.
 
-### 3. Player bro injured by an attacker-less effect crashes in `onInjury` — fixed in the working tree (uncommitted)
+### 3. Player bro injured by an attacker-less effect crashes in `onInjury` — fixed
 - Source: derived from the fixed report #11 (corpse explosion, `_attacker = Null`). 1.0.2 (`dace7dd`) guarded only
   the attacker side.
 - Suspected code: `fun_facts/actor.nut:31` still calls `this.m.FunFacts.onInjury(_attacker, injury)` with a null
@@ -69,7 +69,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
   damage to head/body, `InjuryThresholdMult` raised), or detonate a Reforged corpse explosion next to a player bro.
   Assert no script error and `bro.m.FunFacts.m.Stats.Injuries` grew by one, with null attacker fields.
 
-### 4. "Failed to load fallen FunFacts: Packed string ... does not start with a magic string" — fixed in the working tree (uncommitted)
+### 4. "Failed to load fallen FunFacts: Packed string ... does not start with a magic string" — fixed
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/764?tab=posts&jump_to_comment=158058592
   (solinger, 2025-08-13). Errors for `FallenFunFacts.0` … `FallenFunFacts.21` on load. Reporter had commented out the
   TCO part; author asked whether the mod was added to an existing save (no answer).
@@ -103,7 +103,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
   `bro.getRosterTooltip()` in English and with Rosetta Russian. Assert no error and the line reads "Died 2 times. One
   of them from a hand of a bro."
 
-### 6. Missing stdlib gives a cryptic error instead of a dependency message — fixed in the working tree (uncommitted)
+### 6. Missing stdlib gives a cryptic error instead of a dependency message — fixed
 - Sources: logs `service/data/logs/Reforged/1524605783260532757/log.html`, `.../Reforged/1568349721926311988/log.html`,
   `.../Legends/1462649371081441332/log.html`; job https://bb.hackflow.ru/log/hardened-fun-facts
   (`service/jobs/hardened-fun-facts`, hackflow on Reforged Discord: "Broken Fun Facts is masking it",
@@ -127,7 +127,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
   hooks (`onCombatStart/onCombatEnd/onKill`); time `onSerialize`/`onDeserialize` and measure packed flag size. Assert a
   bound (e.g. under N KB per bro) or at least a linear, not quadratic, growth.
 
-### 8. Possible conflict with Career Stats — confirmed (JS), fixed in the working tree (uncommitted): Fun Facts' tooltip shows Career Stats' lines too
+### 8. Possible conflict with Career Stats — confirmed (JS), fixed: Fun Facts' tooltip shows Career Stats' lines too
 - Sources: Reforged https://discord.com/channels/1006908336991645757/1036777416309358643/1500358933762674779
   (Lord Midas, 2026-05-03: "perhaps Career Stats and Fun Facts are both incompatible"; removing did not clearly help),
   Fun Facts thread question
@@ -136,7 +136,7 @@ General note: in Scenario mode (main-menu tactical scenarios) `::World` is not s
 - Repro idea: load both; open roster and obituary tooltips for a living and a fallen bro; assert no errors and both
   mods' lines are present.
 
-### 9. Player-kill hint punctuation (unreleased HEAD) — fixed in the working tree (uncommitted): parts joined with commas
+### 9. Player-kill hint punctuation (unreleased HEAD) — fixed: parts joined with commas
 - Source: `mods/ff_bug.png` and `mods/TO_RELEASE.md` ("test killed/chopped … some punctuation issues"). Russian
   tooltip shows `… Каблук. снёс башку … . выпотрошил …` — sentences joined with ". " but not capitalized.
 - Suspected code: `::FunFacts.PlayerKillsHint` in `fun_facts/kill_verbs.nut` (unreleased).
