@@ -75,6 +75,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a
   rooted marksman (before Shieldwall); not on a foe next to the taunter alone; a foe on several weaker allies weighs
   as on the weakest one, below an attack.
+- `tale_taunt_reforged.nut` — Taunt under Reforged: a foe next to the taunter alone is taunted, not when it would leave
+  a sturdier ally for him.
 - `tale_stress_a.nut`, `tale_stress_b.nut`, `tale_stress_c.nut` — six bros on Autopilot against 25 kinds of foes
   (`::Const.World.Spawn` keys, resources 120): each battle must end with no script error and no turn
   longer than 40 s of game time. All pass.
