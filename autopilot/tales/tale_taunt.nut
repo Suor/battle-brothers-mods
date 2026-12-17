@@ -58,6 +58,19 @@ test("taunt: a foe on him and a weaker ally, in reach", function (t) {
     t.eq(taunts("Wendel", 1), 1, "round 1 taunts");
 });
 
+test("taunt: a foe on him and several weaker allies weighs below his attack", function (t) {
+    yield tauntBattle(t, function (wendel, _, __) {
+        local tile = emptyAround(wendel, 1, @(x) true), at = {getTile = @() tile};
+        foreach (b in ::APT.company())
+            if (b.getID() != wendel.getID())
+                ::Tactical.getNavigator().teleport(b, emptyAround(at, 1, @(x) true), null, null, false, 0.0);
+        return tile;
+    });
+    local sc = ::APT.autoBehaviors("Wendel")[0].scores;
+    t.probe("first pick", sc);
+    t.eq(sc.autopilot_taunt < sc.ai_attack_default, true, "taunt below the attack");
+});
+
 test("taunt: a ranged foe shooting at a weaker ally", function (t) {
     yield tauntBattle(t, function (wendel, torkel, foe) {
         foe.getSkills().add(::new("scripts/skills/effects/rooted_effect"));

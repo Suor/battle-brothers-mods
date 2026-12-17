@@ -19,14 +19,15 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
         return (_actor.getHitpoints() + _actor.getArmor(::Const.BodyPart.Body)) * (1.0 + ::Math.max(0, def) * 0.02);
     }
 
-    // Weaker allies within the foe's reach; Reforged's defense debuff makes an adjacent foe worth it alone
+    // The weakest ally within the foe's reach: it hits one, a crowd of them doesn't outweigh an attack;
+    // Reforged's defense debuff makes an adjacent foe worth it alone
     function threatScore( _entity, _target ) {
         local ranged = isRangedUnit(_target), reach = ::Math.max(1, _target.getIdealRange());
         local mine = sturdiness(_entity, ranged), score = 0.0;
         foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction())) {
             if (a.getID() == _entity.getID() || !a.isAlive() || a.getTile().getDistanceTo(_target.getTile()) > reach) continue;
             local their = sturdiness(a, ranged);
-            if (their < mine) score += ::Math.minf(2.0, mine / ::Math.maxf(1.0, their) - 1.0);
+            if (their < mine) score = ::Math.maxf(score, ::Math.minf(2.0, mine / ::Math.maxf(1.0, their) - 1.0));
         }
         if (::Hooks.hasMod("mod_reforged") && _target.getTile().getDistanceTo(_entity.getTile()) == 1) score += 0.5;
         return score;
