@@ -21,3 +21,11 @@ test("origin: a battle and a save/load keep the druids' perks", function (t) {
     t.eq(t.roster().map(@(b) [b.m.Title, b.getSkills().hasSkill("perk.druid.regrowth"), b.getSkills().hasSkill("perk.druid.beastform")]),
         [["the Bear", true, false], ["the Wolf", false, true]], "[title, regrowth, beastform] after load");
 });
+
+test("origin: Summon comes before Entangle and Regrowth on the skill bar", function (t) {
+    local bear = t.roster()[0];
+    bear.getSkills().add(::new("scripts/skills/perks/perk_druid_entangle"));
+    local ids = ["actives.druid_summon_beast", "actives.druid_entangle", "actives.druid_regrowth"];
+    local bar = bear.getSkills().querySortedByItems(::Const.SkillType.Active)[::Const.ItemSlot.Free];
+    t.eq(bar.map(@(s) s.get().getID()).filter(@(_, id) ids.find(id) != null), ids, "skill bar order");
+});

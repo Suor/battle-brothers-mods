@@ -16,7 +16,7 @@ this.druid_summon_beast <- this.inherit("scripts/skills/skill", {
         this.m.IconDisabled = "druid/active_summon_sw.png";
         // No SoundOnUse here: the call is voiced by the summoned beast in onUse().
         this.m.Type = this.Const.SkillType.Active;
-        this.m.Order = this.Const.SkillOrder.Any + 75;
+        this.m.Order = ::Const.SkillOrder.UtilityTargeted - 1;  // before Entangle and Regrowth
         this.m.IsSerialized = true;
         this.m.IsActive = true;
         this.m.IsTargeted = true;
