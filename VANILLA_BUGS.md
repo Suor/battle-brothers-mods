@@ -92,7 +92,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   (`:221`) moves it to the actor, with the setting on.
 - Shows as: zoomed in, AI shots and blows land off-screen, with the setting off the actor acts off-screen too.
   Seen on x1, 2026-12-14 (zoom 0.77): 7 of 10 caught cases had the target off-screen.
-- Not worked around yet: `PLAN_camera_focus.md`.
+- Worked around: Hackflow's Fixes (`fixes/fixes/camera_focus.nut`): the camera moves only as far as it takes to show
+  the actor and the target, the action waits for it. No test.
 
 ## V10. A faction left with only unique locations throws each update — not reproduced
 
