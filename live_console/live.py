@@ -331,7 +331,7 @@ class Watch:
         skip = False
         for line in r["value"].splitlines():
             if not line.startswith("    "):
-                skip = line.startswith("SQ: onRemovedFromMap activeEntity null.")
+                skip = bool(re.match(r"SQ: on\w+ activeEntity null\. ", line))
             if not skip:
                 self.out(c, "ERROR" if not line.startswith("    ") else "", line)
 
