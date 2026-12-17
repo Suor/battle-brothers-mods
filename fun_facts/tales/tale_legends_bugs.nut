@@ -113,3 +113,32 @@ test("training hall under Legends: both kinds of lessons paid for", function (t)
     t.ok(prices[0] > 0 && prices[1] > 0, "paid for both");
     t.eq(::FFT.stats(bro).Spent.Training, prices, "Spent.Training vs money paid");
 });
+
+// Legends adds its own fallen for a deserter: one entry, with the facts.
+test("a deserter under Legends: one obituary entry with his facts", function (t) {
+    ::FFT.reset();    // Legends' campaign start leaves the event screen animating, a load in the code env visible with no event
+    if (::World.Events.m.ActiveEvent == null) ::World.State.getEventScreen().hide();
+    yield t.until(::FFT.eventDone, 600, "no event on screen");
+    local bro = t.roster()[0], name = bro.getName(), ff = bro.m.FunFacts;
+    local count = ::World.Statistics.getFallen().len();
+    t.eq(::FFT.desert(bro), true, "event fired");
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    local fallen = ::World.Statistics.getFallen();
+    t.eq([fallen.len() - count, fallen[0].Name, fallen[0].KilledBy], [1, name, "Deserted the company"], "the obituary");
+    t.ok("FunFacts" in fallen[0] && fallen[0].FunFacts == ff, "the entry carries his FunFacts");
+});
+
+// A vanilla event Legends adds no fallen for.
+test("a bro leaving by an event under Legends: Legends' obituary columns filled", function (t) {
+    ::FFT.reset();
+    // Legends' campaign start leaves the event screen animating, a load in the code env visible with no event
+    if (::World.Events.m.ActiveEvent == null) ::World.State.getEventScreen().hide();
+    yield t.until(::FFT.eventDone, 600, "no event on screen");
+    local bro = t.roster()[0], name = bro.getName();
+    local event = ::World.Events.getEvent("event.crisis.greenskins_slayer_leaves");
+    event.m.Dude = bro;
+    t.eq(::World.Events.fire(event.getID(), false), true, "event fired");
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    local f = ::World.Statistics.getFallen()[0];
+    t.eq([f.Name, f.KilledBy, f.level], [name, "Left the company", bro.getLevel()], "the obituary");
+});

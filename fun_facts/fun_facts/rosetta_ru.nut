@@ -42,6 +42,15 @@ local pairs = [
         en = "Noone remembers anything fun about this dude."
         ru = "Никто не помнит ничего забавного об этом парне."
     }
+    // FILE: fun_facts/world_player_roster.nut
+    {
+        en = "Hanged for attempted murder"
+        ru = "Повешен за покушение на убийство"
+    }
+    {
+        en = "Left the company"
+        ru = "Покинул отряд"
+    }
     // FILE: scripts/!mods_preload/mod_fun_facts.nut
     {
         en = "Fun Facts"

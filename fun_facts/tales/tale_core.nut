@@ -384,3 +384,51 @@ test("a bro killed outside battle (event) keeps his facts in the obituary", func
     ::World.getPlayerRoster().remove(other);
     t.ok(::World.Statistics.getFallen()[0].FunFacts == ff, "dismissal doesn't overwrite the last fallen");
 });
+
+test("a bro who deserts goes to the obituary with his facts", function (t) {
+    ::FFT.reset();
+    ::Tales.toughen(null, true);
+    yield t.battle({entities = ::Tales.thugs(2), player = ::Tales.scripted(@(t) ::Tales.killAll(t.roster()[0]))});
+    local bro = t.roster()[0], name = bro.getName(), ff = bro.m.FunFacts;
+    local stats = bro.getLifetimeStats(), kills = stats.Kills, battles = stats.Battles;
+    local count = ::World.Statistics.getFallen().len();
+    t.eq(::FFT.desert(bro), true, "event fired");
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    t.eq(::Tales.byName(name), null, "he left the roster");
+    local fallen = ::World.Statistics.getFallen();
+    t.eq(fallen.len(), count + 1, "one obituary entry");
+    t.eq([fallen[0].Name, fallen[0].KilledBy, fallen[0].Kills, fallen[0].Battles, fallen[0].Expendable],
+         [name, "Left the company", kills, battles, false], "the entry");
+    t.ok("FunFacts" in fallen[0] && fallen[0].FunFacts == ff, "obituary entry carries his FunFacts");
+    t.eq(ff.m.Stats.Kills.len(), kills, "kills kept");
+    local row = ::World.State.m.ObituaryScreen.convertFallenToUIData().Fallen[0];
+    t.eq([row.Name, row.KilledBy, row.FunFacts_Idx], [name, "Left the company", 0], "obituary screen row");
+});
+
+test("a bro dismissed in the roster doesn't go to the obituary", function (t) {
+    ::FFT.reset();
+    local bro = t.roster()[0], name = bro.getName();
+    local count = ::World.Statistics.getFallen().len();
+    ::World.State.m.CharacterScreen.onDismissCharacter([bro.getID(), false]);
+    t.eq(::Tales.byName(name), null, "he left the roster");
+    t.eq(::World.Statistics.getFallen().len(), count, "no obituary entry");
+});
+
+test("a bro hanged by an event goes to the obituary as hanged", function (t) {
+    ::FFT.reset();
+    local killer = t.roster()[0], name = killer.getName();
+    local event = ::World.Events.getEvent("event.killer_vs_others");
+    event.m.Killer = killer;
+    event.m.OtherGuy1 = t.roster()[1];
+    event.m.OtherGuy2 = t.roster()[2];
+    ::Tales.Autoplay = false;
+    t.eq(::World.Events.fire(event.getID(), false), true, "event fired");
+    yield t.until(@() ::World.State.getEventScreen().isVisible() && !::World.State.getEventScreen().isAnimating(),
+        600, "the event on screen");
+    ::World.Events.processInput(1);  // "Have him hanged for this."
+    ::Tales.Autoplay = true;
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    t.eq(::Tales.byName(name), null, "he left the roster");
+    local f = ::World.Statistics.getFallen()[0];
+    t.eq([f.Name, f.KilledBy], [name, "Hanged for attempted murder"], "the entry");
+});

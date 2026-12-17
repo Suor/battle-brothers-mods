@@ -56,6 +56,14 @@
     return ::TooltipScreen.getTooltipEvents().onQueryMSUTooltipData(data).map(@(e) e.text);
 }
 
+// Fires the desertion event at a bro the way the asset manager does for an unhappy one.
+::FFT.desert <- function (_bro) {
+    ::World.Events.getEvent("event.desertion").setDeserter(_bro);
+    return ::World.Events.fire("event.desertion", false);
+}
+::FFT.eventDone <- @() !::World.State.getEventScreen().isVisible() && !::World.State.getEventScreen().isAnimating()
+    && ::World.Events.m.ActiveEvent == null;
+
 ::FFT.fallenByName <- function (_name) {
     foreach (i, f in ::World.Statistics.getFallen()) if (f.Name == _name) return i;
     return null;

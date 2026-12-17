@@ -29,7 +29,8 @@ Vanilla 1.5.2 + Modern Hooks + MSU + stdlib + mod_hooks shim, seed `bbtest-battl
   stub, obituary entry, death record, tooltips), save/load of the living and the fallen (twice),
   friendly fire (PlayerKills, KilledByBros), suicide, injuries suffered and inflicted, nine
   lives saved / used and died, effects added in battle, reserve bros (slacked, drunk), fleeing
-  and rallying, a death outside battle the way vanilla events do it, dismissal.
+  and rallying, a death outside battle the way vanilla events do it, dismissal, a deserter and a hanged bro (the real
+  events) in the obituary, a bro dismissed in the roster not in it.
 - `tale_bugs.nut` — F1–F4, F7, F8.
 - `tale_economy.nut` — the "Spent" facts against what the assets lose: wages vs money, food vs
   the stash, medicine on an injury, arrows shot, hiring through a town's hire module, healing
@@ -43,8 +44,8 @@ Own launches:
 
 - `tale_reforged.nut` — Reforged 0.8.18, as in the reports: BUGS.md #1 (the vanilla event from the
   user logs fired for real).
-- `tale_reforged9.nut` — Reforged 0.9.3: #12 (scripted and AI battles).
-- `tale_rosetta.nut` — Rosetta 0.4.0, Russian switched on by hand: #5, #9 in Russian.
+- `tale_reforged9.nut` — Reforged 0.9.3: #12 (scripted and AI battles), a deserter in the obituary.
+- `tale_rosetta.nut` — Rosetta 0.4.0, Russian switched on by hand: #5, #9 in Russian, a deserter's cause.
 - `tale_scenario_mode.nut` — BUGS.md #2: a kill in the main menu's Combat Basics scenario.
 - `tale_no_stdlib.nut` — BUGS.md #6: the mod without stdlib.
 - `tale_ui_page.nut`, `tale_ui_career_stats.nut` — in the real UI page, in jsdom and in Chromium (`// needs: ui`, the runner's

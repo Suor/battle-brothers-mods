@@ -74,3 +74,13 @@ test("F2: kill verbs in Russian", function (t) {
     t.eq(::FFT.ru({Kills = [::FFT.kill("Hans", F.Disemboweled)]}), ["Нечаянно выпотрошил " + ally("Hans")], "gutted");
     t.eq(::FFT.ru({Kills = [::FFT.kill("Bob", F.Smashed)]}), ["Нечаянно размозжил башку " + ally("Bob")], "smashed");
 });
+
+test("a deserter's cause in the obituary in Russian", function (t) {
+    local bro = t.roster()[0], name = bro.getName();
+    ::Rosetta.activate("ru");
+    t.eq(::FFT.desert(bro), true, "event fired");
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    ::Rosetta.activate(null);
+    local fallen = ::World.Statistics.getFallen()[0];
+    t.eq([fallen.Name, fallen.KilledBy], [name, "Покинул отряд"], "the entry");
+});

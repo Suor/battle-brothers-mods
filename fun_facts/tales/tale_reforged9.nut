@@ -53,3 +53,14 @@ test("KB12: an AI battle under Reforged", function (t) {
     }
     t.probe("kills", bros.map(@(b) ::FFT.stats(b).Kills.len()));
 });
+
+// The user's case: a vanilla desertion under Reforged.
+test("a deserter goes to the obituary under Reforged", function (t) {
+    ::FFT.reset();
+    local bro = t.roster()[0], name = bro.getName(), ff = bro.m.FunFacts;
+    t.eq(::FFT.desert(bro), true, "event fired");
+    yield t.until(::FFT.eventDone, 600, "the event answered");
+    local fallen = ::World.Statistics.getFallen();
+    t.eq(fallen.map(@(f) [f.Name, f.KilledBy]), [[name, "Left the company"]], "the obituary");
+    t.ok("FunFacts" in fallen[0] && fallen[0].FunFacts == ff, "the entry carries his FunFacts");
+});

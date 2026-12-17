@@ -1,3 +1,27 @@
+// Removals that are deaths, though vanilla adds no fallen for them
+local LeftReasons = {
+	["event.killer_vs_others"] = "Hanged for attempted murder",
+}
+// A bro an event sends away alive goes to the obituary too
+local function addLeft(_bro) {
+	local id = ::World.Events.m.ActiveEvent.getID();
+	local reason = id in LeftReasons ? LeftReasons[id] : "Left the company";
+	if ("Rosetta" in getroottable()) reason = ::Rosetta.translate(reason);
+	local fallen = {
+		Name = _bro.getName(),
+		Time = ::World.getTime().Days,
+		TimeWithCompany = ::Math.max(1, _bro.getDaysWithCompany()),
+		Kills = _bro.getLifetimeStats().Kills,
+		Battles = _bro.getLifetimeStats().Battles,
+		// Stored translated as the game's own causes are, the obituary screen shows it verbatim
+		KilledBy = reason,
+		Expendable = _bro.getBackground().getID() == "background.slave"
+	};
+	// Legends' obituary columns: level, traits, perks
+	if (::std.Util.isIn("finalizeFallen", _bro)) fallen = _bro.finalizeFallen(fallen);
+	::World.Statistics.addFallen(fallen);
+}
+
 local getPlayerRoster = ::World.getPlayerRoster;
 ::World.getPlayerRoster = function() {
 	local playerRoster = getPlayerRoster();
@@ -5,6 +29,8 @@ local getPlayerRoster = ::World.getPlayerRoster;
 	local remove = playerRoster.remove;
 	playerRoster.remove = function(_player) {
 		// vargv.insert(0, this);
+		if (::FunFacts.LastFallen == null && _player.isAlive() && ::World.Events.hasActiveEvent())
+			addLeft(_player);
 		if (::FunFacts.LastFallen != null) {
 			::FunFacts.LastFallen.FunFacts <- _player.m.FunFacts;
 			::FunFacts.LastFallen = null;
