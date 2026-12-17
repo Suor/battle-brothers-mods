@@ -46,6 +46,7 @@ If you need to debug an issue, and you cannot find a fix from a crash stacktrace
 
 To inspect the state of the user's running game (positions, items, skills, AP), query it with `live_console/live.py sq|js '<code>'`.
 Queries, the watcher and live patches (hotfixes into a running game): `live_console/LIVE.md`.
+Before a live patch, subscribe to that game's events with `live.py --notify` (LIVE.md, "The watcher").
 
 Build config is in `.env` at repo root — sets `STDLIB_DIR`, `DATA_DIR`, `SCRIPTS`, etc. All mods use `include ../Makefile.common`.
 

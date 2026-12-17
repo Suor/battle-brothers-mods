@@ -25,6 +25,8 @@ starting work on someone's game, route its events to your herdr pane at once:
 
 ## Live patches
 
+First subscribe to the game's events (The watcher, `--notify`): a patch's errors show only there.
+
 A fix not yet in the player's build goes in as `patches/<client>/<name>.nut`. The watcher sends it once each game run
 while the mod's build is the one its first line names, and marks it obsolete once the player installs another:
 
