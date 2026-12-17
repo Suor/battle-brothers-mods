@@ -79,6 +79,7 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     ::include("autopilot/better_attack_default");
     ::include("autopilot/helpers");
     ::include("autopilot/better_behavior");
+    ::include("autopilot/recover");
     ::include("autopilot/better_raise_undead");
     ::include("autopilot/fixes");
     ::include("autopilot/verbose");

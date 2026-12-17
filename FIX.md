@@ -2,7 +2,10 @@
 
 - join unleash/druid_summon
 
-TODO: use recover in ZoC too
+TODO: Recover's weighing misses Reforged's perks that don't go through fatigue:
+  1. Unstoppable stacks it resets
+  2. Fresh and Furious it turns back on
+  3. Calculated Strikes' bonus for hitting first
 TODO: from Discord:
   1. High initiative bros are rushing ahead too much at the start of the battle making them easy
      target.
