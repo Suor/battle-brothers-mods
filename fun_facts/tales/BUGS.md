@@ -278,7 +278,7 @@ Verification runs of the fix batches (pass/fail/skip):
   pass as before).
 
 ### 9. Player-kill hint punctuation (unreleased HEAD) — fixed: parts joined with commas
-- Source: `mods/ff_bug.png` and `mods/TO_RELEASE.md` ("test killed/chopped … some punctuation issues"). Russian
+- Source: a screenshot of a player's tooltip and `mods/TO_RELEASE.md` ("test killed/chopped … some punctuation issues"). Russian
   tooltip shows `… Каблук. снёс башку … . выпотрошил …` — sentences joined with ". " but not capitalized.
 - Suspected code: `::FunFacts.PlayerKillsHint` in `fun_facts/kill_verbs.nut` (unreleased).
 - Repro idea: bro with 3 `PlayerKills` records with different Fatality; build the tooltip in English and Russian;
@@ -328,7 +328,7 @@ Verification runs of the fix batches (pass/fail/skip):
 - Expected: `Const.FatalityType` is Decapitated 1, Disemboweled 2, Smashed 3
   (`config/character.nut:465`); `extendTooltip` maps them right (`ff.nut:336-338`).
 - Cause: `fun_facts/kill_verbs.nut:5-6` map 2 to "smashed %s" and 3 to "gutted %s". The Russian
-  hint in `mods/ff_bug.png` shows the same swap ("выпотрошил" for a smash).
+  hint on that screenshot showed the same swap ("выпотрошил" for a smash).
 - Fix (2026-11-12, author: "+1"): `fun_facts/kill_verbs.nut:5-6` swapped; the Russian verb pairs in `rosetta_ru.nut`
   follow (`rosetta::F2: kill verbs in Russian`: "выпотрошил" / "размозжил башку").
 
