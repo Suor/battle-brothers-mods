@@ -391,13 +391,22 @@ def wake(lines):
             del pending[s]
 
 
-def prompt(session, text):
-    def herdr(*args):
-        r = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=30)
-        return r.stdout if r.returncode == 0 else None
+def herdr(*args):
+    r = subprocess.run(["herdr", *args], capture_output=True, text=True, timeout=30)
+    return r.stdout if r.returncode == 0 else None
 
+
+def herdr_agent(session):
     agents = json.loads(herdr("agent", "list") or '{"result": {"agents": []}}')["result"]["agents"]
-    agent = next((a for a in agents if (a.get("agent_session") or {}).get("value") == session), None)
+    return next((a for a in agents if (a.get("agent_session") or {}).get("value") == session), None)
+
+
+def prompt(session, text):
+    terminal = load_json(NOTIFY).get(session, {}).get("hc")
+    if terminal:
+        # hc send itself waits out a draft being typed there
+        return subprocess.run(["hc", "send", terminal, text], capture_output=True, timeout=600).returncode == 0
+    agent = herdr_agent(session)
     if agent is None:
         return False
     screen = herdr("pane", "read", agent["pane_id"], "--source", "visible", "--ansi")
@@ -494,7 +503,8 @@ def main():
                    help="tell what the games do, as it happens; only CLIENT's, a name or id, when given")
     p.add_argument("--name", nargs=2, metavar=("ID", "NAME"), help="name a machine")
     p.add_argument("--notify", nargs="+", metavar=("SESSION", "CLIENT"),
-                   help="have --watch type the events into this Claude Code session's herdr pane; only CLIENT's when given")
+                   help="have --watch type the events into this Claude Code session's herdr pane, or into the herdr-core"
+                        " terminal it is called from; only CLIENT's when given")
     p.add_argument("--match", default="", help="--notify: only the events matching this regex (their stack lines go along)")
     p.add_argument("--skip", default="", help="--notify: not the events matching this regex")
     p.add_argument("--off", action="store_true", help="--notify: stop it")
@@ -514,7 +524,11 @@ def main():
         if a.off:
             subs.pop(session, None)
         else:
-            subs[session] = {"client": names.get(client, client), "match": a.match, "skip": a.skip}
+            sub = subs[session] = {"client": names.get(client, client), "match": a.match, "skip": a.skip}
+            if os.environ.get("HC_TERMINAL_ID"):
+                sub["hc"] = os.environ["HC_TERMINAL_ID"]
+            elif herdr_agent(session) is None:
+                sys.exit(f"live.py: no herdr pane runs Claude Code session {session}, nowhere to type its events")
         with open(NOTIFY, "w") as f:
             json.dump(subs, f, indent=2)
         return
