@@ -32,8 +32,21 @@ var RandomPerk = {
     },
     // Added to the multiplier of the perks of the weapon and shield at hand
     WieldedBonus: 1,
-    // Multipliers of perks and groups by a weapon type at hand, at least
-    FavoredWielded: {banner: {'perk.rf_supporter': 3, 'perk.rf_command': 3, 'pg.rf_polearm': 3}},
+    // Multipliers of perks and groups by what's at hand or in the bag, at least
+    FavoredWielded: {
+        banner: {'perk.rf_supporter': 3, 'perk.rf_command': 3, 'pg.rf_polearm': 3},
+        throwing: {
+            'perk.mastery.throwing': 3, 'pg.rf_throwing': 3, 'perk.quick_hands': 3,
+            'perk.bags_and_belts': 3, 'perk.rf_tricksters_purses': 3,
+        },
+        bag_weapon: {'perk.quick_hands': 2},
+        heavy_bag_weapon: {'perk.bags_and_belts': 2},
+    },
+    // No special multiplier once any of these is taken: it does the same
+    CoveredBy: {
+        'perk.bags_and_belts': ['perk.rf_tricksters_purses'], 'perk.rf_tricksters_purses': ['perk.bags_and_belts'],
+        'perk.quick_hands': ['perk.rf_hybridization'],
+    },
     // Perks and Reforged groups of a weapon type or a shield
     Wielded: {
         axe: ['perk.mastery.axe', 'pg.rf_axe'], bow: ['perk.mastery.bow', 'pg.rf_bow'],
@@ -444,9 +457,10 @@ RandomPerk.favored = function (_perk, _state) {
 };
 
 CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
-    var taken = {}, after = 1;
+    var taken = {}, after = 1, covered = false;
     [].concat.apply([], this.mPerkTree).forEach(function (p) {
         if (!p.Unlocked) return;
+        covered = covered || (RandomPerk.CoveredBy[_perk.ID] || []).indexOf(p.ID) >= 0;
         after = Math.max(after, (RandomPerk.FavoredAfter[p.ID] || {})[_perk.ID] || 1);
         RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
     });
@@ -457,7 +471,8 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     });
 
     if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
-        weight *= after * RandomPerk.favored(_perk, state) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+        if (!covered) weight *= after * RandomPerk.favored(_perk, state);
+        weight *= (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
         var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
         if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
     }

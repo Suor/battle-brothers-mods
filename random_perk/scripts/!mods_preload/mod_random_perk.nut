@@ -38,7 +38,7 @@ mh.queue(">mod_msu", function () {
         if (weapon == null || !weapon.isItemType(::Const.Items.ItemType.Weapon)) return "";
         return weapon.isItemType(::Const.Items.ItemType.RangedWeapon) ? "ranged" : weapon.getRangeMax() >= 2 ? "backrow" : "";
     }
-    // Weapon types of the weapon at hand, "banner" and "shield"
+    // Weapon types of the weapon at hand, "banner" and "shield"; "throwing", "bag_weapon" and "heavy_bag_weapon" by the bag
     local function wieldedOf(_entity) {
         local items = _entity.getItems(), result = [];
         local weapon = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -49,6 +49,13 @@ mh.queue(">mod_msu", function () {
         }
         local offhand = items.getItemAtSlot(::Const.ItemSlot.Offhand);
         if (offhand != null && offhand.isItemType(::Const.Items.ItemType.Shield)) result.push("shield");
+        foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) {
+            if (!item.isItemType(::Const.Items.ItemType.Weapon)) continue;
+            result.push("bag_weapon");
+            if (item.isWeaponType(::Const.Items.WeaponType.Throwing)) result.push("throwing");
+            // Bags and Belts drops the fatigue penalty of a bag item, but not of a two-handed one
+            if (-item.getStaminaModifier() > 5 && item.getBlockedSlotType() == null) result.push("heavy_bag_weapon");
+        }
         return result;
     }
 

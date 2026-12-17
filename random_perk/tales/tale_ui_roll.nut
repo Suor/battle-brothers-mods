@@ -300,3 +300,36 @@ test("a ranged bro gets melee perks half as often, a melee bro ranged ones", fun
     }
     ::RandomPerk.Mod.ModSettings.getSetting("groups").set(true);
 });
+
+test("throwing weapons at hand or in the bag favor their perks x3, a weapon in the bag Quick Hands, a heavy one Bags and Belts", function (t) {
+    local bro = t.roster()[0], items = bro.getItems();
+    bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
+    local ids = ["perk.mastery.throwing", "pg.rf_throwing", "perk.quick_hands", "perk.bags_and_belts", "perk.rf_tricksters_purses"];
+    local weightsOf = @(t, ids) ids.map(@(id) t.js(perks + ".getRandomPerkWeight("
+        + (id.find("pg.") == 0 ? "{ID: 'perk.test', PerkGroupIDs: ['" + id + "']})" : "{ID: '" + id + "', PerkGroupIDs: []})")));
+    local result = [];
+    foreach (gear in [[], ["throwing_axe"], [null, "throwing_axe"], [null, "knife"], [null, "hand_axe"], [null, "longsword"]]) {
+        ::World.State.m.CharacterScreen.hide();
+        foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand, ::Const.ItemSlot.Bag])
+            foreach (item in items.getAllItemsAtSlot(slot)) slot == ::Const.ItemSlot.Bag ? items.removeFromBag(item) : items.unequip(item);
+        if (gear.len() > 0 && gear[0] != null) items.equip(::new("scripts/items/weapons/" + gear[0]));
+        if (gear.len() > 1) items.addToBag(::new("scripts/items/weapons/" + gear[1]));
+        yield t.frames(30);
+        ::World.State.showCharacterScreen();
+        yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+        result.push(weightsOf(t, ids));
+    }
+    t.eq(result, [[1, 1, 1, 1, 1], [3, 3, 3, 3, 3], [3, 3, 3, 3, 3], [1, 1, 2, 1, 1], [1, 1, 2, 2, 1], [1, 1, 2, 1, 1]]);
+
+    // A taken perk doing the same drops the multiplier
+    ::World.State.m.CharacterScreen.hide();
+    items.addToBag(::new("scripts/items/weapons/throwing_axe"));
+    bro.unlockPerk("perk.bags_and_belts");
+    local hybrid = ::Hooks.hasMod("mod_reforged") && bro.getPerkTree().hasPerk("perk.rf_hybridization");
+    if (hybrid) bro.unlockPerk("perk.rf_hybridization");
+    yield t.frames(30);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    // Hybridization is of the throwing group itself
+    t.eq(weightsOf(t, ids), [3, hybrid ? 6 : 3, hybrid ? 1 : 3, 3, 1]);
+});
