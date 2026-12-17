@@ -9,8 +9,6 @@ cd ~/projects/bbm/bbtales
 ./bbtales.py --lang ru ../mods/AC/tales/tale_ru.nut
 ```
 
-Exit code 1 while AC-KB1 is open: `reforged::AC-KB1` and the Reach assert of `reforged::AC-KB2` fail.
-
 - `tale_smoke.nut` + `tale_core.nut` — vanilla + frameworks: tame a direwolf (Tame is a ~3% roll at 1 HP,
   retried on fresh wolves), keep the collar through a save, unleash it next battle, leash back;
   KB2 (a tamed Nachzehrer feasts and grows like a wild one).
