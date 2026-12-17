@@ -1,10 +1,11 @@
-local def = ::LiveConsole <- {
+local def = ::Live <- {
     ID = "mod_live_console"
     Name = "Live Console"
     Version = "0.1.0"
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
+::include("live_console/live");
 mod.require("mod_msu >= 1.6.0", "stdlib >= 2.7");
 mod.queue(">mod_msu", function () {
     ::Hooks.registerJS("ui/mods/live_console.js");
@@ -20,7 +21,7 @@ mod.queue(">mod_msu", function () {
 
         // Kept with the savegames, so Steam Cloud gives the player's machines one id; the page's first one wins
         function clientId(_id) {
-            local data = ::LiveConsole.msu.PersistentData;
+            local data = ::Live.msu.PersistentData;
             if (data.hasFile("client")) return data.readFile("client");
             data.createFile("client", _id);
             return _id;

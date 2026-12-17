@@ -45,6 +45,7 @@ Use `make log` (or `../_scripts/bb_log_errors.py`) to inspect failures — this 
 If you need to debug an issue, and you cannot find a fix from a crash stacktrace (or it doesn't have one), then use `logInfo()/logWarning()/logError()` calls and `../_scripts/parse_log.py` to read the log. Default filter drops engine/rosetta noise; use `--all` to disable, `--level error,warning` / `--tag SQ` / `--tail N` to narrow.
 
 To inspect the state of the user's running game (positions, items, skills, AP), query it with `live_console/live.py sq|js '<code>'`.
+Queries, the watcher and live patches (hotfixes into a running game): `live_console/LIVE.md`.
 
 Build config is in `.env` at repo root — sets `STDLIB_DIR`, `DATA_DIR`, `SCRIPTS`, etc. All mods use `include ../Makefile.common`.
 

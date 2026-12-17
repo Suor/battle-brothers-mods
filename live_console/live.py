@@ -19,7 +19,7 @@ Serves one command on 127.0.0.1:7779 until the game's page polls it and posts th
 An expression's value is printed; Squirrel statements run as they are (`return x` for a value).
 --watch holds both ports and writes to watch.log; a command or another --watch run meanwhile goes through it.
 --watch also sends patches/<client>/*.nut to the game once a run, the live hotfixes till a release: one starts with
-`// patches: <mod> <build>` and calls ::Live.patch() of patch_lib.nut; on another build of that mod it's obsolete.
+`// patches: <mod> <build>` and calls ::Live.hook() (LIVE.md); on another build of that mod it's obsolete.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
 import argparse, glob, json, os, queue, re, subprocess, sys, threading, time, uuid
@@ -37,7 +37,7 @@ NAMES = os.path.join(HERE, "clients.json")
 NOTIFY = os.path.join(HERE, "notify.json")
 KNOWN = os.path.join(HERE, "known.json")
 WATCH_LOG = os.path.join(HERE, "watch.log")
-PATCHES, PATCH_LIB = os.path.join(HERE, "patches"), os.path.join(HERE, "patch_lib.nut")
+PATCHES = os.path.join(HERE, "patches")
 LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
 
 
@@ -316,13 +316,12 @@ class Watch:
             elif builds.get(m[1]) != m[2]:
                 self.out(c, "patch obsolete", f"{name}: made for {m[1]} {m[2]}, the game has {builds.get(m[1])}")
             else:
-                with open(PATCH_LIB) as f:
-                    self.ask(c, "sq", f.read() + "\n" + code, lambda r, name=name: self.patched(c, name, r))
+                self.ask(c, "sq", code, lambda r, name=name: self.patched(c, name, r))
 
     def patched(self, c, name, r):
         if not r["ok"]:
             self.out(c, "patch failed", name + ": " + r["error"])
-        elif r["value"].strip('"'):  # empty: it was in before a restart of --watch
+        else:
             self.out(c, "patched", name + ": " + r["value"].strip('"'))
 
     def errors(self, c, r):
