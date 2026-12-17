@@ -1038,6 +1038,12 @@ local pairs = [
         en = "Agent reports"
         ru = "Донесения посредника"
     }
+    // FILE: mod_pandoras_hobby/hooks/items/item.nut
+    {
+        mode = "pattern"
+        en = "Needs training: <name:str> (<archetype:word>)"
+        ru = "Нужно обучение: «<name:t>» (<archetype:t>)"
+    }
     // FILE: mod_pandoras_hobby/hooks/items/misc/anatomist/anatomist_potion_item.nut
     // en = "misc."
     // en = "effects."
