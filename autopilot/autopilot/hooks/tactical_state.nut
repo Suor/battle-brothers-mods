@@ -24,6 +24,10 @@ mod.hook("scripts/states/tactical_state", function (q) {
             return true;
         }
 
+        // Q is ours on release, so holding it doesn't pan the camera as vanilla does
+        if (key.getKey() == 27 && key.getState() == 1 && key.getModifier() != 1 && !isInCharacterScreen())
+            return true;
+
         local result = __original(key);
         if (!result && key.getState() == 0 && key.getModifier() != 1 && !isInCharacterScreen()) {
             if (key.getKey() == 18) { // H
