@@ -33,7 +33,7 @@ from server import typed_text  # noqa: E402  Claude Code's input box on a pane's
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = os.path.join(HERE, "clients.json")
 NOTIFY = os.path.join(HERE, "notify.json")
-BUILDS = os.path.join(HERE, "builds.json")
+KNOWN = os.path.join(HERE, "known.json")
 WATCH_LOG = os.path.join(HERE, "watch.log")
 LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
 
@@ -166,6 +166,7 @@ if ("_HackflowBuilds" in getroottable())
 return campaign + "\t" + day + "\t" + origin + "\t" + battle + "\t" + (campaign == "" ? 0 : ::World.Statistics.getFallen().len()) + "\t" + fallen + "\t" + roster + "\t" + builds + "\t" + ::_LiveConsoleRun;
 """
 EVERY, GONE_AFTER = 10, 60
+KEPT = "run", "builds", "campaign", "day", "battle", "fallen", "roster", "growth"
 
 
 class Client:
@@ -211,8 +212,10 @@ class Watch:
 
     def client(self, id):
         if id not in self.clients:
-            self.clients[id] = Client(id)
-            self.clients[id].builds = load_json(BUILDS).get(id)  # a restart doesn't announce them again
+            c = self.clients[id] = Client(id)
+            # A restart doesn't announce again what the game was doing
+            for k, v in load_json(KNOWN).get(id, {}).items():
+                setattr(c, k, Counter(v) if k == "roster" else v)
         return self.clients[id]
 
     def take(self, client, port):
@@ -220,7 +223,7 @@ class Watch:
             if not client:
                 return None
             now, c = time.monotonic(), self.client(client)
-            if not c.seen:
+            if not c.seen and c.run is None:
                 self.out(c, "game is up")
             elif c.gone:
                 c.back, c.asked = True, 0  # STATE tells a restart from a reconnect
@@ -251,11 +254,6 @@ class Watch:
         changed = {m: v for m, v in builds.items() if (c.builds or {}).get(m) != v}
         for m, v in sorted(changed.items()):
             self.out(c, "builds" if c.builds is None else "updated", m + " " + v)
-        if changed:
-            known = load_json(BUILDS)
-            known[c.id] = builds
-            with open(BUILDS, "w") as f:
-                json.dump(known, f, indent=2)
         c.builds = builds
         fallen, died = int(fallen), [d.split("\x1f") for d in died.split("\x1e") if d]
         bros = [b.split("\x1f") for b in roster.split("\x1e") if b]
@@ -291,6 +289,11 @@ class Watch:
         c.campaign, c.day, c.battle, c.fallen, c.roster = campaign, day, battle, fallen, roster
         if not battle:
             c.growth = growth
+        kept, known = json.loads(json.dumps({k: getattr(c, k) for k in KEPT})), load_json(KNOWN)
+        if known.get(c.id) != kept:
+            known[c.id] = kept
+            with open(KNOWN, "w") as f:
+                json.dump(known, f, indent=2, ensure_ascii=False)
 
     def errors(self, c, r):
         if not r["ok"] or r["value"] == "NOLOG":
