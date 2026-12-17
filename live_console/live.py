@@ -282,7 +282,7 @@ class Watch:
                 self.out(c, "hired", bro)
             # Mods lend perks for a battle: growth counts between battles only
             for bro, (level, perks) in growth.items() if not battle else ():
-                was = c.growth.get(bro)
+                was = (c.growth or {}).get(bro)
                 if was and level > was[0]:
                     self.out(c, "level", bro + ": level " + str(level))
                 new = [p for p in perks if was and p not in was[1]]
