@@ -1,11 +1,14 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
 
-// Share of HP and head and body armor left
-local function stayingPower(_bro) {
-    local B = ::Const.BodyPart;
-    local now = _bro.getHitpoints() + _bro.getArmor(B.Head) + _bro.getArmor(B.Body);
-    local max = _bro.getHitpointsMax() + _bro.getArmorMax(B.Head) + _bro.getArmorMax(B.Body);
-    return now.tofloat() / max;
+// Low on HP whatever his armor, as blows go partly through it; or on HP and armor, each part weighted by its hit chance
+local function wounded(_bro) {
+    local B = ::Const.BodyPart, low = ::Autopilot.CarefulBelow;
+    local hp = _bro.getHitpoints(), hpMax = _bro.getHitpointsMax();
+    if (hp < low * hpMax) return true;
+    local head = ::Const.CharacterProperties.HitChance[B.Head] / 100.0, body = 1 - head;
+    local now = hp + head * _bro.getArmor(B.Head) + body * _bro.getArmor(B.Body);
+    local max = hpMax + head * _bro.getArmorMax(B.Head) + body * _bro.getArmorMax(B.Body);
+    return now < low * max;
 }
 // Badly wounded bros don't approach enemies while some other bro is fit to hold the line in melee.
 // Stops at the first fit one, so it's all the bros only when all are wounded.
@@ -27,12 +30,12 @@ local function foeDefends() {
 local function lineHeld(_bro, _allies) {
     foreach (a in _allies)
         if (a.getID() != _bro.getID() && ::std.Util.isKindOf(a, "player")
-            && holdsLine(a) && stayingPower(a) >= ::Autopilot.CarefulBelow) return true;
+            && holdsLine(a) && !wounded(a)) return true;
     return false;
 }
 local function isCareful(_bro, _allies) {
     if (!::Autopilot.conf("playSafe")) return false;
-    if (stayingPower(_bro) >= ::Autopilot.CarefulBelow) return false;
+    if (!wounded(_bro)) return false;
     if (lineHeld(_bro, _allies)) return true;
     local fight = engaged(_bro);
     foreach (a in _allies)

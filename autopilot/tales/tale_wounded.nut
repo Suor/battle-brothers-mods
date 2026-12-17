@@ -27,6 +27,16 @@ local function watchCareful(_st, t) {
         if (careful) t.state.careful[name] <- true;
     }
 }
+// Not toughened, down to a few HP with his helmet whole and his body armor gone, as a bro the foes chopped at
+local function battered(_bro) {
+    local b = _bro.getBaseProperties();
+    b.Hitpoints -= 200;
+    _bro.getSkills().update();
+    ::Tales.equip(_bro, "scripts/items/armor/padded_leather");
+    ::Tales.equip(_bro, "scripts/items/helmets/nasal_helmet");
+    _bro.getItems().getItemAtSlot(::Const.ItemSlot.Body).setCondition(0);
+    _bro.setHitpoints(::Math.max(1, (_bro.getHitpointsMax() * 0.06).tointeger()));
+}
 local function wasCareful(t, _name) {
     return "careful" in t.state && _name in t.state.careful;
 }
@@ -34,10 +44,10 @@ local function playSafe(_value) {
     ::Autopilot.msu.ModSettings.getSetting("playSafe").set(_value, false, false);
 }
 
-local function woundedMelee(t) {
+local function woundedMelee(t, _wound = wound) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
-    wound(::Tales.byName("Bertel"));
+    _wound(::Tales.byName("Bertel"));
     local p = ::APT.pilot({each = watchCareful});
     return t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
 }
@@ -46,6 +56,16 @@ test("a wounded melee bro stays back while healthy allies fight", function (t) {
     yield woundedMelee(t);
     t.eq([t.state.first.Bertel, chose("Bertel", "ai_engage_melee"), chose("Wendel", "ai_engage_melee")],
          [true, false, true], "Bertel careful and not engaging, Wendel engaging");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("a battered bro with his helmet whole stays back while healthy allies fight", function (t) {
+    yield woundedMelee(t, battered);
+    local bertel = ::Tales.byName("Bertel");
+    t.probe("Bertel's HP, head, body", [bertel.getHitpoints(), bertel.getHitpointsMax(),
+        bertel.getArmor(::Const.BodyPart.Head), bertel.getArmorMax(::Const.BodyPart.Head),
+        bertel.getArmor(::Const.BodyPart.Body), bertel.getArmorMax(::Const.BodyPart.Body)]);
+    t.eq([t.state.first.Bertel, chose("Bertel", "ai_engage_melee")], [true, false], "Bertel careful and not engaging");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
@@ -95,13 +115,13 @@ test("only an archer and a minstrel are fit: the wounded melee bro waits for the
     t.eq([t.state.first.Bertel, chose("Bertel", "ai_attack_default")], [true, true], "waits for the foe, then fights");
 });
 
-test("a wounded bro in full armor counts as fine", function (t) {
+test("a scratched bro in full armor counts as fine", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local bertel = ::Tales.byName("Bertel");
     ::Tales.equip(bertel, "scripts/items/armor/coat_of_plates");
     ::Tales.equip(bertel, "scripts/items/helmets/full_helm");
-    bertel.setHitpoints((bertel.getHitpointsMax() * 0.2).tointeger());
+    bertel.setHitpoints((bertel.getHitpointsMax() * 0.6).tointeger());
     local p = ::APT.pilot({each = watchCareful});
     yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
     t.eq([t.state.first.Bertel, chose("Bertel", "ai_engage_melee")], [false, true], "not careful, engages");
@@ -119,4 +139,14 @@ test("a wounded bro behind a fit one keeps out of the foes' reach", function (t)
     t.eq([chose("Wendel", "ai_engage_melee"), chose("Wendel", "ai_keep_safe")], [true, false],
          "fit Wendel engages, not keeps safe");
     t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("a battered bro with his helmet whole keeps out of the foes' reach behind a fit one", function (t) {
+    ::Tales.toughen(null, true);
+    battered(::Tales.byName("Bertel"));
+    yield ::APT.behindLine(t, "Bertel");
+    t.probe("turn ends", t.state.ends);
+    t.probe("Bertel's picks", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
+    t.eq([chose("Bertel", "ai_engage_melee"), chose("Bertel", "ai_keep_safe"), t.state.ends.filter(@(_, e) e[1] > 0)],
+         [false, true, []], "steps back, no turn ends within a foe's reach");
 });
