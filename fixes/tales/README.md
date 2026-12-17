@@ -22,6 +22,8 @@ cd ~/projects/bbm/bbtales
   images load moves to the window's top.
 - `tale_ui_event_tooltip.nut` — Reforged 0.8.18 and 0.9.3: a sellsword who leaves in an event, off the roster before its
   screen shows, still has a tooltip on his name.
+- `tale_ui_bro_lists.nut` — vanilla, Reforged 0.9.3, Legends, Breditor: a bro's portrait and name listed in a temple,
+  training hall, barber, Legends' camp healer and painter and Breditor show his roster tooltip.
 - `tale_ui_shop.nut` — V7: Alt+click repair of a whole stash item in a shop changes nothing and throws nothing.
 - `tale_free_perks.nut` — Background Bonuses 1.16.1 and our The Shorn, a Shorn campaign: perks given to a bro
   being made keep his perk points, a later unlock spends one.

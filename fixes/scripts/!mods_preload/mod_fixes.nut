@@ -61,6 +61,9 @@ mod.queue(">mod_msu", function () {
     // A refused repair in a shop doesn't throw in the page
     ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
 
+    // Bros listed in a building show their tooltip, as in the roster
+    ::Hooks.registerLateJS("ui/mods/fixes/bro_lists.js");
+
     // A tall tooltip is placed again once its images load, to fit the window
     if (::Hooks.hasMod("mod_nested_tooltips")) ::Hooks.registerJS("ui/mods/fixes/tooltip.js");
 
