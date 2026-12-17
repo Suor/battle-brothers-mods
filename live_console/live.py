@@ -328,8 +328,12 @@ class Watch:
     def errors(self, c, r):
         if not r["ok"] or r["value"] == "NOLOG":
             return self.out(c, "can't read log.html", r.get("error", ""))
+        skip = False
         for line in r["value"].splitlines():
-            self.out(c, "ERROR" if not line.startswith("    ") else "", line)
+            if not line.startswith("    "):
+                skip = line.startswith("SQ: onRemovedFromMap activeEntity null.")
+            if not skip:
+                self.out(c, "ERROR" if not line.startswith("    ") else "", line)
 
     def put(self, res):
         with self.lock:
