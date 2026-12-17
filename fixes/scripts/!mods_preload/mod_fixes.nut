@@ -89,4 +89,4 @@ mod.queue(">mod_msu", function () {
 })
 
 foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "armor_fatigue",
-    "arena_collar", "free_perks", "restore_dropped", "no_camps"]) ::include("fixes/" + fix);
+    "arena_collar", "free_perks", "restore_dropped", "no_camps", "event_leavers"]) ::include("fixes/" + fix);
