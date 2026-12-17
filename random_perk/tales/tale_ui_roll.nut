@@ -224,14 +224,11 @@ test("the weapon at hand favors its perks, and more with Stupid Game", function 
     t.eq(weights, [[sg ? 9 : 1, sg ? 5 : 1, 2, 1, 1, 2, 1, 1], [1, sg ? 5 : 1, 1, 2, 1, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
 });
 
-test("potential perks weigh 24 / cards in a roll", function (t) {
+test("potential perks weigh 9, with Stupid Game 99", function (t) {
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
-    local weight = @() t.js(perks + ".getRandomPerkWeight({ID: 'perk.rf_promised_potential', PerkGroupIDs: []})");
-    t.eq(weight(), 8);
-    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(4);
-    t.eq(weight(), 6);
-    ::RandomPerk.Mod.ModSettings.getSetting("choices").set(3);
+    t.eq(t.js(perks + ".getRandomPerkWeight({ID: 'perk.rf_promised_potential', PerkGroupIDs: []})"),
+        ::Hooks.hasMod("mod_stupid_game") ? 99 : 9);
 });
 
 test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", function (t) {
@@ -275,7 +272,7 @@ test("settings turn off special weights and favored groups", function (t) {
     settings.getSetting("groups").set(false);
     t.eq(weightOf(t, "perk.nimble"), 1);
     settings.getSetting("special").set(true);
-    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, 8, 1]);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, ::Hooks.hasMod("mod_stupid_game") ? 99 : 9, 1]);
     settings.getSetting("groups").set(true);
 });
 

@@ -1,7 +1,10 @@
 var RandomPerk = {
     ID: "mod_random_perk",
     // Multipliers for everyone, and on top of them for the player character and immortals
-    Favored: {'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2},
+    Favored: {
+        'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2,
+        'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9,
+    },
     // Perks by the start of an id, together in about this share of the offers;
     // with Wielded only for a bro holding that
     Shares: [
@@ -10,8 +13,6 @@ var RandomPerk = {
         {Perks: ['perk.fortified_mind', 'perk.rally_the_troops', 'perk.mastery.polearm', 'perk.inspiring_presence'],
             Wielded: 'banner', Share: 0.75},
     ],
-    // Weigh 24 / cards in a roll
-    Potential: ['perk.rf_promised_potential', 'perk.hackflows.potential_0', 'perk.rf_discovered_talent'],
     FavoredSpecial: {
         'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
@@ -23,6 +24,7 @@ var RandomPerk = {
             any: {
                 'perk.underdog': 7, 'perk.nine_lives': 7, 'perk.colossus': 5, 'perk.rf_survival_instinct': 5,
                 'perk.rf_fruits_of_labor': 2,
+                'perk.rf_promised_potential': 99, 'perk.hackflows.potential_0': 99, 'perk.rf_discovered_talent': 99,
             },
             ranged: {'perk.footwork': 5, 'perk.rf_ghostlike': 5, 'perk.bullseye': 9},
             backrow: {'perk.footwork': 5, 'perk.rf_ghostlike': 5},
@@ -455,8 +457,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     });
 
     if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
-        weight *= after * (RandomPerk.Potential.indexOf(_perk.ID) >= 0 ? 24 / RandomPerk.choices()
-            : RandomPerk.favored(_perk, state)) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+        weight *= after * RandomPerk.favored(_perk, state) * (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
         var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
         if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
     }
