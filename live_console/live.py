@@ -18,9 +18,11 @@ Serves one command on 127.0.0.1:7779 until the game's page polls it and posts th
 --client and --clients also serve 7780, the Funnel's backend on p1; --client serves only that machine.
 An expression's value is printed; Squirrel statements run as they are (`return x` for a value).
 --watch holds both ports and writes to watch.log; a command or another --watch run meanwhile goes through it.
+--watch also sends patches/<client>/*.nut to the game once a run, the live hotfixes till a release: one starts with
+`// patches: <mod> <build>` and calls ::Live.patch() of patch_lib.nut; on another build of that mod it's obsolete.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
-import argparse, json, os, queue, re, subprocess, sys, threading, time, uuid
+import argparse, glob, json, os, queue, re, subprocess, sys, threading, time, uuid
 from collections import Counter, deque
 from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from urllib.error import URLError
@@ -35,6 +37,7 @@ NAMES = os.path.join(HERE, "clients.json")
 NOTIFY = os.path.join(HERE, "notify.json")
 KNOWN = os.path.join(HERE, "known.json")
 WATCH_LOG = os.path.join(HERE, "watch.log")
+PATCHES, PATCH_LIB = os.path.join(HERE, "patches"), os.path.join(HERE, "patch_lib.nut")
 LABEL = 'try { return ::World.Assets.getName(); } catch (e) { return "(no campaign)"; }'
 
 
@@ -172,7 +175,7 @@ KEPT = "run", "builds", "campaign", "day", "battle", "fallen", "roster", "growth
 class Client:
     def __init__(self, id):
         self.id, self.queue, self.seen, self.gone, self.asked = id, deque(), 0, False, 0
-        self.back, self.run = False, None
+        self.back, self.run, self.patched = False, None, set()
         self.campaign = self.day = self.battle = self.roster = self.growth = self.builds = None
         self.fallen = 0
 
@@ -248,6 +251,8 @@ class Watch:
             self.out(c, "game is up again")
         elif c.back:
             self.out(c, "game is back")
+        if run != c.run:
+            c.patched = set()
         c.back, c.run = False, run
         builds = dict(b.split(" ", 1) for b in builds.split("\x1e") if b)
         # Our mods installed by make install stamp their builds
@@ -255,6 +260,7 @@ class Watch:
         for m, v in sorted(changed.items()):
             self.out(c, "builds" if c.builds is None else "updated", m + " " + v)
         c.builds = builds
+        self.patch(c, builds)
         fallen, died = int(fallen), [d.split("\x1f") for d in died.split("\x1e") if d]
         bros = [b.split("\x1f") for b in roster.split("\x1e") if b]
         roster, growth = Counter(n for n, _, _ in bros), {n: (int(l), p.split("\x1d") if p else []) for n, l, p in bros}
@@ -295,6 +301,30 @@ class Watch:
             with open(KNOWN, "w") as f:
                 json.dump(known, f, indent=2, ensure_ascii=False)
 
+    def patch(self, c, builds):
+        """Sends patches/<client>/*.nut once a run; one made on another build of its mod is obsolete."""
+        for path in sorted(glob.glob(os.path.join(PATCHES, self.names.get(c.id, c.id), "*.nut"))):
+            name = os.path.basename(path)[:-4]
+            if name in c.patched:
+                continue
+            c.patched.add(name)
+            with open(path) as f:
+                code = f.read()
+            m = re.match(r"// patches: (\S+) (\S+)", code)
+            if not m:
+                self.out(c, "patch failed", name + ": no // patches: <mod> <build> line")
+            elif builds.get(m[1]) != m[2]:
+                self.out(c, "patch obsolete", f"{name}: made for {m[1]} {m[2]}, the game has {builds.get(m[1])}")
+            else:
+                with open(PATCH_LIB) as f:
+                    self.ask(c, "sq", f.read() + "\n" + code, lambda r, name=name: self.patched(c, name, r))
+
+    def patched(self, c, name, r):
+        if not r["ok"]:
+            self.out(c, "patch failed", name + ": " + r["error"])
+        elif r["value"].strip('"'):  # empty: it was in before a restart of --watch
+            self.out(c, "patched", name + ": " + r["value"].strip('"'))
+
     def errors(self, c, r):
         if not r["ok"] or r["value"] == "NOLOG":
             return self.out(c, "can't read log.html", r.get("error", ""))
@@ -333,10 +363,12 @@ def shown(line, only):
 
 
 def paint(line):
-    """An error and its stack lines in red, a mod update in green, a new day in blue, on a terminal."""
+    """An error and its stack lines in red, a mod update in green, an obsolete patch in yellow,
+    a live patch and a new day in blue, on a terminal."""
     line = line.rstrip("\n")
     kind = line.split("\t")[1] if "\t" in line else None
-    color = 31 if kind in ("ERROR", "") else 32 if kind == "updated" else 34 if kind and kind.startswith("day ") else None
+    color = 31 if kind in ("ERROR", "", "patch failed") else 32 if kind == "updated" else 33 if kind == "patch obsolete" \
+        else 34 if kind == "patched" or kind and kind.startswith("day ") else None
     return f"\033[{color}m{line}\033[0m" if color and sys.stdout.isatty() else line
 
 
