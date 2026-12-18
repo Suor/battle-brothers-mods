@@ -121,6 +121,29 @@ test("KB3 fixed: no auto Recover after an auto bandage", function (t) {
     t.eq(seen.used, ["actives.bandage_ally"], "skills used");
 });
 
+// A refused Recover still reaches MSU's onAnySkillExecuted, which Unstoppable takes for a used one
+local function bandageStackedThenEnd(_seen) {
+    local before = bandageThenEnd(_seen, true), bandage = before[0];
+    before[0] = function (_e) {
+        _e.getSkills().add(::new("scripts/skills/perks/perk_rf_unstoppable"));
+        _seen.perk <- _e.getSkills().getSkillByID("perk.rf_unstoppable");
+        _seen.perk.m.Stacks = 3;
+        bandage(_e);
+        _e.setActionPoints(2);
+    };
+    before.insert(2, @(_e) _seen.stacks <- _seen.perk.m.Stacks);
+    return before;
+}
+
+test("auto Recover refused after a skill keeps Unstoppable stacks", function (t) {
+    ::Tales.toughen(null, true);
+    local seen = {}, before = bandageStackedThenEnd(seen);
+    local p = ::APT.pilot({press = false, each = @(_st) ::Tales.killAll(), before = before});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 6000});
+    t.eq(seen.used, ["actives.bandage_ally"], "skills used");
+    t.eq(seen.stacks, 3, "Unstoppable stacks");
+});
+
 // Whether the net is thrown in a Reforged AI battle varies run to run, so the fix is checked on the
 // agent (no ThrowNet behavior when "Throw Nets" is off), the throws over the battle are a probe.
 local function netBattle(_t, _nets, _seen) {

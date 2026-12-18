@@ -48,7 +48,8 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
             ::Tactical.State.m.autopilot_IsTurnEnding = true;
             local function tryUseSkill(id, t) {
                 local s = skills.getSkillByID(id);
-                return s != null && s.use(t);
+                // MSU tells skills of a refused use too, Reforged's Unstoppable loses its stacks on a refused Recover
+                return s != null && s.isUsable() && s.isAffordable() && s.use(t);
             }
 
             // see if we can help ourselves first

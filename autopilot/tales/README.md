@@ -66,8 +66,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_kb31.nut`, `tale_kb31_vanilla.nut`, `tale_kb31_reforged.nut` — KB31 with Autopilot, without it, and with
   Reforged (the test is `lib/kb31_body.nut`).
 - `tale_reforged.nut` — Reforged 0.9.3 (bros found by their weapons): an AI battle, KB3
-  (+ control), KB12 (no ThrowNet behavior with nets off; + control), KB20 (swordstaff), KB35 (button
-  tooltips).
+  (+ control; a Recover refused after a skill keeps Unstoppable's stacks), KB12 (no ThrowNet behavior with nets off;
+  + control), KB20 (swordstaff), KB35 (button tooltips).
 - `tale_recover.nut` — Recover next to a foe: not weighed while fresh, at once with no swing left; the last swing
   fatigue allows goes first, Dodge or not, as swings later count less.
 - `tale_recover_reforged.nut` — Recover under Reforged: not while Unstoppable's stacks still give swings, at once
