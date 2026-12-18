@@ -74,14 +74,18 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   without them when worn out.
 - `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
   another; kept while fresh.
-- `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a
-  rooted marksman (before Shieldwall), a shooter held by an ally, a rooted pikeman at his range, who then hits the
-  taunter; not on a foe next to the taunter alone, nor on one who can't come: rooted out of his range, held by three;
-  a foe on several weaker allies weighs as on the weakest one, below an attack; an ally in plate with few HP is safe,
-  one a blow from death weighs more than a whole one; no taunt while he'd still walk. The taunted marksman shoots the
-  taunter, and with "Fix enemy AI bugs" off someone else, as in vanilla (V14, `../../VANILLA_BUGS.md`).
-- `tale_taunt_reforged.nut` — Taunt under Reforged: a foe next to the taunter alone is considered, not when it would
-  leave a sturdier ally for him.
+- `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: adjacent (before the thrust), a
+  rooted marksman (before Shieldwall), a shooter held by an ally, a rooted pikeman at his range, who
+  then hits the taunter; not on a foe next to the taunter alone, nor on one out of his range: he
+  strikes the ally anyway; not when a blow likely finishes a foe; a foe on several weaker allies
+  weighs as on the weakest one, below an attack; one he taunted already makes another weigh less;
+  none for a whole ally in mail, well below the attack for one in light armor, above it for a bare
+  one a blow from death; a foe's threat counts only attacks fit for the ally (no Split Shield on a
+  bro without a shield); an ally in plate with few HP is safe, one a blow from death weighs more
+  than a whole one; no taunt while he'd still walk. The taunted marksman shoots the taunter, and
+  with "Fix enemy AI bugs" off someone else, as in vanilla (V14, `../../VANILLA_BUGS.md`).
+- `tale_taunt_reforged.nut` — Taunt under Reforged: its defense debuff alone doesn't make a foe next
+  to the taunter worth it, nor one that would leave a sturdier ally for him.
 - `tale_stress_a.nut`, `tale_stress_b.nut`, `tale_stress_c.nut` — six bros on Autopilot against 25 kinds of foes
   (`::Const.World.Spawn` keys, resources 120): each battle must end with no script error and no turn
   longer than 40 s of game time. All pass.

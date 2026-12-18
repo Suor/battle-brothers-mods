@@ -2,8 +2,8 @@
 // mods: mod_reforged==0.9.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// Taunt under Reforged, whose defense debuff makes a foe next to the taunter worth it alone: Wendel, who doesn't walk,
-// with one sturdy foe next to him; _torkel(wendel, torkel, foeTile) places Torkel, toughened unlike Wendel.
+// Taunt under Reforged, whose defense debuff alone doesn't make it worth it: Wendel, who doesn't walk, with one sturdy
+// foe next to him; _torkel(wendel, torkel, foeTile) places Torkel, toughened unlike Wendel.
 
 local Taunt = "actives.taunt";
 
@@ -44,12 +44,12 @@ test("taunt reforged: not off a sturdier ally onto him", function (t) {
     t.eq(taunts(), 0, "round 1 taunts");
 });
 
-test("taunt reforged: a foe on him alone", function (t) {
+test("taunt reforged: not for a foe on him alone", function (t) {
     yield tauntBattle(t, function (wendel, torkel, tile) {
         local spot = emptyAround(wendel.getTile(), 10, @(x) x.getDistanceTo(tile) >= 6);
         ::Tactical.getNavigator().teleport(torkel, spot, null, null, false, 0.0);
     });
     local sc = ::APT.autoBehaviors("Wendel")[0].scores;
     t.probe("first pick", sc);
-    t.eq(sc.autopilot_taunt > 0, true, "taunt considered");
+    t.eq(sc.rawin("autopilot_taunt") ? sc.autopilot_taunt : 0, 0, "taunt score");
 });
