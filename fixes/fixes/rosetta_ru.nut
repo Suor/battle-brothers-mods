@@ -13,6 +13,13 @@ local pairs = [
     }
         // en = "<!isKindOf(item, , , ammo)&&!isKindOf(item, , , weapon)>"
     // en = "ironman"
+    // en = "variety"
+    // en = "seen"
+    // en = "contract.<id.slice(0, -7)>"
+    // en = "contract.<id>"
+    // en = "Events"
+    // en = "<this.m.Score*Variety.mult(Events, this.getID())>"
+    // en = "Contracts"
     {
         // ret.top().text += format("\n\nShort of %s ammo to refill.",
         //                          ::HackFixes.Text.negative(ammoReq));
