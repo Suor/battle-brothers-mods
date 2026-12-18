@@ -2,6 +2,9 @@
 // mods: mod_events_delayed_fix@dev mod_edf_probe mod_modern_hooks
 // include: lib/edf.nut
 
+// The reminder and the no-event selection come from a direct selectEvent() among chosen events:
+// the chance roll can't be steered through the game.
+
 test("core: events fired in 20 days", function (t) {
     local start = ::Time.getVirtualTimeF(), from = ::EDFProbe.fired.len(), sel = ::EDFProbe.selections;
     yield t.days(20, {events = true, quiet = true, speed = 16.0});

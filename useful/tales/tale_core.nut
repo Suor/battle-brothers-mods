@@ -3,6 +3,8 @@
 
 // Useful Things in the game: item values, flail skills, nets through a battle, goblin weapons,
 // hand to hand by level.
+// Without Camps and Artifacts Modern Hooks warns artifact_two_handed_flail was never processed:
+// a hook on a class that isn't there, harmless.
 
 local function stats(_script) {
     local w = ::new(_script);
