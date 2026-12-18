@@ -118,7 +118,7 @@ local pairs = [
     }
     {
         en = "Steward"
-        ru = "Управляющий"
+        ru = "Обозный"
     }
     {
         en = "Ranger"
@@ -1040,9 +1040,10 @@ local pairs = [
     }
     // FILE: mod_pandoras_hobby/hooks/items/item.nut
     {
+        skip_unmatched = true  // captures and punctuation alone are never extracted
         mode = "pattern"
-        en = "Needs training: <name:str> (<archetype:word>)"
-        ru = "Нужно обучение: '<name:t>' (<archetype:t>)"
+        en = "<name:str> (<archetype:word>):"
+        ru = "<name:t> (<archetype:t>):"
     }
     // FILE: mod_pandoras_hobby/hooks/items/misc/anatomist/anatomist_potion_item.nut
     // en = "misc."
@@ -4044,6 +4045,12 @@ local pairs = [
         mode = "pattern"
         en = "<name:str> (<arch:word>: lvl <lvl:int>)"
         ru = "<name:t> (<arch:t>: ур. <lvl>)"
+    }
+    {
+        // return this.getBaseName() + " (" + ::PandorasHobby.Follower.ArchetypeStrings[this.m.Archetype] + ": lvl " + this.m.Level + ") R" + (this.m.Age+1);
+        mode = "pattern"
+        en = "<name:str> (<arch:word>: lvl <lvl:int>) R<rank:int>"
+        ru = "<name:t> (<arch:t>: ур. <lvl>) R<rank>"
     }
     {
         // return this.getBaseName() + " (" + ::PandorasHobby.Follower.ArchetypeStrings[this.m.Archetype] + ": lvl " + this.m.Level + ") R" + (this.m.Age+1);
