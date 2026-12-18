@@ -2,16 +2,18 @@ local mod = ::HackFixes.mh;
 
 // An AI action shows its actor and target, moving the camera only as far as needed, and waits for it
 local InView = 120, Margin = 200; // screen px; two of them so a just framed actor doesn't move the camera again
+local Hud = 140; // screen px more on top: the round counter covers an actor standing there
 local AlwaysFocus = false; // the setting, while think() hides it from vanilla's centering
 
-local function clampInto(_v, _coords, _half) {
+// _v moved the least to keep each of _coords within _below under it and _above over it
+local function clampInto(_v, _coords, _below, _above) {
     local lo = -100000.0, hi = 100000.0;
     foreach (c in _coords) {
-        lo = ::Math.maxf(lo, c - _half);
-        hi = ::Math.minf(hi, c + _half);
+        lo = ::Math.maxf(lo, c - _below);
+        hi = ::Math.minf(hi, c + _above);
     }
     // they don't fit: show the first one
-    if (lo > hi) { lo = _coords[0] - _half; hi = _coords[0] + _half; }
+    if (lo > hi) { lo = _coords[0] - _below; hi = _coords[0] + _above; }
     return ::Math.minf(::Math.maxf(_v, lo), hi);
 }
 
@@ -19,12 +21,16 @@ local function clampInto(_v, _coords, _half) {
 local function tileToShow(_points) {
     local camera = ::Tactical.getCamera();
     local shown = true;
-    foreach (p in _points) if (!camera.isInsideScreen(p, InView)) shown = false;
+    foreach (p in _points)
+        if (!camera.isInsideScreen(p, InView) || camera.worldToScreen(p).Y < InView + Hud) shown = false;
     if (shown) return null;
 
     local pos = camera.getPos(), half = camera.worldToScreen(pos), zoom = camera.Zoom;
-    local x = clampInto(pos.X, _points.map(@(p) p.X), ::Math.maxf(0, half.X - Margin) * zoom);
-    local y = clampInto(pos.Y, _points.map(@(p) p.Y), ::Math.maxf(0, half.Y - Margin) * zoom);
+    local dx = ::Math.maxf(0, half.X - Margin) * zoom;
+    local x = clampInto(pos.X, _points.map(@(p) p.X), dx, dx);
+    // world Y grows up the screen
+    local y = clampInto(pos.Y, _points.map(@(p) p.Y), ::Math.maxf(0, half.Y - Margin - Hud) * zoom,
+        ::Math.maxf(0, half.Y - Margin) * zoom);
 
     // a tile's Pos is (120 X + 80, 40 X + 80 Y + 40) in axial coords
     local size = ::Tactical.getMapSize();

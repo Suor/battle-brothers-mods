@@ -56,3 +56,38 @@ test("a mortar shell lands where the camera looks", function (t) {
     local st = t.state;
     t.eq([st.rawin("away") && st.away, st.rawin("shown") && st.shown], [true, true], "[camera away, the impact shown]");
 });
+
+test("a blow at the top of the screen is not left under the round counter", function (t) {
+    if (t.env != "game") return t.skip("a real camera");
+    ::Tales.toughen();
+    t.state.endTurns <- ::Tales.scripted([]);
+    yield t.battle({entities = ::Tales.thugs(1), maxFrames = 6000, player = function (t) {
+        local st = t.state, endTurns = st.endTurns;
+        local foes = ::Tales.inBattle() ? ::Tales.hostiles() : [];
+        if (foes.len() == 0) return endTurns();
+        local thug = foes[0], bro = t.roster()[0], camera = ::Tactical.getCamera();
+        if (!("ready" in st)) {
+            st.ready <- true;
+            ::Tactical.getNavigator().teleport(thug, ::Tales.freeNear(bro), null, null, false);
+        }
+        local half = camera.worldToScreen(camera.getPos()), zoom = camera.Zoom;
+        local top = @(p, c) half.Y - (p.Y - c.Y) / zoom;  // a point's screen Y, the camera at c
+        local high = thug.getPos().Y > bro.getPos().Y ? thug.getPos() : bro.getPos();
+        if (::Tactical.TurnSequenceBar.getActiveEntity() == thug && thug.getActionPoints() == thug.getActionPointsMax()
+            && !("away" in st)) {
+            // both inside the screen, the higher one just under its top edge
+            camera.setPos(::createVec(thug.getPos().X, high.Y - (half.Y - 160) * zoom));
+            st.away <- top(high, camera.getPos()) < 200;
+        }
+        if ("away" in st && !("shown" in st) && thug.getActionPoints() < thug.getActionPointsMax()) {
+            local events = ::Tactical.CameraDirector.m.Events;
+            local dest = events.len() != 0 && "TargetTile" in events[0] ? events[0].TargetTile.Pos : camera.getPos();
+            st.shown <- top(high, dest) >= 200;
+            ::Tales.killAll();
+        }
+        endTurns();
+    }});
+    local st = t.state;
+    t.eq([st.rawin("away") && st.away, st.rawin("shown") && st.shown], [true, true],
+        "[the two under the round counter, then shown below it]");
+});
