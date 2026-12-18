@@ -20,15 +20,11 @@ local function nextOrder(_a) {
     local p = _a.getCurrentProperties();
     return (_a.getInitiative() + p.InitiativeForTurnOrderAdditional) * p.InitiativeForTurnOrderMult;
 }
-// Skills the AI attacks with, not shield bashes and the like that do no damage
-local damaging = null;
+// Attacks that deal damage: shield bashes, nets and hooks are utilities
 local function isDamaging(_skill) {
-    if (damaging == null) {
-        damaging = {};
-        foreach (b in ["ai_attack_default", "ai_attack_bow"])
-            foreach (id in ::new("scripts/ai/tactical/behaviors/" + b).m.PossibleSkills) damaging[id] <- true;
-    }
-    return _skill.getID() in damaging;
+    local O = ::Const.SkillOrder;
+    local order = _skill.m.Order;
+    return _skill.isAttack() && order >= O.OffensiveTargeted && order < O.UtilityTargeted;
 }
 // The best a skill at hand does per turn: {skill, value, target}; to the target if given,
 // else to whoever is in range
