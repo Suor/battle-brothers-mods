@@ -68,8 +68,10 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_reforged.nut` — Reforged 0.9.3 (bros found by their weapons): an AI battle, KB3
   (+ control), KB12 (no ThrowNet behavior with nets off; + control), KB20 (swordstaff), KB35 (button
   tooltips).
-- `tale_recover.nut` — Recover next to a foe: not weighed while fresh, at once with no swing left, above the last
-  swing fatigue allows with Dodge, below it without.
+- `tale_recover.nut` — Recover next to a foe: not weighed while fresh, at once with no swing left; the last swing
+  fatigue allows goes first, Dodge or not, as swings later count less.
+- `tale_recover_reforged.nut` — Recover under Reforged: not while Unstoppable's stacks still give swings, at once
+  without them when worn out.
 - `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
   another; kept while fresh.
 - `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a

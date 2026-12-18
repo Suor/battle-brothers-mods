@@ -3,6 +3,9 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // Recover against attacking, over this turn and the next two: hits dealt and taken, each as a share of the victim's
 // health and armor. Defense, initiative and damage tied to fatigue are read off the bro set to that fatigue.
 local Horizon = 3;
+// What a turn later counts, as a foe may be dead or the fight moved on by then; less when a foe next to him acts
+// before him anyway. Rough estimates.
+local Later = 0.7, LaterBehind = 0.5;
 
 local function toughness(_a) {
     local B = ::Const.BodyPart, head = ::Const.CharacterProperties.HitChance[B.Head] / 100.0;
@@ -72,12 +75,19 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
             foes.push({actor = o, share = 1.0 / ::Math.max(1, near)});
         }
 
+        // Reforged's Unstoppable: AP and initiative per stack, a stack for each turn he attacks, all lost on recovering
+        local unstoppable = _entity.getSkills().getSkillByID("perk.rf_unstoppable");
+        local stacks = unstoppable == null ? 0 : unstoppable.m.Stacks;
+        local maxStacks = unstoppable == null ? 0 : unstoppable.m.MaxStacks;
+
         local cache = {};
-        local measure = function (_fatigue) {
-            local key = ::Math.round(_fatigue);
+        local measure = function (_fatigue, _stacks = null) {
+            if (_stacks == null) _stacks = stacks;
+            local key = ::Math.round(_fatigue) + "/" + _stacks;
             if (key in cache) return cache[key];
             local was = _entity.m.Fatigue, r = {hit = 0.0, order = 0.0, taken = 0.0, foes = []}, error = null;
-            _entity.m.Fatigue = key;
+            _entity.m.Fatigue = ::Math.round(_fatigue);
+            if (unstoppable != null) unstoppable.m.Stacks = _stacks;
             _entity.getSkills().update();
             try {
                 r.hit = hitValue(mine.skill, mine.target);
@@ -91,6 +101,7 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
                 error = e;
             }
             _entity.m.Fatigue = was;
+            if (unstoppable != null) unstoppable.m.Stacks = stacks;
             _entity.getSkills().update();
             if (error != null) throw error;
             return cache[key] <- r;
@@ -98,31 +109,41 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
 
         local c = mine.skill.getActionPointCost(), f = mine.skill.getFatigueCost(), A = _entity.getActionPointsMax();
         local recovered = "getRecoveredFat" in skill ? F - skill.getRecoveredFat(_entity.getActionPoints()) : F / 2;
+        local early = measure(::Math.max(0, recovered), 0), behind = false;
+        foreach (o in foes)
+            if (o.actor.getTile().getDistanceTo(_entity.getTile()) == 1 && nextOrder(o.actor) > early.order) behind = true;
+        local later = behind ? LaterBehind : Later;
         local play = function (_recover) {
             local fat = _recover ? ::Math.max(0, recovered) : F, ap = _entity.getActionPoints(), turns = [];
+            local st = stacks;
             for (local i = 0; i < Horizon; i++) {
                 if (i > 0) {
                     fat = ::Math.max(0, ::Math.min(M - 15, fat - R));
-                    ap = A;
+                    ap = A - stacks + st;
                 }
                 local n = _recover && i == 0 ? 0 : ::Math.min(ap / c, f > 0 ? ::Math.floor((M - fat) / f) : ap / c);
                 n = ::Math.max(0, n);
                 local start = fat;
                 fat += n * f;
-                turns.push({n = n, start = start, end = fat});
+                if (_recover && i == 0) st = 0;
+                turns.push({n = n, start = start, end = fat, stacks = st});
+                if (n > 0) st = ::Math.min(maxStacks, st + 1);
             }
-            local value = 0.0;
-            foreach (t in turns) value += t.n * measure(t.start).hit - measure(t.end).taken;
+            local value = 0.0, w = 1.0;
+            foreach (t in turns) {
+                value += w * (t.n * measure(t.start, t.stacks).hit - measure(t.end, t.stacks).taken);
+                w *= later;
+            }
             return {value = value, turns = turns};
         };
         local without = play(false), with = play(true);
 
         // Going before a foe next round, our blows land before his
-        local first = 0.0, early = measure(with.turns[0].end), late = measure(without.turns[0].end);
+        local first = 0.0, late = measure(without.turns[0].end, without.turns[1].stacks);
         foreach (i, o in foes) {
             local theirs = nextOrder(o.actor);
             if (early.order > theirs && late.order <= theirs)
-                first += ::Math.minf(1.0, with.turns[1].n * early.foes[i].hit) * early.foes[i].taken;
+                first += later * ::Math.minf(1.0, with.turns[1].n * early.foes[i].hit) * early.foes[i].taken;
         }
 
         local now = measure(F).hit;
