@@ -245,6 +245,20 @@ mod.hook("scripts/ai/tactical/behaviors/ai_pickup_weapon", function (q) {
     }
 })
 
+// Vanilla compares a shooter's targets without their value, so taunt and priorities don't pull him:
+// a target alone gets its full score, so pick the best of them one by one
+mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
+    q.selectBestTargetAndSkill = @(__original) function (_entity, _targets, _skills) {
+        if (!::Autopilot.fixesAI(_entity)) return __original(_entity, _targets, _skills);
+        local best = null, bestScore = 0.0;
+        foreach (t in _targets) {
+            local score = __original(_entity, [t], _skills);
+            if (score > bestScore) { best = t; bestScore = score; }
+        }
+        return __original(_entity, best == null ? _targets : [best], _skills);
+    }
+})
+
 // The great delayed melee kill fix.
 // Same problem as with ranged kill, but the fix is more complicated - we wrap all the known
 // opponents and allies into special WeakTableRef descendant, which will save the day when

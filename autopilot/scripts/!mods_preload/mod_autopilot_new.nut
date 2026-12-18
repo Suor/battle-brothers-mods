@@ -8,6 +8,8 @@ local def = ::Autopilot <- {
         tagPrefix = "autopilot-new-"
     }
     function isUnderAIControl(_actor) {return "_autopilot" in _actor.m}
+    // Our AI fixes go to our bros always, to everyone else by the setting
+    function fixesAI(_actor) {return isUnderAIControl(_actor) || conf("enemyFixes")}
     quickSwitch = true
     // Staying power below which a bro doesn't approach enemies, 0 turns this off
     CarefulBelow = 0.35
@@ -70,7 +72,9 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     if (!legends) throwBackup.lock("Requires Legends");
     // page.addElement(::MSU.Class.SettingsDivider("autoDiv"));
 
-    page.addElement(::MSU.Class.SettingsDivider("debugDiv"));
+    page.addElement(::MSU.Class.SettingsDivider("systemDiv"));
+    page.addElement(::MSU.Class.BooleanSetting("enemyFixes", true, "Fix enemy AI bugs",
+            "Fix the game's AI bugs for enemies too, e.g. shooters ignoring taunt"));
     page.addElement(::MSU.Class.BooleanSetting("verbose", false, "Verbose AI",
             "Show AI debugging for auto bros"));
 

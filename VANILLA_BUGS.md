@@ -144,3 +144,13 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   tells a destroyed entity; kill() unhooks the items in the same branch as `die()`, the items' actor a `WeakTableRef`
   to null that compares `!= null`. Autopilot drops him by it at the battle's end and before a save
   (`autopilot/autopilot/hooks/world_state.nut`); test `autopilot/tales/tale_dead_bro.nut`.
+
+## V14. A bow or crossbow AI picks its target without the target's value: taunt doesn't pull a shooter
+
+- `ai/tactical/behaviors/ai_attack_bow.nut:126-244`, `selectBestTargetAndSkill`: the target's value, the taunter's
+  ×1000 from `behavior.nut:335` included, goes into each skill's `s.Score` (`:182`), while targets are compared by
+  `score` (`:160`, `:238`), which only gets bystanders and danger. With no bystanders, the first target in range wins.
+  `s.Score` counts only in the behavior's own score (`:290`). Reforged keeps it.
+- Shows as: a taunted marksman shoots a bro other than the taunter; test `autopilot/tales/tale_taunt.nut`,
+  "taunt: a ranged foe shooting at a weaker ally".
+- Fixed by Hardened, which rewrites the function, and by Autopilot New: it scores the targets one by one, for enemies

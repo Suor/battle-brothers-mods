@@ -5,6 +5,7 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // This makes AI prefer it more, original value is wrong
 mod.hook("scripts/skills/actives/split_man", function (q) {
     q.getExpectedDamage = @(__original) function (_target) {
+        if (!::Autopilot.fixesAI(getContainer().getActor())) return __original(_target);
         return ::std.Table.mapValues(__original(_target), @(_, v) v * 1.5);
     }
 })
@@ -12,9 +13,8 @@ mod.hook("scripts/skills/actives/split_man", function (q) {
 
 mod.hook("scripts/ai/tactical/behaviors/ai_attack_default", function (q) {
     q.onEvaluate = @(__original) function (_entity) {
-        // TODO: apply for our bros only unless conf is set
         // TODO: think about using it for subclasses
-        if (this.ClassName != "ai_attack_default") return __original(_entity);
+        if (this.ClassName != "ai_attack_default" || !::Autopilot.fixesAI(_entity)) return __original(_entity);
 
         this.m.TargetTile = null;
         this.m.Skill = null;

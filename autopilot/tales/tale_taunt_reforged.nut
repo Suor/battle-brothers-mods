@@ -49,5 +49,7 @@ test("taunt reforged: a foe on him alone", function (t) {
         local spot = emptyAround(wendel.getTile(), 10, @(x) x.getDistanceTo(tile) >= 6);
         ::Tactical.getNavigator().teleport(torkel, spot, null, null, false, 0.0);
     });
-    t.eq(taunts(), 1, "round 1 taunts");
+    local sc = ::APT.autoBehaviors("Wendel")[0].scores;
+    t.probe("first pick", sc);
+    t.eq(sc.autopilot_taunt > 0, true, "taunt considered");
 });

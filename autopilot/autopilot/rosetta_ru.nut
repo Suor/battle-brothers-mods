@@ -147,6 +147,14 @@ local pairs = [
         ru = "Требует Legends"
     }
     {
+        en = "Fix enemy AI bugs"
+        ru = "Чинить ИИ врагов"
+    }
+    {
+        en = "Fix the game's AI bugs for enemies too, e.g. shooters ignoring taunt"
+        ru = "Чинить ошибки ИИ игры и у врагов, например стрелков, не замечающих насмешку"
+    }
+    {
         en = "Play Safe"
         ru = "Беречь раненых"
     }

@@ -110,7 +110,15 @@ test("only an archer and a minstrel are fit: the wounded melee bro waits for the
         foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) items.removeFromBag(item);
     }
     wound(::Tales.byName("Bertel"));
-    local p = ::APT.pilot({each = watchCareful});
+    // Sturdy: the archer's shots don't finish him before he reaches Bertel
+    local sturdy = function (_e, t) {
+        foreach (h in ::Tales.hostiles()) {
+            h.getBaseProperties().Hitpoints += 300;
+            h.getSkills().update();
+            h.setHitpoints(h.getHitpointsMax());
+        }
+    };
+    local p = ::APT.pilot({before = sturdy, each = watchCareful});
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
     t.eq([t.state.first.Bertel, chose("Bertel", "ai_attack_default")], [true, true], "waits for the foe, then fights");
 });

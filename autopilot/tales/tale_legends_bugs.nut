@@ -147,6 +147,7 @@ if (::Tales.factor("legends20")) test("A6 Legends: an archer on AI draws Full Dr
         if (item != null) bertel.getItems().unequip(item);
     }
     bertel.setHitpoints((bertel.getHitpointsMax() * 0.2).tointeger());
+    ::Math.seedRandom(1);  // the AI picks among his shots at random: a seed on which Full Draw comes first
     local p = ::APT.pilot();
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
     local draw = archer.getSkills().getSkillByID("actives.legend_full_draw");

@@ -228,11 +228,20 @@ test("dogs 'chase': the wardog is unleashed on two fleeing foes", function (t) {
     ::APT.setting("dogsMode", "chase");
     ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/accessory/wardog_item");
     local p = ::APT.pilot({before = function (_e, t) {
-        foreach (h in ::Tales.hostiles().slice(0, 2)) h.setMoraleState(::Const.MoraleState.Fleeing);
+        // Sturdy: a shot doesn't leave one of them before Bertel's turn
+        foreach (h in ::Tales.hostiles().slice(0, 2)) {
+            h.getBaseProperties().Hitpoints += 300;
+            h.getSkills().update();
+            h.setHitpoints(h.getHitpointsMax());
+            h.setMoraleState(::Const.MoraleState.Fleeing);
+        }
     }});
     yield aiBattle(t, p, 4);
     ::APT.resetSettings();
-    t.eq(did("Bertel", "actives.unleash_wardog"), true, "unleashed");
+    // His pick is random among close scores: the dog has to be on top of them
+    local sc = ::APT.autoBehaviors("Bertel")[0].scores;
+    t.probe("first pick", sc);
+    t.eq(sc.autopilot_unleash_dog > sc.ai_engage_melee, true, "the dog first");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 

@@ -14,8 +14,8 @@ mod.hook("scripts/ai/tactical/behaviors/ai_raise_undead", function (q) {
         "actives.raise_companion" // AC
     ]);
 
-    q.onEvaluate = @(__original) function (_entity) {
-        // Function is a generator.
+    // A generator, as the original: evaluate() resumes whichever of them this returns
+    local evaluate = function (_entity) {
         this.m.Skill = null;
         this.m.TargetTile = null;
         this.m.IsTravelling = false;
@@ -439,5 +439,8 @@ mod.hook("scripts/ai/tactical/behaviors/ai_raise_undead", function (q) {
         if (!isPlayer) scoreMult *= ::Math.maxf(0.0, 1.0 - currentDanger / bigDanger);
         if (debug) logInfo("raise: 12 " + scoreMult)
         return ::Const.AI.Behavior.Score.RaiseUndead * scoreMult;
+    }
+    q.onEvaluate = @(__original) function (_entity) {
+        return ::Autopilot.fixesAI(_entity) ? evaluate.call(this, _entity) : __original(_entity);
     }
 })
