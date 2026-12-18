@@ -5,7 +5,7 @@ local def = ::HackFixes, mod = def.mh;
 local Variety = def.Variety <- {
     File = "seen"
     MaxMult = 3.0
-    Horizon = 100.0  // days unseen to reach MaxMult
+    HalfLife = 100.0  // days for a sighting to count half
     Data = null
 
     function data() {
@@ -14,6 +14,11 @@ local Variety = def.Variety <- {
         this.Data = pd.hasFile(this.File) ? pd.readFile(this.File) : {};
         foreach (k, v in {Clock = 0, Contracts = {}, Events = {}, Actions = {}})
             if (!(k in this.Data)) this.Data[k] <- v;
+        // the first version kept no familiarity and one contract an action
+        foreach (kind in ["Contracts", "Events"])
+            foreach (s in this.Data[kind]) if (s.len() == 2) s.push(1.0);
+        foreach (id, types in this.Data.Actions)
+            if (typeof types == "string") this.Data.Actions[id] = {[types] = true};
         return this.Data;
     }
     function save() {
@@ -27,25 +32,31 @@ local Variety = def.Variety <- {
         flags.set("fx_SeenDay", day);
         return d.Clock;
     }
-    // A table of _kind is Contracts or Events, each seen key has [times, clock when last]
+    // _kind is Contracts, by type, or Events, by id; a sighting is [times, clock when last, familiarity then]
     function see(_kind, _keys) {
         if (_keys.len() == 0) return;
         local now = this.clock(), seen = this.data()[_kind];
         foreach (key in _keys) {
-            if (key in seen) seen[key] = [seen[key][0] + 1, now];
-            else seen[key] <- [1, now];
+            if (key in seen) seen[key] = [seen[key][0] + 1, now, this.familiarity(_kind, key) + 1];
+            else seen[key] <- [1, now, 1.0];
         }
         this.save();
     }
-    function mult(_kind, _key) {
+    // Each sighting counts 1 and halves in HalfLife, never seen is 0
+    function familiarity(_kind, _key) {
         local seen = this.data()[_kind];
-        if (!(_key in seen)) return this.MaxMult;
-        local unseen = this.clock() - seen[_key][1];
-        return 1.0 + (this.MaxMult - 1.0) * ::Math.minf(1.0, unseen / this.Horizon);
+        if (!(_key in seen)) return 0.0;
+        return seen[_key][2] * ::Math.pow(0.5, (this.clock() - seen[_key][1]) / this.HalfLife);
     }
-    function contractOf(_action) {
-        local id = _action.getID(), learned = this.data().Actions;
-        return id in learned ? learned[id] : "contract." + (id.len() > 7 && id.slice(-7) == "_action" ? id.slice(0, -7) : id);
+    // 1 for what's familiar, up to MaxMult for what's forgotten or never seen
+    function mult(_familiarity) {
+        return 1.0 + (this.MaxMult - 1.0) * (1.0 - ::Math.minf(1.0, _familiarity));
+    }
+    // An action offers the contracts it made before, in any campaign: the most familiar of them
+    function actionMult(_id) {
+        local f = 0.0, actions = this.data().Actions;
+        if (_id in actions) foreach (type, _ in actions[_id]) f = ::Math.maxf(f, this.familiarity("Contracts", type));
+        return this.mult(f);
     }
 }
 
@@ -73,7 +84,8 @@ mod.queue(">mod_msu", function () {
         q.update = @(__original) function () {
             __original();
             if (this.m.Score <= 0 || this.m.Score >= 500 || this.m.IsSpecial) return;
-            this.m.Score = ::Math.min(499, ::Math.max(1, ::Math.round(this.m.Score * Variety.mult("Events", this.getID()))));
+            local mult = Variety.mult(Variety.familiarity("Events", this.getID()));
+            this.m.Score = ::Math.min(499, ::Math.max(1, ::Math.round(this.m.Score * mult)));
         }
     })
 
@@ -81,24 +93,24 @@ mod.queue(">mod_msu", function () {
         q.update = @(__original) function (_isNewCampaign = false) {
             __original(_isNewCampaign);
             if (!isContractAction(this)) return;
-            local mult = Variety.mult("Contracts", Variety.contractOf(this));
+            local mult = Variety.actionMult(this.getID());
             // the action's own odds bound it more than its weight: an unseen one rolls them again
             for (local i = 1; i < mult && this.m.Score <= 0; i++) __original(_isNewCampaign);
             if (this.m.Score > 0) this.m.Score = ::Math.max(1, ::Math.round(this.m.Score * mult));
         }
-        // learns what contract an action makes, where its name doesn't tell
+        // learns what contracts an action makes, for good
         q.execute = @(__original) function (_isNewCampaign = false) {
             if (!isContractAction(this)) return __original(_isNewCampaign);
             local before = {};
             foreach (c in this.m.Faction.getContracts()) before[c.getID()] <- true;
             local ret = __original(_isNewCampaign);
+            local actions = Variety.data().Actions, id = this.getID();
             foreach (c in this.m.Faction.getContracts()) {
                 if (c.getID() in before) continue;
-                local learned = Variety.data().Actions;
-                if (!(this.getID() in learned) || learned[this.getID()] != c.getType()) {
-                    learned[this.getID()] <- c.getType();
-                    Variety.save();
-                }
+                if (!(id in actions)) actions[id] <- {};
+                if (c.getType() in actions[id]) continue;
+                actions[id][c.getType()] <- true;
+                Variety.save();
             }
             return ret;
         }

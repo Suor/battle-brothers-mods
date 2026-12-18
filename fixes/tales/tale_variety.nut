@@ -29,7 +29,7 @@ test("a town entered remembers its contracts, the file keeps them", function (t)
     foreach (c in town.getContracts()) types[c.getType()] <- true;
     town.onEnter();
     local now = V().clock(), expected = {};
-    foreach (type, _ in types) expected[type] <- [1, now];
+    foreach (type, _ in types) expected[type] <- [1, now, 1.0];
     t.eq(V().data().Contracts, expected);
     V().Data = null;
     t.eq(V().data().Contracts, expected);
@@ -71,23 +71,47 @@ test("an event fired is remembered", function (t) {
     t.eq(sorted(seen), sorted(ids));
 });
 
-test("the longer unseen the heavier, up to thrice", function (t) {
+test("a sighting counts less with time, halved in 100 days, the forgotten weigh up to thrice", function (t) {
     forget();
     local now = V().clock();
-    V().data().Events["event.a"] <- [3, now];
-    V().data().Events["event.b"] <- [1, now - 50];
-    V().data().Events["event.c"] <- [1, now - 200];
-    t.eq([V().mult("Events", "event.a"), V().mult("Events", "event.b"), V().mult("Events", "event.c"),
-          V().mult("Events", "event.unseen")], [1.0, 2.0, 3.0, 3.0]);
+    V().data().Events["event.a"] <- [1, now, 1.0];
+    V().data().Events["event.b"] <- [1, now - 100, 1.0];
+    V().data().Events["event.c"] <- [1, now - 300, 1.0];
+    V().data().Events["event.d"] <- [5, now - 100, 4.0];
+    local f = @(_id) V().familiarity("Events", _id);
+    t.eq([f("event.a"), f("event.b"), f("event.c"), f("event.d"), f("event.unseen")], [1.0, 0.5, 0.125, 2.0, 0.0]);
+    t.eq([V().mult(1.0), V().mult(0.5), V().mult(0.125), V().mult(2.0), V().mult(0.0)], [1.0, 2.0, 2.75, 1.0, 3.0]);
+    V().see("Events", ["event.b"]);
+    t.eq(V().data().Events["event.b"], [2, now, 1.5]);
 });
 
-// Scores of _things updated by _update with the same rolls, all seen just now or never
-local function scores(_things, _kind, _key, _update) {
+test("the first version's file reads on", function (t) {
+    forget();
+    ::HackFixes.msu.PersistentData.createFile(V().File, {Clock = 7, Contracts = {["contract.x"] = [2, 5]},
+        Events = {["event.y"] = [1, 6]}, Actions = {x_action = "contract.x"}});
+    V().Data = null;
+    t.eq(V().data(), {Clock = 7, Contracts = {["contract.x"] = [2, 5, 1.0]}, Events = {["event.y"] = [1, 6, 1.0]},
+        Actions = {x_action = {["contract.x"] = true}}});
+});
+
+// Contract actions of towns, room made in each town for one more contract, as they had at the start
+local function contractActions() {
+    local actions = [];
+    foreach (f in ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement)) {
+        f.m.Contracts = [];
+        f.m.LastContractTime = 0;
+        foreach (a in f.m.Deck)
+            if (::IO.scriptFilenameByHash(a.ClassNameHash).find("factions/contracts/") != null) actions.push(a);
+    }
+    return actions;
+}
+
+// Scores of _things updated by _update with the same rolls, after _seen() or with nothing seen
+local function scores(_things, _seen, _update) {
     local out = {seen = [], unseen = []};
     foreach (pass in ["seen", "unseen"]) {
         forget();
-        local now = V().clock();
-        if (pass == "seen") foreach (x in _things) V().data()[_kind][_key(x)] <- [1, now];
+        if (pass == "seen") _seen();
         foreach (i, x in _things) {
             ::Math.seedRandom(1000 + i);
             _update(x);
@@ -99,24 +123,47 @@ local function scores(_things, _kind, _key, _update) {
 
 test("an event unseen weighs thrice, below the 500 of urgent ones", function (t) {
     local events = ::World.Events.m.Events.filter(@(_, _e) !_e.isSpecial());
-    local s = scores(events, "Events", @(_e) _e.getID(), @(_e) _e.update());
+    local s = scores(events, @() V().see("Events", events.map(@(_e) _e.getID())), @(_e) _e.update());
     local expected = s.seen.map(@(_s) _s <= 0 || _s >= 500 ? _s : ::Math.min(499, ::Math.round(_s * 3.0)));
     t.ok(s.seen.filter(@(_, _s) _s > 0).len() > 0, "some event scores");
     t.eq(s.unseen, expected);
 });
 
+// Every action as making a contract of its own, all of them seen just now
+local function seenActions(_actions) {
+    local types = [];
+    foreach (a in _actions) {
+        V().data().Actions[a.getID()] <- {["contract.of_" + a.getID()] = true};
+        types.push("contract.of_" + a.getID());
+    }
+    V().see("Contracts", types);
+}
+
 test("a contract unseen weighs thrice and rolls its odds again", function (t) {
-    local actions = [], factions = ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement);
-    foreach (f in factions)
-        foreach (a in f.m.Deck)
-            if (::IO.scriptFilenameByHash(a.ClassNameHash).find("factions/contracts/") != null) actions.push(a);
-    // towns full of contracts offer none: room for one more in each, as they had at the start
-    local held = factions.map(@(_f) _f.m.Contracts);
-    foreach (f in factions) { f.m.Contracts = []; f.m.LastContractTime = 0; }
-    local s = scores(actions, "Contracts", @(_a) V().contractOf(_a), @(_a) _a.update());
-    foreach (i, f in factions) f.m.Contracts = held[i];
+    local actions = contractActions();
+    local s = scores(actions, @() seenActions(actions), @(_a) _a.update());
     local scored = @(_l) _l.filter(@(_, _s) _s > 0).len();
     foreach (i, score in s.seen)
         if (score > 0) t.eq(s.unseen[i], ::Math.round(score * 3.0));
     t.ok(scored(s.unseen) > scored(s.seen), "more contracts offered: " + scored(s.unseen) + " vs " + scored(s.seen));
+});
+
+test("an action learns its contract for good, seeing that contract makes the action familiar", function (t) {
+    forget();
+    local action;
+    foreach (a in contractActions()) {
+        a.update();
+        if (a.m.Score > 0) { action = a; break; }
+    }
+    local before = action.m.Faction.getContracts().len();
+    action.execute();
+    local contracts = action.m.Faction.getContracts();
+    t.eq(contracts.len(), before + 1);
+    local type = contracts.top().getType();
+    t.eq(V().data().Actions, {[action.getID()] = {[type] = true}});
+    V().Data = null;
+    t.eq(V().data().Actions, {[action.getID()] = {[type] = true}});
+    t.eq(V().actionMult(action.getID()), 3.0);
+    V().see("Contracts", [type]);
+    t.eq(V().actionMult(action.getID()), 1.0);
 });
