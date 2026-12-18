@@ -154,6 +154,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: a taunted marksman shoots a bro other than the taunter; test `autopilot/tales/tale_taunt.nut`,
   "taunt: a ranged foe shooting at a weaker ally".
 - Fixed by Hardened, which rewrites the function, and by Autopilot New: it scores the targets one by one, for enemies
+  under its "Fix enemy AI bugs" setting.
 
 ## V15. A mortar shell lands wherever the camera happens to look
 
