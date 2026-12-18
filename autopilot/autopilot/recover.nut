@@ -45,7 +45,22 @@ local function bestAttack(_actor, _target, _targets = null) {
     return best;
 }
 
+// Attacks, scored before Recover, weigh hit chance, damage and the target;
+// none usable, he is too tired to swing: a plain attack's score
+local function bestAttackScore(_agent) {
+    local best = 0, ID = ::Const.AI.Behavior.ID;
+    foreach (b in _agent.m.Behaviors)
+        if (b.getName().find("Attack.") == 0 || b.getID() == ID.AP_AttackAlternate)
+            best = ::Math.max(best, b.getScore());
+    return best > 0 ? best : ::Const.AI.Behavior.Score.Attack;
+}
+
 mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
+    // Last, to weigh every attack's fresh score
+    q.create = @(__original) function () {
+        __original();
+        m.Order = 1000;
+    }
     q.onEvaluate = @(__original) function (_entity) {
         if (!("_autopilot" in _entity.m)) return __original(_entity);
         m.Skill = null;
@@ -158,6 +173,7 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
             logInfo("* " + _entity.getName() + ": Recover gains " + gain + " attacks, first strike " + first);
         if (gain <= 0) return 0;
         m.Skill = skill;
-        return ::Const.AI.Behavior.Score.Attack * ::Math.minf(2.0, 1.0 + gain) * getProperties().BehaviorMult[m.ID];
+        return bestAttackScore(getAgent()) * ::Math.minf(2.0, 1.0 + gain)
+            * getProperties().BehaviorMult[m.ID];
     }
 });

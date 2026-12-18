@@ -5,7 +5,9 @@
 // Recover weighed under Reforged, in ::APT.recoverBattle: Wendel next to a thug, his fatigue set on his first turn
 local function firstPick() {
     local b = ::APT.autoBehaviors("Wendel")[0];
-    return {what = b.what, round = b.round, recover = "ai_recover" in b.scores ? b.scores.ai_recover : 0};
+    local score = @(_id) _id in b.scores ? b.scores[_id] : 0;
+    return {what = b.what, round = b.round, recover = score("ai_recover"),
+        attack = score("ai_attack_default")};
 }
 
 // Recover ends Unstoppable, its stacks give AP: tired, two Thrusts left, he spends them
@@ -20,12 +22,13 @@ test("recover: tired but Unstoppable x5, he keeps thrusting", function (t) {
     t.eq(b.recover, 0, "recover score");
 });
 
-// The control: worn out, without the stacks he recovers
-test("recover: worn out, no Unstoppable, he recovers", function (t) {
+// The control: worn out, without the stacks Recover outweighs his Thrust
+test("recover: worn out, no Unstoppable, Recover outweighs Thrust", function (t) {
     t.state.restore <- ::Tales.tolerateRfAI();
     yield ::APT.recoverBattle(t, @(_max, _thrust) _max - _thrust, ["perks/perk_dodge"]);
     t.state.restore();
     local b = firstPick();
     t.probe("first pick", b);
-    t.eq(b.what, "ai_recover", "first pick");
+    t.eq([b.recover > b.attack, b.recover <= 2 * b.attack], [true, true],
+        "recover over attack, at most twice it");
 });

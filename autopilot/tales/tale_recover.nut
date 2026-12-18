@@ -47,3 +47,12 @@ test("recover: one Thrust left, Dodge, surrounded and dying, he thrusts", functi
     t.eq(score(b.scores, "ai_recover"), 0, "recover score");
 });
 
+// Four thugs around him, sturdy: Dodge makes recovering worth it, weighed against his Thrust
+test("recover: one Thrust left, Dodge, surrounded, Recover outweighs Thrust", function (t) {
+    yield ::APT.recoverBattle(t, @(_max, _thrust) _max - _thrust, ["effects/dodge_effect"], 4);
+    local b = firstPick();
+    t.probe("first pick", b);
+    local recover = score(b.scores, "ai_recover"), attack = score(b.scores, "ai_attack_default");
+    t.eq([recover > attack, recover <= 2 * attack], [true, true],
+        "recover over attack, at most twice it");
+});

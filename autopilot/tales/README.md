@@ -70,9 +70,9 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
   + control), KB20 (swordstaff), KB35 (button tooltips).
 - `tale_recover.nut` — Recover next to a foe: not weighed while fresh, at once with no swing left;
   the last swing fatigue allows goes first, Dodge or not, as swings later count less; surrounded and
-  dying, he swings.
-- `tale_recover_reforged.nut` — Recover under Reforged: not while Unstoppable's stacks still give swings, at once
-  without them when worn out.
+  dying, he swings; surrounded and sturdy, Recover outweighs his swing, at most twice its score.
+- `tale_recover_reforged.nut` — Recover under Reforged: not while Unstoppable's stacks still give
+  swings, outweighs the swing without them when worn out.
 - `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
   another; kept while fresh.
 - `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: adjacent (before the thrust), a
