@@ -84,3 +84,11 @@ test("a deserter's cause in the obituary in Russian", function (t) {
     local fallen = ::World.Statistics.getFallen()[0];
     t.eq([fallen.Name, fallen.KilledBy], [name, "Покинул отряд"], "the entry");
 });
+
+// The effects rule ("Was <..> time<s>") must not swallow a costs block that starts with "Was paid".
+test("costs with wages and temple in Russian", function (t) {
+    local money = "[img]gfx/ui/tooltips/money.png[/img]";
+    t.eq(::FFT.ru({Spent = {Hire = 0, Wages = 20, Food = 30.0, Parts = 0.0, Ammo = 0, Herbs = 0, Temple = [30, 20]}}),
+         ["Уплачено " + money + "20 зарплаты.\nПотратил [img]gfx/fun_facts/food.png[/img]30\n"
+          + "Лечился 2 раза, спустил " + money + "50.\nTCO ~ " + money + "190"], "costs");
+});

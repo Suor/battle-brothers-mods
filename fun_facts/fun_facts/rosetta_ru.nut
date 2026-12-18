@@ -287,6 +287,8 @@ local pairs = [
         mode = "pattern"
         en = "Was <middle:str> time<s:str>"
         function use(_str, _m) {
+            // effects are one line; a multiline costs block may start with "Was paid"
+            if (_str.find("\n") != null) return null;
             return "Был " + ::Rosetta.useSplit(this, ", ", _m.middle + " time" + _m.s)
         }
     }
