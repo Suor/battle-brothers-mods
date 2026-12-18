@@ -2,16 +2,18 @@
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// Taunt on AI: toughened Wendel, who doesn't walk, against one sturdy and steady foe placed by
-// _place(wendel, torkel, foe); the foe dies after round 2. A _rooted foe gets roots once on his tile.
+// Taunt on AI: toughened Wendel, who doesn't walk unless _walks, against one sturdy and steady foe placed by
+// _place(wendel, torkel, foe) on Wendel's first turn, the turns before it passed; the foe dies after round 2. A _rooted
+// foe gets roots once on his tile.
 
 local Taunt = "actives.taunt";
 
-local function tauntBattle(_t, _place, _foe = null, _rooted = false) {
+local function tauntBattle(_t, _place, _foe = null, _rooted = false, _walks = false) {
     ::APT.probeReset();
     local wendel = ::Tales.byName("Wendel");
-    ::APT.noWalk(wendel);
+    if (!_walks) ::APT.noWalk(wendel);
     local p = ::APT.pilot({before = function (_e, t) {
+        if (_e.getID() != wendel.getID()) return "pass";
         ::Tales.toughen([wendel], true);
         wendel.getSkills().add(::new("scripts/skills/actives/taunt"));
         local foe = ::Tales.hostiles()[0];
@@ -41,14 +43,17 @@ local function emptyAround(_center, _dist, _pred) {
 local function uses(_who, _round) {
     return ::APT.autoUses(_who).filter(@(_, u) u.round == _round && u.what != "actives.recover").map(@(u) u.what);
 }
-// Whom the foe aimed his skills at in _round
+// Whom the foe, the one not on autopilot, aimed his skills at in _round
 local function foeTargets(_round) {
-    local bros = ::World.getPlayerRoster().getAll().map(@(b) b.getName());
     local ret = [];
     foreach (u in ::APProbe.uses)
-        if (u.round == _round && bros.find(u.who) == null && bros.find(u.target) != null && ret.find(u.target) == null)
+        if (u.round == _round && !u.auto && u.target != null && u.target != u.who && ret.find(u.target) == null)
             ret.push(u.target);
     return ret;
+}
+local function outOfReach(wendel, torkel) {
+    local w = wendel.getTile();
+    return emptyAround(torkel, 1, @(x) x.getDistanceTo(w) == 2 || x.getDistanceTo(w) == 3);
 }
 local function taunts(_who, _round) {
     return uses(_who, _round).filter(@(_, w) w == Taunt).len();
@@ -71,6 +76,48 @@ test("taunt: a foe on him and a weaker ally, in reach", function (t) {
     local sc = ::APT.autoBehaviors("Wendel")[0].scores;
     t.probe("first pick", sc);
     t.eq(sc.autopilot_taunt > sc.ai_attack_default, true, "taunt above the attack");
+});
+
+// The foe next to Wendel, Torkel next to the foe; _torkel(torkel) readies Torkel. Wendel's first scores.
+local function inReach(_t, _torkel) {
+    return tauntBattle(_t, function (wendel, torkel, _) {
+        _torkel(torkel);
+        local tile = emptyAround(wendel, 1, @(x) true);
+        ::Tactical.getNavigator().teleport(torkel, emptyAround({getTile = @() tile}, 1, @(x) true), null, null, false, 0.0);
+        return tile;
+    });
+}
+local function firstScores(_who) {
+    return ::APT.autoBehaviors(_who)[0].scores;
+}
+
+test("taunt: an ally in plate with few HP is safe, below the attack", function (t) {
+    yield inReach(t, function (torkel) {
+        ::Tales.equip(torkel, "scripts/items/armor/coat_of_plates");
+        ::Tales.equip(torkel, "scripts/items/helmets/full_helm");
+        torkel.setHitpoints(40);
+    });
+    local sc = firstScores("Wendel");
+    t.probe("first pick", sc);
+    t.eq(sc.autopilot_taunt < sc.ai_attack_default, true, "taunt below the attack");
+});
+
+test("taunt: an ally a blow from death weighs more than a whole one", function (t) {
+    yield inReach(t, @(_) null);
+    local whole = firstScores("Wendel").autopilot_taunt;
+    yield inReach(t, @(torkel) torkel.setHitpoints(5));
+    local dying = firstScores("Wendel").autopilot_taunt;
+    t.probe("whole, dying", [whole, dying]);
+    t.eq(dying > whole, true, "dying above whole");
+});
+
+// Walking after a taunt leaves the ally it was for: a bro who'd walk taunts after he's done walking
+test("taunt: not while he'd still walk", function (t) {
+    yield tauntBattle(t, @(wendel, torkel, _) outOfReach(wendel, torkel), null, false, true);
+    local both = ::APT.autoBehaviors("Wendel").filter(@(_, b) b.round == 1
+        && ::std.Table.get(b.scores, "autopilot_taunt", 0) > 0 && ::std.Table.get(b.scores, "ai_engage_melee", 0) > 0);
+    t.probe("round 1", ::APT.autoBehaviors("Wendel").filter(@(_, b) b.round == 1));
+    t.eq(both.len(), 0, "picks with both taunt and walk");
 });
 
 test("taunt: a foe on him and several weaker allies weighs below his attack", function (t) {
@@ -123,11 +170,6 @@ test("taunt: not for a foe on nobody but him", function (t) {
     t.probe("round 1 skills", uses("Wendel", 1));
     t.eq(taunts("Wendel", 1), 0, "round 1 taunts");
 });
-
-local function outOfReach(wendel, torkel) {
-    local w = wendel.getTile();
-    return emptyAround(torkel, 1, @(x) x.getDistanceTo(w) == 2 || x.getDistanceTo(w) == 3);
-}
 
 test("taunt: not for a foe held by three weaker allies, out of reach", function (t) {
     ::Tales.hire("farmhand_background", null, "Hans");

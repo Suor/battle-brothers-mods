@@ -13,10 +13,18 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
         this.behavior.create();
     }
 
-    function sturdiness( _actor, _ranged ) {
-        local p = _actor.getCurrentProperties();
-        local def = _ranged ? p.getRangedDefense() : p.getMeleeDefense();
-        return (_actor.getHitpoints() + _actor.getArmor(::Const.BodyPart.Body)) * (1.0 + ::Math.max(0, def) * 0.02);
+    // The share of _target's HP and armor _foe's best attack takes on average, twice if a hit kills
+    function threat( _foe, _target ) {
+        local left = ::Math.maxf(1.0, _target.getHitpoints()
+            + _target.getArmor(::Const.BodyPart.Head) + _target.getArmor(::Const.BodyPart.Body));
+        local ret = 0.0;
+        foreach (s in _foe.getSkills().queryActives()) {
+            if (!s.isAttack()) continue;
+            local d = s.getExpectedDamage(_target), hp = d.HitpointDamage + d.DirectDamage;
+            local t = s.getHitchance(_target) / 100.0 * ::Math.minf(1.0, (hp + d.ArmorDamage) / left);
+            ret = ::Math.maxf(ret, hp >= _target.getHitpoints() ? t * 2 : t);
+        }
+        return ret;
     }
 
     function maxRange( _actor ) {
@@ -34,15 +42,15 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
             && tile.getZoneOfControlCountOtherThan(_target.getAlliedFactions()) <= 2;
     }
 
-    // The weakest ally within the foe's reach: it hits one, a crowd of them doesn't outweigh an attack;
-    // Reforged's defense debuff makes an adjacent foe worth it alone, unless it'd leave a sturdier ally for him
+    // What taunt takes off the most threatened ally within the foe's reach onto him: it hits one, a crowd of them
+    // doesn't outweigh an attack; Reforged's defense debuff makes an adjacent foe worth it alone, unless it'd leave
+    // an ally he threatens less for him
     function threatScore( _entity, _target ) {
-        local ranged = isRangedUnit(_target), reach = maxRange(_target);
-        local mine = sturdiness(_entity, ranged), score = 0.0, sturdier = false;
+        local reach = maxRange(_target), mine = threat(_target, _entity), score = 0.0, sturdier = false;
         foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction())) {
             if (a.getID() == _entity.getID() || !a.isAlive() || a.getTile().getDistanceTo(_target.getTile()) > reach) continue;
-            local their = sturdiness(a, ranged);
-            if (their < mine) score = ::Math.maxf(score, ::Math.minf(2.0, mine / ::Math.maxf(1.0, their) - 1.0));
+            local more = threat(_target, a) - mine;
+            if (more > 0) score = ::Math.maxf(score, more * 10);  // a tenth more per blow weighs as a Shieldwall
             else sturdier = true;
         }
         if (score == 0 && sturdier) return 0.0;
@@ -56,6 +64,9 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
         if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP) return 0;
         if (_entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
         if (_entity.getHitpoints() < _entity.getHitpointsMax() / 2) return 0;
+        // Taunt, then walk, leaves the ally it was for: taunt once done walking, as the AI picks among close scores
+        local walk = getAgent().getBehavior(::Const.AI.Behavior.ID.EngageMelee);
+        if (walk != null && walk.getScore() > 0) return 0;
         local skill = selectSkill(m.PossibleSkills);
         if (skill == null) return 0;
 

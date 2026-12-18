@@ -77,7 +77,8 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a
   rooted marksman (before Shieldwall), a shooter held by an ally, a rooted pikeman at his range, who then hits the
   taunter; not on a foe next to the taunter alone, nor on one who can't come: rooted out of his range, held by three;
-  a foe on several weaker allies weighs as on the weakest one, below an attack. The taunted marksman shoots the
+  a foe on several weaker allies weighs as on the weakest one, below an attack; an ally in plate with few HP is safe,
+  one a blow from death weighs more than a whole one; no taunt while he'd still walk. The taunted marksman shoots the
   taunter, and with "Fix enemy AI bugs" off someone else, as in vanilla (V14, `../../VANILLA_BUGS.md`).
 - `tale_taunt_reforged.nut` — Taunt under Reforged: a foe next to the taunter alone is considered, not when it would
   leave a sturdier ally for him.
