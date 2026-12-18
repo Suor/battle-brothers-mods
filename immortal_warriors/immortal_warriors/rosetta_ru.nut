@@ -211,6 +211,11 @@ local pairs = [
         ru = "Наделяет силой бессмертного"
     }
     {
+        mode = "pattern"
+        en = "Brings along: <names:str>"
+        ru = "Принесёт с собой: <names>"
+    }
+    {
         // text = "Right-click or drag onto the currently selected character in order to use. "
         //      + "This item will be consumed in the process."
         en = "Right-click or drag onto the currently selected character in order to use. This item will be consumed in the process."

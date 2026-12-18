@@ -1,4 +1,4 @@
-local mod = ::ImmortalWarriors, Text = ::std.Text, Player = ::std.Player;
+local mod = ::ImmortalWarriors, Text = ::std.Text, Player = ::std.Player, Str = ::std.Str;
 
 this.immortal_soul_jar <- this.inherit("scripts/items/item", {
     m = {
@@ -78,12 +78,24 @@ this.immortal_soul_jar <- this.inherit("scripts/items/item", {
                 text = "Adds " + (traits == 1 ? "a good trait" : traits + " good traits")
             });
         }
+        // What he comes back with, as onUse restores it
+        local hashes = [], names = [];
+        if (info.Background && mod.conf("restoreBackground")) hashes.push(info.Background);
+        if (info.Traits) hashes.extend(info.Traits);
+        if (info.Potions) hashes.extend(info.Potions);
+        foreach (hash in hashes) {
+            local script = ::IO.scriptFilenameByHash(hash);
+            if (script == null) continue;
+            names.push(::new(script).getName());
+        }
         ret.push({
             id = 20,
             type = "text",
             icon = "ui/icons/obituary.png",
             text = "Grants immortal power"
         });
+        if (names.len() > 0)
+            ret.push({id = 21, type = "text", icon = "ui/icons/plus.png", text = "Brings along: " + Str.join(", ", names)});
         ret.push({
             id = 65,
             type = "text",

@@ -10,7 +10,8 @@ cd ~/projects/bbm/bbtales
 
 - `tale_core.nut` — jars in the starting stash, imbuing, a death outside battle (as vanilla events do)
   and in battle returning the soul, rebirth with name/title/half the levels/deeds, save/load of
-  the info; the background and looks restored when set so; IW1, IW2, IW3.
+  the info; the background and looks restored when set so; a jar's tooltip naming the potions, traits and background
+  he comes back with; IW1, IW2, IW3.
 - `origin_*.nut` — BUGS.md #1: each of the 13 vanilla origins (besides early access, tutorial,
   random) starts with 3 jars. All pass: not reproduced on vanilla; the report is Legends' Lone Wolf
   (Legends isn't runnable here).

@@ -146,3 +146,28 @@ test("the reborn immortal takes his old background and looks, if set so", functi
     t.eq(looks(b), was.looks, "the looks");
     t.eq(b.m.Body, was.body, "the body");
 });
+
+// A jar's tooltip lines from the immortal power on, nested ones marked
+local function jarExtras(_jar) {
+    return _jar.getTooltip().filter(@(_, e) e.id >= 20 && e.id < 30).map(@(e) "children" in e ? "nested" : e.text);
+}
+
+test("a jar's tooltip names the potions, traits and, if set so, background its immortal comes back with", function (t) {
+    local a = t.roster()[0];
+    local used = IW.useJar(a);
+    foreach (s in ["effects/geist_potion_effect", "effects/wiederganger_potion_effect", "traits/arena_fighter_trait"])
+        a.getSkills().add(::new("scripts/skills/" + s));
+    local bg = a.getBackground().getName();
+    IW.dieInEvent(a);
+
+    local jar = IW.jars().filter(@(_, j) j.m.immortal_Index == used.index)[0];
+    local power = "Grants immortal power";
+    t.eq(jarExtras(jar), [power, "Brings along: Arena Fighter, Kinetic Coating, Subdermal Reactivity"],
+        "without the background");
+    IW.setting("restoreBackground").set(true);
+    local withBg = jarExtras(jar);
+    IW.setting("restoreBackground").set(false);
+    t.eq(withBg, [power, "Brings along: " + bg + ", Arena Fighter, Kinetic Coating, Subdermal Reactivity"],
+        "with the background");
+    t.eq(jarExtras(IW.jars().filter(@(_, j) j.m.immortal_Index != used.index)[0]), [power], "a fresh jar");
+});
