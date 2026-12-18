@@ -129,9 +129,14 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
                 turns.push({n = n, start = start, end = fat, stacks = st});
                 if (n > 0) st = ::Math.min(maxStacks, st + 1);
             }
-            local value = 0.0, w = 1.0;
+            // What is left of him, a rough chance he lives on: he loses no more than that,
+            // and hits only while alive
+            local value = 0.0, w = 1.0, alive = 1.0;
             foreach (t in turns) {
-                value += w * (t.n * measure(t.start, t.stacks).hit - measure(t.end, t.stacks).taken);
+                local taken = ::Math.minf(alive, measure(t.end, t.stacks).taken);
+                t.alive <- alive;
+                value += w * (alive * t.n * measure(t.start, t.stacks).hit - taken);
+                alive -= taken;
                 w *= later;
             }
             return {value = value, turns = turns};
@@ -143,7 +148,8 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
         foreach (i, o in foes) {
             local theirs = nextOrder(o.actor);
             if (early.order > theirs && late.order <= theirs)
-                first += later * ::Math.minf(1.0, with.turns[1].n * early.foes[i].hit) * early.foes[i].taken;
+                first += later * with.turns[1].alive
+                    * ::Math.minf(1.0, with.turns[1].n * early.foes[i].hit) * early.foes[i].taken;
         }
 
         local now = measure(F).hit;

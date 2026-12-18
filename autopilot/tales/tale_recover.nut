@@ -38,3 +38,12 @@ test("recover: one Thrust left, no Dodge, he attacks", function (t) {
     t.probe("first pick", b);
     t.eq(score(b.scores, "ai_recover"), 0, "recover score");
 });
+
+// Four thugs around him with 10 HP: he is down before his next turn whatever he does
+test("recover: one Thrust left, Dodge, surrounded and dying, he thrusts", function (t) {
+    yield ::APT.recoverBattle(t, @(_max, _thrust) _max - _thrust, ["effects/dodge_effect"], 4, 10);
+    local b = firstPick();
+    t.probe("first pick", b);
+    t.eq(score(b.scores, "ai_recover"), 0, "recover score");
+});
+

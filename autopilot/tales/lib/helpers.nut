@@ -329,9 +329,10 @@
 // Recover on AI, in a foe's zone of control, where vanilla never recovers: Wendel with 300 HP more (militia spear: Thrust is
 // 4 AP), who doesn't walk, next to one sturdy thug; on his first turn his fatigue is set to
 // _fatigue(max, Thrust's fatigue cost); the others pass round 1. Recover comes with its perk, _effects (paths under
-// skills/, or skills) are added mid-battle.
+// skills/, or skills) are added mid-battle. _foes thugs stand around him; _hitpoints, if given,
+// are all he has.
 
-::APT.recoverBattle <- function (_t, _fatigue, _effects = []) {
+::APT.recoverBattle <- function (_t, _fatigue, _effects = [], _foes = 1, _hitpoints = null) {
     ::APT.probeReset();
     local wendel = ::Tales.byName("Wendel");
     ::APT.noWalk(wendel);
@@ -340,20 +341,23 @@
         wendel.getSkills().add(::new("scripts/skills/perks/perk_recover"));
         foreach (effect in _effects)
             wendel.getSkills().add(typeof effect == "string" ? ::new("scripts/skills/" + effect) : effect);
-        wendel.getBaseProperties().Hitpoints += 300;
+        if (_hitpoints == null) wendel.getBaseProperties().Hitpoints += 300;
         wendel.getSkills().update();
-        wendel.setHitpoints(wendel.getHitpointsMax());
+        wendel.setHitpoints(_hitpoints == null ? wendel.getHitpointsMax() : _hitpoints);
         wendel.setActionPoints(wendel.getActionPointsMax());
-        local thug = ::Tales.hostiles()[0];
-        thug.getBaseProperties().Hitpoints += 300;
-        thug.getSkills().update();
-        thug.setHitpoints(thug.getHitpointsMax());
-        local tiles = [];
-        ::Tactical.queryTilesInRange(wendel.getTile(), 1, 1, false, [], @(_t, _tag) _tag.push(_t), tiles);
-        ::Tactical.getNavigator().teleport(thug, tiles.filter(@(_, t) t.IsEmpty)[0], null, null, false);
+        foreach (thug in ::Tales.hostiles()) {
+            thug.getBaseProperties().Hitpoints += 300;
+            thug.getSkills().update();
+            thug.setHitpoints(thug.getHitpointsMax());
+            local tiles = [];
+            ::Tactical.queryTilesInRange(wendel.getTile(), 1, 1, false, [],
+                @(_t, _tag) _tag.push(_t), tiles);
+            local free = tiles.filter(@(_, t) t.IsEmpty)[0];
+            ::Tactical.getNavigator().teleport(thug, free, null, null, false);
+        }
         wendel.setFatigue(_fatigue(wendel.getFatigueMax(), wendel.getSkills().getSkillByID("actives.thrust").getFatigueCost()));
     }, each = function (_st, t) {
         if (::Time.getRound() > 2) ::Tales.killAll();
     }});
-    return _t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    return _t.battle({entities = ::Tales.thugs(_foes), player = p.fn, maxFrames = 30000});
 }
