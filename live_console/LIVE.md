@@ -50,6 +50,9 @@ the watcher's `patched` line does.
 
 So a patch lasts the game run, through battles and loads. Sent again, it replaces its own wrappers.
 
+Never hook `use` of `scripts/skills/skill`: under Reforged and MSU every attack then failed with a wrong `this`,
+and the battle stayed stuck after unwrapping too (2026-12-18). Hook a leaf skill or a behavior instead.
+
 A whole hook file of a mod, absent from the running build, goes in as it is:
 
 ```bash
