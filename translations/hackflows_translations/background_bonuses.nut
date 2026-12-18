@@ -287,7 +287,7 @@ local pairs = [
     }
     {
         en = "Immune to 'Overwhelm' effect."
-        ru = "Невосприимчив к эффекту «Подавление»."
+        ru = "Невосприимчив к эффекту 'Подавление'."
     }
     {
         en = "Increases damage dealt by a percentage equal to 10% of daily wage."
@@ -343,7 +343,7 @@ local pairs = [
     }
     {
         en = "Cannot receive addict trait. Deals 25% increased damage when drunk."
-        ru = "Не может получить черту «Пьяница». Наносит на 25% больше урона в состоянии опьянения."
+        ru = "Не может получить черту 'Пьяница'. Наносит на 25% больше урона в состоянии опьянения."
     }
     {
         en = "Increase max HP by +2 upon being hit. Bonus lasts until end of battle."
@@ -369,7 +369,7 @@ local pairs = [
     }
     {
         en = "Melee and ranged defense of this unit's equipped shield is increased by 25%, and by 50% when using shieldwall."
-        ru = "Защита щита в ближнем и дальнем бою увеличивается на 25%, и на 50% при «Стене щитов»."
+        ru = "Защита щита в ближнем и дальнем бою увеличивается на 25%, и на 50% при 'Стене щитов'."
     }
     {
         en = "Attacks gain 2% chance to hit with each tile distant from the target."
@@ -385,7 +385,7 @@ local pairs = [
     }
     {
         en = "Any attack which deals at least 5 HP damage applies the distracted effect."
-        ru = "Любая атака с уроном не менее 5 ОЗ применяет эффект «Отвлечён»."
+        ru = "Любая атака с уроном не менее 5 ОЗ применяет эффект 'Отвлечён'."
     }
     {
         en = "Is immune to fire damage and consumes no food from the stash."
@@ -425,7 +425,7 @@ local pairs = [
     }
     {
         en = "Rocky bonus: When starting the turn on this tile, the threshold to inflict injuries for this turn is reduced by 50% (stacks with crippling strikes)."
-        ru = "Бонус скал: порог нанесения травм снижается на 50% (суммируется с «Калечащими ударами»)."
+        ru = "Бонус скал: порог нанесения травм снижается на 50% (суммируется с 'Калечащими ударами')."
     }
     {
         en = "Forest bonus: When starting the turn on this tile, the first attack this turn roots the target tile on hit."

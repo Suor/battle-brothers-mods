@@ -1243,7 +1243,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Apply the <o:tag>Harassed by Hawk effect<c:tag> to the target for 1 turn."
-        ru = "Накладывает на цель эффект <o>«Ястреб мешает»<c> на 1 ход."
+        ru = "Накладывает на цель эффект <o>'Ястреб мешает'<c> на 1 ход."
         skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/skills/actives/cp_release_owl_skill.nut

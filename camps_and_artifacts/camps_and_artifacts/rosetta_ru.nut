@@ -1038,7 +1038,7 @@ local pairs = [
     }
     {
         en = "Enables the Linebreaker skill"
-        ru = "Открывает навык «Прорыв строя»"
+        ru = "Открывает навык 'Прорыв строя'"
     }
     // FILE: scripts/items/armor/artifact/artifact_black_leather_armor.nut
     {
@@ -1951,7 +1951,7 @@ local pairs = [
     }
     {
         en = "Enables the Linebreaker Skill"
-        ru = "Открывает навык «Прорыв строя»"
+        ru = "Открывает навык 'Прорыв строя'"
     }
     // FILE: scripts/skills/traits/mind_immune_trait.nut
     {

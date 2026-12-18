@@ -1042,7 +1042,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Needs training: <name:str> (<archetype:word>)"
-        ru = "Нужно обучение: «<name:t>» (<archetype:t>)"
+        ru = "Нужно обучение: '<name:t>' (<archetype:t>)"
     }
     // FILE: mod_pandoras_hobby/hooks/items/misc/anatomist/anatomist_potion_item.nut
     // en = "misc."
@@ -4431,7 +4431,7 @@ local pairs = [
     }
     {
         en = "Dagger mastery guarantees at least 5 damage to HP."
-        ru = "С навыком «Мастер кинжала» наносит не менее 5 урона по ОЗ."
+        ru = "С навыком 'Мастер кинжала' наносит не менее 5 урона по ОЗ."
     }
     // FILE: scripts/skills/actives/ph_spin_to_win.nut
     {
@@ -4520,7 +4520,7 @@ local pairs = [
         // text = "Has " + ::MSU.Text.colorNegative(this.m.AccMod) + " hit chance. Dagger Mastery & Anatomists increase hit chance by " + ::MSU.Text.colorPositive("5%") + " each."
         mode = "pattern"
         en = "Has <bonus:val_tag> hit chance. Dagger Mastery & Anatomists increase hit chance by <inc:val_tag> each."
-        ru = "<bonus> к шансу на попадание. Навык «Мастер кинжала» и происхождение «Анатомы» добавляют по <inc> к шансу на попадание."
+        ru = "<bonus> к шансу на попадание. Навык 'Мастер кинжала' и происхождение 'Анатомы' добавляют по <inc> к шансу на попадание."
     }
     // FILE: scripts/skills/actives/ph_wailing_jar_skill.nut
     {
