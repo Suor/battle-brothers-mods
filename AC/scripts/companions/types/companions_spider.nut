@@ -264,7 +264,7 @@ this.companions_spider <- this.inherit("scripts/entity/tactical/actor", {
 			this.spawnTerrainDropdownEffect(_tile);
 			this.spawnFlies(_tile);
 			local corpse = clone this.Const.Corpse;
-			corpse.CorpseName = "A Webknecht";
+			corpse.CorpseName = this.getName();
 			corpse.IsHeadAttached = _fatalityType != this.Const.FatalityType.Decapitated;
 			corpse.IsConsumable = false;
 			_tile.Properties.set("Corpse", corpse);

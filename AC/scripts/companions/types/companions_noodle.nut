@@ -151,7 +151,7 @@ this.companions_noodle <- this.inherit("scripts/entity/tactical/actor", {
 			this.spawnTerrainDropdownEffect(_tile);
 			this.spawnFlies(_tile);
 			local corpse = clone this.Const.Corpse;
-			corpse.CorpseName = "A Lindwurm";
+			corpse.CorpseName = this.getName();
 			corpse.IsHeadAttached = _fatalityType != this.Const.FatalityType.Decapitated;
 			_tile.Properties.set("Corpse", corpse);
 			this.Tactical.Entities.addCorpse(_tile);

@@ -215,7 +215,7 @@ this.companions_alp <- this.inherit("scripts/entity/tactical/actor", {
 			this.spawnTerrainDropdownEffect(_tile);
 			this.spawnFlies(_tile);
 			local corpse = clone this.Const.Corpse;
-			corpse.CorpseName = "An " + this.getName();
+			corpse.CorpseName = this.getName();
 			corpse.Tile = _tile;
 			corpse.Value = 2.0;
 			corpse.IsResurrectable = false;

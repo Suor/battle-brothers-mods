@@ -125,7 +125,7 @@ this.companions_schrat <- this.inherit("scripts/entity/tactical/actor", {
 
 			this.spawnTerrainDropdownEffect(_tile);
 			local corpse = clone this.Const.Corpse;
-			corpse.CorpseName = "A Schrat";
+			corpse.CorpseName = this.getName();
 			corpse.IsHeadAttached = true;
 			_tile.Properties.set("Corpse", corpse);
 			this.Tactical.Entities.addCorpse(_tile);

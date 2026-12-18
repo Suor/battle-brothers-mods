@@ -92,3 +92,25 @@ test("tame a direwolf, keep it through a save, unleash it next battle", function
 });
 
 test("companions have the perks of their kin", ::ACT.kinGaps);
+
+test("a slain companion's corpse bears its name", function (t) {
+    local id = t.state.id <- t.roster()[0].getID();
+    local out = t.state.out <- [];
+    yield t.battle({spawn = "BanditRaiders", resources = 40, player = ::Tales.scripted([function (t) {
+        local bro = ::Tactical.getEntityByID(t.state.id), used = {};
+        foreach (type in ["Wardog", "Direwolf", "Hyena", "Spider", "Snake", "Nacho", "Alp", "Unhold",
+                "Schrat", "Noodle"]) {
+            local c = ::ACT.unleash(bro, ::Const.Companions.TypeList[type], ::Tales.freeTile(used));
+            local tiles = [c.getTile()], name = c.getName();
+            if (type == "Noodle") tiles.push(c.getTail().getTile());
+            c.kill(null, null, ::Const.FatalityType.None);
+            foreach (tile in tiles) {
+                local corpse = tile.Properties.get("Corpse");
+                t.state.out.push([type, corpse == null ? null : corpse.CorpseName == name]);
+            }
+        }
+    }], @(t) ::Tactical.getEntityByID(t.state.id))});
+    t.eq(out, [["Wardog", true], ["Direwolf", true], ["Hyena", true], ["Spider", true],
+        ["Snake", true], ["Nacho", true], ["Alp", true], ["Unhold", true], ["Schrat", true],
+        ["Noodle", true], ["Noodle", true]]);
+});

@@ -1155,29 +1155,15 @@ local pairs = [
         en = "Alp"
         ru = "Альп"
     }
-    {
-        // corpse.CorpseName = "An " + this.getName();
-        mode = "pattern"
-        en = "An <name:str>"
-        ru = "<name:t>"
-    }
     // en = "Corpse"  // internal property key
     // FILE: scripts/companions/types/companions_direwolf.nut
     {
         en = "Direwolf"
         ru = "Лютоволк"
     }
-    {
-        en = "A Direwolf"
-        ru = "Лютоволк"
-    }
     // FILE: scripts/companions/types/companions_hyena.nut
     {
         en = "Hyena"
-        ru = "Гиена"
-    }
-    {
-        en = "A Hyena"
         ru = "Гиена"
     }
     // FILE: scripts/companions/types/companions_nacho.nut
@@ -1189,12 +1175,6 @@ local pairs = [
     // en = "<this.getFlags().add(undead)>"  // internal flag operation
     // en = "body"    // internal sprite id
     // en = "head"    // internal sprite id
-    {
-        // corpse.CorpseName = "A " + this.getName();
-        mode = "pattern"
-        en = "A <name:str>"
-        ru = "<name:t>"
-    }
     // en = "<e.getFlags().set(Devoured, false)>"  // internal flag setter
     // FILE: scripts/companions/types/companions_noodle.nut
     {
@@ -1244,17 +1224,9 @@ local pairs = [
         en = "Schrat"
         ru = "Шрат"
     }
-    {
-        en = "A Schrat"
-        ru = "Шрат"
-    }
     // FILE: scripts/companions/types/companions_snake.nut
     {
         en = "Serpent"
-        ru = "Змей"
-    }
-    {
-        en = "A Serpent"
         ru = "Змей"
     }
     // FILE: scripts/companions/types/companions_spider.nut
@@ -1263,17 +1235,9 @@ local pairs = [
         ru = "Вебкнехт"
     }
     // en = "injury"  // internal sprite id
-    {
-        en = "A Webknecht"
-        ru = "Вебкнехт"
-    }
     // FILE: scripts/companions/types/companions_unhold.nut
     {
         en = "Unhold"
-        ru = "Тролль"
-    }
-    {
-        en = "An Unhold"
         ru = "Тролль"
     }
     // FILE: scripts/companions/types/companions_wardog.nut

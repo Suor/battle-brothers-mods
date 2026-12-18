@@ -11,7 +11,8 @@ cd ~/projects/bbm/bbtales
 
 - `tale_smoke.nut` + `tale_core.nut` — vanilla + frameworks: tame a direwolf (Tame is a ~3% roll at 1 HP,
   retried on fresh wolves), keep the collar through a save, unleash it next battle, leash back;
-  KB2 (a tamed Nachzehrer feasts and grows like a wild one).
+  KB2 (a tamed Nachzehrer feasts and grows like a wild one); a slain companion's corpse bears its
+  name.
 - `tale_smoke_reforged.nut` + `tale_reforged.nut` — Reforged 0.9.3: KB1 (Reach of every companion type
   vs the Reforged beast of its kind), KB2 again (size, HP and Reach growth), Unleash's nested tooltip.
 - `tale_no_stdlib.nut` — KB3 (fixed in 2.1): Tame's hit chance without stdlib.
