@@ -10,20 +10,8 @@ local function firstPick() {
         attack = score("ai_attack_default")};
 }
 
-// Recover ends Unstoppable, its stacks give AP: tired, two Thrusts left, he spends them
-test("recover: tired but Unstoppable x5, he keeps thrusting", function (t) {
-    t.state.restore <- ::Tales.tolerateRfAI();
-    local unstoppable = ::new("scripts/skills/perks/perk_rf_unstoppable");
-    unstoppable.m.Stacks = 5;
-    yield ::APT.recoverBattle(t, @(_max, _thrust) _max - 2 * _thrust, ["perks/perk_dodge", unstoppable]);
-    t.state.restore();
-    local b = firstPick();
-    t.probe("first pick", b);
-    t.eq(b.recover, 0, "recover score");
-});
-
-// The control: worn out, without the stacks Recover outweighs his Thrust
-test("recover: worn out, no Unstoppable, Recover outweighs Thrust", function (t) {
+// Worn out, one Thrust left: Recover outweighs it
+test("recover: worn out, Dodge, Recover outweighs Thrust", function (t) {
     t.state.restore <- ::Tales.tolerateRfAI();
     yield ::APT.recoverBattle(t, @(_max, _thrust) _max - _thrust, ["perks/perk_dodge"]);
     t.state.restore();

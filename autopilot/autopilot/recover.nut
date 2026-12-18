@@ -52,16 +52,6 @@ local function attackBehaviorScore(_agent) {
     return best > 0 ? best : ::Const.AI.Behavior.Score.Attack;
 }
 
-// Reforged's Unstoppable: AP and initiative per stack, a stack for each turn he attacks,
-// all lost on recovering
-local function unstoppableOf(_entity) {
-    return _entity.getSkills().getSkillByID("perk.rf_unstoppable");
-}
-local function stacksOf(_entity) {
-    local unstoppable = unstoppableOf(_entity);
-    return unstoppable == null ? 0 : unstoppable.m.Stacks;
-}
-
 mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
     // One evaluation's reading: his best attack, foes hitting him, what a later turn counts
     q.m.Mine <- null;
@@ -110,16 +100,16 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
         m.Measured = {};
         local recovered = ::Math.max(0, "getRecoveredFat" in _skill
             ? F - _skill.getRecoveredFat(_entity.getActionPoints()) : F / 2);
-        local early = measure(_entity, recovered, 0);
+        local early = measure(_entity, recovered);
         m.Later = Later;
         foreach (o in m.Foes)
             if (o.actor.getTile().getDistanceTo(_entity.getTile()) == 1
                 && nextOrder(o.actor) > early.order) m.Later = LaterBehind;
 
         local without = play(_entity, F, false), with = play(_entity, recovered, true);
-        local late = measure(_entity, without.turns[0].end, without.turns[1].stacks);
+        local late = measure(_entity, without.turns[0].end);
         local first = firstStrike(early, late, with.turns[1]);
-        local now = measure(_entity, F, stacksOf(_entity)).hit;
+        local now = measure(_entity, F).hit;
         local gain = (with.value + first - without.value) / ::Math.maxf(0.01, now);
         if (::Const.AI.VerboseMode)
             logInfo("* " + _entity.getName() + ": Recover gains " + gain + " attacks, first strike "
@@ -143,15 +133,13 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
         return foes;
     }
 
-    // What he deals and takes at a fatigue and Unstoppable stacks, read off him set so
-    q.measure <- function (_entity, _fatigue, _stacks) {
-        local key = ::Math.round(_fatigue) + "/" + _stacks;
+    // What he deals and takes at a fatigue, read off him set to it
+    q.measure <- function (_entity, _fatigue) {
+        local key = ::Math.round(_fatigue);
         if (key in m.Measured) return m.Measured[key];
-        local unstoppable = unstoppableOf(_entity);
-        local was = _entity.m.Fatigue, stacks = stacksOf(_entity), error = null;
+        local was = _entity.m.Fatigue, error = null;
         local r = {hit = 0.0, order = 0.0, taken = 0.0, foes = []};
-        _entity.m.Fatigue = ::Math.round(_fatigue);
-        if (unstoppable != null) unstoppable.m.Stacks = _stacks;
+        _entity.m.Fatigue = key;
         _entity.getSkills().update();
         try {
             r.hit = hitValue(m.Mine.skill, m.Mine.target);
@@ -165,7 +153,6 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
             error = err;
         }
         _entity.m.Fatigue = was;
-        if (unstoppable != null) unstoppable.m.Stacks = stacks;
         _entity.getSkills().update();
         if (error != null) throw error;
         return m.Measured[key] <- r;
@@ -176,28 +163,25 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
         local p = _entity.getCurrentProperties(), M = _entity.getFatigueMax();
         local R = ::Math.max(0, p.FatigueRecoveryRate) * p.FatigueRecoveryRateMult;
         local c = m.Mine.skill.getActionPointCost(), f = m.Mine.skill.getFatigueCost();
-        local stacks = stacksOf(_entity), A = _entity.getActionPointsMax() - stacks;
         local fat = _fatigue, ap = _entity.getActionPoints(), turns = [];
-        local st = _recover ? 0 : stacks;
         for (local i = 0; i < Horizon; i++) {
             if (i > 0) {
                 fat = ::Math.max(0, ::Math.min(M - 15, fat - R));
-                ap = A + st;
+                ap = _entity.getActionPointsMax();
             }
             local n = _recover && i == 0 ? 0
                 : ::Math.min(ap / c, f > 0 ? ::Math.floor((M - fat) / f) : ap / c);
             n = ::Math.max(0, n);
-            turns.push({n = n, start = fat, end = fat + n * f, stacks = st});
+            turns.push({n = n, start = fat, end = fat + n * f});
             fat += n * f;
-            if (n > 0) st = ::Math.min(stacks, st + 1);
         }
         // What is left of him, a rough chance he lives on: he loses no more than that,
         // and hits only while alive
         local value = 0.0, w = 1.0, alive = 1.0;
         foreach (t in turns) {
-            local taken = ::Math.minf(alive, measure(_entity, t.end, t.stacks).taken);
+            local taken = ::Math.minf(alive, measure(_entity, t.end).taken);
             t.alive <- alive;
-            value += w * (alive * t.n * measure(_entity, t.start, t.stacks).hit - taken);
+            value += w * (alive * t.n * measure(_entity, t.start).hit - taken);
             alive -= taken;
             w *= m.Later;
         }
