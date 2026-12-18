@@ -59,6 +59,10 @@ A whole hook file of a mod, absent from the running build, goes in as it is:
 
 A hook the running build already has is not sent again, the patch would wrap it twice: write one fixing its result.
 
+A method handed out as a function at creation keeps the old one: `tooltip_screen` gives `tooltip_events`' queries
+to its `Tooltip` module as listeners, so after hooking one set it again, e.g.
+`s.Tooltip.setOnQueryUIItemTooltipDataListener(s.TooltipEvents.onQueryUIItemTooltipData)` with `s = ::TooltipScreen.m`.
+
 Never:
 
 - patch one object (`::Tactical.State.get()`, an actor): it lasts till that object is gone, the next battle has a new

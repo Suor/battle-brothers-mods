@@ -48,6 +48,7 @@ local Layer = @"return function (w, orig) {
             if (t != null) r.push(t);
         }
     }
+    addState(::TooltipScreen);
     try {
         addState(::World.State);
         foreach (b in ::World.getPlayerRoster().getAll()) add(b);
