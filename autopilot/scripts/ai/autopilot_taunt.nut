@@ -19,10 +19,25 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
         return (_actor.getHitpoints() + _actor.getArmor(::Const.BodyPart.Body)) * (1.0 + ::Math.max(0, def) * 0.02);
     }
 
+    function maxRange( _actor ) {
+        local ret = 1;
+        foreach (s in _actor.getSkills().queryActives()) if (s.isAttack()) ret = ::Math.max(ret, s.getMaxRange());
+        return ret;
+    }
+
+    // A foe who can't get to the taunter attacks the ally holding him anyway: rooted, or held by more than two
+    // zones of control, which the AI never walks out of
+    function canCome( _entity, _target ) {
+        local tile = _target.getTile();
+        if (tile.getDistanceTo(_entity.getTile()) <= maxRange(_target)) return true;
+        return !_target.getCurrentProperties().IsRooted
+            && tile.getZoneOfControlCountOtherThan(_target.getAlliedFactions()) <= 2;
+    }
+
     // The weakest ally within the foe's reach: it hits one, a crowd of them doesn't outweigh an attack;
     // Reforged's defense debuff makes an adjacent foe worth it alone, unless it'd leave a sturdier ally for him
     function threatScore( _entity, _target ) {
-        local ranged = isRangedUnit(_target), reach = ::Math.max(1, _target.getIdealRange());
+        local ranged = isRangedUnit(_target), reach = maxRange(_target);
         local mine = sturdiness(_entity, ranged), score = 0.0, sturdier = false;
         foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction())) {
             if (a.getID() == _entity.getID() || !a.isAlive() || a.getTile().getDistanceTo(_target.getTile()) > reach) continue;
@@ -49,7 +64,7 @@ this.autopilot_taunt <- this.inherit("scripts/ai/tactical/behavior", {
         foreach (target in queryTargetsInMeleeRange(skill.getMinRange(), skill.getMaxRange(), skill.getMaxLevelDifference())) {
             if (target.isNonCombatant() || target.getMoraleState() == ::Const.MoraleState.Fleeing) continue;
             if (target.getCurrentProperties().IsStunned || target.getSkills().hasSkill("effects.taunted")) continue;
-            if (!skill.onVerifyTarget(myTile, target.getTile())) continue;
+            if (!skill.onVerifyTarget(myTile, target.getTile()) || !canCome(_entity, target)) continue;
             local score = threatScore(_entity, target);
             if (score > bestScore) {
                 best = target;

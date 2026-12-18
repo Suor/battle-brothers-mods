@@ -73,10 +73,12 @@ shield), toughened (`::Tales.toughen`), against 3–4 bandit thugs unless said o
 - `tale_reforged_vigor.nut` — Reforged's Bestial Vigor: tired and engaged, used after the swing fatigue allows, for
   another; kept while fresh.
 - `tale_taunt.nut` — Taunt on a foe that threatens a weaker ally: out of reach, adjacent (before the thrust), a
-  rooted marksman (before Shieldwall); not on a foe next to the taunter alone; a foe on several weaker allies weighs
-  as on the weakest one, below an attack.
-- `tale_taunt_reforged.nut` — Taunt under Reforged: a foe next to the taunter alone is taunted, not when it would leave
-  a sturdier ally for him.
+  rooted marksman (before Shieldwall), a shooter held by an ally, a rooted pikeman at his range, who then hits the
+  taunter; not on a foe next to the taunter alone, nor on one who can't come: rooted out of his range, held by three;
+  a foe on several weaker allies weighs as on the weakest one, below an attack. The taunted marksman shoots the
+  taunter, and with "Fix enemy AI bugs" off someone else, as in vanilla (V14, `../../VANILLA_BUGS.md`).
+- `tale_taunt_reforged.nut` — Taunt under Reforged: a foe next to the taunter alone is considered, not when it would
+  leave a sturdier ally for him.
 - `tale_stress_a.nut`, `tale_stress_b.nut`, `tale_stress_c.nut` — six bros on Autopilot against 25 kinds of foes
   (`::Const.World.Spawn` keys, resources 120): each battle must end with no script error and no turn
   longer than 40 s of game time. All pass.
