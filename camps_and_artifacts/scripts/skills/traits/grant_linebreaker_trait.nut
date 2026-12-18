@@ -6,7 +6,7 @@ this.grant_linebreaker_trait <- this.inherit("scripts/skills/traits/character_tr
 		this.m.ID = "trait.grant_linebreaker";
 		this.m.Name = "Grants Linebreaker";
 		this.m.Icon = "ui/traits/trait_icon_10.png";
-		this.m.Description = "Enables the Linebreaker Skill";
+		this.m.Description = "Enables the Linebreaker skill";
 
 	}
 

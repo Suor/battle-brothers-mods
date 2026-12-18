@@ -1949,10 +1949,6 @@ local pairs = [
         en = "Grants Linebreaker"
         ru = "Дарует Прорыв Строя"
     }
-    {
-        en = "Enables the Linebreaker Skill"
-        ru = "Открывает навык 'Прорыв строя'"
-    }
     // FILE: scripts/skills/traits/mind_immune_trait.nut
     {
         en = "Mind Immune"
