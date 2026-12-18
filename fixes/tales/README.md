@@ -29,6 +29,8 @@ cd ~/projects/bbm/bbtales
   being made keep his perk points, a later unlock spends one.
 - `tale_arena_collar.nut` — vanilla, Reforged, Hardened, Legends: an arena collar put on over a dog, taken off or gone
   after the arena fight, a load between or not: the same dog goes back on, not one like it; under Legends it stays off.
+- `tale_camera_focus.nut` — `--env game` only: the turn a mortar shell lands, the camera heads to show the impact
+  before it whistles down.
 
 Not covered: enemies shown right after a load (rendering), despawning units without a home
 settlement.

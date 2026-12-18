@@ -154,3 +154,13 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: a taunted marksman shoots a bro other than the taunter; test `autopilot/tales/tale_taunt.nut`,
   "taunt: a ranged foe shooting at a weaker ally".
 - Fixed by Hardened, which rewrites the function, and by Autopilot New: it scores the targets one by one, for enemies
+
+## V15. A mortar shell lands wherever the camera happens to look
+
+- `ai/tactical/behaviors/ai_mortar.nut:75-82`, `onExecute`: the turn the shell lands it calls `updateImpact` at once,
+  with no camera move; `ai_lightning_storm.nut:49-62` first shows its target through `adjustCameraToDestination` and
+  acts on the next execute.
+- Shows as: the shell whistles down and hits off-screen, or the camera reaches it only by moving on to the next actor.
+  Seen on x1, 2026-12-18.
+- Worked around: Hackflow's Fixes (`fixes/fixes/camera_focus.nut`): the camera shows the impact first, the shell
+  waits for it; test `fixes/tales/tale_camera_focus.nut`.

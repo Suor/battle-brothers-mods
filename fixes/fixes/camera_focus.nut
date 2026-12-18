@@ -87,4 +87,16 @@ mod.queue("<mod_swifter", function () {
                 || ::Tactical.CameraDirector.isIdle() && !::Tactical.getCamera().isMoving());
         }
     });
+
+    // a mortar shell lands where the camera looks, as lightning storm's does
+    mod.hook("scripts/ai/tactical/behaviors/ai_mortar", function (q) {
+        q.onExecute = @(__original) function (_entity) {
+            if (this.m.IsFirstExecuted && this.m.Target == null && this.m.Skill.isWaitingOnImpact()) {
+                this.m.IsFirstExecuted = false;
+                this.getAgent().adjustCameraToTarget(this.m.Skill.m.AffectedTiles[0]);
+                return false;
+            }
+            return __original(_entity);
+        }
+    });
 })
