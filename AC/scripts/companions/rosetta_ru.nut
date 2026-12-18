@@ -1255,5 +1255,152 @@ local pairs = [
         en = "Wolf"
         ru = "Волк"
     }
+
+    // The game's own translation says a corpse "был убит" whatever the name's gender
+    {
+        mode = "pattern"
+        en = "<name:str> был убит здесь."
+        ru = "<name:t> был убит здесь."
+        skip_unmatched = true
+    }
+    {
+        en = "был убит"
+        ff = "была убита"
+        fn = "было убито"
+        fp = "были убиты"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Lightning <killed:str> здесь."
+        ru = "Молния <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Bullet <killed:str> здесь."
+        ru = "Пуля <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Comet <killed:str> здесь."
+        ru = "Комета <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Grunt <killed:str> здесь."
+        ru = "Рявка <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Blaze <killed:str> здесь."
+        ru = "Вспышка <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Alpha <killed:str> здесь."
+        ru = "Альфа <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Storm <killed:str> здесь."
+        ru = "Буря <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Shade <killed:str> здесь."
+        ru = "Полутень <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Menace <killed:str> здесь."
+        ru = "Гроза <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Dust <killed:str> здесь."
+        ru = "Пыль <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Shadow <killed:str> здесь."
+        ru = "Тень <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Mayhem <killed:str> здесь."
+        ru = "Смута <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Razor <killed:str> здесь."
+        ru = "Бритва <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Fury <killed:str> здесь."
+        ru = "Ярость <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Dot <killed:str> здесь."
+        ru = "Точка <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Winter <killed:str> здесь."
+        ru = "Зима <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Banshee <killed:str> здесь."
+        ru = "Баньши <killed:ff> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Echo <killed:str> здесь."
+        ru = "Эхо <killed:fn> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Justice <killed:str> здесь."
+        ru = "Правосудие <killed:fn> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Omen <killed:str> здесь."
+        ru = "Знамение <killed:fn> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Lore <killed:str> здесь."
+        ru = "Предание <killed:fn> здесь."
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "Twilight <killed:str> здесь."
+        ru = "Сумерки <killed:fp> здесь."
+        skip_unmatched = true
+    }
 ]
 ::Rosetta.add(rosetta, pairs);
