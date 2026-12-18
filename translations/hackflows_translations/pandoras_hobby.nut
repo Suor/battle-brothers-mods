@@ -1396,7 +1396,7 @@ local pairs = [
     }
     {
         en = "Experiment #1909: A most curious reaction was discovered when the skull was filled with a mixture of powdered ancient bones and the hair of an especially powerful warlock. As of yet we have found no means of controlling or inhibiting the reaction, but the current results are exceptionally promising."
-        ru = "Опыт №1909: Любопытнейшая реакция обнаружилась, когда череп наполнили смесью толчёных древних костей и волос особо могущественного колдуна. Пока что мы не нашли способа ни управлять реакцией, ни подавить её, но нынешние результаты исключительно многообещающи."
+        ru = "Опыт 1909: Любопытнейшая реакция обнаружилась, когда череп наполнили смесью толчёных древних костей и волос особо могущественного колдуна. Пока что мы не нашли способа ни управлять реакцией, ни подавить её, но нынешние результаты исключительно многообещающи."
     }
     {
         en = "Worn in Accessory Slot"
@@ -1430,7 +1430,7 @@ local pairs = [
     }
     {
         en = "Experiment #2416: Two parts verdant slime, one relatively full large webknecht gland, plus a slowing toxin to stabalize. The end result of this particular experiment is a pot of foul smelling poisonous sludge that does not lose it potency despite extended use and exposure to the elements."
-        ru = "Эксперимент №2416: две части зелёной слизи, одна почти полная железа крупного сетеплёта и замедляющий токсин для устойчивости. Итог этого опыта — горшок зловонной ядовитой жижи, что не теряет силы, сколько её ни расходуй и сколько ни держи под открытым небом."
+        ru = "Эксперимент 2416: две части зелёной слизи, одна почти полная железа крупного сетеплёта и замедляющий токсин для устойчивости. Итог этого опыта — горшок зловонной ядовитой жижи, что не теряет силы, сколько её ни расходуй и сколько ни держи под открытым небом."
     }
     {
         en = "A pot of poison that can be used to coat your weapons. Be careful not to spill!"
@@ -1447,7 +1447,7 @@ local pairs = [
     }
     {
         en = "Experiment #1537: While all attempts to harness the energies and knowledge trapped in ectoplasm were ostensibly failures, placing the resulting liquid in a vial with this ingenious stopper creates a rather startling result when shaken."
-        ru = "Эксперимент №1537: все попытки обуздать силы и знания, заключённые в эктоплазме, вроде бы провалились, однако если закупорить получившуюся жидкость в склянке этой хитроумной пробкой и встряхнуть, результат выходит весьма ошеломительный."
+        ru = "Эксперимент 1537: все попытки обуздать силы и знания, заключённые в эктоплазме, вроде бы провалились, однако если закупорить получившуюся жидкость в склянке этой хитроумной пробкой и встряхнуть, результат выходит весьма ошеломительный."
     }
     {
         en = "Releases a geistly wail when shaken!"
@@ -1832,7 +1832,7 @@ local pairs = [
     }
     {
         en = "Research Note #171: An ancient tome filled with as of yet indecipherable writings and inscrutable diagrams. One can only wonder on its contents. Personal journal of some long dead librarian? A favored storybook? Or perhaps the records of a lost civilization?"
-        ru = "Заметка исследователя №171: древний фолиант, полный пока не расшифрованных записей и непостижимых схем. Остаётся лишь гадать о его содержании. Личный дневник давно почившего библиотекаря? Любимая книжка сказок? Или, быть может, летопись сгинувшей цивилизации?"
+        ru = "Заметка исследователя 171: древний фолиант, полный пока не расшифрованных записей и непостижимых схем. Остаётся лишь гадать о его содержании. Личный дневник давно почившего библиотекаря? Любимая книжка сказок? Или, быть может, летопись сгинувшей цивилизации?"
     }
     // FILE: scripts/items/loot/ph_bros_coin_00_item.nut
     {
@@ -2061,7 +2061,7 @@ local pairs = [
     }
     {
         en = "Research Note #509: By all appearances the ancients possessed an abundance of jewelry. A great deal of their society must have necessarily been focused on its manufacture. For near every ancient corpse is draped in some finery or another. With such obsessions did they neglect to provide for the regular obligations and necessities of life? Is this the hubris that felled their empire?"
-        ru = "Заметка исследователя №509: судя по всему, украшений у древних было в изобилии. Немалая часть их общества, должно быть, только их и изготавливала. Ведь почти на каждом древнем трупе висит та или иная побрякушка. Не забросили ли они, одержимые этим, обычные обязанности и насущные нужды? Не эта ли гордыня погубила их империю?"
+        ru = "Заметка исследователя 509: судя по всему, украшений у древних было в изобилии. Немалая часть их общества, должно быть, только их и изготавливала. Ведь почти на каждом древнем трупе висит та или иная побрякушка. Не забросили ли они, одержимые этим, обычные обязанности и насущные нужды? Не эта ли гордыня погубила их империю?"
     }
     // FILE: scripts/items/misc/anatomist/pandora/ph_inc_alp_potion_item.nut
     {
@@ -2268,7 +2268,7 @@ local pairs = [
     }
     {
         en = "Research Note #2492 - A most fascinating creature, the alp is said to see using a secret third eye, like this particularly fine specimen. There is however, the oft neglected detail that alp bodies are covered in a variety of soft 'horns' that I surmise must serve a similar function as a cat's whiskers."
-        ru = "Заметка исследователя №2492 — удивительнейшее создание: говорят, альп видит тайным третьим глазом, вроде этого на редкость прекрасного образца. Однако часто упускают из виду, что тела альпов покрыты множеством мягких 'рожек', которые, как я полагаю, служат той же цели, что и кошачьи усы."
+        ru = "Заметка исследователя 2492 — удивительнейшее создание: говорят, альп видит тайным третьим глазом, вроде этого на редкость прекрасного образца. Однако часто упускают из виду, что тела альпов покрыты множеством мягких 'рожек', которые, как я полагаю, служат той же цели, что и кошачьи усы."
     }
     // FILE: scripts/items/misc/ph_broken_net.nut
     {
@@ -2286,7 +2286,7 @@ local pairs = [
     }
     {
         en = "Research Note #42: Another of the plethora of poorly collected and inadaquately preserved research samples. And, yet there may still be secrets of profound and terrible importance slowly decaying inside this jar."
-        ru = "Заметка исследователя №42: очередной из множества кое-как собранных и плохо сохранённых образцов. И всё же в этой банке, быть может, медленно разлагаются тайны глубокой и страшной важности."
+        ru = "Заметка исследователя 42: очередной из множества кое-как собранных и плохо сохранённых образцов. И всё же в этой банке, быть может, медленно разлагаются тайны глубокой и страшной важности."
     }
     // FILE: scripts/items/misc/ph_ghost_blood_item.nut
     {
@@ -2295,7 +2295,7 @@ local pairs = [
     }
     {
         en = "Research Note #1537 - By what process do ethereal vapors or geist 'flesh' become denatured into this gelatinous blood-like substance? If one could reverse this process a man could walk through walls!"
-        ru = "Заметка исследователя №1537 — как эфирные испарения или 'плоть' призрака превращаются в это студенистое, похожее на кровь вещество? Обратив этот процесс, человек смог бы ходить сквозь стены!"
+        ru = "Заметка исследователя 1537 — как эфирные испарения или 'плоть' призрака превращаются в это студенистое, похожее на кровь вещество? Обратив этот процесс, человек смог бы ходить сквозь стены!"
     }
     // FILE: scripts/items/misc/ph_ghoul_brain_item.nut
     {
@@ -2304,7 +2304,7 @@ local pairs = [
     }
     {
         en = "Research Note #1842-B: This particular brain is slightly remarkable for its unusual color, however, this particular quirk elucidates little."
-        ru = "Заметка исследователя №1842-B: этот мозг слегка примечателен своим необычным цветом, однако сия причуда мало что проясняет."
+        ru = "Заметка исследователя 1842-B: этот мозг слегка примечателен своим необычным цветом, однако сия причуда мало что проясняет."
     }
     // FILE: scripts/items/misc/ph_ghoul_guts_item.nut
     {
@@ -2313,7 +2313,7 @@ local pairs = [
     }
     {
         en = "Research Note #1842: What allows the insatiable ghouls to grow so rapidly? Swallow men whole? And, how does one extract the answers from this mass of foul festering filth?"
-        ru = "Заметка исследователя №1842: что позволяет ненасытным нахцерерам так быстро расти? И глотать людей целиком? И как извлечь ответы из этой массы мерзкой гниющей дряни?"
+        ru = "Заметка исследователя 1842: что позволяет ненасытным нахцерерам так быстро расти? И глотать людей целиком? И как извлечь ответы из этой массы мерзкой гниющей дряни?"
     }
     // FILE: scripts/items/misc/ph_goblin_champ_ear_item.nut
     {
@@ -2322,7 +2322,7 @@ local pairs = [
     }
     {
         en = "Research Note #1860: Largely identical to samples retrieved from lesser goblins. No great differences in physiology. Cheap jewelry does little to improve its scientific or market value."
-        ru = "Заметка исследователя №1860: почти не отличается от образцов, взятых у гоблинов попроще. Существенных различий в строении нет. Дешёвые украшения мало прибавляют ему научной или рыночной ценности."
+        ru = "Заметка исследователя 1860: почти не отличается от образцов, взятых у гоблинов попроще. Существенных различий в строении нет. Дешёвые украшения мало прибавляют ему научной или рыночной ценности."
     }
     // FILE: scripts/items/misc/ph_goblin_fetish_item.nut
     {
@@ -2331,7 +2331,7 @@ local pairs = [
     }
     {
         en = "Research Note #1954: Greenfolk Shaman's oft exhibit a proclivity for all manner of strange unexplained abilities the lay folk refer to as 'magic'. Their bodies and personal effects must hold some clues as to the nature of their uncanny abilities. What purpose does the fetish serve? Also, our inability to procure a fully intact fetish is a curious detail in itself."
-        ru = "Заметка исследователя №1954: шаманы зеленокожих частенько выказывают всяческие странные необъяснимые способности, которые простой люд зовёт 'магией'. Их тела и личные вещи должны хранить подсказки о природе этих жутких способностей. Зачем нужен фетиш? Любопытно и то, что нам никак не удаётся добыть хоть один целый фетиш."
+        ru = "Заметка исследователя 1954: шаманы зеленокожих частенько выказывают всяческие странные необъяснимые способности, которые простой люд зовёт 'магией'. Их тела и личные вещи должны хранить подсказки о природе этих жутких способностей. Зачем нужен фетиш? Любопытно и то, что нам никак не удаётся добыть хоть один целый фетиш."
     }
     // FILE: scripts/items/misc/ph_hexe_head_item.nut
     {
@@ -2340,7 +2340,7 @@ local pairs = [
     }
     {
         en = "Research Note #2078 - in a florid cursive sccrawl: One hexe head. Hair shorn off; still frightens superstisious folk - alas research requires funding. Prelimenary measures within human parameters. Question: If hexe magic is in the brain, is it safe to cut the skull? Unknown."
-        ru = "Заметка исследователя №2078, витиеватыми каракулями: одна голова ведьмы. Волосы сбриты; суеверный люд всё равно пугается — увы, исследованиям нужны деньги. Предварительные замеры в пределах человеческих. Вопрос: если ведьмина магия в мозге, безопасно ли вскрывать череп? Неизвестно."
+        ru = "Заметка исследователя 2078, витиеватыми каракулями: одна голова ведьмы. Волосы сбриты; суеверный люд всё равно пугается — увы, исследованиям нужны деньги. Предварительные замеры в пределах человеческих. Вопрос: если ведьмина магия в мозге, безопасно ли вскрывать череп? Неизвестно."
     }
     // FILE: scripts/items/misc/ph_hyena_gland_item.nut
     {
@@ -2349,11 +2349,11 @@ local pairs = [
     }
     {
         en = "Research Note #1992-W: The enlarged & discolored adrenal gland of a particularly terrible direwolf specimen. If one could reduce the size of these glands, perhaps a less irascible direwolf might be created?"
-        ru = "Заметка исследователя №1992-W: увеличенный и обесцвеченный надпочечник особо жуткого лютоволка. Если уменьшить эти железы, быть может, удастся вывести лютоволка посговорчивее?"
+        ru = "Заметка исследователя 1992-W: увеличенный и обесцвеченный надпочечник особо жуткого лютоволка. Если уменьшить эти железы, быть может, удастся вывести лютоволка посговорчивее?"
     }
     {
         en = "Research Note #1992-H: The presumed adrenal gland of a southern hyena that bares a remarkable sembalace to that of the northen direwolf. Are these species perhaps realted? Was there once a terrible dire-hyena-wolf that sired them both?"
-        ru = "Заметка исследователя №1992-H: предположительно надпочечник южной гиены, на диво схожий с надпочечником северного лютоволка. Не родня ли эти виды? Не было ли некогда жуткого гиено-лютоволка, от которого пошли оба?"
+        ru = "Заметка исследователя 1992-H: предположительно надпочечник южной гиены, на диво схожий с надпочечником северного лютоволка. Не родня ли эти виды? Не было ли некогда жуткого гиено-лютоволка, от которого пошли оба?"
     }
     // FILE: scripts/items/misc/ph_orc_head_item.nut
     {
@@ -2362,7 +2362,7 @@ local pairs = [
     }
     {
         en = "Research Note #590: If one could somehow grant life or perhaps even undeath to a severed head would it still retain its secrets? Or, when the spark of life flees the body does it extract our truths as well as our being? The undead do seem to wholly lack intelligence and exhibit only the faintest will, most likely instilled by the master that granted them undeath. Erm. One Orc head. Largely intact, with a forehead hard as plate."
-        ru = "Заметка исследователя №590: если бы отрубленной голове удалось даровать жизнь или хотя бы нежизнь, сохранила бы она свои тайны? Или искра жизни, покидая тело, уносит с собой не только наше существо, но и наши истины? Нежить и впрямь, похоже, начисто лишена разума и выказывает лишь слабейшую волю, скорее всего вложенную хозяином, что даровал ей нежизнь. Кхм. Одна голова орка. Почти целая, лоб твёрдый, как латы."
+        ru = "Заметка исследователя 590: если бы отрубленной голове удалось даровать жизнь или хотя бы нежизнь, сохранила бы она свои тайны? Или искра жизни, покидая тело, уносит с собой не только наше существо, но и наши истины? Нежить и впрямь, похоже, начисто лишена разума и выказывает лишь слабейшую волю, скорее всего вложенную хозяином, что даровал ей нежизнь. Кхм. Одна голова орка. Почти целая, лоб твёрдый, как латы."
     }
     // FILE: scripts/items/misc/ph_sand_jar_item.nut
     {
@@ -2371,7 +2371,7 @@ local pairs = [
     }
     {
         en = "Research Note #2180 - How does unlife beget life? And, how again does it lose it? Is the spark of life so fragile that through the meanest force one may extinguish it even in so sturdy and unliving of a vessel?"
-        ru = "Заметка исследователя №2180 - Как не-жизнь порождает жизнь? И как она снова её теряет? Неужели искра жизни столь хрупка, что даже ничтожнейшая сила способна погасить её в столь прочном и неживом сосуде?"
+        ru = "Заметка исследователя 2180 - Как не-жизнь порождает жизнь? И как она снова её теряет? Неужели искра жизни столь хрупка, что даже ничтожнейшая сила способна погасить её в столь прочном и неживом сосуде?"
     }
     // FILE: scripts/items/misc/ph_schrat_sprouts_item.nut
     {
@@ -2380,7 +2380,7 @@ local pairs = [
     }
     {
         en = "Research Note #2782: How have schrat crossed the line between plant and animal? Or, perhaps, one should consider a more mundane line of inquiry? Roots? Rhizomes? Neither? Are these tendrils edible? A Schrat could provide a near endless supply of this ruffage..."
-        ru = "Заметка исследователя №2782: Как лешие перешли черту между растением и животным? Или, быть может, стоит задаться вопросом попроще? Корни? Корневища? Ни то, ни другое? Съедобны ли эти побеги? Леший мог бы снабжать нас этим грубым кормом почти без конца..."
+        ru = "Заметка исследователя 2782: Как лешие перешли черту между растением и животным? Или, быть может, стоит задаться вопросом попроще? Корни? Корневища? Ни то, ни другое? Съедобны ли эти побеги? Леший мог бы снабжать нас этим грубым кормом почти без конца..."
     }
     // FILE: scripts/items/misc/ph_skele_clavicle_item.nut
     {
@@ -2389,7 +2389,7 @@ local pairs = [
     }
     {
         en = "Research Note #2935: Despite their advanced age which should have rendered them into dust and fertilizer, the bones of the Ancient Dead are unfathomably sturdy. If one we could grant such prowess to men; they would be as lesser gods with bones of stone and iron."
-        ru = "Заметка исследователя №2935: Несмотря на почтенный возраст, который давно должен был обратить их в прах и удобрение, кости древних мертвецов непостижимо крепки. Если бы мы могли даровать такую мощь людям, они стали бы младшими богами с костями из камня и железа."
+        ru = "Заметка исследователя 2935: Несмотря на почтенный возраст, который давно должен был обратить их в прах и удобрение, кости древних мертвецов непостижимо крепки. Если бы мы могли даровать такую мощь людям, они стали бы младшими богами с костями из камня и железа."
     }
     // FILE: scripts/items/misc/ph_skele_skull_item.nut
     {
@@ -2398,7 +2398,7 @@ local pairs = [
     }
     {
         en = "Research Note #1909: The fully intact skull of an Ancient Dead of some regard. What secrets did this vessel once hold? What great ideas and lost technologies could be rediscovered if one could interrogate these wisened dead? Does such great knowledge leave any indelible marks or energies behind that we may yet still extract?"
-        ru = "Заметка исследователя №1909: Совершенно целый череп одного из древних мертвецов, и не из последних. Какие тайны некогда хранил этот сосуд? Какие великие идеи и утраченные знания можно было бы открыть заново, если бы удалось допросить этих премудрых мертвецов? Оставляет ли столь великое знание неизгладимые следы или силы, которые мы ещё сумеем извлечь?"
+        ru = "Заметка исследователя 1909: Совершенно целый череп одного из древних мертвецов, и не из последних. Какие тайны некогда хранил этот сосуд? Какие великие идеи и утраченные знания можно было бы открыть заново, если бы удалось допросить этих премудрых мертвецов? Оставляет ли столь великое знание неизгладимые следы или силы, которые мы ещё сумеем извлечь?"
     }
     // FILE: scripts/items/misc/ph_skele_sternum_item.nut
     {
@@ -2407,7 +2407,7 @@ local pairs = [
     }
     {
         en = "Research Note #2766: The Ancient Dead lack flesh to wound. Strikes that should pierce them find no flesh to bite and are turned aside by their unnaturally sturdy bones. A man with such ribs would alas still bleed, however, this inner armor would still as such protect and limit mortal wounds to his most vital organs."
-        ru = "Заметка исследователя №2766: У древних мертвецов нет плоти, которую можно ранить. Удары, что должны пронзить их, не находят плоти и отскакивают от их неестественно крепких костей. Человек с такими рёбрами, увы, всё равно истекал бы кровью, однако эта внутренняя броня всё же защитила бы его самые важные органы и уберегла от смертельных ран."
+        ru = "Заметка исследователя 2766: У древних мертвецов нет плоти, которую можно ранить. Удары, что должны пронзить их, не находят плоти и отскакивают от их неестественно крепких костей. Человек с такими рёбрами, увы, всё равно истекал бы кровью, однако эта внутренняя броня всё же защитила бы его самые важные органы и уберегла от смертельных ран."
     }
     // FILE: scripts/items/misc/ph_snake_scales_item.nut
     {
@@ -2416,7 +2416,7 @@ local pairs = [
     }
     {
         en = "Research Note #657: Serpents are a cylindrical vessel of dense muscle surrounding a disgestive tract and covered in a layer of natural chainmail. One might expect a serpent clad in armor thus to be as slow as the perverbial snail who carries a house upon his back, but the coiled muscles of a serpent propel its strikes with speed surpassing that of any man."
-        ru = "Заметка исследователя №657: Аспид - это цилиндрический сосуд из плотных мышц вокруг пищеварительного тракта, покрытый слоем природной кольчуги. Можно было бы ожидать, что закованный в такую броню аспид будет медлителен, как пресловутая улитка, что носит дом на спине, однако свитые кольцами мышцы бросают аспида в атаку быстрее, чем ударит любой человек."
+        ru = "Заметка исследователя 657: Аспид - это цилиндрический сосуд из плотных мышц вокруг пищеварительного тракта, покрытый слоем природной кольчуги. Можно было бы ожидать, что закованный в такую броню аспид будет медлителен, как пресловутая улитка, что носит дом на спине, однако свитые кольцами мышцы бросают аспида в атаку быстрее, чем ударит любой человек."
     }
     // FILE: scripts/items/misc/ph_spider_eyes_item.nut
     {
@@ -2425,7 +2425,7 @@ local pairs = [
     }
     {
         en = "Research Note #2416: A simultaneous analysis the properties of the blood, venom, and eyes of these fascinating arachnids could uncover both the nature of their excellent vision and new preservation techniques for organic matter... Alas, both are unlikely as the mixture is steadily disolving into a simple verdant slime."
-        ru = "Заметка исследователя №2416: Совместный анализ свойств крови, яда и глаз этих удивительных паукообразных мог бы раскрыть и природу их превосходного зрения, и новые способы сохранения органики... Увы, и то и другое маловероятно: смесь неуклонно растворяется в обычную зелёную слизь."
+        ru = "Заметка исследователя 2416: Совместный анализ свойств крови, яда и глаз этих удивительных паукообразных мог бы раскрыть и природу их превосходного зрения, и новые способы сохранения органики... Увы, и то и другое маловероятно: смесь неуклонно растворяется в обычную зелёную слизь."
     }
     // FILE: scripts/items/misc/ph_spider_gland_item.nut
     {
@@ -2434,7 +2434,7 @@ local pairs = [
     }
     {
         en = "Research Note #2416G: The auxillary poison gland of a mutant Webknecht. This gland is unique in both color and poison. Why would a Webknecht require such potent venom? Perhaps its progeny one day cannibalize its own kin?"
-        ru = "Заметка исследователя №2416G: Добавочная ядовитая железа сетеплёта-мутанта. Эта железа уникальна и цветом, и ядом. Зачем сетеплёту такой сильный яд? Быть может, его потомство однажды пожирает собственных сородичей?"
+        ru = "Заметка исследователя 2416G: Добавочная ядовитая железа сетеплёта-мутанта. Эта железа уникальна и цветом, и ядом. Зачем сетеплёту такой сильный яд? Быть может, его потомство однажды пожирает собственных сородичей?"
     }
     // FILE: scripts/items/misc/ph_spider_silk_item.nut
     {
@@ -2443,7 +2443,7 @@ local pairs = [
     }
     {
         en = "Research Note #2416s: Silk threads of unusual strength and hue. Did the creature that excreted them have an especially iron-rich diet?"
-        ru = "Заметка исследователя №2416s: Шёлковые нити необычайной прочности и оттенка. Неужто тварь, что их выделила, питалась чем-то особенно богатым железом?"
+        ru = "Заметка исследователя 2416s: Шёлковые нити необычайной прочности и оттенка. Неужто тварь, что их выделила, питалась чем-то особенно богатым железом?"
     }
     // FILE: scripts/items/misc/ph_unhold_bones_item.nut
     {
@@ -2452,7 +2452,7 @@ local pairs = [
     }
     {
         en = "Research Note #61U -- phalic doodles have been scribbled in the margins: Disregard the churlish marginalia; idle mercenaries have no respect for science. These remarkable bones are both larger and sturdier than 'common' giant's bones. Thes giants must consume an inordinate quantity of bones."
-        ru = "Заметка исследователя №61U -- на полях намалёваны похабные каракули: Не обращайте внимания на хамские приписки: праздные наёмники науку не уважают. Эти поразительные кости и крупнее, и крепче 'обычных' костей троллей. Видимо, эти тролли пожирают неимоверное количество костей."
+        ru = "Заметка исследователя 61U -- на полях намалёваны похабные каракули: Не обращайте внимания на хамские приписки: праздные наёмники науку не уважают. Эти поразительные кости и крупнее, и крепче 'обычных' костей троллей. Видимо, эти тролли пожирают неимоверное количество костей."
     }
     // FILE: scripts/items/misc/ph_unhold_heart_item.nut
     {
@@ -2461,7 +2461,7 @@ local pairs = [
     }
     {
         en = "Research Note #61C: This marvelous cardiac specimen is a solid wall of muscle with an unatural hue. Superstitious folk claim it was 'touched' by the Ijirok. Supposedly, consuming it will soemtimes bestow his blessing upon the eater, but suitable volunteers have been hard to retain."
-        ru = "Заметка исследователя №61C: Этот изумительный образец сердечной мышцы - сплошная стена мускулов неестественного оттенка. Суеверный люд твердит, что его 'коснулся' Иджирок. Говорят, съевший его порой получает благословение Иджирока, но добровольцы почему-то надолго не задерживаются."
+        ru = "Заметка исследователя 61C: Этот изумительный образец сердечной мышцы - сплошная стена мускулов неестественного оттенка. Суеверный люд твердит, что его 'коснулся' Иджирок. Говорят, съевший его порой получает благословение Иджирока, но добровольцы почему-то надолго не задерживаются."
     }
     // FILE: scripts/items/misc/ph_unhold_liver_item.nut
     {
@@ -2470,7 +2470,7 @@ local pairs = [
     }
     {
         en = "Research Note #61 - traced over until it cut through the page: Superstitious fools focus on the grandiose cardiac muscles when the real science involves this infinitely regenerating organ. It must be the source of the beast's uncanny regenerative abilities."
-        ru = "Заметка исследователя №61 - обведено столько раз, что бумага прорвалась: Суеверные глупцы восхищаются величественной сердечной мышцей, тогда как настоящая наука кроется в этом бесконечно восстанавливающемся органе. Именно он, должно быть, источник сверхъестественной живучести зверя."
+        ru = "Заметка исследователя 61 - обведено столько раз, что бумага прорвалась: Суеверные глупцы восхищаются величественной сердечной мышцей, тогда как настоящая наука кроется в этом бесконечно восстанавливающемся органе. Именно он, должно быть, источник сверхъестественной живучести зверя."
     }
     // FILE: scripts/items/misc/ph_vamp_skull_item.nut
     {
@@ -2479,7 +2479,7 @@ local pairs = [
     }
     {
         en = "Research Note #185: Upon death the necrosavant's body is reduced to ashes, yet its skull remains intact. Further examination shows the bone is of typical hardness, but yields no further explaination for this phenomenon. There is also the supposition that necromancers and necrosavants may related, however, I have found no evidence as such."
-        ru = "Заметка исследователя №185: После смерти тело некрокультиста обращается в пепел, но череп остаётся целым. Дальнейшее изучение показывает, что кость самой обычной твёрдости, и иного объяснения этому явлению не даёт. Есть также предположение, что некроманты и некрокультисты в родстве, однако никаких тому доказательств я не нашёл."
+        ru = "Заметка исследователя 185: После смерти тело некрокультиста обращается в пепел, но череп остаётся целым. Дальнейшее изучение показывает, что кость самой обычной твёрдости, и иного объяснения этому явлению не даёт. Есть также предположение, что некроманты и некрокультисты в родстве, однако никаких тому доказательств я не нашёл."
     }
     // FILE: scripts/items/misc/ph_warlock_hair_item.nut
     {
@@ -2488,7 +2488,7 @@ local pairs = [
     }
     {
         en = "Research Note #849 - on a page marred with dark smudges: Studies on the nature #f undeath have #ften been postulated to be the ### to unlocking th# secrets of immortal###. Whatever ### methods achieved, the donor ## #### sample has decayed at an alarming rate; turning enitrely to ash!"
-        ru = "Заметка исследователя №849 - на странице в тёмных пятнах: Изучение природы #е-смерти ч#сто называют ### к разгадке та#н бессмерт###. Каким бы ### методом ни был получен, ## #### образец донора распадается с пугающей быстротой, целиком обращаясь в пепел!"
+        ru = "Заметка исследователя 849 - на странице в тёмных пятнах: Изучение природы #е-смерти ч#сто называют ### к разгадке та#н бессмерт###. Каким бы ### методом ни был получен, ## #### образец донора распадается с пугающей быстротой, целиком обращаясь в пепел!"
     }
     // FILE: scripts/items/misc/ph_wolf_pelt_item.nut
     {
@@ -2497,7 +2497,7 @@ local pairs = [
     }
     {
         en = "Research Note #1992: Particularly irascible direwolf specimen are apparently predisposed to albinism. This leaves one to ponder, is their albinism the cause of their terrible nature or has some other feature of their anatomy stripped them of both their pigmentation and their sanity?"
-        ru = "Заметка исследователя №1992: Особо злобные лютоволки, по-видимому, предрасположены к альбинизму. Остаётся лишь гадать: альбинизм ли причина их ужасного нрава, или же какая-то иная особенность их строения лишила их разом и окраски, и рассудка?"
+        ru = "Заметка исследователя 1992: Особо злобные лютоволки, по-видимому, предрасположены к альбинизму. Остаётся лишь гадать: альбинизм ли причина их ужасного нрава, или же какая-то иная особенность их строения лишила их разом и окраски, и рассудка?"
     }
     // FILE: scripts/items/misc/ph_wurm_scales_item.nut
     {
@@ -2506,7 +2506,7 @@ local pairs = [
     }
     {
         en = "Research Note #2901: I hypothesize, that with a sufficient application of alkali, the soft tissues of the rather vexing creature known as the lindwurm may be preserved for further study. Mayhaps, one day, we will have the ability to render fighting men and their arms immune to the foul acidic blood."
-        ru = "Заметка исследователя №2901: Предполагаю, что при достаточном количестве щёлочи мягкие ткани весьма досадного создания, известного как линдвурм, можно сохранить для дальнейшего изучения. Быть может, однажды мы научимся делать бойцов и их оружие неуязвимыми для мерзкой кислотной крови."
+        ru = "Заметка исследователя 2901: Предполагаю, что при достаточном количестве щёлочи мягкие ткани весьма досадного создания, известного как линдвурм, можно сохранить для дальнейшего изучения. Быть может, однажды мы научимся делать бойцов и их оружие неуязвимыми для мерзкой кислотной крови."
     }
     // FILE: scripts/items/misc/ph_zombie_blood_item.nut
     {
@@ -2515,7 +2515,7 @@ local pairs = [
     }
     {
         en = "Research Note #341 - hastily scribbled in a margin: A simultaneously grotesque and rather disappointing sample. This lump of necrotized flesh and congealed blood is nearly devoid of scientific intrigue."
-        ru = "Заметка исследователя №341 - торопливо нацарапано на полях: Образец одновременно гротескный и довольно разочаровывающий. Этот ком омертвевшей плоти и свернувшейся крови почти лишён научного интереса."
+        ru = "Заметка исследователя 341 - торопливо нацарапано на полях: Образец одновременно гротескный и довольно разочаровывающий. Этот ком омертвевшей плоти и свернувшейся крови почти лишён научного интереса."
     }
     // FILE: scripts/items/misc/ph_zombie_ring_item.nut
     {
@@ -2524,7 +2524,7 @@ local pairs = [
     }
     {
         en = "Research Note #1069: Signet ring. Damaged beyond repair. Recovered from one of the especially large walking corpses colloquially referred to as a Fallen Hero. Was this man truly a hero? Could he not have been just a random brigand, bastard, or forgotten hedge knight that received the misfortunate gift of putrified undeath. Only this ring may hold the answer to that inquiry."
-        ru = "Заметка исследователя №1069: Перстень с печаткой. Повреждён безвозвратно. Снят с одного из особенно крупных ходячих трупов, в народе именуемых павшими героями. Был ли этот человек и вправду героем? Или то был обычный разбойник, ублюдок или забытый странствующий рыцарь, которому выпал злосчастный дар гнилой нежизни? Ответ может хранить лишь это кольцо."
+        ru = "Заметка исследователя 1069: Перстень с печаткой. Повреждён безвозвратно. Снят с одного из особенно крупных ходячих трупов, в народе именуемых павшими героями. Был ли этот человек и вправду героем? Или то был обычный разбойник, ублюдок или забытый странствующий рыцарь, которому выпал злосчастный дар гнилой нежизни? Ответ может хранить лишь это кольцо."
     }
     // FILE: scripts/items/shields/named/ph_named_craftable_lindwurm_shield.nut
     {
