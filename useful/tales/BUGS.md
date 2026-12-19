@@ -43,8 +43,8 @@ Running the vanilla `tale_core.nut` on Legends (`-r mod_legends==19.4.23`) fails
     at -> useful/hand_to_hand.nut : 91
     at -> modern_hooks/private_globals.nut : 368   (_src = scripts/skills/backgrounds/brawler_background)
   ```
-- Suspected code: `useful/useful/hand_to_hand.nut:41` and `:56` (`q.onUpdate`/`q.onAnySkillUsed = @(__original)` on
-  `actives/hand_to_hand`) and `:90` (`q.onAnySkillUsed` on `backgrounds/brawler_background`): wrapping requires the
+- Suspected code: `useful/useful/hand_to_hand.nut:41` and `:54` (`q.onUpdate`/`q.onAnySkillUsed = @(__original)` on
+  `actives/hand_to_hand`) and `:89` (`q.onAnySkillUsed` on `backgrounds/brawler_background`): wrapping requires the
   function to exist in the class chain; Legends' versions don't define them. Unchanged in HEAD (0.7 + Modern Hooks
   move `3bec74a`). Fix: `mod.conflictWith("mod_legends")`, or guard with `"onUpdate" in q` / define instead of wrap.
 - Repro: load Useful Things against a stub `scripts/skills/actives/hand_to_hand` and `brawler_background` without
