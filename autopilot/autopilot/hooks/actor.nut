@@ -45,7 +45,7 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
             // it's his turn (Reforged's Recover, Unstoppable): unlock it for them, if the turn is still his
             local bar = ::Tactical.TurnSequenceBar, locked = bar.m.IsLocked, current = bar.m.CurrentEntities;
             if (current.len() != 0 && current[0].getID() == getID()) bar.m.IsLocked = false;
-            ::Tactical.State.m.autopilot_IsTurnEnding = true;
+            ::Tactical.State.m.autopilot_TurnEndingFrame = ::Time.getFrame();
             local function tryUseSkill(id, t) {
                 local s = skills.getSkillByID(id);
                 // MSU tells skills of a refused use too, Reforged's Unstoppable loses its stacks on a refused Recover
@@ -85,7 +85,7 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
                     && getFatigue() > m.CurrentProperties.FatigueRecoveryRate)
                 tryUseSkill("actives.recover", tile);
             bar.m.IsLocked = locked;
-            ::Tactical.State.m.autopilot_IsTurnEnding = false;
+            ::Tactical.State.m.autopilot_TurnEndingFrame = -1;
         }
 
         __original();

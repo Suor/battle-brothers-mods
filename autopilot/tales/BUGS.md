@@ -162,24 +162,6 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Tests pass: `edge::KB36…` (a skill key during an Autopilot turn changes nothing), `legends_summons::KB36 Legends`
   (same on Legends).
 
-### KB38. A bro on AI choosing Recover hangs the battle under Legends 20 — high, open
-- Source: https://bb.hackflow.ru/log/start-new-lone-wolf (2026-12-18, AP 3.1.1, Legends 20.0.8,
-  Fantasy Brothers 7.2, lone wolf): "everything works as intended until my bro uses recover. then
-  the game lags out".
-- Repro: `probe_tmp_legends_recover.nut` (`tale_recover.nut`'s first test on Legends 20.0.0),
-  `--env code`: the AI picks Recover in round 1, then `Wendel uses skill Recover` endlessly, no
-  other turn starts; the launch times out.
-- Cause: as A6, Legends 20's `recover_skill.onUse` takes its human branch for `isPlayerControlled()`
-  bros: `IsTurnDone = true` and `Tactical.State.updateCurrentEntity()` inside
-  `ai_recover.onExecute`'s `m.Skill.use()`. The nested update calls `agent.think()`, which executes
-  the same `ActiveBehavior` again (not done evaluating), and `use()` passes: Legends' Recover costs
-  all AP left, now 0, and its first-skill flag drops only in `onAnySkillExecuted`, after `onUse`.
-  Each use nests deeper. Legends' AI units take the branch with `setActionPoints(0)` only, so
-  nothing re-enters.
-- Fix idea: skip `updateCurrentEntity` nested in itself (`autopilot/hooks/tactical_state.nut`), the
-  flag over the whole hook body and dropped on an exception; it's polled every frame, so a skipped
-  call runs a frame later.
-
 ## Fixed
 
 ### KB1. AI freeze: `getAmmoType` does not exist in swap-quiver behavior — fixed (2026-11-15: only Ammo-slot items are quivers)
@@ -603,6 +585,25 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   slots taken bag the shield and lose the old weapon.
 - Fix: `autopilot/fixes.nut`, `getNumberOfEmptySlots` counts only unlocked bag slots; test `tale_bag_swap.nut`, KB37.
 
+### KB38. A bro on AI choosing Recover hangs the battle under Legends 20 — high, fixed (2026-12-20)
+- Source: https://bb.hackflow.ru/log/start-new-lone-wolf (2026-12-18, AP 3.1.1, Legends 20.0.8,
+  Fantasy Brothers 7.2, lone wolf): "everything works as intended until my bro uses recover. then
+  the game lags out".
+- Test: `legends_bugs[legends20]::KB38 Legends: a bro on AI picks Recover, his turn ends`
+  (`tale_recover.nut`'s first battle on Legends 20.0.0). Before the fix `Wendel uses skill Recover`
+  endlessly, no other turn starts, the launch times out.
+- Cause: as A6, Legends 20's `recover_skill.onUse` takes its human branch for `isPlayerControlled()`
+  bros: `IsTurnDone = true` and `Tactical.State.updateCurrentEntity()` inside
+  `ai_recover.onExecute`'s `m.Skill.use()`. The nested update calls `agent.think()`, which executes
+  the same `ActiveBehavior` again (not done evaluating), and `use()` passes: Legends' Recover costs
+  all AP left, now 0, and its first-skill flag drops only in `onAnySkillExecuted`, after `onUse`.
+  Each use nests deeper. Legends' AI units take the branch with `setActionPoints(0)` only, so
+  nothing re-enters.
+- Fix: `updateCurrentEntity` returns when called inside itself
+  (`autopilot/hooks/tactical_state.nut`); the outer AI action finishes and the turn ends as usual
+  on a later frame. The guard holds the frame number, not a flag: an error inside can't leave it
+  set, while a `try`/`catch` rethrow would lose the error's stack in the log.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`
@@ -684,10 +685,10 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Cause: autopilot's `actor.onTurnEnd` uses Recover (auto recover); Legends 20's
   `recover_skill.onUse` then ends the turn itself through `Tactical.State.updateCurrentEntity()`,
   inside the `initNextTurn()` already ending it, so the next entity's turn ends too.
-- Fix: `actor.nut` raises `autopilot_IsTurnEnding` while the end-of-turn skills run;
-  `updateCurrentEntity` returns while it is up. Needed besides KB38's fix idea: the end-of-turn
-  Recover runs for every player bro, also one whose turn the player ends by the button or key,
-  outside `updateCurrentEntity`.
+- Fix: `actor.nut` marks `autopilot_TurnEndingFrame` while the end-of-turn skills run;
+  `updateCurrentEntity` returns on that frame. Needed besides KB38's fix: the end-of-turn Recover
+  runs for every player bro, also one whose turn the player ends by the button or key, outside
+  `updateCurrentEntity`.
 
 ## Not bugs / skipped
 

@@ -168,3 +168,14 @@ test("Legends: a tired bro on AI recovers on ending his turn, the battle goes on
     local recovers = ::APT.autoUses("Bertel").filter(@(_, u) u.what == "actives.recover");
     t.eq([recovers.len() > 0, p.st.stuck, t.result.survivors.enemies], [true, [], 0], "recovered, not stuck, won");
 });
+
+// KB38: Legends 20's Recover ends a player-controlled bro's turn through updateCurrentEntity(),
+// right inside the AI's use of it, which reruns the same action
+if (::Tales.factor("legends20"))
+test("KB38 Legends: a bro on AI picks Recover, his turn ends", function (t) {
+    yield ::APT.recoverBattle(t, @(_max, _thrust) _max);
+    local first = ::APT.autoBehaviors("Wendel")[0];
+    local uses = ::APT.autoUses("Wendel").filter(@(_, u) u.round == 1).map(@(u) u.what);
+    t.eq([first.round, first.what, uses], [1, "ai_recover", ["actives.recover"]],
+        "Recover once in round 1");
+});

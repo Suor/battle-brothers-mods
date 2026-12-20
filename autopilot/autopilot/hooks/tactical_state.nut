@@ -12,7 +12,9 @@ mod.hook("scripts/ui/global/data_helper", function (q) {
 
 mod.hook("scripts/states/tactical_state", function (q) {
     q.m.autopilot_IsInputLocked <- false;
-    q.m.autopilot_IsTurnEnding <- false;
+    // Frames, so that an error inside can't leave them set
+    q.m.autopilot_TurnEndingFrame <- -1;
+    q.m.autopilot_UpdatingFrame <- -1;
 
     q.helper_handleContextualKeyInput = @(__original) function (key) {
         if (helper_handleDeveloperKeyInput(key)) return true;
@@ -91,17 +93,18 @@ mod.hook("scripts/states/tactical_state", function (q) {
     }
     q.updateCurrentEntity = @(__original) function () {
         // A turn is already ending: a skill ending it again (Legends 20's Recover) would end the next one too
-        if (this.m.autopilot_IsTurnEnding) return;
+        local frame = ::Time.getFrame();
+        if (this.m.autopilot_TurnEndingFrame == frame) return;
+        // A skill calling it from inside (Legends 20's Recover) would rerun the AI's action
+        if (this.m.autopilot_UpdatingFrame == frame) return;
         if (this.m.IsGameFinishable && this.isBattleEnded()) {return;}
         if (this.m.IsGamePaused) {return;}
 
+        this.m.autopilot_UpdatingFrame = frame;
         local e = Tactical.TurnSequenceBar.getActiveEntity();
         if (e == null) {
             Tactical.TurnSequenceBar.initNextTurn();
-            return;
-        }
-
-        if (::Autopilot.isUnderAIControl(e)) {
+        } else if (::Autopilot.isUnderAIControl(e)) {
             local pos = Tactical.TurnSequenceBar.getTurnPosition();
 
             this.m.autopilot_IsInputLocked = true;
@@ -116,6 +119,7 @@ mod.hook("scripts/states/tactical_state", function (q) {
         } else {
             __original()
         }
+        this.m.autopilot_UpdatingFrame = -1;
     }
 
     q.turnsequencebar_onCheckEnemyRetreat = @(__original) function () {
