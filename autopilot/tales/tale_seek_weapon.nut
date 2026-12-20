@@ -47,7 +47,8 @@ local function report(t) {
     t.eq(t.state.p.st.stuck, [], "no stuck turn");
 }
 
-test("his axe on the ground 2 tiles behind him: he walks over and picks it up", function (t) {
+test("his axe on the ground 2 tiles behind him: he walks over and picks it up",
+     {needs = ["map"]}, function (t) {
     yield unarmed(t, function (_bro, _home, _foe) {
         local back = null;
         foreach (tile in tilesAt(_home, 2))

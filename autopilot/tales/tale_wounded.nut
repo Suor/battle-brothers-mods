@@ -76,7 +76,7 @@ test("play safe off: the same wounded bro engages", function (t) {
     t.eq([wasCareful(t, "Bertel"), chose("Bertel", "ai_engage_melee")], [false, true], "Bertel engages");
 });
 
-test("the last bro standing still fights", function (t) {
+test("the last bro standing still fights", {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::Tales.byName("Torkel").setPlaceInFormation(18);
@@ -136,7 +136,8 @@ test("a scratched bro in full armor counts as fine", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("a wounded bro behind a fit one keeps out of the foes' reach", function (t) {
+test("a wounded bro behind a fit one keeps out of the foes' reach",
+     {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     wound(::Tales.byName("Bertel"));
     yield ::APT.behindLine(t, "Bertel");
@@ -149,7 +150,8 @@ test("a wounded bro behind a fit one keeps out of the foes' reach", function (t)
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("a battered bro with his helmet whole keeps out of the foes' reach behind a fit one", function (t) {
+test("a battered bro with his helmet whole keeps out of the foes' reach behind a fit one",
+     {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     battered(::Tales.byName("Bertel"));
     yield ::APT.behindLine(t, "Bertel");

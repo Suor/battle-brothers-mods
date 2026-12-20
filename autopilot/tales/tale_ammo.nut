@@ -54,7 +54,8 @@ test("crossbow in hand, powder in the Ammo slot: bolts from the bag swapped in, 
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 
-test("melee in hand, unloaded crossbow and bolts in the bag, powder in the Ammo slot: drawn, bolts swapped in", function (t) {
+test("melee in hand, unloaded crossbow and bolts in the bag, powder in the Ammo slot: drawn, bolts swapped in",
+     {needs = ["map"]}, function (t) {
     local torkel = ::Tales.byName("Torkel");
     ::Tales.equip(torkel, "scripts/items/weapons/dagger");
     ammoSlot(torkel, "scripts/items/ammo/powder_bag", 2);

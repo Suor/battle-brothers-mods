@@ -262,7 +262,8 @@ test("taunt: a ranged foe shooting at a weaker ally", function (t) {
     t.eq(foeTargets(2), ["Wendel"], "round 2 foe's targets");
 });
 
-test("taunt: without enemy AI fixes a shooter ignores it, as in vanilla", function (t) {
+test("taunt: without enemy AI fixes a shooter ignores it, as in vanilla",
+     {needs = ["map"]}, function (t) {
     ::APT.setting("enemyFixes", false);
     yield shooterBattle(t);
     ::APT.setting("enemyFixes", true);

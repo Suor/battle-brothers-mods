@@ -11,7 +11,7 @@ local function firstPick() {
 }
 
 // Worn out, one Thrust left: Recover outweighs it
-test("recover: worn out, Dodge, Recover outweighs Thrust", function (t) {
+test("recover: worn out, Dodge, Recover outweighs Thrust", {needs = ["map"]}, function (t) {
     t.state.restore <- ::Tales.tolerateRfAI();
     yield ::APT.recoverBattle(t, @(_max, _thrust) _max - _thrust, ["perks/perk_dodge"]);
     t.state.restore();

@@ -60,7 +60,7 @@ test("a foe next to a minstrel: he draws the dagger, back to the lute once the f
         "lute, dagger, lute, no stuck turn");
 });
 
-test("a minstrel behind fit bros keeps out of the foes' reach", function (t) {
+test("a minstrel behind fit bros keeps out of the foes' reach", {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     local bro = ::Tales.byName("Torkel");
     ::Tales.equip(bro, "scripts/items/weapons/lute");

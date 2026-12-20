@@ -185,7 +185,7 @@ local function dogBattle(_t, _mode, _seen) {
 }
 
 // Bertel alone against four: outnumbered next to them, as hard pressed as it gets
-test("dogs 'at will': the wardog is unleashed", function (t) {
+test("dogs 'at will': the wardog is unleashed", {needs = ["map"]}, function (t) {
     local seen = {}, place = 18;
     foreach (bro in t.roster()) if (bro.getName() != "Bertel") bro.setPlaceInFormation(place++);
     yield dogBattle(t, "atwill", seen);
@@ -222,7 +222,7 @@ test("dogs 'chase': not scored with no one fleeing", function (t) {
 });
 
 // Two of the four thugs routed before Bertel's first turn
-test("dogs 'chase': the wardog is unleashed on two fleeing foes", function (t) {
+test("dogs 'chase': the wardog is unleashed on two fleeing foes", {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::APT.setting("dogsMode", "chase");
@@ -407,7 +407,7 @@ test("voice of davkul: silent with no cultists around", function (t) {
 });
 
 // A minstrel keeps his lute for Background Bonuses' party buff, he stays back instead of charging in.
-test("lute: the minstrel stays back, a club bro engages", function (t) {
+test("lute: the minstrel stays back, a club bro engages", {needs = ["map"]}, function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/weapons/lute");

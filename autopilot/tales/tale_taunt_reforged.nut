@@ -44,7 +44,7 @@ test("taunt reforged: not off a sturdier ally onto him", function (t) {
     t.eq(taunts(), 0, "round 1 taunts");
 });
 
-test("taunt reforged: not for a foe on him alone", function (t) {
+test("taunt reforged: not for a foe on him alone", {needs = ["map"]}, function (t) {
     yield tauntBattle(t, function (wendel, torkel, tile) {
         local spot = emptyAround(wendel.getTile(), 10, @(x) x.getDistanceTo(tile) >= 6);
         ::Tactical.getNavigator().teleport(torkel, spot, null, null, false, 0.0);
