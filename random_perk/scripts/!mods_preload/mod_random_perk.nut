@@ -2,6 +2,8 @@ local mod = ::RandomPerk <- {
     ID = "mod_random_perk"
     Name = "Random Perk"
     Version = "0.1.0"
+    // The roll animation's tuning panel, a dev tool
+    Debug = false
 }
 
 local mh = ::Hooks.register(mod.ID, mod.Version, mod.Name);
@@ -92,6 +94,6 @@ mh.queue(">mod_msu", function () {
     });
 
     ::Hooks.registerJS("ui/mods/random_perk.js");
-    ::Hooks.registerJS("ui/mods/random_perk_tuning.js");
+    if (mod.Debug) ::Hooks.registerJS("ui/mods/random_perk_tuning.js");
     ::Hooks.registerCSS("ui/mods/random_perk.css");
 });
