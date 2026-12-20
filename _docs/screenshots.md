@@ -8,16 +8,18 @@ finished shots go to `_screenshots/`.
 
 ```sh
 cd ~/projects/bbm/bbtales
-nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920,video.height=1080 \
+nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show \
+    --config video.width=1920,video.height=1080,video.ui_scale=1.2 -r mod_nicknames@dev \
     ../mods/<mod>/tales/probe_shots.nut
 ```
 
 - A probe is not a `tale_*` file, so suites skip it; it runs when named.
 - `--show` keeps the window open after the tests: close it (kill the `target/release/bb` process) once the PNGs
   are in `work/runs/<run>/1/logs/`. The window takes the real mouse: keep yours off it, or it moves the cursor.
-- `--config` sets the engine's `settings.txt` keys. 1920x1080 at UI scale 1.0 (the default) is what a vanilla
-  player sees at 1080p; `video.ui_scale=1.3` matches 130% in the game's options. `--env game` writes the same keys
-  into the game's `config.cfg`.
+- `--config` sets the engine's `settings.txt` keys. Shots are 1920x1080 at UI scale 1.2, 120% in the game's
+  options. `--env game` writes the same keys into the game's `config.cfg`.
+- `-r mod_nicknames@dev` gives every bro a nickname. A seed's bro may still go without: Nicknames finds no
+  candidate for some (the seed's companion Torkel).
 - `--env game` (the original under Proton) is no reference for text: it mounts every `.dat` of the Steam install,
   a Russian translation's `data_014.dat` included, whose FreeUniversal (a 2017 edit with Cyrillic, also copied
   loose to `data/gfx/fonts/`) has narrower capitals. The engine leaves
@@ -26,6 +28,9 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
 
 ## Making the scene believable
 
+- The origin, unless the shot needs another: XBE's Fearsome Foursome,
+  `// mode: campaign seed=<seed> fresh=1 origin=scenario.hackflows_fearsome_foursome` with
+  `mod_backgrounds_and_events@dev` in `// mods:`.
 - A full company (12), each with background, level (`updateLevel` + `setAttributeLevelUpValues` per level, three
   attributes by role), perks fitting the weapon, equipment by role, a formation: shields and one-handers in the
   front row (slots 0-8), two-tile weapons, bows and crossbows in the second (9-17).
@@ -51,7 +56,9 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
   select him first (mousedown, mouseup, click) so the left panel shows him.
 - Hide the tooltip before hovering again (`.tooltip-module` `display-none`), or the wait sees the old one.
 - Wait some 60 frames before `t.shot`: screens and tooltips fade in.
-- The drawn cursor goes where `::UI.setCursorPosition(x, y)` puts it, in window pixels: put it on what's hovered.
+- The drawn cursor goes where `::UI.setCursorPosition(x, y)` puts it, in window pixels: page coordinates times
+  `::Settings.getVideoMode().UIScale`. Put it on what's hovered, below its text; `:hover` needs a real mouse, so
+  copy the rule's style onto the element by hand (`random_perk/tales/probe_shots.nut`).
 - The engine measures the obituary tooltip before its text wraps and places it off-screen; place it as vanilla's
   `setupUITooltip` would (centered over the row, above or below) before the shot.
 - A world map entity's tooltip: no mouse moves over the engine's window, and `::Cursor` stays apart from
@@ -64,7 +71,8 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show --config video.width=1920
 
 A banner is the Nexus page header: a thin wide strip with no text, the page lays the title over it (Accessory
 Companions' is 1300x372), its source kept as `_images/<mod>-header.png`. The first gallery image, 1536x1024, shows in
-search results and may carry the title and the mod's points: `_images/<mod>-banner.png`.
+search results and may carry the title and the mod's points: `_images/<mod>-banner.png`. "A banner" asked for is
+always the header strip, whatever the file names say; the gallery image is made only when named as such.
 
 The user makes them in the ChatGPT web chat, which keeps BB style best. Codex does it too, from a prompt naming the mod,
 what to show (looked up in BB, not made up) and what not, the style spelled out, the size, and the mod's README pasted
