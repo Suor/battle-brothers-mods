@@ -361,7 +361,10 @@ def cmd_check_updates(args):
 
 def cmd_upload(args):
     # Find latest release zip (no _MODIFIED suffix)
-    zips = [f for f in os.listdir(".") if f.endswith(".zip") and "_MODIFIED" not in f
+    # other mods' zips may lie around in the dir
+    m = os.path.isfile("Makefile") and re.search(r"^MOD_NAME\s*=\s*(\S+)", open("Makefile").read(), re.M)
+    prefix = f"mod_{m.group(1)}_" if m else ""
+    zips = [f for f in os.listdir(".") if f.startswith(prefix) and f.endswith(".zip") and "_MODIFIED" not in f
             and re.search(r"\d+\.\d+", f)]
     if not zips:
         sys.exit("No release zip found")
