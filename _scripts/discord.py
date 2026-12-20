@@ -3,12 +3,14 @@
 Run from a mod directory: threads default to DISCORD = <thread id>... in its Makefile, the Nexus link to its URL.
 
 Usage: discord.py announce [-n] VERSION [THREAD...]   post VERSION's CHANGELOG entry, -n only prints it
+       discord.py announce [-n] --new HUB[,HUB] [--tag NAME]...
+                                                    a new mod: a thread per hub from README
        discord.py post THREAD TEXT_OR_FILE [--file FILE]...
        discord.py thread FORUM NAME TEXT_OR_FILE [--tag TAG_ID]... [--file FILE]...
        discord.py edit THREAD MESSAGE_ID TEXT_OR_FILE [--file FILE]...
        discord.py last THREAD [N]                       show the last N messages
 """
-import argparse, base64, json, os, re, sys, time
+import argparse, base64, glob, json, os, re, sys, time
 import requests
 from websockets.sync.client import connect
 
@@ -55,9 +57,12 @@ class Discord:
         tab = next(t for t in tabs() if t["type"] == "page" and "discord.com" in t["url"])
         self.ws = connect(tab["webSocketDebuggerUrl"], max_size=None, open_timeout=10)
         self.msg_id = 0
-        for _ in range(30):
+        for i in range(40):
             if self.js(HOOK):  # the page sends some authed request every few seconds
                 return
+            if i == 10:  # an idle tab may send none: hook a fresh page, its start sends plenty
+                self.cdp("Page.addScriptToEvaluateOnNewDocument", {"source": HOOK})
+                self.cdp("Page.reload", {})
             time.sleep(2)
         sys.exit("The Discord page sent no authed request — logged out, or Discord changed")
 
@@ -115,12 +120,34 @@ def announcement(version):
     return f"**Released {version}**{where}:\n{changelog_entry(version)}"
 
 
+# A new mod's thread goes to each hub's forum for mods
+HUBS = {"modding": "1050068376178925609", "reforged": "1036776950397677630",
+        "legends": "1155096015926480947"}
+GITHUB = "https://github.com/Suor/battle-brothers-mods/tree/master/"
+
+
+def introduction():
+    """README without its title, reference links made inline, NexusMods and Github links last."""
+    readme = open("README.md").read()
+    refs = dict(re.findall(r"^\[([^\]]+)\]:\s*(\S+)$", readme, re.M))
+    body = re.sub(r"^\[[^\]]+\]:.*\n?", "", readme, flags=re.M)
+    body = re.sub(r"\A# .*\n", "", body)
+    body = re.sub(r"\[([^\]]+)\]\[([^\]]*)\]", lambda m: f"[{m[1]}](<{refs[m[2] or m[1]]}>)", body)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+    url = makefile_var("URL")
+    links = [f"[NexusMods](<{url[0]}>)"] if url else []
+    links.append(f"[Github](<{GITHUB}{os.path.basename(os.getcwd())}>)")
+    return body + "\n\n" + " ".join(links)
+
+
 def post(d, thread, text, files=()):
     m = d.api("POST", f"/channels/{thread}/messages", {"content": text, "flags": 4}, files)  # no embeds
     print(f"Posted {thread}/{m['id']}")
 
 
 def cmd_announce(args):
+    if args.new:
+        return announce_new(args)
     threads = args.threads or makefile_var("DISCORD")
     if not threads and not args.dry_run:
         sys.exit("No threads given and no DISCORD in ./Makefile")
@@ -131,6 +158,30 @@ def cmd_announce(args):
     d = Discord()
     for thread in threads:
         post(d, thread, text)
+
+
+def announce_new(args):
+    preload = open(glob.glob("scripts/!mods_preload/*.nut")[0]).read()
+    name = re.search(r'Name\s*=\s*"([^"]+)"', preload)[1]
+    text = introduction()
+    banner = [f"../_images/{makefile_var('TAG_NAME')[0]}-banner.png"]
+    print(f"{name}\n{text}\n{banner}")
+    if args.dry_run:
+        return
+    d, ids = Discord(), []
+    for hub in args.new.split(","):
+        tags = d.api("GET", f"/channels/{HUBS[hub]}")["available_tags"]
+        tag_ids = [t["id"] for t in tags if t["name"] in args.tag]
+        t = d.api("POST", f"/channels/{HUBS[hub]}/threads", {
+            "name": name, "applied_tags": tag_ids, "message": {"content": text, "flags": 4}},
+            banner)
+        print(f"Created {hub} thread {t['id']}")
+        ids.append(t["id"])
+    mk = open("Makefile").read()
+    if not makefile_var("DISCORD"):
+        mk = re.sub(r"^(URL\s*=.*\n)", rf"\1DISCORD = {' '.join(ids)}\n", mk, flags=re.M)
+        open("Makefile", "w").write(mk)
+    print("DISCORD = " + " ".join(ids))
 
 
 def cmd_post(args):
@@ -160,7 +211,10 @@ sub = parser.add_subparsers(required=True)
 
 p = sub.add_parser("announce", help="post a version's CHANGELOG entry to the mod's threads")
 p.add_argument("-n", "--dry-run", action="store_true")
-p.add_argument("version")
+p.add_argument("--new", metavar="HUB[,HUB]",
+               help=f"a new mod: start its threads in hubs of {', '.join(HUBS)}")
+p.add_argument("--tag", action="append", default=[], help="with --new: forum tag name, repeatable")
+p.add_argument("version", nargs="?")
 p.add_argument("threads", nargs="*")
 p.set_defaults(func=cmd_announce)
 
