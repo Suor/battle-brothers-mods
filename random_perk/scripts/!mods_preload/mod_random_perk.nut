@@ -1,7 +1,7 @@
 local mod = ::RandomPerk <- {
     ID = "mod_random_perk"
     Name = "Random Perk"
-    Version = "0.1.0"
+    Version = "0.5.0"
     // The roll animation's tuning panel, a dev tool
     Debug = false
 }
