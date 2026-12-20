@@ -2,7 +2,7 @@
 // mods: mod_black_pyramid==1.4.4 mod_davkul_rising==0.4 mod_nicknames@dev mod_hooks stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #3 with the reporter's mod set as available now: Reforged 0.9.3, Hardened 1.26.3,
+// BUGS.md KB3 with the reporter's mod set as available now: Reforged 0.9.3, Hardened 1.26.3,
 // Black Pyramid 1.4.4 (Undead Curse, Elemental Reforged, Reforged Rogues, beasts …) and Davkul
 // Rising's Reforged/Hardened compat 0.4, peasant militia origin.
 

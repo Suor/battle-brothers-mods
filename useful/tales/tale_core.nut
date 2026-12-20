@@ -27,7 +27,7 @@ local function flailSkills(_bro) {
     return {fatigue = [pound.getFatigueCost(), thresh.getFatigueCost()], stun = [pound.m.StunChance, thresh.m.StunChance]};
 }
 
-// BUGS.md #1 (fixed in 0.7): 2H flails lost Flail Mastery's -25% fatigue.
+// BUGS.md KB1 (fixed in 0.7): 2H flails lost Flail Mastery's -25% fatigue.
 test("US-KB1 (fixed): Flail Mastery: -25% fatigue and more stun on 2H flails", function (t) {
     foreach (script in ["scripts/items/weapons/two_handed_flail", "scripts/items/weapons/greenskins/orc_flail_2h"]) {
         local bro = t.roster()[0];

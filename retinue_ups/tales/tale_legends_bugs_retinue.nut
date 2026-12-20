@@ -24,7 +24,7 @@ local function enableTrader() {
     bro.setStartValuesEx(["peddler_background"]);
 }
 
-// BUGS.md #2 (Legends): promotions revert after loading a save.
+// BUGS.md KB2 (Legends): promotions revert after loading a save.
 test("RU-KB2 legends: a promotion survives save and load", function (t) {
     enableTrader();
     local f = hire(0, "follower.trader");

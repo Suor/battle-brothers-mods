@@ -4,7 +4,7 @@
 // allow-errors: Errors occured when validating mod compatibility, the game was therefore not loaded correctly
 // include: lib/helpers.nut
 
-// BUGS.md #2: critical exception under Hardened with a recruit that got a Bro Studio
+// BUGS.md KB2: critical exception under Hardened with a recruit that got a Bro Studio
 // permanent injury. Real Hardened 1.26.3 on Reforged 0.9.3; every permanent injury in ::Const.Injury.Permanent is
 // carried into a battle and through a save/load.
 

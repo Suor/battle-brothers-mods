@@ -6,7 +6,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
-stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries #7 on
+stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries KB7 on
 come from a Discord deep search (2026-11-12) of Legends, Reforged and BB Modding: every mod's display name, short forms,
 id and zip name, "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him;
 plus a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for
@@ -31,7 +31,7 @@ the rest passed).
 
 ## Open
 
-### 1. Possess can target enemy undead (buffs an enemy the player can't control) — open (acknowledged, no fix), medium, confirmed
+### KB1. Possess can target enemy undead (buffs an enemy the player can't control) — open (acknowledged, no fix), medium, confirmed
 - Source: https://discord.com/channels/1006908336991645757/1326065228542120016/1388799386359959572 (2025-06-29); also Nexus post
   https://www.nexusmods.com/battlebrothers/mods/775?tab=posts&jump_to_comment=144578448. Raised again in the Discord deep
   search (2025-07-01).
@@ -45,8 +45,8 @@ the rest passed).
   the base check rejects allies only for attacks (`IsAttack` is false here).
 - Note: a raised zombie can't be possessed until it has risen (~1 s of game time).
 
-### 2. Mind Meld doesn't copy stackable perks (Fast Adaptation, Unstoppable, …) — open (acknowledged), medium, cause found
-- Source: same message as #1; again in the Discord deep search (2025-07-01).
+### KB2. Mind Meld doesn't copy stackable perks (Fast Adaptation, Unstoppable, …) — open (acknowledged), medium, cause found
+- Source: same message as KB1; again in the Discord deep search (2025-07-01).
 - Suspected code: `necro/scripts/skills/perks/perk_necro_mind_meld.nut`.
 - Repro: necro with Fast Adaptation + Mind Meld, raise a zombie → assert the zombie has `perk.fast_adaption`.
 - Test: `known_bugs::NE-KB2: Mind Meld gives the raised zombie the necro's Fast Adaptation` —
@@ -59,7 +59,7 @@ the rest passed).
   in `onUpdate`; Reforged's stacking perks do the same), so outside the moment they have stacks they are never melded.
   Iterating `m.Skills` (minus garbage) fixes it.
 
-### 3. Can't raise a corpse inside an enemy zone of control (Reforged) — unclear (maybe by design)
+### KB3. Can't raise a corpse inside an enemy zone of control (Reforged) — unclear (maybe by design)
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/775?tab=posts&jump_to_comment=144578448
 - Not tested (maybe by design).
 
@@ -73,20 +73,20 @@ the rest passed).
 
 ## Fixed
 
-### 4. Crash on the inventory screen after hiring 22 bros in the Necro origin — fixed in 0.4.2
+### KB4. Crash on the inventory screen after hiring 22 bros in the Necro origin — fixed in 0.4.2
 - Source: https://discord.com/channels/1006908336991645757/1326065228542120016/1376542735691026492
 - Repro (regression): Necro origin, add bros up to 22, open the formation/inventory (`World.Assets.updateFormation`) → assert no error and 16 in battle are allowed.
 - Test NE-KB4: 22 bros, 16 placed in combat, a battle with 16 — passes (the original crash was in the UI, untestable
   here).
 
-### 5. Possess stuck after a battle ended while possessing — fixed in 0.2.1
+### KB5. Possess stuck after a battle ended while possessing — fixed in 0.2.1
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/775?tab=bugs&issue_id=864946
 - Repro (regression): possess a zombie, end the battle, start a new one → assert `possess_undead_skill.isUsable()`.
 - Test NE-KB5: passes.
 
-### 6. Loot lost on double raise / arena gave raised loot — fixed in 0.5.1 (CHANGELOG only, report not found)
+### KB6. Loot lost on double raise / arena gave raised loot — fixed in 0.5.1 (CHANGELOG only, report not found)
 
-### 7. Reforged 0.7.x: `the index 'PerkTreeMultipliers' does not exist` creating/loading the Necromancer background — fixed in 0.4.1 (`37960c6` "Reforged 0.7 compat"; test build `mod_necro_0.4.0_FIX1.zip`)
+### KB7. Reforged 0.7.x: `the index 'PerkTreeMultipliers' does not exist` creating/loading the Necromancer background — fixed in 0.4.1 (`37960c6` "Reforged 0.7 compat"; test build `mod_necro_0.4.0_FIX1.zip`)
 - Sources: https://discord.com/channels/1006908336991645757/1283857645492502549/1353632468250656778 (Reforged
   #technical-help, 2025-03-24, Darxo: "necro_background compatibility broke");
   https://discord.com/channels/1006908336991645757/1373918299187970078/1373923384353886229 (2025-05-19, Darxo: "issue
@@ -109,7 +109,7 @@ the rest passed).
   serialize + deserialize the player; assert no error and the bro has the necro perk group.
 - No regression test.
 
-### 8. Necro 0.3.0 on Reforged: every bro's perk screen shows the vanilla perk tree — fixed in 0.4.0 ("support Reforged")
+### KB8. Necro 0.3.0 on Reforged: every bro's perk screen shows the vanilla perk tree — fixed in 0.4.0 ("support Reforged")
 - Source: Reforged technical-help https://discord.com/channels/1006908336991645757/1283857645492502549/1295830951422591077
   (csgonoobmiki, 2024-10-15, "new version of necro brokes perktrees"; hackflow: "didn't test it with Reforged yet …
   try deleting this 3-lines else clause", …/1295860566925119599). Log

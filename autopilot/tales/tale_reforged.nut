@@ -27,7 +27,7 @@ test("AI battle under Reforged: autopilot plays it through", function (t) {
     t.probe("skills used", ::Tales.uniq(::APT.autoUses().map(@(u) u.what), true));
 });
 
-// BUGS.md #3. The bro's first turn, ended by hand with all AP left: Recover (auto, at the
+// BUGS.md KB3. The bro's first turn, ended by hand with all AP left: Recover (auto, at the
 // end of turn) should reset Unstoppable as Recover used by hand does.
 local function unstoppable(_seen, _byHand) {
     return function (_e) {

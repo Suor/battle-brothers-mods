@@ -3,7 +3,7 @@
 // include: lib/helpers.nut
 // needs: ui
 
-// BUGS.md #8 in the page, in Chromium and the original (`needs: ui`; runner README): Career Stats 1.0.2 and
+// BUGS.md KB8 in the page, in Chromium and the original (`needs: ui`; runner README): Career Stats 1.0.2 and
 // Fun Facts both bind a tooltip to each obituary row (MSU 'msu-generic', elementId "Fallen"); vanilla's
 // bindToElement unbinds what was bound before, so the row shows only the last mod's (Fun Facts loads after
 // Career Stats). Correct: hovering a fallen bro's row shows both mods' lines.

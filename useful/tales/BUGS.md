@@ -7,7 +7,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
 stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. A Discord deep
-search (2026-11-12) added #2: every mod's display name, short forms, id and zip name, "hackflow", hackflow's own
+search (2026-11-12) added KB2: every mod's display name, short forms, id and zip name, "hackflow", hackflow's own
 messages (author id; BB Modding capped at 1000 of 1772) and mentions of him in Legends, Reforged and BB Modding; plus
 a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for
 stack frames in hackflow mods' files. Logs are in `service/tools/discord_deep/discord_logs/` (listed in its
@@ -28,7 +28,7 @@ Running the vanilla `tale_core.nut` on Legends (`-r mod_legends==19.4.23`) fails
 
 ## Open
 
-### 2. Legends: Useful Things hooks fail at load — `the index 'onUpdate' does not exist` in `hand_to_hand` — open (Legends unsupported, but the mod does not say so: no `conflictWith("mod_legends")`; the reporter "believed the author"), not reproduced on Legends 19.4.23
+### KB2. Legends: Useful Things hooks fail at load — `the index 'onUpdate' does not exist` in `hand_to_hand` — open (Legends unsupported, but the mod does not say so: no `conflictWith("mod_legends")`; the reporter "believed the author"), not reproduced on Legends 19.4.23
 - Source: https://discord.com/channels/547043336465154049/616566479306883073/1304459830353854505 (jiiji, 2024-11-08,
   Legends #mod-support; Chopeks pointed at Useful Things 0.5 …/1304460806905135125, z1rkel4o: "useful stuff is
   incompatible"); log `discord_logs/legends_1304459830353854505_log.html`
@@ -63,7 +63,7 @@ Running the vanilla `tale_core.nut` on Legends (`-r mod_legends==19.4.23`) fails
   poison, 0.7 too: Modular Vanilla copies a named item's values from its base item after our hooks, and equips it by
   the base item's `onEquip`. Fixed; `tale_core.nut` passes with `-r mod_reforged`.
 
-### 1. Two-handed flails lose Flail Mastery's −25% fatigue — fixed in 0.7
+### KB1. Two-handed flails lose Flail Mastery's −25% fatigue — fixed in 0.7
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/682?tab=bugs&issue_id=827912 (0.3); posts
   https://www.nexusmods.com/battlebrothers/mods/682?tab=posts&jump_to_comment=139999798, ...=149137853
 - Suspected code: `useful/` flail hooks (`hookFlailSkill` on `skills/actives/pound`, `thresh`).

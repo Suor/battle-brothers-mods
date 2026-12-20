@@ -12,7 +12,7 @@ test("Legends and Fun Facts are loaded", function (t) {
     foreach (bro in t.roster()) t.ok(bro.m.FunFacts != null, bro.getName() + " has FunFacts");
 });
 
-// BUGS.md #13, fixed in 1.0.1: Legends calls onBeforeCombatResult on every alive bro, also
+// BUGS.md KB13, fixed in 1.0.1: Legends calls onBeforeCombatResult on every alive bro, also
 // one whose onCombatStart never ran (a Vala, a bro added mid-battle); 1.0.0 threw
 // `the index 'Start' does not exist` at fun_facts.nut:158.
 test("KB13: a bro without onCombatStart at Legends' battle end", function (t) {
@@ -31,7 +31,7 @@ test("KB13: a bro without onCombatStart at Legends' battle end", function (t) {
     t.ok(::FFT.rosterHints(odd).len() >= 0, "his tooltip builds");
 });
 
-// BUGS.md #13, the other half: Fun Facts added to a running Legends campaign.
+// BUGS.md KB13, the other half: Fun Facts added to a running Legends campaign.
 test("KB13: adding the mod to an existing Legends campaign", function (t) {
     ::FFT.reset();
     local pack = ::std.Flags.pack;
@@ -61,7 +61,7 @@ test("an AI battle under Legends: kills match the game's counters", function (t)
     }
 });
 
-// BUGS.md #7 (saves slower until load hangs, Legends, ~day 110) and #10 (save corrupted on a
+// BUGS.md KB7 (saves slower until load hangs, Legends, ~day 110) and KB10 (save corrupted on a
 // long campaign, Legends): a long history on every bro and a hundred fallen through a Legends save.
 test("KB7/KB10: long histories through a Legends save and load", function (t) {
     ::FFT.reset();

@@ -55,7 +55,7 @@ test("kill lines", function (t) {
 test("death lines", function (t) {
     t.eq(::FFT.texts({Deaths = [::FFT.death(false)]}), ["Died once"], "once");
     t.eq(::FFT.texts({Deaths = [::FFT.death(true)]}), ["Died once from a hand of a bro"], "once by a bro");
-    // BUGS.md #5, the English text: struck down twice, once by a bro's arrow
+    // BUGS.md KB5, the English text: struck down twice, once by a bro's arrow
     t.eq(::FFT.texts({Deaths = [::FFT.death(false), ::FFT.death(true)]}),
          ["Died " + red(2) + " times. One of them from a hand of a bro."], "twice, once by a bro");
     t.eq(::FFT.texts({Deaths = [::FFT.death(false), ::FFT.death(true), ::FFT.death(true)]}),
@@ -142,7 +142,7 @@ test("F6: counts of one read in the singular", function (t) {
     t.eq(::FFT.texts({BattlesLog = [::FFT.battle(0, 0, {stunned = 1})]}), ["Was stunned 1 time"], "effects");
 });
 
-// BUGS.md #9 (HEAD): the parts of the hint are joined with commas.
+// BUGS.md KB9 (HEAD): the parts of the hint are joined with commas.
 test("KB9: friendly-fire hint, parts joined with commas", function (t) {
     local F = ::Const.FatalityType;
     local texts = ::FFT.texts({Kills = [::FFT.kill("Hans", F.Decapitated, null, true),

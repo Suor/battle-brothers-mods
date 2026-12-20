@@ -2,7 +2,7 @@
 // mods: mod_crock_pot==0.10.6 mod_camps_and_artifacts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #2 extended: Darxo blames Crock Pot, whose southern villages are
+// BUGS.md KB2 extended: Darxo blames Crock Pot, whose southern villages are
 // factions typed OrientalCityState (cp_southern_settlement_faction, not a city_state_faction).
 
 // [faction class, action id, error or null] for every C&A camp action, updated once.

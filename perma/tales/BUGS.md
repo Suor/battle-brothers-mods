@@ -7,7 +7,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
 stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. A Discord deep
-search (2026-11-12) extended #2 and the Legacy bridge entry: every mod's display name, short forms, id and zip name,
+search (2026-11-12) extended KB2 and the Legacy bridge entry: every mod's display name, short forms, id and zip name,
 "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him in Legends,
 Reforged and BB Modding; plus a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120
 Reforged, 60 BB Modding) for stack frames in hackflow mods' files. Logs are in
@@ -32,7 +32,7 @@ None.
 
 ## Fixed
 
-### 1. Weapon disappears when a bro gets Missing Hand (crossbow / 2H weapon / weapon swapped in battle) — fixed in 2.0.3 and 2.0.4
+### KB1. Weapon disappears when a bro gets Missing Hand (crossbow / 2H weapon / weapon swapped in battle) — fixed in 2.0.3 and 2.0.4
 - Source: https://discord.com/channels/965324395851694140/1382737616876736623/1506585854695440485 (2026-05-20; error `Attempted to drop item, but no tile specified!`),
   https://discord.com/channels/965324395851694140/1382737616876736623/1534972867555360941 (2026-08-06, swap to 1H then hand lost, "restore equipment" on)
 - Suspected code: `perma/perma_hackflow/hooks/` (Missing Hand item dropping) and the `restoreEquipment` wrap mentioned in `perma/scripts/!mods_preload/mod_perma_hackflow.nut:15`.
@@ -43,7 +43,7 @@ None.
   isn't testable headless.
 - perma test builds `_HAND_DROP_1`, `_RESTORE_FIX1` in the BB Modding thread belong here.
 
-### 2. `the index 'isNull' does not exist` in onShieldHit (non-WeakTableRef attacker) — fixed in 2.0.2
+### KB2. `the index 'isNull' does not exist` in onShieldHit (non-WeakTableRef attacker) — fixed in 2.0.2
 - Source: `discord_search.jsonl` msg 1499435077422284922 (Reforged #bugs), log `logs/Reforged/1499435077422284922/log.html` (perma 2.0.1, `mod_perma_hackflow.nut : 31` via Lunge)
 - Two more Discord reports:
   https://discord.com/channels/1006908336991645757/1450012846518829087/1450013394462576782 (sp0gg 2025-12-15, Lord Midas:

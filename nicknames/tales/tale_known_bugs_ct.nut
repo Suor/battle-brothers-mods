@@ -2,7 +2,7 @@
 // mods: mod_nicknames@dev mod_msu stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #1's other trigger: a new campaign in the same session; a launch of its own (it leaves the second campaign).
+// BUGS.md KB1's other trigger: a new campaign in the same session; a launch of its own (it leaves the second campaign).
 
 test("KB1: title state doesn't leak into a new campaign", function (t) {
     ::NickT.resetState();

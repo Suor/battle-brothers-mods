@@ -67,7 +67,7 @@ test("PE-KB1: restore equipment after a swap keeps the greatsword", function (t)
     t.eq([::PeT.whereIs(great), ::PeT.whereIs(arming)], ["bag", "bag"], "after battle [greatsword, arming sword]");
 });
 
-// BUGS.md #2: Lunge passes the attacker as a plain instance, not a WeakTableRef.
+// BUGS.md KB2: Lunge passes the attacker as a plain instance, not a WeakTableRef.
 test("PE-KB2: a shield hit from a plain-instance attacker", function (t) {
     ::Tales.toughen();
     local bro = t.roster()[0], id = t.state.id <- bro.getID();

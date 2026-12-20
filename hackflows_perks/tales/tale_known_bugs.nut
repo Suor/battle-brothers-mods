@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_hackflows_perks@dev mod_hooks mod_msu stdlib@dev
 
-// Hackflow's Perks on vanilla (no Reforged): BUGS.md #1 and #3.
+// Hackflow's Perks on vanilla (no Reforged): BUGS.md KB1 and KB3.
 
 local function dress(_bro, _body, _head) {
     local items = _bro.getItems();
@@ -13,7 +13,7 @@ local function dress(_bro, _body, _head) {
     if (_head) items.equip(::new("scripts/items/helmets/" + _head));
 }
 
-// BUGS.md #1: "Stabilized can't be picked, the perk point isn't spent". Unlocked the way the
+// BUGS.md KB1: "Stabilized can't be picked, the perk point isn't spent". Unlocked the way the
 // character screen does it (general_onUnlockPerk, then the UI data of the bro).
 test("HP-KB1: Stabilized unlocks naked, in medium and in heavy armor", function (t) {
     local got = {};
@@ -51,7 +51,7 @@ test("HP-KB1: Stabilized cuts damage in medium armor in battle", function (t) {
     t.eq(out.mults, [1.0, 0.75, 0.75], "[own attack, a thug's attack: regular, armor] multipliers");
 });
 
-// BUGS.md #3 (fixed in 1.6.3): under vanilla the mod crashed on Reforged's perk ids.
+// BUGS.md KB3 (fixed in 1.6.3): under vanilla the mod crashed on Reforged's perk ids.
 test("HP-KB3: every perk is registered under vanilla", function (t) {
     local ids = ["perk.hackflows.balance", "perk.hackflows.bloody_harvest", "perk.hackflows.full_force",
                  "perk.hackflows.battle_flow", "perk.hackflows.flesh_on_the_bones", "perk.hackflows.stabilized"];

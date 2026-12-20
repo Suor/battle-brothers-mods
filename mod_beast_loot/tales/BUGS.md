@@ -26,7 +26,7 @@ test green.
 
 ## Open
 
-### 1. "Doesn't work in latest version or vanilla" — unclear, not reproduced on vanilla
+### KB1. "Doesn't work in latest version or vanilla" — unclear, not reproduced on vanilla
 - Source: no log, Nexus https://www.nexusmods.com/battlebrothers/mods/660?tab=posts&jump_to_comment=152509758; Legends
   staff "remove beast loot" for a new-game crash: `discord_search.jsonl` msg 1397820320756531210.
 - "Doesn't work in vanilla" not reproduced (`tale_core.nut`, see `README.md`).

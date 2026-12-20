@@ -29,8 +29,8 @@ means the bug is open. With real third-party mods: Legends 19.4.23, Reforged 0.9
 helpers `lib/legends_helpers.nut`; summons raised with Legends' own `legend_spawn_skeleton_low_skill` /
 `legend_spawn_zombie_low_skill` and a stash item, as a necromancer does (then toughened so the thugs don't kill them
 before their turn); 17 tests, 8 failed then, packed and `--isolate` gave the same statuses and asserts, three packed
-runs in a row too. SSU 8.5.2 and NgGH 3.0.0-beta.90 don't boot on Legends 19.4.23 (see #11), so entries needing them
-are untested; so are #13, #15, #17, #18, #22–#24, #30 (mods or UI not available).
+runs in a row too. SSU 8.5.2 and NgGH 3.0.0-beta.90 don't boot on Legends 19.4.23 (see KB11), so entries needing them
+are untested; so are KB13, KB15, KB17, KB18, KB22–KB24, KB30 (mods or UI not available).
 In the real UI page (`--env ui`, headless Chromium; files marked `// needs: ui`,
 `~/projects/bbm/bbtales/UI_VARIANTS.md`): `tale_ui_page.nut`, its vanilla control `tale_ui_page_vanilla.nut` (no
 Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdom`, "Variant 1" there):
@@ -38,7 +38,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 
 ## Open
 
-### 7. Recover used while swallowed by a Nachzehrer — unclear (probably fixed in 2.5.0), not reproduced
+### KB7. Recover used while swallowed by a Nachzehrer — unclear (probably fixed in 2.5.0), not reproduced
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=154445911
   (warmdecember, 2025-05-21: "at least on previous versions … a bro with recover is swallowed by a tier 3 nacho … uses
   recover while he is swallowed"). Author: "funny bug, never saw it myself".
@@ -50,7 +50,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Tests (2026-11-12): not reproduced, not testable as such: a swallowed bro gets no turn in vanilla, so no end of turn;
   guard `isPlacedOnMap()` at `autopilot/hooks/actor.nut:40`. Ghoul stress battles pass.
 
-### 8. Stronghold mod fights: allied mercenaries are not automated — unclear / by design
+### KB8. Stronghold mod fights: allied mercenaries are not automated — unclear / by design
 - Sources: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=947209 (Needs more info, +1
   in 2026-02); posts https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=154264770 and
   https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=170094812 (2026-05-25: player-controlled
@@ -61,7 +61,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   Assert the documented behavior: it is skipped and does not block the turn order (turn passes to the player, no hang).
 - Test `known_bugs::KB8…` passes (by design, works): a guest stays manual, the turn order goes on.
 
-### 10. Wait-all confirmation popup becomes unresponsive — not reproduced, open, cause unknown
+### KB10. Wait-all confirmation popup becomes unresponsive — not reproduced, open, cause unknown
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=136011837
   (Thefighter52, 2024-04-10, log on mediafire, not answered). Occasional; music plays, Yes/No buttons don't react.
 - Suspected code: `autopilot/hooks/turn_sequence_bar.nut:30-40` `onWaitTurnAllButtonPressed` (popup callback calls
@@ -108,7 +108,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   So the double binding needs a double show that nothing in Autopilot or vanilla makes, and even then it doesn't leave
   the popup stuck. The hypothesis doesn't explain the Nexus report.
 
-### 11. Freeze after SSU Lorekeeper / Fallen Hero bros end their turn (Legends + SSU) — unclear, not testable
+### KB11. Freeze after SSU Lorekeeper / Fallen Hero bros end their turn (Legends + SSU) — unclear, not testable
 - Source: Legends thread https://discord.com/channels/547043336465154049/1171689990439321620/1292528729460834405
   (oldbudss, 2024-10-06, 2.4.0, logs attached; suspects SSU "Stoic Focus"). Author: "might be some SSU
   incompatibility". No follow-up.
@@ -118,7 +118,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `IsLowerVanity` in Legends' crafting); the Legends versions it was made for need vanilla < 1.5.2. Legends'
   Discord thread is titled "Sellswords Updated (SSU) (incompat since 19.3)".
 
-### 32. Reforged ≥ 0.8 (Kata Step removed): AP ≤ 2.6.2 tries `ai_rf_kata_step` on every AI setup; freeze on end turn — fixed in 2.7.0 (log noise), freeze unclear
+### KB32. Reforged ≥ 0.8 (Kata Step removed): AP ≤ 2.6.2 tries `ai_rf_kata_step` on every AI setup; freeze on end turn — fixed in 2.7.0 (log noise), freeze unclear
 - Source: Reforged #hardened https://discord.com/channels/1006908336991645757/1138845062969704509/1467875389979496519
   (guardianspear, 2026-02-02, "freeze on me trying to end my turn"), Darxo's diagnosis
   https://discord.com/channels/1006908336991645757/1138845062969704509/1468453775462371462 (user: "didn't do any
@@ -140,7 +140,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   passes: an AI battle under Reforged 0.9.3 + Hardened, 37–47 behaviors per bro, no `Failed to load script`, no stuck
   turn.
 
-### 36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
+### KB36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240
   (oldbudss, 2025-01-20, AP 2.5.x); log `service/tools/discord_deep/discord_logs/legends_1330914917917659240_log10.html`.
 - Mods: Legends 19.0.
@@ -164,7 +164,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 
 ## Fixed
 
-### 1. AI freeze: `getAmmoType` does not exist in swap-quiver behavior — fixed (2026-11-15: only Ammo-slot items are quivers)
+### KB1. AI freeze: `getAmmoType` does not exist in swap-quiver behavior — fixed (2026-11-15: only Ammo-slot items are quivers)
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1171689544916156426/1528466390758199316
   (lukesolas, 2026-07-19, 2.9.0; log on Google Drive; screenshot in
   https://discord.com/channels/1006908336991645757/1171689544916156426/1528466667506765896). Author asked "You don't have
@@ -189,7 +189,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   :26-28), thrown from `onProcessAI` every think, so the turn never ends; there the engine stopped the frame. Control
   `known_bugs::swap quiver…` (full quiver in the bag) passes. Regression passes in engine and game since the fix.
 
-### 2. Quick-switch hotkeys still swap items when the buttons are hidden — fixed (2026-11-17)
+### KB2. Quick-switch hotkeys still swap items when the buttons are hidden — fixed (2026-11-17)
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1171689544916156426/1529467787523653702
   (lukesolas, 2026-07-22, 2.9.0 with Extra Keybinds: "despite the hotkeys being hidden they still work to switch
   weapons").
@@ -205,7 +205,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   id both swapped (`got [false, 4]`: weapon changed, 4 AP). Fix: with `quickSwitch` off both input hooks fall to the
   original (Legends' / quickly_swap_items' own input handling); passes code, engine and game.
 
-### 3. Auto Recover at end of turn bypasses Reforged Unstoppable — fixed (2026-11-17)
+### KB3. Auto Recover at end of turn bypasses Reforged Unstoppable — fixed (2026-11-17)
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1171689544916156426/1514633702917931079
   (.drglord, 2026-06-11: "autopilot bypasses unstoppable meaning you can end your turn and recover without losing the
   stacks"); Lord Midas pointed at Unstoppable's `isActiveEntity` check
@@ -228,14 +228,14 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Fix: `actor.nut` `onTurnEnd` unlocks the bar while the auto skills run when he is first in `CurrentEntities`: Recover
   resets Unstoppable, no Recover after an auto bandage. Passes code, engine, ui and game.
 
-### 4. Turn-order status bar shows the previous actor's effect icons — medium (visible), fixed (2026-11-17)
+### KB4. Turn-order status bar shows the previous actor's effect icons — medium (visible), fixed (2026-11-17)
 - Sources: BB Modding https://discord.com/channels/965324395851694140/965325048015646770/1421869893275353099
   (ranger.eu, 2025-09-28: a bro with no effect icons gets the previous bro's icons, e.g. a morale debuff, once you hover
   a tile; tooltips on them are empty); confirmed still present on 2.9.0:
   https://discord.com/channels/965324395851694140/1159048664333963305/1531790681763221725 (2026-07-28). Earlier
   variant via Lord Midas (Reforged, 2025-05-15, `log_10.html`):
   https://discord.com/channels/1006908336991645757/1171689544916156426/1372715905850544128 ("Removing AutoPilot solved
-  the issue"). "The status effect bug is still happening" after 2.5.0 (#26's fix), 2025-01-20:
+  the issue"). "The status effect bug is still happening" after 2.5.0 (KB26's fix), 2025-01-20:
   https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240.
 - Author: "Don't do nothing to status bar but hack around active entity". Candidates were
   `autopilot/hooks/tactical_state.nut:73-98` (`updateCurrentEntity`),
@@ -277,7 +277,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Fix: `if (!_show) this.mStatusEffectsContainer.empty();` in the override (first checked by patching it into the page
   with `t.js`); `ui_page::KB4` fails before, passes after in `--env ui` and `--env game`.
 
-### 5. Pressing AI while a skill (Aimed Shot) is selected makes the archer shoot until out of ammo — fixed (2026-11-17)
+### KB5. Pressing AI while a skill (Aimed Shot) is selected makes the archer shoot until out of ammo — fixed (2026-11-17)
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1171689544916156426/1291318476555685960
   (sarleon_., 2024-10-03, 2.4.0, "it's helped me cheese"); author acknowledged.
 - Cause: `autopilot/hooks/turn_sequence_bar.nut:87-104` `onAIButtonPressed` enabled AI without clearing
@@ -289,7 +289,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   "shoots until out of ammo" not seen.
 - Fix: the AI press calls vanilla `cancelCurrentAction()`; passes code, engine, game.
 
-### 6. Quick-switch on a non-player player-faction entity crashes: `getPerkPoints` does not exist — fixed (2026-11-17)
+### KB6. Quick-switch on a non-player player-faction entity crashes: `getPerkPoints` does not exist — fixed (2026-11-17)
 - Source: log `service/data/logs/Legends/1434517398211264534/log.html` (Legends help, "Sellswords Updated (SSU)"
   thread, Autopilot New ~2.6.2, Legends + SSU + Bro Studio + Plan Perks).
 - Error:
@@ -326,7 +326,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `legends_bugs::Legends: Legends' quick-switch input swaps a bro's bag item…` (a bro, key and click) passes too.
   Without Autopilot (`tale_legends_summons_noap.nut`) Legends still throws: Legends' bug to report upstream.
 
-### 9. Turn stuck on an unarmed bro: `isTurnDone` does not exist in `ai_engage_melee` (Legends) — fixed (2026-11-17)
+### KB9. Turn stuck on an unarmed bro: `isTurnDone` does not exist in `ai_engage_melee` (Legends) — fixed (2026-11-17)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=886381 (Needs more info;
   invernalx 2024-12-05 and DanijelSBL 2025-02-24, 2.5.1, Legends).
 - Error: `the index 'isTurnDone' does not exist` at `onEvaluate -> scripts/ai/tactical/behaviors/ai_engage_melee.nut :
@@ -352,19 +352,19 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `isArmedWithMeleeWeapon`, `getIdealRange`, `getActionPoints`, which the same loops ask); known_bugs and legends_bugs
   KB9 pass in engine, game.
 
-### 12. Throwing nets used although "Throw Nets" is off — fixed in 2.9.0 (`8b55a13`)
+### KB12. Throwing nets used although "Throw Nets" is off — fixed in 2.9.0 (`8b55a13`)
 - Reforged tags `throw_net` with `AIBehaviorID`. Source:
   https://discord.com/channels/1006908336991645757/1171689544916156426/1522231585854849095 (hzlt, log).
 - Regression `reforged::KB12…` (+ control) passes. Its idea: Reforged bro with a net in offhand and `perk.rf_*` net
   perks, "Throw Nets" off; AI on; assert agent has no `ThrowNet` behavior and no net is thrown in 3 rounds.
 
-### 13. Duplicate quick-switch buttons, and AI UI missing, with Extra Keybinds — fixed in 2.9.0 (`162de44`)
+### KB13. Duplicate quick-switch buttons, and AI UI missing, with Extra Keybinds — fixed in 2.9.0 (`162de44`)
 - Sources: Nexus https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=159408274;
   https://discord.com/channels/1006908336991645757/1171689544916156426/1521179832090628236;
   https://discord.com/channels/547043336465154049/1171689990439321620/1418394329399169137
 - Not testable here (needs Extra Keybinds).
 
-### 14. Animals (NgGH Magic Origins spiders/wolves/ghouls, Legends donkey/horse) hang picking up a weapon — fixed in 2.7.1 (`15a8274`, test zip `_FIX_ANIMAL2`)
+### KB14. Animals (NgGH Magic Origins spiders/wolves/ghouls, Legends donkey/horse) hang picking up a weapon — fixed in 2.7.1 (`15a8274`, test zip `_FIX_ANIMAL2`)
 - Sources: https://discord.com/channels/547043336465154049/1171689990439321620/1486010438243188854 (logs); Nexus bug
   https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=910936. Earliest report: Legends AP thread
   https://discord.com/channels/547043336465154049/1171689990439321620/1230965860034809948 (2024-04-19, "fight hangs
@@ -374,17 +374,17 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   turn ends and `m._apSkipPickup` is set after the first failed pickup. Not testable here: NgGH 3.0.0-beta.90 doesn't
   boot on Legends 19.4.23 (`LegendFavouredEnemyGhoul`).
 
-### 15. Freeze every battle with AC Legends: `the index 'TameChance' does not exist` at `scripts/ai/autopilot_tame.nut : 17` — fixed in 2.7.0 (`13391f8`, `_AC_LEGENDS_FIX3`)
+### KB15. Freeze every battle with AC Legends: `the index 'TameChance' does not exist` at `scripts/ai/autopilot_tame.nut : 17` — fixed in 2.7.0 (`13391f8`, `_AC_LEGENDS_FIX3`)
 - Sources: log `service/data/logs/Legends/1426366858357117001/log.html`;
   https://discord.com/channels/547043336465154049/1171689990439321620/1426366858357117001
 - Not testable here (needs AC).
 
-### 16. Duplicate quick-switch buttons in Legends ≥ 19.1.20 (integrated quickly_swap_items) — fixed in 2.7.0 (`cf8bdc1`, `_QUICKLY_FIX1`)
+### KB16. Duplicate quick-switch buttons in Legends ≥ 19.1.20 (integrated quickly_swap_items) — fixed in 2.7.0 (`cf8bdc1`, `_QUICKLY_FIX1`)
 - Source: https://discord.com/channels/547043336465154049/1171689990439321620/1406556363244441681
 - `legends_summons::KB16 fixed Legends` passes: one quick-switch button per bag item, Autopilot turns its own off
   (`::Autopilot.quickSwitch == false` under Legends).
 
-### 17. Reforged 0.7: bros idle on AI, bottom UI disappears; JS `this.mWaitTurnAllButton.enableButton` undefined — fixed in 2.6.1 (`23684ed`, `160b682`, `_FIX_REFORGED_1`, `_FIX2`)
+### KB17. Reforged 0.7: bros idle on AI, bottom UI disappears; JS `this.mWaitTurnAllButton.enableButton` undefined — fixed in 2.6.1 (`23684ed`, `160b682`, `_FIX_REFORGED_1`, `_FIX2`)
 - Sources: https://discord.com/channels/1006908336991645757/1171689544916156426/1358811039122063551; Nexus
   https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=153418359; Nexus bug
   https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=946526
@@ -395,10 +395,10 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   Promotions old release spams `faction.update` logs (hackflow 1370229959804583937) — for retinue_ups; the
   `RF_PowerShot` error is a stale Reforged perk file, not AP.
 
-### 18. Censer of the Diviner: bro always skips turn — fixed in 2.6.1 (`021698b`)
+### KB18. Censer of the Diviner: bro always skips turn — fixed in 2.6.1 (`021698b`)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=941175
 
-### 19. Non-player actor in player faction breaks cancel: `the index 'cancelAIControl' does not exist` — fixed in 2.6.1 (`e08b60a`)
+### KB19. Non-player actor in player faction breaks cancel: `the index 'cancelAIControl' does not exist` — fixed in 2.6.1 (`e08b60a`)
 - Legends Master Necromancer "human carrion"; at `autopilot/hooks/turn_sequence_bar.nut : 71/83`. Sources:
   https://discord.com/channels/547043336465154049/1171689990439321620/1331459683072086037; logs
   `service/data/logs/Legends/1331459683072086037/log.html`, `.../Legends/1204906255576207400/log.html`
@@ -406,13 +406,13 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   (`onCancelButtonPressed`); assert no error and `IsOnAI == false`. Covered by `known_bugs::A2: AI confirmed…` (its
   `cancel` assert: `cancelAutoActions` with a non-player ally, no error), passes; on Legends' summons too.
 
-### 20. Weapons with several attacks of different range (Swordstaff, fencing sword) skip turns — fixed in 2.6.0 (`adf3bf9`, `_EXPERIMENTAL3/4`)
+### KB20. Weapons with several attacks of different range (Swordstaff, fencing sword) skip turns — fixed in 2.6.0 (`adf3bf9`, `_EXPERIMENTAL3/4`)
 - Sources: Nexus https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=132487430;
   https://discord.com/channels/1006908336991645757/1171689544916156426/1347948035648520274
 - Regression `reforged::KB20…` passes: the swordstaff bro attacks (`actives.prong`). Its idea: a weapon whose attacks
   differ in range, enemy only reachable by one of the skills; assert an attack is made, not a skip.
 
-### 21. Unarmed-mastery bros (Legends) pick up weapons — fixed in 2.6.0 (`b3b794b`, `_UNARMED2`); regressed as A6 (low), fixed again 2026-11-17
+### KB21. Unarmed-mastery bros (Legends) pick up weapons — fixed in 2.6.0 (`b3b794b`, `_UNARMED2`); regressed as A6 (low), fixed again 2026-11-17
 - Source: https://discord.com/channels/547043336465154049/1171689990439321620/1328437784297345024
 - A6 (test `legends_bugs::KB21 Legends: a bro with Legends' unarmed mastery gets no pick-up-weapon behavior on AI`):
   `PROBE perk id = "perk.legend_mastery_unarmed"`, `ASSERT no PickupWeapon behavior: expected false, got true`. The
@@ -420,33 +420,33 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   the perk to `perk.legend_mastery_unarmed` the next day (Legends `97f6434bae`, 2025-01-18, "Rename mastery fists to
   mastery unarmed"), so the check never matched since. Now both IDs are checked; passes engine and game.
 
-### 22. Experimental build: `the index 'mapValues' does not exist` at `autopilot/better_attack_default.nut : 20` (unreleased stdlib) — fixed in `_EXPERIMENTAL4` / 2.6.0
+### KB22. Experimental build: `the index 'mapValues' does not exist` at `autopilot/better_attack_default.nut : 20` (unreleased stdlib) — fixed in `_EXPERIMENTAL4` / 2.6.0
 - Sources: https://discord.com/channels/1006908336991645757/1171689544916156426/1348236722353213462; log
   `service/data/logs/Reforged/1348236722353213462/log.html`
 
-### 23. Modern Hooks error: `IsWaitingRound` field already exists in `turn_sequence_bar` (Reforged) — fixed in 2.5.2 (`d37c347`; guard at `turn_sequence_bar.nut:6`)
+### KB23. Modern Hooks error: `IsWaitingRound` field already exists in `turn_sequence_bar` (Reforged) — fixed in 2.5.2 (`d37c347`; guard at `turn_sequence_bar.nut:6`)
 - Sources: Nexus https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=146603190;
   https://discord.com/channels/1006908336991645757/1171689544916156426/1318631696588996648
 
-### 24. Skills don't work when clicked (`the index 'onSkillClickedFunc' does not exist` at `autopilot/hooks/tactical_state.nut : 47`) — fixed in 2.5.1 (`db33eb4`)
+### KB24. Skills don't work when clicked (`the index 'onSkillClickedFunc' does not exist` at `autopilot/hooks/tactical_state.nut : 47`) — fixed in 2.5.1 (`db33eb4`)
 - Sources: https://discord.com/channels/547043336465154049/1171689990439321620/1309922337507905618; log
   `service/data/logs/Legends/1309922337507905618/log.html`
 
-### 25. Delayed melee kill crash/hang (Reforged "Spinning the Flail", `ai_engage_melee.nut : 396`; ifrit arena crash `: 444`) — fixed in 2.5.0 (`autopilot/fixes.nut`, "great delayed melee kill fix")
+### KB25. Delayed melee kill crash/hang (Reforged "Spinning the Flail", `ai_engage_melee.nut : 396`; ifrit arena crash `: 444`) — fixed in 2.5.0 (`autopilot/fixes.nut`, "great delayed melee kill fix")
 - Sources: Nexus https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=145353375,
   …&jump_to_comment=143292930
 - Regression idea: kill an enemy with a delayed (scheduled) melee hit while another bro is evaluating; assert no
   access to a dead actor (no `resuming dead generator`). Covered by the AI battles in general.
 
-### 26. Status effect icons vanish for the next bro after manual wait — fixed in 2.5.0
+### KB26. Status effect icons vanish for the next bro after manual wait — fixed in 2.5.0
 - Source: https://discord.com/channels/547043336465154049/1171689990439321620/1291414807010086964
-- Reported "still happening" after 2.5.0: that was #4. Covered by the AI battles in general.
+- Reported "still happening" after 2.5.0: that was KB4. Covered by the AI battles in general.
 
-### 27. Bannerman with banner hangs (`resuming dead generator`, `autopilot/better_behavior.nut : 26`) — tracker "Fixed" (version not stated, likely 2.5.0)
+### KB27. Bannerman with banner hangs (`resuming dead generator`, `autopilot/better_behavior.nut : 26`) — tracker "Fixed" (version not stated, likely 2.5.0)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=863000
 - Covered by the AI battles in general.
 
-### 28. Pets/non-players without `querySwitchableItems`: `the index 'querySwitchableItems' does not exist` at `autopilot/hooks/turn_sequence_bar.nut : 155` — fixed in 2.3.0 (`8352dd6`)
+### KB28. Pets/non-players without `querySwitchableItems`: `the index 'querySwitchableItems' does not exist` at `autopilot/hooks/turn_sequence_bar.nut : 155` — fixed in 2.3.0 (`8352dd6`)
 - NgGH Well Trained Pets, AC; AC pets had no action buttons. Sources: log
   `service/data/logs/Legends/1204906255576207400/log.html`; Nexus bug
   https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=745537
@@ -454,17 +454,17 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `convertEntitySkillsToUIData` works. `behaviors::dogs…` passes: the wardog's turn bar UI data is built every frame of
   its turns.
 
-### 29. Weapon broken at 0 durability: can't switch to the bag weapon / turn stuck — fixed in 2.2.0, extra fix 2.5.0
+### KB29. Weapon broken at 0 durability: can't switch to the bag weapon / turn stuck — fixed in 2.2.0, extra fix 2.5.0
 - Sources: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=838517; post
   …&jump_to_comment=136228395
 - Regression `known_bugs::KB29…` passes: the hand axe breaks (`lowerCondition` after his first swing, what a hit on
   50+ armor does), the spare spear is used and the turn ends.
 
-### 30. Stale JS error `this.mWaitAll.button` in `autopilot_new.js:109` (UI not showing) — stale per author (code gone)
+### KB30. Stale JS error `this.mWaitAll.button` in `autopilot_new.js:109` (UI not showing) — stale per author (code gone)
 - Sources: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=950243; post
   …&jump_to_comment=158947291
 
-### 31. `division by zero` in `getFatigueScoreMult`, hit by an enemy — not an Autopilot bug, fixed in Hardened (`76ba4f3`)
+### KB31. `division by zero` in `getFatigueScoreMult`, hit by an enemy — not an Autopilot bug, fixed in Hardened (`76ba4f3`)
 - Source: Reforged #hardened https://discord.com/channels/1006908336991645757/1138845062969704509/1383466229917945856
   (ucross, 2025-06-14, AP 2.6.x; repeated twice, screenshot 1383469117583130727). Log too big to post; error pasted.
 - Mods: Reforged + Hardened (+ Reforged AIAgentFixes experimental module).
@@ -505,7 +505,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `hardened_bugs::KB31 Hardened` passes: Hardened's max fatigue is a float now. The integer tests were removed
   2026-12-03: old Hardened isn't supported, vanilla and Reforged give a float max fatigue.
 
-### 33. Hardened Throwing Mastery breaks AP quick-switch buttons: `the index '0' does not exist` — fixed in Hardened (bandaid; 1.26.3 passes)
+### KB33. Hardened Throwing Mastery breaks AP quick-switch buttons: `the index '0' does not exist` — fixed in Hardened (bandaid; 1.26.3 passes)
 - Sources: Reforged #general https://discord.com/channels/1006908336991645757/1283857645492502549/1294698028250173520
   (Darxo, 2024-10-12: "Hardened is currently slightly incompatible with Autopilot New, only with Throwing Mastery");
   log https://discord.com/channels/1006908336991645757/1283857645492502549/1294687416891736217 →
@@ -533,7 +533,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   (no `_items[0]` any more), as do Reforged 0.9.3's and Legends' other `getItemActionCost` implementations; with the
   free swap on, `isActionAffordable([axe])` and `([])` are true, buttons build, no error.
 
-### 34. Crash when auto-retreat makes AP use end-of-turn skills (ifrits) — fixed in 2.4.0
+### KB34. Crash when auto-retreat makes AP use end-of-turn skills (ifrits) — fixed in 2.4.0
 - Source: Reforged help https://discord.com/channels/1006908336991645757/1285943503469150228/1285943503469150228
   (thought_follower, 2024-09-18, "no crash with autopilot removed"; test build `mod_autopilot_new_2.3.1_fleeing.zip`
   did not help); log `service/tools/discord_deep/discord_logs/reforged_1285971228192145551_log.html`. Fix `00d60f1`
@@ -555,7 +555,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Regression `edge::KB34…` passes: retreat while on AI: Autopilot off, auto-retreat on, no end-of-turn skill used, the
   company leaves.
 
-### 35. Reforged tooltip error on AP buttons: `the index 'extend' does not exist` — fixed in 2.5.0 (likely)
+### KB35. Reforged tooltip error on AP buttons: `the index 'extend' does not exist` — fixed in 2.5.0 (likely)
 - Source: Reforged help https://discord.com/channels/1006908336991645757/1284950853362520218/1284950853362520218
   (uguu1220, 2024-09-15, AP 2.3.x; the reported freeze was a Hybridization weapon swap, gone after removing AP
   https://discord.com/channels/1006908336991645757/1284950853362520218/1286746147452616808, but the user also ran an
@@ -572,7 +572,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Regression `reforged::KB35…` passes: `TooltipEvents.general_queryUIElementTooltipData(null, id, null)` for every AP
   button id in `::Autopilot.Tooltips` returns an array, no error.
 
-### 37. A two-hander drawn from a full bag loses the weapon in hand — fixed (2026-12-01)
+### KB37. A two-hander drawn from a full bag loses the weapon in hand — fixed (2026-12-01)
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1577158749053780068
   (atmus81, 2026-12-01, AP 3.0.0); logs `service/tools/discord_deep/discord_logs/legends_1577158749053780068_log.html`,
   `legends_1577159719406149702_log.html` (`Could not add Shortsword to bag because no empty slot was found` after
@@ -596,7 +596,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   this path doesn't.
 - Fix: a number key past the skills of a non-`player` falls to vanilla; passes code, engine, game. It shows no
   quick-switch buttons, so nothing is swapped (asserted: no error, weapon kept, no AP spent). Where buttons are shown
-  (Legends gives every actor `querySwitchableItems`) the key swaps, see #6.
+  (Legends gives every actor `querySwitchableItems`) the key swaps, see KB6.
 
 ### A2. AI button with a non-player ally under the player's control: `isGuest` does not exist — medium (modded), fixed (2026-11-17)
 - Tests: `known_bugs::A2: AI button on a non-player ally's turn: no error` and
@@ -607,11 +607,11 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   confirming throws the same inside the popup's callback, in the loop over `AllEntities` (:95-101); 2.9.0 same.
 - Expected: the ally is either automated or skipped, the bros go on AI.
 - Cause: `canAuto` (`turn_sequence_bar.nut:15-20`) calls `isGuest()`, a `player` method, on any human-controlled
-  entity; #19's fix guarded `cancelAIControl` only. In the confirm loop every entity after the ally in `AllEntities`
+  entity; KB19's fix guarded `cancelAIControl` only. In the confirm loop every entity after the ally in `AllEntities`
   stays manual (in the test the ally came last, so the three bros still got AI). Legends' player-controlled summons
   and NgGH's beasts are such entities.
 - Not reproduced with Legends' summons: they have `isGuest()` and an `idle_agent`, so `canAuto` is false for them
-  (the AI button on a summon's turn does nothing; confirming AI on a bro's turn puts the bros on AI; #19's cancel
+  (the AI button on a summon's turn does nothing; confirming AI on a bro's turn puts the bros on AI; KB19's cancel
   passes). A risk for summons without `isGuest` (NgGH; not loadable).
 - Fix: `canAuto` takes only `player`s; NgGH minions and Hexe-charmed foes keep their own AI (NgGH has its own autopilot
   toggle for minions). Passes code, engine, game.
@@ -706,7 +706,7 @@ ranged bros not switching to melee when out of ammo until an enemy is adjacent.
   engine's frame and the launch; since 2026-11-15 the engine logs it and goes on, as the original does. None of the
   findings depends on an engine divergence: A1, A2, A5, KB2, KB6 are plain script errors / script logic; A4 is `pow`
   of a negative base. Beyond those and KB10's popup timing, the real-mod tests found only the known garbage-collection
-  timing (#9).
+  timing (KB9).
 - Stable RNG (2026-11-12): with the RNG following each test's seed (bbtales's default now) five tests failed; none is a
   mod bug, each test assumed something the rolls decided, and now sets it up or asserts the behaviour instead (they
   pass with and without `--no-stable-rng`, in code, engine and ui):
@@ -716,9 +716,9 @@ ranged bros not switching to melee when out of ammo until an enemy is adjacent.
   2. `core::end of turn with AP left…`: an enemy's `Brigand Thug = ["actives.shieldwall"]` counted with the bros'; now
      the company's only. In code Wendel rolled a higher initiative than Bertel and freed himself: Bertel now acts first
      (+200 initiative), and Wendel's own `break_free` after Bertel's tries all failed (a roll) is allowed.
-  3. `known_bugs::KB29 fixed…`: the hand axe never broke (4 chops, a hit breaks it only on 50+ armor); see #29.
-  4. `known_bugs::KB4…` (UI data): see #4.
-  5. `ui_page_vanilla::KB4…`: see #4.
+  3. `known_bugs::KB29 fixed…`: the hand axe never broke (4 chops, a hit breaks it only on 50+ armor); see KB29.
+  4. `known_bugs::KB4…` (UI data): see KB4.
+  5. `ui_page_vanilla::KB4…`: see KB4.
 - Real UI page, headless Chromium (2026-11-12): `ui_page::buttons: ...` passes: the turn bar has one AI, one wait-all
   and one shield-wall button; hovering AI draws "AI Control (Q) | Give control of the party to the AI." (the bbui
   example's check). The whole suite with the page (`./bbtales.py --env ui -j 8 ../mods/autopilot/tales/tale_*.nut`, 2

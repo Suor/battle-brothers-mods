@@ -1,4 +1,4 @@
-// Helpers of the UI page tests (tale_ui_page.nut, tale_ui_page_vanilla.nut) and the BUGS.md #4 test they share.
+// Helpers of the UI page tests (tale_ui_page.nut, tale_ui_page_vanilla.nut) and the BUGS.md KB4 test they share.
 
 // The turn bar's status effect icons as shown: none while the container is hidden.
 ::UIPage <- {};
@@ -26,7 +26,7 @@
     };
 }
 
-// BUGS.md #4: the status bar after a tile hover's cost preview (which calls showStatsPanel)
+// BUGS.md KB4: the status bar after a tile hover's cost preview (which calls showStatsPanel)
 // shows the active bro's own effect icons.
 ::UIPage.kb4 <- function (t) {
     ::Tales.toughen(null, true);

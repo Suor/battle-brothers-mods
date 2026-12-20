@@ -5,7 +5,7 @@
 //       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut lib/legends_helpers.nut
 
-// BUGS.md #9 with the real Legends 19.4.23 and 20.0.0: its ai_engage_melee asks known allies isTurnDone(),
+// BUGS.md KB9 with the real Legends 19.4.23 and 20.0.0: its ai_engage_melee asks known allies isTurnDone(),
 // and Autopilot wraps known allies in ActorRef, whose stand-in for a gone ally (ActorFake) lacks it.
 
 test("KB9 Legends: an unarmed bro on AI ends his turns, no error", function (t) {

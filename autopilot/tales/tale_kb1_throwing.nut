@@ -2,7 +2,7 @@
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #1 in a launch of its own: a stuck AI turn runs its battle to maxFrames.
+// BUGS.md KB1 in a launch of its own: a stuck AI turn runs its battle to maxFrames.
 
 test("KB1: empty quiver and a throwing weapon in the bag: the archer's AI turn ends", function (t) {
     ::Tales.toughen(null, true);

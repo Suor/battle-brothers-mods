@@ -27,7 +27,7 @@ now naming the bug; "passes" = regression test green. Test ids `SE-KB<n>` are en
 
 ## Open
 
-### 1. Hair and beard stay dark after Cursed wears off; head and body lose their tint — medium, reproduced (no reply)
+### KB1. Hair and beard stay dark after Cursed wears off; head and body lose their tint — medium, reproduced (no reply)
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=152498468 (2025-04-13)
 - Repro: bro hit by a Cursed enemy (`cursed_skill`), end the battle → assert sprites `hair`, `beard`, `head`, `body` have their pre-curse brightness/color; also after save/load.
 - Test: `core::SE-KB1: a brother's look comes back after the curse` — `./bbtales.py -k SE-KB1 ../mods/standout_enemies/tales/tale_core.nut`;
@@ -46,7 +46,7 @@ now naming the bug; "passes" = regression test green. Test ids `SE-KB<n>` are en
   look just isn't saved anywhere.
 - Fix direction: remember `Color`/`Saturation` of each sprite in `onAdded`, restore them in `onRemoved`.
 
-### 2. A status-resistant target throws `the index 'actor' does not exist` — medium, reproduced (not user-reported, from code)
+### KB2. A status-resistant target throws `the index 'actor' does not exist` — medium, reproduced (not user-reported, from code)
 - Cause: `checkResist()` (`cursed_effect.nut:116-125`) uses `actor` without declaring it, so a successful resist
   throws. Hits Ijirok-potion bros and anything else with `IsResistantToAnyStatuses` (vanilla undead have it too).
 - Repro: target with `IsResistantToAnyStatuses = true` (vanilla `ijirok_potion_effect`), apply `cursed_effect` 20 times → assert no script error.
@@ -56,10 +56,10 @@ now naming the bug; "passes" = regression test green. Test ids `SE-KB<n>` are en
 
 ## Fixed
 
-### 3. Infinite loading entering an undead location without the DLC weapon `khopesh` — fixed in 0.81
+### KB3. Infinite loading entering an undead location without the DLC weapon `khopesh` — fixed in 0.81
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=125400768
 
-### 4. Infinite loading entering the arena / an orc fortress — fixed in 0.33 / probably 0.51 (2020)
+### KB4. Infinite loading entering the arena / an orc fortress — fixed in 0.33 / probably 0.51 (2020)
 - Source: Nexus posts https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=87101113, ...=87193273
 
 ## Not bugs / skipped

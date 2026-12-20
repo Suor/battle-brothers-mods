@@ -15,7 +15,7 @@ test("Legends and Nicknames are loaded, starting titles set", function (t) {
     foreach (title in titles) t.ok(typeof title == "string", "a title string");
 });
 
-// BUGS.md #6, fixed in 0.5.2: the wrapper keeps Legends' 4 parameters and passes them on.
+// BUGS.md KB6, fixed in 0.5.2: the wrapper keeps Legends' 4 parameters and passes them on.
 test("KB6: setStartValuesEx keeps Legends' parameters", function (t) {
     ::NickT.resetState();
     local bro = ::World.getTemporaryRoster().create("scripts/entity/tactical/player");
@@ -27,7 +27,7 @@ test("KB6: setStartValuesEx keeps Legends' parameters", function (t) {
     ::World.getTemporaryRoster().clear();
 });
 
-// BUGS.md #4, fixed in 0.8.0: Legends' King's Guard makes the bro with
+// BUGS.md KB4, fixed in 0.8.0: Legends' King's Guard makes the bro with
 // setStartValuesEx(.., false) and empty talents; 0.7.x threw `the index '0' does not exist`.
 test("KB4: Legends' King's Guard recruit is titled, shows in the roster, survives a save", function (t) {
     ::NickT.resetState();

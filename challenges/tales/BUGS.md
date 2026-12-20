@@ -29,7 +29,7 @@ id `CH-KB1` is entry 1.
 
 ## Open
 
-### 1. "Can't level up bros, no button" with Legends — unclear, not reproduced headless
+### KB1. "Can't level up bros, no button" with Legends — unclear, not reproduced headless
 - Source: no log,
   https://discord.com/channels/547043336465154049/1501802775531753472/1543644219015430186 (2026-08-30); reported
   again on Legends 2026-09-02.

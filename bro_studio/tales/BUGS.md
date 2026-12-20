@@ -11,7 +11,7 @@ deep search (2026-11-12) of Legends, Reforged and BB Modding: every mod's displa
 "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him; plus a sweep of
 the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for stack frames in
 hackflow mods' files. Those logs are in `service/tools/discord_deep/discord_logs/` (listed in its `INDEX.md`); scripts
-`service/tools/discord_deep/discord_deep*.py`. It found no new bugs, only an extension of #1.
+`service/tools/discord_deep/discord_deep*.py`. It found no new bugs, only an extension of KB1.
 
 Links: Nexus posts `https://www.nexusmods.com/battlebrothers/mods/677?tab=posts&jump_to_comment=<id>`, Nexus bugs
 `...?tab=bugs&issue_id=<id>`; Discord `https://discord.com/channels/<guild>/<thread>/<msg>`, guilds: Legends
@@ -28,7 +28,7 @@ Legends 19.4.23 / Clever Recruiter 2.1.8 (2026-11-12).
 
 ## Open
 
-### 1. "Blue vial" gives a full-stat level-up to a veteran — open, unclear (no reply; which item is meant is unknown — maybe Potion of Knowledge or a Legends/Reforged potion), not reproduced
+### KB1. "Blue vial" gives a full-stat level-up to a veteran — open, unclear (no reply; which item is meant is unknown — maybe Potion of Knowledge or a Legends/Reforged potion), not reproduced
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/677?tab=posts&jump_to_comment=166722649 (2026-03-13)
 - Suspected code: `bro_studio/bro_studio/attrs.nut:71-95` — `effectiveLevel = Level - LevelUps + 1` decides veteran vs full rolls;
   XP gained in bulk (several pending LevelUps) or a level reset may land a veteran in the `<= attrsVeteran` branch.
@@ -56,7 +56,7 @@ Legends 19.4.23 / Clever Recruiter 2.1.8 (2026-11-12).
   `isVeteranAttrs` sees a non-veteran front row and leaves the rows alone. Reforged's Blue Vial and
   Discovered Talent (the thread's other two sources) weren't tried.
 
-### 2. Hardened: critical exception, recruit spawned with a Bro Studio permanent injury — unclear (helper's guess), not reproduced
+### KB2. Hardened: critical exception, recruit spawned with a Bro Studio permanent injury — unclear (helper's guess), not reproduced
 - Source: `discord_search.jsonl` msg 1520698258995810314 (Reforged "Hardened" thread, 2026-06-28)
 - Suspected code: `bro_studio/bro_studio/injuries.nut` (1.3.0 "permanent injuries on new bros").
 - Repro: Reforged, injuries option on, generate 200 recruits → assert no error; hire one and run a battle.
@@ -65,27 +65,27 @@ Legends 19.4.23 / Clever Recruiter 2.1.8 (2026-11-12).
   `...: every permanent injury on a hired bro survives a battle and a load` (all 11 of `::Const.Injury.Permanent`,
   two battles, save/load) pass on Reforged 0.9.3 + Hardened 1.26.3.
 
-### 3. Clumsy added as a positive trait — unclear (author asked whether it was there before hire; no follow-up), not reproduced
+### KB3. Clumsy added as a positive trait — unclear (author asked whether it was there before hire; no follow-up), not reproduced
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/677?tab=posts&jump_to_comment=130066139 (2023-11-05)
 - Repro: roll positive traits 1000 times (`bro_studio/bro_studio/traits.nut`) → assert `trait.clumsy` never appears.
 - Not reproduced (BS-KB3): 300 good-only rolls, no bad or so-so trait.
 
 ## Fixed
 
-### 4. Modern Hooks error: wrapping `setStartValuesEx` with the wrong param count (Legends) — fixed in 1.3.1
+### KB4. Modern Hooks error: wrapping `setStartValuesEx` with the wrong param count (Legends) — fixed in 1.3.1
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/677?tab=posts&jump_to_comment=169368068 (2026-05-08); https://discord.com/channels/547043336465154049/1162309320906653776/1502344256679972874
 - Regression passes on Legends 19.4.23: `legends_bugs_bro_studio::BS-KB4 legends: ...` (no Modern Hooks error at boot;
   recruits get injuries and 4 talents; an injured hire fights, save/load).
 
-### 5. Talents ignored for bought bros (only starting bros affected) — fixed (load-order fix shipped as `bro_studio/mod_bro_studio_1.2.0_FIX1.zip`; presumably in 1.3.0)
+### KB5. Talents ignored for bought bros (only starting bros affected) — fixed (load-order fix shipped as `bro_studio/mod_bro_studio_1.2.0_FIX1.zip`; presumably in 1.3.0)
 - Source: https://discord.com/channels/547043336465154049/1162309320906653776/1360951922735059046
 
-### 6. Talent min/max ignored, everyone gets the max — fixed in 1.0.1
+### KB6. Talent min/max ignored, everyone gets the max — fixed in 1.0.1
 - Source: https://discord.com/channels/547043336465154049/1162309320906653776/1163402792174620732
 - Repro (regression): talentsMin=3, talentsMax=5, chance 50 → 500 recruits, assert counts of 3, 4 and 5 are all non-zero.
 - Test BS-KB6 passes: 300 recruits with 3..5 / 50%: 72 × 3, 149 × 4, 79 × 5.
 
-### 7. Veteran level for perks not applied — fixed in 1.0.2
+### KB7. Veteran level for perks not applied — fixed in 1.0.2
 - Source: https://discord.com/channels/547043336465154049/1162309320906653776/1165263373437522031
 
 ### BS1. "Add good traits" off still adds good traits — medium (the bug is in stdlib), fixed in stdlib
@@ -105,6 +105,6 @@ Legends 19.4.23 / Clever Recruiter 2.1.8 (2026-11-12).
   '6' does not exist" at `mod_bro_studio.nut : 96` in `logs/Legends/1439171393261535233/` (thrown inside the Legends
   Necro Lorekeeper scenario, pass-through).
 - From the Discord deep search: the 2024-08-29 "Bro Studio + Clever Recruiter" report is the Elite Few + CR issue
-  (elite_few #8); "looks like bro studio error" with no log
+  (elite_few KB8); "looks like bro studio error" with no log
   (https://discord.com/channels/547043336465154049/1156535917276844083/1437416095899451522, SSU tournament thread,
   2025-11-10); missing stdlib reports; "only works for bros generated at start" (by design question); Breditor issues.

@@ -5,7 +5,7 @@ https://www.nexusmods.com/battlebrothers/mods/665 (`bugs.jsonl`/`posts.jsonl` in
 with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/data/discord_reforged_mods.jsonl`,
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
-history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). A Discord deep search on 2026-11-12 (#8–#10)
+history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). A Discord deep search on 2026-11-12 (KB8–KB10)
 covered Legends, Reforged and BB Modding: every mod's display name, short forms, id and zip name, "hackflow",
 hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him; plus a sweep of the 300
 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for stack frames in
@@ -30,11 +30,11 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
 
 ## Open
 
-### 4. SSU: city view / recruit list doesn't open — unclear, no reply
+### KB4. SSU: city view / recruit list doesn't open — unclear, no reply
 - Source: https://discord.com/channels/547043336465154049/1179715231803514910/1339048585873985588 (2025-02-12)
 - EF-KB4 not feasible: SSU 8.5.2 doesn't boot on Legends 19.4.23.
 
-### 9. Legends 18 + PTR: new campaign fails, `wrong number of parameters` in the `fillTalentValues` wrapper — unclear, not reproduced (EF 2.4.0; a helper said EF works with PTR+SSU; no author reply)
+### KB9. Legends 18 + PTR: new campaign fails, `wrong number of parameters` in the `fillTalentValues` wrapper — unclear, not reproduced (EF 2.4.0; a helper said EF works with PTR+SSU; no author reply)
 - Source: https://discord.com/channels/547043336465154049/1206361038258438205/1206361038258438205 (Legends help,
   2024-02-11, "every time I start a new world"); https://discord.com/channels/547043336465154049/1206361038258438205/1206391669554155582
   ("Elite Few error. Remove mod"). Log `discord_logs/legends_1206361038258438205_log.html` (also lacks Modern Hooks).
@@ -68,7 +68,7 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
 
 ## Fixed
 
-### 1. Hardened: negotiating contract pay leads to an empty dialog, soft lock — fixed in 3.0.0 (`96a3a9a`, "fixed Hardened's negotiation rounds not restarting")
+### KB1. Hardened: negotiating contract pay leads to an empty dialog, soft lock — fixed in 3.0.0 (`96a3a9a`, "fixed Hardened's negotiation rounds not restarting")
 - Source: `discord_search.jsonl` msgs 1509702330881147011 (2026-05-28) and 1460221863920668756 (2026-01-12), Reforged
   "Hardened" thread. Darxo reproduced it
   (https://discord.com/channels/1006908336991645757/1138845062969704509/1460237401640275988, 2026-01-12) and again
@@ -102,7 +102,7 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
   both pass, caller `processInput`.
 - Fix: event bros are told by the stack, not by a `setScreen` wrapper.
 
-### 2. Exception inside an event/contract screen leaves every later bro rolled as an "event bro" — fixed in 3.0.0 (`96a3a9a`, "fixed an error in any event making all later bros roll as event ones"); found from code + logs, not user-reported as such
+### KB2. Exception inside an event/contract screen leaves every later bro rolled as an "event bro" — fixed in 3.0.0 (`96a3a9a`, "fixed an error in any event making all later bros roll as event ones"); found from code + logs, not user-reported as such
 - Source: logs show `inEventOrContract = True` in frames when other mods throw inside `setScreen`
   (`logs/Reforged/1374197549677936663/log.html`, `logs/Legends/1383870213740695573/log.html`); possibly related to
   Nexus post https://www.nexusmods.com/battlebrothers/mods/665?tab=posts&jump_to_comment=147597215 (Legends 19: "brothers get master trait and full stat")
@@ -114,7 +114,7 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
   error passes the native `acall` of the wrapper and is logged as a SCRIPT_ERROR even though caught; the test expects
   it (`t.expectErrors`).
 
-### 3. Endless loading on Reforged while rolling a master for `MSU_dummy_player_character` — fixed in 3.0.0 (`25848b5`, "fixed MSU's dummy player made a master sometimes"); the endless loading itself unclear (workaround: select mode "none")
+### KB3. Endless loading on Reforged while rolling a master for `MSU_dummy_player_character` — fixed in 3.0.0 (`25848b5`, "fixed MSU's dummy player made a master sometimes"); the endless loading itself unclear (workaround: select mode "none")
 - Source: `discord_search.jsonl` msg 1391784028390035586 (Reforged #technical-help, 2025-07-07); the report thread:
   https://discord.com/channels/1006908336991645757/1283857645492502549/1391784088117182474 and
   https://discord.com/channels/1006908336991645757/1283857645492502549/1391799341701922848 (2025-07-07, "disabling the rolling
@@ -126,20 +126,20 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
   `ASSERT dummy player is a master: expected false, got true`. Cause: the `buildAttributes` wrap rolls every
   background, including MSU's `msu_dummy_player_background` (whose `setStartValuesEx(.., false)` means "no traits").
 
-### 5. Legends 19.0: elite bros get only 1 talent / odd stats — probably fixed in 2.5.0 (Legends 19 support, 2025-04-28); not reproduced on Legends 19.4
+### KB5. Legends 19.0: elite bros get only 1 talent / odd stats — probably fixed in 2.5.0 (Legends 19 support, 2025-04-28); not reproduced on Legends 19.4
 - Source: Nexus posts https://www.nexusmods.com/battlebrothers/mods/665?tab=posts&jump_to_comment=147750068, ...=147597215
 - `legends_bugs_elite_few::EF-KB5 legends: ...` passes: 30 masters have 4 talents each (plain bros 3) and higher mean
   attributes on all 8 (e.g. Melee Skill 58.1 vs 51.7).
 
-### 6. Tutorial contract not completing (return to village) — fixed in 2.4.1
+### KB6. Tutorial contract not completing (return to village) — fixed in 2.4.1
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/665?tab=posts&jump_to_comment=131992190; https://discord.com/channels/547043336465154049/1179715231803514910/1216358460325888030
 - Repro (regression): tutorial scenario, finish the first fight, enter the village → assert the contract advances to the next screen.
 - Not tested: needs the tutorial's first fight played.
 
-### 7. "Exclude dubious traits" ignored for event bros (Double Tongued) — fixed in 2.4.1
+### KB7. "Exclude dubious traits" ignored for event bros (Double Tongued) — fixed in 2.4.1
 - Source: https://discord.com/channels/547043336465154049/1179715231803514910/1230523083971100725, ...1195757016749191349
 
-### 8. Clever Recruiter + Elite Few: `No overload matching this argument list found` while generating recruits — Clever Recruiter's bug (it patches `Math.rand`), fixed in Clever Recruiter 2.1.8
+### KB8. Clever Recruiter + Elite Few: `No overload matching this argument list found` while generating recruits — Clever Recruiter's bug (it patches `Math.rand`), fixed in Clever Recruiter 2.1.8
 - Sources: BB Modding https://discord.com/channels/965324395851694140/965324396317278240/1257622395435352074 (Enduriel,
   2024-07-02: CR "switcheroos rand", EF wraps `buildAttributes`, master roll → `actor.setDirty` → `::Math.rand() + ::Math.rand()`
   breaks under CR; depends on queue order; author: "This is why I shy away from patching Math.rand()"; Enduriel said
@@ -182,10 +182,10 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
   zero-argument `Math.rand()` no longer fails, and uses an integer roster id (`::toHash`), so the runner's roster-id
   workaround isn't needed.
 
-### 10. Legends/SSU-reworked bad traits still allowed on master bros (Deathwish with −3 MDef per surrounding enemy) — fixed in 3.0.0 (`4c0c151`, "Deathwish is a dubious trait under Legends")
+### KB10. Legends/SSU-reworked bad traits still allowed on master bros (Deathwish with −3 MDef per surrounding enemy) — fixed in 3.0.0 (`4c0c151`, "Deathwish is a dubious trait under Legends")
 - Source: https://discord.com/channels/547043336465154049/1179715231803514910/1197433918941560842 and
   .../1197479626272952330 (frederikn0912 + hackflow, 2024-01-18; Legends + SSU; author: "might be fixed in the mod
-  too, just need to detect Legends and add to the list"). Double Tongued from the same report was made dubious in 2.4.1 (#7).
+  too, just need to detect Legends and add to the list"). Double Tongued from the same report was made dubious in 2.4.1 (KB7).
 - Suspected code: `elite_few/scripts/skills/traits/master_trait.nut:14-50` (Excluded) and `:52-69` (dubious) list no
   `trait.deathwish` / `trait.legend_deathwish`.
 - Repro: Legends stub where `trait.deathwish` has a negative effect; roll 500 master bros; assert none gets Deathwish
@@ -211,7 +211,7 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
 
 ## Not bugs / skipped
 
-- Kingsguard event broken (Nexus bug 760647, actually Starting Perks by Background, see background_perks #2), Clever
+- Kingsguard event broken (Nexus bug 760647, actually Starting Perks by Background, see background_perks KB2), Clever
   Recruiter errors passing through Elite Few's wrapper (`logs/Legends/1370364408278286408/`), master bros' wage giving
   them away (changed in 2.5.0).
 - "elite few appears in all errors" (user retracted: another error,

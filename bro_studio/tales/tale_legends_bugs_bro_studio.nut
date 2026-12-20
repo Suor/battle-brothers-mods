@@ -7,7 +7,7 @@
 // allow-errors: Errors occured when validating mod compatibility, the game was therefore not loaded correctly
 // include: lib/helpers.nut
 
-// Bro Studio on the real Legends 19.4.23 and 20.0.0. BUGS.md #4 (fixed in 1.3.1): Modern Hooks
+// Bro Studio on the real Legends 19.4.23 and 20.0.0. BUGS.md KB4 (fixed in 1.3.1): Modern Hooks
 // rejected wrapping Legends' setStartValuesEx (4 params) — a boot error; here the Legends branch of the hooks runs
 // for recruits with traits, talents and injuries, which are then hired and fight.
 

@@ -2,7 +2,7 @@
 // mods: mod_hardened==1.26.3 mod_AC@dev stdlib@dev
 // include: lib/helpers.nut lib/kin.nut
 
-// BUGS.md #2: tamed Nachzehrer doesn't gain max HP from Gruesome Feast, reported with Hardened.
+// BUGS.md KB2: tamed Nachzehrer doesn't gain max HP from Gruesome Feast, reported with Hardened.
 // The real Hardened 1.26.3 on Reforged 0.9.3; the body is tale_reforged.nut's AC-KB2 test.
 
 test("AC-KB2 hardened: a tamed Nachzehrer grows from a feast like a wild one (and AC-KB1 Reach)", function (t) {

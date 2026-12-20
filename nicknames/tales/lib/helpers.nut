@@ -2,7 +2,7 @@
 
 ::NickT <- {};
 
-// ::Nicknames.State is a root-table cache that a fresh=1 reload doesn't reset (BUGS.md #1),
+// ::Nicknames.State is a root-table cache that a fresh=1 reload doesn't reset (BUGS.md KB1),
 // so tests that read or write the title state start from what the save holds.
 ::NickT.resetState <- function () {
     ::Nicknames.State = null;

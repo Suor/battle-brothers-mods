@@ -5,7 +5,7 @@ https://www.nexusmods.com/battlebrothers/mods/678 (`bugs.jsonl`/`posts.jsonl` in
 with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/data/discord_reforged_mods.jsonl`,
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
-history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). A Discord deep search on 2026-11-12 (#15–#17)
+history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). A Discord deep search on 2026-11-12 (KB15–KB17)
 covered Legends, Reforged and BB Modding: every mod's display name, short forms, id and zip name, "hackflow",
 hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him; plus a sweep of the 300
 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for stack frames in
@@ -31,7 +31,7 @@ found no bugs beyond the reported ones.
 
 ## Open
 
-### 1. Artifact weapon with negative head-hit chance breaks MSU serialization — open, reproduced (Hackflow said MSU tightened checks broke his fix; LordMidas said he would handle it on the Reforged side — not verified)
+### KB1. Artifact weapon with negative head-hit chance breaks MSU serialization — open, reproduced (Hackflow said MSU tightened checks broke his fix; LordMidas said he would handle it on the Reforged side — not verified)
 - Source: `discord_help_hidden.jsonl` msg 1455202594757546034 (Reforged #general, 2025-12-29); logs
   `service/data/logs/Reforged/1454778333266182238/log.html`, `.../1455064633231802541/`, `.../1455202594757546034/`
   (32 occurrences overall)
@@ -59,7 +59,7 @@ found no bugs beyond the reported ones.
 - Expected: any writer works; e.g. write `ChanceToHitHead + 256` when negative (still U8, the existing deserialize
   remap reads it back) or clamp at 0 for the emulator.
 
-### 2. `the index 'ca_getCamps' does not exist` spam from build_citystate_camp_action — open/unclear (not reproduced; older Crock Pot is a confirmed trigger)
+### KB2. `the index 'ca_getCamps' does not exist` spam from build_citystate_camp_action — open/unclear (not reproduced; older Crock Pot is a confirmed trigger)
 - Source: Discord Reforged thread https://discord.com/channels/1006908336991645757/1180373120415178854/1414419759893708982
   (2025-09-08, "southern village contract doesn't appear at all"),
   https://discord.com/channels/1006908336991645757/1180373120415178854/1441517239894544615,
@@ -98,7 +98,7 @@ found no bugs beyond the reported ones.
   So older Crock Pot versions hit it. C&A could still guard (`build_citystate_camp_action.onUpdate`: skip factions that
   aren't `city_state_faction`).
 
-### 4. Barbarian Thrall using Barbarian Fury crashes the game — open, unclear (no full log; only the tail was posted), not reproduced
+### KB4. Barbarian Thrall using Barbarian Fury crashes the game — open, unclear (no full log; only the tail was posted), not reproduced
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=1033231 (2026-01-19)
 - Setup: Legends + C&A 3.5.1/3.5.2 only; the save is unplayable without C&A.
 - Symptoms: `Barbarian Chosen uses skill Barbarian Fury` → `Core A critical exception occured` with the script stack
@@ -109,13 +109,13 @@ found no bugs beyond the reported ones.
   `Barbarians` spawn (200 resources) with C&A loaded end without errors (16 700–27 500 frames each). C&A's sacred grove
   party wasn't used.
 
-### 5. Camp tooltips disappear when the revealed camp is out of view range — open (author: "Known issue")
+### KB5. Camp tooltips disappear when the revealed camp is out of view range — open (author: "Known issue")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=860914 (3.4)
 - Suspected code: not located (vanilla behaviour for friendly/allied locations).
 - Repro: reveal a noble camp (`setDiscovered(true)`), move the party far away, call `getTooltip()` on the location → assert it lists troops as for other discovered lairs.
 - Not tested: world-map UI.
 
-### 6. Artifact shields keep vanilla durability under Reforged — open, reproduced (author acknowledged "will need to be updated")
+### KB6. Artifact shields keep vanilla durability under Reforged — open, reproduced (author acknowledged "will need to be updated")
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/678?tab=posts&jump_to_comment=144655593 (2024-10-01)
 - Suspected code: `camps_and_artifacts/scripts/items/shields/artifact/*.nut` (hard-coded base stats).
 - Repro: Reforged on; compare `getConditionMax()` of each artifact shield with its base Reforged shield — assert it is not lower.
@@ -130,7 +130,7 @@ found no bugs beyond the reported ones.
   the named ones inherit that; the Reforged branch of each artifact shield only sets `ReachIgnore`. The schrat shield
   has no named counterpart and isn't compared.
 
-### 7. Plain Handgonne shows as "Famed" with C&A installed (Legends, SSU) — unclear, no reply, not reproduced
+### KB7. Plain Handgonne shows as "Famed" with C&A installed (Legends, SSU) — unclear, no reply, not reproduced
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1341341539431092378 (2025-02-18)
 - Suspected code: not located (C&A adds `ItemType.Artifact` and hooks `items/item.getDescription`, `camps_and_artifacts/scripts/!mods_preload/mod_camps_and_artifacts.nut:61-72`).
 - Repro: create `scripts/items/weapons/oriental/handgonne`, assert `!isItemType(Named)` and the description has no "Famed".
@@ -139,7 +139,7 @@ found no bugs beyond the reported ones.
   Handgonne isn't Famed` passes): no Named/Artifact flag, no "Famed" in the tooltip. The report also had SSU, which
   doesn't boot on Legends 19.4.
 
-### 8. Ice arrows tooltip says "freeze", effect is Chilled — unclear (cosmetic), reproduced
+### KB8. Ice arrows tooltip says "freeze", effect is Chilled — unclear (cosmetic), reproduced
 - Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1273624779231989894 (2024-08-15)
 - Repro: tooltip of the imbued freezing ammo vs the applied effect id (`effects.chilled`).
 - Test (fails, low): `known_bugs::CA-KB8: freezing arrows chill, and their tooltips say so`. Observed:
@@ -151,7 +151,7 @@ found no bugs beyond the reported ones.
 - Cause: `scripts/items/ammo/artifact_ammo.nut` (`effects.ice.Tooltip`) and
   `scripts/skills/special/campart_ice_ammo.nut` (`onQueryTooltip`, `m.Description`).
 
-### 16. Legends: artifact armor isn't layered, camp-dropped armor attachments don't fit layered armor, big camps use static vanilla spawn lists — open, reproduced (acknowledged limitation; hackflow considers dropping armor for Legends)
+### KB16. Legends: artifact armor isn't layered, camp-dropped armor attachments don't fit layered armor, big camps use static vanilla spawn lists — open, reproduced (acknowledged limitation; hackflow considers dropping armor for Legends)
 - Sources: Legends thread https://discord.com/channels/547043336465154049/1167322754991800390/1522381465512443979
   (hackflow 2026-07-02: "maybe I should just drop weapons and ammo only for Legends. Unless someone will implement and
   test layered armors"), .../1522579506345545788 ("aside from SSU and armor being not layered it works"),
@@ -176,18 +176,18 @@ found no bugs beyond the reported ones.
   `m.Blocked[_upgrade.getType()]`, and a vanilla upgrade's type is -1. So camp-dropped attachments are unusable (a
   script error in the real game) under Legends. The garrison part (camps using static vanilla spawn lists) isn't tested.
 
-### 17. SSU ≥ 8.0 (Legends) incompatible, "maybe because of the Dryad faction" — unclear (no log, no details), not feasible to test
+### KB17. SSU ≥ 8.0 (Legends) incompatible, "maybe because of the Dryad faction" — unclear (no log, no details), not feasible to test
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1522597775790047373 (silverwolf63,
   2026-07-03, reply to hackflow's "there were some discussion in SSU thread, maybe that was fixed").
 - Suspected code: C&A's per-faction hooks (`camps_and_artifacts/camps_and_artifacts/factions/faction.nut`,
-  `config/faction_traits.nut`) assume a fixed faction set; a new faction type may lack the hooked methods (cf. #2
+  `config/faction_traits.nut`) assume a fixed faction set; a new faction type may lack the hooked methods (cf. KB2
   `ca_getCamps`).
 - Repro: if SSU is loadable, Legends + SSU 8 new campaign; iterate all factions, run `update()` 50 times; assert no
   error; enter one C&A location.
 - SSU 8.5.2 doesn't boot on Legends 19.4.23 (`~/projects/bbm/bbtales/mods/VERSIONS.md`). With Legends alone
   `legends_bugs_ca::CA-KB17 legends: every faction updates without errors, also after a load` passes.
 
-### 18. Legends: a cultist bro in artifact armor or helmet makes the save unloadable — open, reproduced (found 2026-12-15)
+### KB18. Legends: a cultist bro in artifact armor or helmet makes the save unloadable — open, reproduced (found 2026-12-15)
 - Source: Breaky on the Legends Discord, 2026-12-15 ("has a high chance of bricking your game"); a 2024-02-04
   report (lost save after clearing late camps) and the 2024-03-23 Nexus log with `'Upgrades' does not exist` in
   `perk_legend_specialist_cult_hood.nut` may be this.
@@ -206,7 +206,7 @@ found no bugs beyond the reported ones.
 
 ## Fixed
 
-### 3. Battle maps sometimes generate as the arena floor → crash/infinite loading entering a C&A location — fixed in C&A 3.6.1 (vanilla root, V2 in `../../VANILLA_BUGS.md`)
+### KB3. Battle maps sometimes generate as the arena floor → crash/infinite loading entering a C&A location — fixed in C&A 3.6.1 (vanilla root, V2 in `../../VANILLA_BUGS.md`)
 - Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1253396125524955156 (2024-06-20, log
   `logs/Reforged/1253396125524955156/log.html`), .../1489654728131608680 (2026-04-03), .../1300450498653978698
   (fortress not destroyed after win); `discord_search.jsonl` msg 1356535692657950921 (Reforged dev: known random crash
@@ -270,16 +270,16 @@ found no bugs beyond the reported ones.
   `tactical.goblin_camp` (as goblin_city), bandit usurper `tactical.human_camp` (bandit_hideout), sacred grove
   `tactical.barbarian_camp` (barbarian_sanctuary), damned city `tactical.ruins` (undead_necropolis).
 
-### 9. Artifact armor +2 fatigue recovery stacked every battle — fixed in 3.5.0 ("fixed stacking stamina regen")
+### KB9. Artifact armor +2 fatigue recovery stacked every battle — fixed in 3.5.0 ("fixed stacking stamina regen")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=902060 (3.4);
   https://discord.com/channels/1006908336991645757/1180373120415178854/1296515050844192840
 - Repro (regression): give an armor with the fatigue-recovery roll, run 3 battles (or `onCombatStarted`/`onCombatFinished` x3), assert `FatigueRecoveryRate` bonus stays +2.
 - Regression test `known_bugs::CA-KB9` passes.
 
-### 10. Head-hit chance overflow (200%+ armor ignore / "200% chance to hit head") — fixed in 3.5.1 (on deserialize; see #1 for the leftover)
+### KB10. Head-hit chance overflow (200%+ armor ignore / "200% chance to hit head") — fixed in 3.5.1 (on deserialize; see KB1 for the leftover)
 - Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1273622454421553162
 
-### 11. Item Spawner / Origin Maker show no items: `the index 'Flags' does not exist` — fixed in 3.4 (Item Spawner) and 3.5.2 (Origin Maker)
+### KB11. Item Spawner / Origin Maker show no items: `the index 'Flags' does not exist` — fixed in 3.4 (Item Spawner) and 3.5.2 (Origin Maker)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=767420; posts
   https://www.nexusmods.com/battlebrothers/mods/678?tab=posts&jump_to_comment=132535238 and ...=135512145; another
   Origin Maker report with the stack through `scripts/!mods_preload/mod_camps_and_artifacts.nut : 32` →
@@ -289,16 +289,16 @@ found no bugs beyond the reported ones.
 - Repro (regression): with no world loaded, `::new()` every script in `scripts/items/**/artifact/` → assert no error.
 - Regression test `menu::CA-KB11` passes.
 
-### 12. Noble/city-state camps spawned endlessly, blocking other camps — fixed (Nexus bug status Fixed; 3.6.0 "spread camps out more")
+### KB12. Noble/city-state camps spawned endlessly, blocking other camps — fixed (Nexus bug status Fixed; 3.6.0 "spread camps out more")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=850446; https://discord.com/channels/1006908336991645757/1180373120415178854/1391729940831146044
 
-### 13. Legends 18.1.1 stuck at world generation (stray `orc_fortress_location.cnut`, `the index 'Type' does not exist` at `camps_and_artifacts/factions/actions/build_orc_camp_action.nut : 40`) — fixed in 3.1
+### KB13. Legends 18.1.1 stuck at world generation (stray `orc_fortress_location.cnut`, `the index 'Type' does not exist` at `camps_and_artifacts/factions/actions/build_orc_camp_action.nut : 40`) — fixed in 3.1
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1168294391744581653
 
-### 14. 3.1 regression requiring stdlib (`the index 'std' does not exist` at `scripts/items/armor/artifact/artifact_armor.nut : 31`) — fixed in 3.2
+### KB14. 3.1 regression requiring stdlib (`the index 'std' does not exist` at `scripts/items/armor/artifact/artifact_armor.nut : 31`) — fixed in 3.2
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1173993455232483328
 
-### 15. Artifact Three-Headed Flail rolls with very low / negative damage — fixed in 3.5.1 (`346bed5`, "fixed artifact 3-headed flail")
+### KB15. Artifact Three-Headed Flail rolls with very low / negative damage — fixed in 3.5.1 (`346bed5`, "fixed artifact 3-headed flail")
 - Source: https://discord.com/channels/1006908336991645757/1006909310615441508/1327138610033721385 (Reforged #general,
   2025-01-10; Darxo: "This is a bug with your camps and artifacts mod"; reply to the screenshot msg 1327098886925324462),
   author: https://discord.com/channels/1006908336991645757/1006909310615441508/1327145742308999283 ("base values for

@@ -2,13 +2,13 @@
 // mods: mod_modular_vanilla[russian]==0.8.6 mod_reforged[russian]==0.8.18 mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #1 as in its reports: Reforged 0.8.x (0.8.14-0.8.17 in the logs; 0.8.18 is the nearest zip here).
+// BUGS.md KB1 as in its reports: Reforged 0.8.x (0.8.14-0.8.17 in the logs; 0.8.18 is the nearest zip here).
 
 test("Reforged is loaded", function (t) {
     t.eq([::Hooks.hasMod("mod_reforged"), ::Hooks.hasMod("mod_fun_facts")], [true, true], "mods loaded");
 });
 
-// BUGS.md #1, fixed in the working tree (uncommitted): a bro created while an event screen
+// BUGS.md KB1, fixed in the working tree (uncommitted): a bro created while an event screen
 // is being set up, as master_no_use_apprentice_event and cultist_origin_flock_event do.
 test("KB1: the vanilla event that crashed", function (t) {
     ::Tales.Autoplay = false;

@@ -6,7 +6,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
-stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries #5 on
+stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries KB5 on
 come from a Discord deep search (2026-11-12) of Legends, Reforged and BB Modding: every mod's display name, short forms,
 id and zip name, "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him;
 plus a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for
@@ -30,7 +30,7 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
 
 ## Open
 
-### 1. Promotion survives loading an older save: cost and effects stay promoted — open, medium, reproduced
+### KB1. Promotion survives loading an older save: cost and effects stay promoted — open, medium, reproduced
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=935478 (1.2.2, 2025-04-18)
 - Setup: vanilla; hire Trader (3500), promote (7000), load an earlier save without restarting the game.
 - Symptoms: the Trader's hiring cost shows 10500 and his tooltip lists the promoted effect, yet "Promote" is still offered. Restarting the game fixes it.
@@ -48,7 +48,7 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
   The same follower object survives the load; the flag is gone but cost and effects stay promoted. Root cause shared
   with RU2 (`ru_onDemote` leaves `m.ru_base`).
 
-### 2. Promotions revert after loading a save (Legends 18.2+, More Retinue Slots, "Pandora's Hobby" recruiter) — open, unclear (Legends reworked the retinue; the author does not support it); medium, reproduced on Legends
+### KB2. Promotions revert after loading a save (Legends 18.2+, More Retinue Slots, "Pandora's Hobby" recruiter) — open, unclear (Legends reworked the retinue; the author does not support it); medium, reproduced on Legends
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/681?tab=posts&jump_to_comment=134630420 (2024-03-10)
   and the reply ...=153879951 (2025-05-10, test save + log on mediafire); `discord_search.jsonl` msg 1503024067035267252 (Reforged #submods-chat, 2026-05-10)
 - Symptoms: works within a session; after quitting to the menu and loading, promoted effects (e.g. cheaper tryouts) are gone.
@@ -89,22 +89,22 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
 - Test: `legends_bugs_retinue::RU-L1: replacing a promoted follower under Legends demotes it` — the cook replaced
   by the scout stays `[promoted, ru_base] = [true, true]`.
 - Cause: Legends' instance `setFollower` (`retinue_manager.nut:45`) shadows the mod's `setFollower` hook (preload:40-45).
-  Both this and #2 on Legends are the mod being unsupported on Legends; a Legends hook would need `::mods_hookNewObject`
+  Both this and KB2 on Legends are the mod being unsupported on Legends; a Legends hook would need `::mods_hookNewObject`
   after Legends'.
 
 ## Fixed
 
-### 3. Cannot replace an existing retinue member: `the index 'ru_base' does not exist` — fixed in 1.2.2 ("fixed removing a retinue member")
+### KB3. Cannot replace an existing retinue member: `the index 'ru_base' does not exist` — fixed in 1.2.2 ("fixed removing a retinue member")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=773194 (0.7);
   https://discord.com/channels/1006908336991645757/1325799128982360140/1349019509616410694 (log `logs/Reforged/1349019509616410694/log.html`)
 - Error: `the index 'ru_base' does not exist` at `scripts/!mods_preload/mod_retinue_ups.nut : 123 <- : 47 <- : 22 <- onHireFollower`.
 - Repro (regression): hire a non-promotable follower into slot 3 (blacksmith), then hire another into the same slot → assert no error and the new follower is in the slot.
 - Test RU-KB3: replacing a non-promoted follower — passes.
 
-### 4. Battles never end (camera pans out, no loot screen) — fixed in 0.7 (stray `::std.Debug.log()`)
+### KB4. Battles never end (camera pans out, no loot screen) — fixed in 0.7 (stray `::std.Debug.log()`)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=758595
 
-### 5. 1.2.0 floods the log with `faction.update ID=… Name=…` on every faction update — fixed in 1.2.1 (`38ad5f0` "move out an unrelated fix")
+### KB5. 1.2.0 floods the log with `faction.update ID=… Name=…` on every faction update — fixed in 1.2.1 (`38ad5f0` "move out an unrelated fix")
 - Source: https://discord.com/channels/1006908336991645757/1369635691516137514/1370229959804583937 (Reforged
   #technical-help, 2025-05-09, author: "logs about faction.update is from Retinue Promotions — update it, some debug
   code slipped to some older release"); Darxo earlier: "One of your mod is activating extensive logging"
@@ -119,7 +119,7 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
   lines through a `::logInfo` spy).
 - No regression test.
 
-### 6. `::mods_hookNewObjectOnce` hooks lost when the game recreates a singleton (load → main menu → load) under Reforged/MSU — fixed (Retinue Promotions before its first release `retinue-ups-0.5`, commit `1c96f6c` 2023-11-10; same fix in Elite Few 2.3.1 `efb6b62`, Events Delayed Fix 0.7 `6596680`, Hackflow's Perks 1.2 `bad6c59`, Cool and Blacksmith Fix `f34a21e`, all 2023-11-17/21; Cheap Meat CHANGELOG: "fixed hookNewObjectOnce() bug: stopped working after second game load")
+### KB6. `::mods_hookNewObjectOnce` hooks lost when the game recreates a singleton (load → main menu → load) under Reforged/MSU — fixed (Retinue Promotions before its first release `retinue-ups-0.5`, commit `1c96f6c` 2023-11-10; same fix in Elite Few 2.3.1 `efb6b62`, Events Delayed Fix 0.7 `6596680`, Hackflow's Perks 1.2 `bad6c59`, Cool and Blacksmith Fix `f34a21e`, all 2023-11-17/21; Cheap Meat CHANGELOG: "fixed hookNewObjectOnce() bug: stopped working after second game load")
 - Source: hackflow's own Reforged bug threads https://discord.com/channels/1006908336991645757/1172046777147478068/1172048433712996413
   ("[0.2.1] Can't load game occasionally", 2023-11-09: "changing `mods_hookNewObjectOnce()` to `mods_hookNewObject()` on
   retinue/retinue_manager helped"; Lord Midas: the object is destroyed/recreated during world_state or game loading, so

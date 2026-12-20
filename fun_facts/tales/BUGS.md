@@ -9,7 +9,7 @@ Legends, Reforged and BB Modding (39 messages after 2023-09, ~12 contexts read, 
 `service/tools/discord_deep/discord_logs/`, `discord_logs/` below), plus a sweep of the 300 newest Discord logs: no new
 Fun Facts bugs, five entries gained evidence. Released: 1.0.3 (tag `fun-facts-1.0.3`, 2025-06-14); at collection HEAD
 had ~8 unreleased commits (temple/buys tracking, kill verbs, Pandora's Hobby compat) plus an uncommitted fix in
-`scripts/mods/fun_facts/fun_facts.nut` (`setPlayer` no longer calls `getName()`, see #1).
+`scripts/mods/fun_facts/fun_facts.nut` (`setPlayer` no longer calls `getName()`, see KB1).
 
 Headless scenario tests in this dir (2026-11-12/13, on the working tree), commands run from `~/projects/bbm/bbtales`;
 each failing test was checked packed and with `--isolate`, and against the vanilla scripts
@@ -53,7 +53,7 @@ Verification runs of the fix batches (pass/fail/skip):
 
 ## Open
 
-### 5. Roster tooltip error "string expected for the specified format" — unclear (likely a third-party translation)
+### KB5. Roster tooltip error "string expected for the specified format" — unclear (likely a third-party translation)
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/764?tab=posts&jump_to_comment=155999725
   (flyflyflyflyflyfly, 2025-06-25).
 - Symptoms: after a bro was struck down by a friendly arrow, his roster/payroll tooltip stops working:
@@ -80,7 +80,7 @@ Verification runs of the fix batches (pass/fail/skip):
   bleeding get a `Self` record in `Kills`. Looks deliberate (this report's "Died 2 times" is such a bro), the wording
   isn't.
 
-### 7. Saves/loads get slower in long campaigns until load hangs (Legends) — unclear
+### KB7. Saves/loads get slower in long campaigns until load hangs (Legends) — unclear
 - Source: Legends help https://discord.com/channels/547043336465154049/1422862672625406032/1422862672625406032
   (vektort, 2025-10-01, around day 110–117; the Legends compat checker flagged Fun Facts as "can cause weird issues";
   OneDrive write path and an incompatible retinue mod were also in play). Not attributed to Fun Facts by anyone.
@@ -98,7 +98,7 @@ Verification runs of the fix batches (pass/fail/skip):
 
 ## Fixed
 
-### 1. Crash creating an event bro with Reforged nested tooltips: `getID` does not exist — fixed
+### KB1. Crash creating an event bro with Reforged nested tooltips: `getID` does not exist — fixed
 - Sources: logs `service/data/logs/Reforged/1498684242287268021/log.html`, `.../1499517118150869013/log.html`,
   `.../1501835667401998416/log.html` (Reforged help, "Black Pyramid" thread, Fun Facts 1.0.3); job
   `service/jobs/broke-reforged-nested-tooltips/request/log.digest.txt` (hackflow's own TMP builds, Reforged 0.8.x).
@@ -130,7 +130,7 @@ Verification runs of the fix batches (pass/fail/skip):
   (starting bros and event recruits keep it until the first load). Only the pre-v3 migration reads it, after a load, so
   nothing shows; Debug output would.
 
-### 2. Scenario mode: killed enemies stay alive, unarmed and untargetable — fixed
+### KB2. Scenario mode: killed enemies stay alive, unarmed and untargetable — fixed
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/764?tab=posts&jump_to_comment=147333916
   (OrbitalOverdose, 2024-12-10, Fun Facts 0.5.0/1.0.0 era; "possibly with Autopilot New"). Author asked for a log; none
   given.
@@ -157,8 +157,8 @@ Verification runs of the fix batches (pass/fail/skip):
   there in the engine, so the records go to the scenario bros' throwaway Fun Facts and `actor.kill` completes. KB2 passes
   in engine, jsdom, ui (code skips: no scenario map).
 
-### 3. Player bro injured by an attacker-less effect crashes in `onInjury` — fixed
-- Source: derived from the fixed report #11 (corpse explosion, `_attacker = Null`). 1.0.2 (`dace7dd`) guarded only
+### KB3. Player bro injured by an attacker-less effect crashes in `onInjury` — fixed
+- Source: derived from the fixed report KB11 (corpse explosion, `_attacker = Null`). 1.0.2 (`dace7dd`) guarded only
   the attacker side.
 - Suspected code: `fun_facts/actor.nut:31` still calls `this.m.FunFacts.onInjury(_attacker, injury)` with a null
   `_attacker`, and `ff.nut:259-260` read `_attacker.ClassName` / `_attacker.getName()`. Expected error:
@@ -173,7 +173,7 @@ Verification runs of the fix batches (pass/fail/skip):
 - Fix (2026-11-13, author: "fix"): `onInjury` takes a null attacker as `onDeath` does (`AttackerClass`/`AttackerName`
   null). KB3 passes in every env.
 
-### 4. "Failed to load fallen FunFacts: Packed string ... does not start with a magic string" — fixed
+### KB4. "Failed to load fallen FunFacts: Packed string ... does not start with a magic string" — fixed
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/764?tab=posts&jump_to_comment=158058592
   (solinger, 2025-08-13). Errors for `FallenFunFacts.0` … `FallenFunFacts.21` on load. Reporter had commented out the
   TCO part; author asked whether the mod was added to an existing save (no answer).
@@ -187,7 +187,7 @@ Verification runs of the fix batches (pass/fail/skip):
   (`FunFacts_getTooltipForFallen`) still works. Also try a value written by Fun Facts 0.5.0 (pre-1.0.0 format).
 - Reproduced, hypothesis confirmed (2026-11-12): `known_bugs::KB4: fallen without fun facts load without errors` failed
   with the user's message on every load.
-- Link to #10: on 1.0.0+ the broken fallen data that corrupted saves in #10 produces this caught error instead.
+- Link to KB10: on 1.0.0+ the broken fallen data that corrupted saves in KB10 produces this caught error instead.
 - Fix (2026-11-13; author: "is it being overwritten later and stuff works? should fix" — it worked, only the error was
   false): the engine saves the `null` that `onSerialize` sets for a fallen without facts as the string
   `"(null : 0x00000000)"` (seen in the test); `unpack` threw on it, the catch logged it, the fallen stayed without
@@ -196,7 +196,7 @@ Verification runs of the fix batches (pass/fail/skip):
   a value that starts with neither `Packer.magic` nor `Flags.ChunkMagic`; real errors (a broken packed string) are
   still logged. Saving is unchanged, so old saves load the same way; `KB4` is that round trip and passes in every env.
 
-### 6. Missing stdlib gives a cryptic error instead of a dependency message — fixed
+### KB6. Missing stdlib gives a cryptic error instead of a dependency message — fixed
 - Sources: logs `service/data/logs/Reforged/1524605783260532757/log.html`, `.../Reforged/1568349721926311988/log.html`,
   `.../Legends/1462649371081441332/log.html`; job https://bb.hackflow.ru/log/hardened-fun-facts
   (`service/jobs/hardened-fun-facts`, hackflow on Reforged Discord: "Broken Fun Facts is masking it",
@@ -235,7 +235,7 @@ Verification runs of the fix batches (pass/fail/skip):
   at boot, the users' line 1 error). Now the only complaint is the "requires stdlib" popup; `tale_no_stdlib.nut` passes
   in every env.
 
-### 8. Conflict with Career Stats — confirmed (JS), fixed: Fun Facts' tooltip shows Career Stats' lines too
+### KB8. Conflict with Career Stats — confirmed (JS), fixed: Fun Facts' tooltip shows Career Stats' lines too
 - Sources: Reforged https://discord.com/channels/1006908336991645757/1036777416309358643/1500358933762674779
   (Lord Midas, 2026-05-03: "perhaps Career Stats and Fun Facts are both incompatible"; removing did not clearly help),
   Fun Facts thread question
@@ -277,7 +277,7 @@ Verification runs of the fix batches (pass/fail/skip):
   and Career Stats' first line has id 2). Without Career Stats nothing changes (`ui_page::obituary rows` and the rest
   pass as before).
 
-### 9. Player-kill hint punctuation (unreleased HEAD) — fixed: parts joined with commas
+### KB9. Player-kill hint punctuation (unreleased HEAD) — fixed: parts joined with commas
 - Source: a screenshot of a player's tooltip and `mods/TO_RELEASE.md` ("test killed/chopped … some punctuation issues"). Russian
   tooltip shows `… Каблук. снёс башку … . выпотрошил …` — sentences joined with ". " but not capitalized.
 - Suspected code: `::FunFacts.PlayerKillsHint` in `fun_facts/kill_verbs.nut` (unreleased).
@@ -477,7 +477,7 @@ Verification runs of the fix batches (pass/fail/skip):
   `bugs::F8` (a save/load, both envs) covers the fix. `mocktests/test.nut` F8 now goes through the `statistics_manager`
   hook (fails on old code, passes now).
 
-### 10. Save corrupted after a fight on a long campaign (Legends) — fixed in 1.0.0
+### KB10. Save corrupted after a fight on a long campaign (Legends) — fixed in 1.0.0
 - Source: Legends help https://discord.com/channels/547043336465154049/1300948096183701525/1300960647118590024
   (awa200710039, 2024-10-29, day 127; "removing Fun Facts rescues my save"). Fun Facts 0.5.0.
 - Another log, Legends, Fun Facts 0.5.0 (russian-translated build):
@@ -496,24 +496,24 @@ Verification runs of the fix batches (pass/fail/skip):
 - Fix: 1.0.0 "fixed possible SAVE CORRUPTION on very long running campaigns" — `07e1350` "support however big bro
   fun facts blobs" (chunked packing in stdlib Flags) and `eab7a0c` (same for fallen: chunked `::std.Flags.pack`, plus a
   `try/catch` that logs "Failed to load fallen FunFacts" instead of aborting the load, now at
-  `fun_facts/fun_facts/statistics_manager.nut:32-43`). On 1.0.0+ the same broken data produces #4's caught error
+  `fun_facts/fun_facts/statistics_manager.nut:32-43`). On 1.0.0+ the same broken data produces KB4's caught error
   rather than a corrupt save.
 - Repro idea: bro whose packed `FunFacts` exceeds one flag-string limit (thousands of kill records); save; load.
   Assert load works and the record counts are unchanged.
 - Regression passes: `known_bugs::KB10: a huge fun facts blob survives save/load` (3000 kills, > 64000 chars, chunked,
-  round-trip); on real Legends 19.4.23 `legends_bugs::KB7/KB10: ...` passes (see #7), not reproduced there.
+  round-trip); on real Legends 19.4.23 `legends_bugs::KB7/KB10: ...` passes (see KB7), not reproduced there.
 
-### 11. Freeze when an attacker-less hit injures someone (corpse explosion, Reforged) — fixed in 1.0.2
+### KB11. Freeze when an attacker-less hit injures someone (corpse explosion, Reforged) — fixed in 1.0.2
 - Sources: Reforged thread https://discord.com/channels/1006908336991645757/1333021288096075786/1374354008679907398
   (2025-05-20, battle vs cultists); Lord Midas https://discord.com/channels/1006908336991645757/1283857645492502549/1374016305421619222
   (Flesh Golem death breaks Reforged `onAnySkillExecutedFully`); test build `mod_fun_facts_1.0.1_FIX1.zip`; `dace7dd`.
 - Error: `the index 'm' does not exist` at `fun_facts/actor.nut : 32` (`_attacker = Null`), from
   `corpse_explosion_skill.nut : 220` via Reforged `scheduledCallbackWrapper`.
-- Repro idea: as #3 but with a non-player victim: Reforged, explode a corpse next to an enemy. Assert no error.
+- Repro idea: as KB3 but with a non-player victim: Reforged, explode a corpse next to an enemy. Assert no error.
 - Regression passes: `known_bugs::KB11: an enemy injured by an attacker-less hit`; on Reforged 0.9.3 + Hardened
   `hardened_bugs::KB11: ...`.
 
-### 12. Kills/deaths not tracked in Reforged (null `_killer` in `onDeath`) — fixed in 1.0.0
+### KB12. Kills/deaths not tracked in Reforged (null `_killer` in `onDeath`) — fixed in 1.0.0
 - Source: Reforged https://discord.com/channels/1006908336991645757/1327651957657305099/1327651957657305099
   (hackflow, 2025-01-11: Reforged's loot change passes `_killer = null` to `actor.onDeath`); `87147ef`, `a17d8fb`.
 - Upstream side: Reforged reverted the loot change in 0.6.15 (Darxo
@@ -527,7 +527,7 @@ Verification runs of the fix batches (pass/fail/skip):
 - Regression passes: `reforged::KB12: …` (2 tests); Reforged 0.8.18 no longer passes a null killer, so these can't
   catch a regression of the `ff_killer` fallback itself. On Reforged 0.9.3 + Hardened `hardened_bugs::KB12: ...` passes.
 
-### 13. "Incompatibility with Legends" — fixed in 1.0.1 (`d5b4664`)
+### KB13. "Incompatibility with Legends" — fixed in 1.0.1 (`d5b4664`)
 - Sources: Nexus bug https://www.nexusmods.com/battlebrothers/mods/764?tab=bugs&issue_id=918766 (Zayode, 2025-03-03,
   status Fixed); Legends help https://discord.com/channels/547043336465154049/1346090426565922846/1346216010209955844
   (same user; author: "This was fixed in Fun Facts 1.0.1"). 1.0.1 fixes: Deaths/Injuries/InjuriesDealt facts, adding to

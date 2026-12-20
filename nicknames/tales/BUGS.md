@@ -6,7 +6,7 @@ is empty), Discord mod threads (Reforged `1503362601722183710`, Legends `1503362
 CHANGELOG and git history; then version 0.8.0 (tag `nicknames-0.8.0`, 2026-08-10), HEAD adding only the vanilla
 Executioner background (`dbc1146`). Discord deep search 2026-11-12: all hits of "nicknames", "mod_nicknames" on
 Legends, Reforged and BB Modding since 2026-04 (25 messages, mostly general chat about server nicknames), 3 contexts,
-2 logs downloaded to `service/tools/discord_deep/discord_logs/`; no new bugs, only more reports of #4. Very few user
+2 logs downloaded to `service/tools/discord_deep/discord_logs/`; no new bugs, only more reports of KB4. Very few user
 reports exist; every reported crash is fixed. Entries 1–2 and `N<n>` are bugs nobody reported: 1–2 found by reading
 the code while checking reports, `N<n>` by the headless scenario tests in this dir.
 
@@ -31,7 +31,7 @@ None.
 
 ## Fixed
 
-### 1. Title state leaks between campaigns in one game session — fixed 2026-11-13, uncommitted (code reading, not user-reported)
+### KB1. Title state leaks between campaigns in one game session — fixed 2026-11-13, uncommitted (code reading, not user-reported)
 - Source: code reading. `def.State` is a module-level cache: `loadState()` (lines 145–150) returns it whenever it is
   non-null, and nothing resets it on load or new campaign (only `test.nut` sets `def.State = null`).
 - Mods: any.
@@ -71,7 +71,7 @@ None.
   original, so the next `loadState()` reads the current world's flag; a save without it starts empty, as does a new
   campaign. `known_bugs::KB1` and `known_bugs_ct::KB1` pass in code and engine.
 
-### 2. `def.logOut()` references undefined `_key` — fixed 2026-11-13 (code reading, debug-only)
+### KB2. `def.logOut()` references undefined `_key` — fixed 2026-11-13 (code reading, debug-only)
 - Source: code reading, line 278: `::World.Flags.remove(def.FlagPrefix + _key)` inside `foreach (key, _ ...)`.
 - Symptoms: script error "the index '_key' does not exist" when `logOut()` is called. Only reachable with `Debug = true`
   plus a manual call, so users cannot hit it.
@@ -81,9 +81,9 @@ None.
   exist` after removing the batch flags; `nicknames.factors` and the `nicknames.candidates*` flags stayed.
 - Fix: `key` for `_key` in `logOut()`; the test passes in code and engine.
 
-### 3. Save broke "within a day" with Hardened + Black Pyramid submods — not ours, fixed in Black Pyramid 1.x
+### KB3. Save broke "within a day" with Hardened + Black Pyramid submods — not ours, fixed in Black Pyramid 1.x
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1503362601722183710/1521420387827716148
-  (hzlt, 2026-06-30), follow-up to #5.
+  (hzlt, 2026-06-30), follow-up to KB5.
 - Mods: Hardened, "Davkul Rising" (F1, Black Pyramid thread), 5 Black Pyramid submods; peasant militia origin. Nicknames
   0.5.2 patched locally by the reporter.
 - Symptoms: after the reporter's own guard for missing `Titles`, the game started but "corrupted my save game regardless
@@ -102,7 +102,7 @@ None.
   by `uc_*_background`), 2 days, save, load, a day, save, load: titles, backgrounds, hired state intact, no errors.
   Undead forms have candidates and keep their titles.
 
-### 4. Crash and broken save after the King's Guard event (Legends) — fixed in 0.8.0
+### KB4. Crash and broken save after the King's Guard event (Legends) — fixed in 0.8.0
 - Sources: Nexus post https://www.nexusmods.com/battlebrothers/mods/1013?tab=posts&jump_to_comment=171856229
   (knight03, 2026-07-05, log at limewire, author: "Will fix in the next release"); Legends thread
   https://discord.com/channels/547043336465154049/1503362808950296771/1523325558078050457 (log1.html attached);
@@ -148,7 +148,7 @@ None.
   `setStartValuesEx(.., false)` + `Talents = []`) recruit is titled on hire, roster UI data builds, survives save/load.
   With the 0.7.1 zip (`git archive nicknames-0.7.1`) it errors with the users' `the index '0' does not exist`.
 
-### 5. Startup hang with traits/backgrounds lacking `m.Titles` (Black Pyramid) — fixed in 0.7.1
+### KB5. Startup hang with traits/backgrounds lacking `m.Titles` (Black Pyramid) — fixed in 0.7.1
 - Source: Reforged thread https://discord.com/channels/1006908336991645757/1503362601722183710/1521260482718339232
   (hzlt, 2026-06-29, attached patch notes: error `the index 'Titles' does not exist`); commit `10e08df`.
 - Mods: Reforged + Hardened + Black Pyramid submods, Nicknames 0.5.2.
@@ -161,7 +161,7 @@ None.
   `Titles` removed from its delegate chain. Fails on the 0.7.0 zip with `the index 'Titles' does not exist`, as
   reported.
 
-### 6. Modern Hooks warning about `setStartValuesEx` parameter count (Legends) — fixed in 0.5.2
+### KB6. Modern Hooks warning about `setStartValuesEx` parameter count (Legends) — fixed in 0.5.2
 - Source: Legends thread https://discord.com/channels/547043336465154049/1503362808950296771/1503439015288770652
   (mmgru, 2026-05-11, confirmed by woo77simon); author: "Fixed in 0.5.2"; commit `c995c3b`.
 - Symptoms: `Mod mod_nicknames (Nicknames for Everyone) is wrapping function setStartValuesEx in bb class
@@ -175,7 +175,7 @@ None.
 - With real Legends 19.4.23 (2026-11-12), `legends_bugs::KB6: ...`: the final `setStartValuesEx` keeps Legends' 4
   parameters, `_addEquipment = false` honoured; no Modern Hooks "fewer total parameters" warning in the boot log.
 
-### 7. Endless loading screen with Legends when stdlib is missing — fixed in 0.6.0 (likely)
+### KB7. Endless loading screen with Legends when stdlib is missing — fixed in 0.6.0 (likely)
 - Sources: Legends https://discord.com/channels/547043336465154049/1505701402314408027/1505701402314408027 (2026-05-17, "forever loading
   screens when used with legends"); replies: "the nicknames mod requires stdlib"
   (https://discord.com/channels/547043336465154049/547043336465154051/1506330929352933426) and the same on Reforged
@@ -222,8 +222,8 @@ None.
     Reforged's own `startNewCampaign` work runs inside `__original()`, before the hook records.
   - Renaming events: a starting brother renamed later leaves his old title in `hired`, so it counts as "fallen" and
     is blocked. Hired brothers have always worked this way.
-  - #1 interplay: before #1's fix, `loadState()` returned a cached state from an earlier campaign in the same
-    session, and the hook saved it into the new campaign at start. #1's fix resets `def.State` before
+  - KB1 interplay: before KB1's fix, `loadState()` returned a cached state from an earlier campaign in the same
+    session, and the hook saved it into the new campaign at start. KB1's fix resets `def.State` before
     `__original()`, so the hook records into the new campaign's own state.
   - Tests that compared `state.hired` with `{}` / `{X = 1}` now compare with the state before the test's own actions
     (`tale_events.nut`, `tale_known_bugs.nut`, `saves.nut`, both approaches). A mock regression is in `test.nut`
@@ -272,7 +272,7 @@ None.
   inEvent = false;` without `try`; an error unwinds past the reset and `inEvent` stays true, so
   every later `setStartValuesEx` defers (`mod:335`, `mod:342`). Town recruits then show no
   nickname in the hire screen and get one only on hire, and those with a vanilla-rolled title
-  keep it (see N5). Errors in modded events are common (#4 was one inside
+  keep it (see N5). Errors in modded events are common (KB4 was one inside
   `setScreen`). The test restores the flag with a screen that completes.
 - User's note: "I was worried that try/catch will mess up with stacktraces, but should fix".
 - Fix, without try/catch: no flag, a stack check (`mod:295-307`). With try/catch and a rethrow, the log shows the

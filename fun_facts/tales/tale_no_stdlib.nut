@@ -3,7 +3,7 @@
 // allow-errors: ^\[Error SQ\] mod_fun_facts \(Fun Facts\) requires stdlib
 // allow-errors: ^\[Error SQ\] Errors occured when validating mod compatibility
 
-// BUGS.md #6, open: without stdlib the player should get the "requires stdlib" message
+// BUGS.md KB6, open: without stdlib the player should get the "requires stdlib" message
 // from the mod loader (the errors allowed above, as Modern Hooks words them), not a script
 // error from the preload's ::std use. Now the preload's error stops the boot: the launch fails
 // with "the index 'std' does not exist" at scripts/!mods_preload/mod_fun_facts.nut:16.

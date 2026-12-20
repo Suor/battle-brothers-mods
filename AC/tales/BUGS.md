@@ -6,7 +6,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
-stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries #4 on
+stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entries KB4 on
 come from a Discord deep search (2026-11-12) of Legends, Reforged and BB Modding: every mod's display name, short forms,
 id and zip name, "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him;
 plus a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for
@@ -27,7 +27,7 @@ Hardened 1.26.3 / Reforged 0.9.3 / Crock Pot 0.10.6 / Legends 19.4.23 / Clever R
 
 ## Open
 
-### 5. Tamed Alp may crash the game (e.g. tamed Alp killing an enemy Alp) — unclear (old report relayed by the original author, never logged), not reproduced
+### KB5. Tamed Alp may crash the game (e.g. tamed Alp killing an enemy Alp) — unclear (old report relayed by the original author, never logged), not reproduced
 - Source: https://discord.com/channels/965324395851694140/1520791670696710295/1521099320038785196 (vazl, original AC
   author, 2026-06-29) and …/1522752220351828120; hackflow (…/1522263202971390145): "didn't do anything to fix it".
 - Suspected code: `AC/scripts/companions/types/companions_alp.nut:142-269` (`onDeath`: kills `alp_shadow` illusions
@@ -45,7 +45,7 @@ Hardened 1.26.3 / Reforged 0.9.3 / Crock Pot 0.10.6 / Legends 19.4.23 / Clever R
 
 ## Fixed
 
-### 1. Tamed beasts have Reach 0 under Reforged — fixed (2026-12-03: the Reach and perks Reforged and Hardened give the wild kin; was in `mods/FIX.md`, author: "will look")
+### KB1. Tamed beasts have Reach 0 under Reforged — fixed (2026-12-03: the Reach and perks Reforged and Hardened give the wild kin; was in `mods/FIX.md`, author: "will look")
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/1054?tab=posts&jump_to_comment=171760913 (2026-07-03)
 - Suspected code: `AC/scripts/companions/types/*.nut` / companion spawning: AC builds its own entities, so Reforged's per-enemy Reach setup never runs.
 - Repro: Reforged on; unleash a tamed wolf/unhold → assert `getCurrentProperties().Reach > 0`, equal to the Reforged enemy of the same type.
@@ -61,7 +61,7 @@ Hardened 1.26.3 / Reforged 0.9.3 / Crock Pot 0.10.6 / Legends 19.4.23 / Clever R
   `BaseProperties.Reach`, plus their perks) never run on them. Under Reforged's reach rules that
   makes every companion lose its reach duels.
 
-### 2. Tamed Nachzehrer doesn't gain max HP when eating corpses (Hardened) — fixed (2026-12-03: the pet gets the wild one's stat difference)
+### KB2. Tamed Nachzehrer doesn't gain max HP when eating corpses (Hardened) — fixed (2026-12-03: the pet gets the wild one's stat difference)
 - Source: https://discord.com/channels/1006908336991645757/1520795288317595789/1532715656758169681 (2026-07-31)
 - Repro: companion ghoul uses Gruesome Feast → assert size grows and `getHitpointsMax()` grows like the enemy ghoul's.
 - Vanilla and Reforged: not reproduced — one feast takes a tamed and a wild Nachzehrer from size 1 to 2 and both
@@ -75,13 +75,13 @@ Hardened 1.26.3 / Reforged 0.9.3 / Crock Pot 0.10.6 / Legends 19.4.23 / Clever R
   AC's `companions_nacho` is its own class, so its growth keeps vanilla's (no HP gain). Same root as AC-KB1:
   per-enemy hooks of Reforged/Hardened never reach AC's companion classes.
 
-### 3. Tame does nothing (uses AP/fatigue) without stdlib — fixed in 2.1
+### KB3. Tame does nothing (uses AP/fatigue) without stdlib — fixed in 2.1
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/1054?tab=bugs&issue_id=1098149; log `logs/Nexus/1098149/log.html`
   (`the index 'std' does not exist` at `scripts/companions/player/companions_tame.nut : 96`)
 - Repro (regression): without stdlib loaded, `companions_tame.getHitchance(target)` → assert a number, no error.
 - Test AC-KB3: passes, Tame's hit chance without stdlib is a float, no error.
 
-### 4. Tame identified beasts by their display name, so taming broke with a translated game (and Northern Expansion direwolf) — fixed in 2.0 (`2008c56`, "identify beasts by class")
+### KB4. Tame identified beasts by their display name, so taming broke with a translated game (and Northern Expansion direwolf) — fixed in 2.0 (`2008c56`, "identify beasts by class")
 - Source: BB Modding general-chat https://discord.com/channels/965324395851694140/965324396317278240/1294672268403806218
   (hackflow 2024-10-12: "if Direwolf is called something else then it cannot be tamed"; …/1294679069174009936: IDs are
   shared by dog/wolf kinds, "the author simply used Name"; AC Legends uses Type, losing dog/wolf variants).
@@ -93,6 +93,6 @@ Hardened 1.26.3 / Reforged 0.9.3 / Crock Pot 0.10.6 / Legends 19.4.23 / Clever R
 
 ## Not bugs / skipped
 
-- Old reports of tamed Alps crashing (from the original AC, unverified; see #5), "ACU 1.2.3" crashes on the Legends
+- Old reports of tamed Alps crashing (from the original AC, unverified; see KB5), "ACU 1.2.3" crashes on the Legends
   Discord (that's Legends' own AC build), the broken druid link on the description page.
 - Reforged chat only ("looks like accessory companions", companion perks, party strength growing with companions); nothing about hackflow's build failing.

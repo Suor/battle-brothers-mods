@@ -2,9 +2,9 @@
 // mods: mod_reforged==0.9.3 mod_career_stats==1.0.2 mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// BUGS.md #8: "Career Stats and Fun Facts are both incompatible" (Reforged, 2026-05). Career
+// BUGS.md KB8: "Career Stats and Fun Facts are both incompatible" (Reforged, 2026-05). Career
 // Stats 1.0.2 (Nexus 569, the newest) with Reforged 0.9.3. The Squirrel side; the obituary
-// tooltip clash is in both mods' JS (BUGS.md #8), which doesn't run headless.
+// tooltip clash is in both mods' JS (BUGS.md KB8), which doesn't run headless.
 
 test("KB8: both mods loaded", function (t) {
     t.eq([::Hooks.hasMod("mod_fun_facts"), ::mods_getRegisteredMod("mod_career_stats") != null], [true, true], "registered");

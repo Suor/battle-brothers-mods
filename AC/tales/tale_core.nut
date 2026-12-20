@@ -2,7 +2,7 @@
 // mods: mod_AC@dev mod_msu stdlib@dev
 // include: lib/helpers.nut lib/kin.nut
 
-// Accessory Companions in vanilla: taming, unleashing, BUGS.md #2 and #3.
+// Accessory Companions in vanilla: taming, unleashing, BUGS.md KB2 and KB3.
 
 test("AC-KB2: a tamed Nachzehrer grows from a feast like a wild one", function (t) {
     ::Tales.toughen();

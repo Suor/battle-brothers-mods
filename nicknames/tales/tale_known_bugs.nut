@@ -5,7 +5,7 @@
 // Reproductions of BUGS.md entries: open ones fail, fixed ones guard against regressions.
 // #6 (Legends' 4-parameter setStartValuesEx) is in known_bugs_legends.nut, #7 in tale_no_stdlib.nut.
 
-// BUGS.md #1, fixed: def.State is a root-table cache, reset on load.
+// BUGS.md KB1, fixed: def.State is a root-table cache, reset on load.
 test("KB1: title state doesn't leak into a loaded save", function (t) {
     ::NickT.resetState();
     t.save("kb1_before");
@@ -28,7 +28,7 @@ test("KB1: title state doesn't leak into a loaded save", function (t) {
     t.eq(saved.hired, hiredBefore, "hired in the loaded campaign's flags");
 });
 
-// BUGS.md #2, open: logOut() refers to an undefined _key.
+// BUGS.md KB2, open: logOut() refers to an undefined _key.
 test("KB2: logOut() prints and clears the debug log", function (t) {
     ::NickT.resetState();
     ::Nicknames.Debug = true;
@@ -47,7 +47,7 @@ test("KB2: logOut() prints and clears the debug log", function (t) {
     ::World.getTemporaryRoster().clear();
 });
 
-// BUGS.md #4, fixed in 0.8.0: King's Guard makes its recruit with setStartValuesEx(.., false),
+// BUGS.md KB4, fixed in 0.8.0: King's Guard makes its recruit with setStartValuesEx(.., false),
 // leaving m.Talents empty, and sets talents afterwards. Vanilla has the same event as Legends.
 test("KB4: King's Guard recruit gets a title on hire", function (t) {
     ::NickT.resetState();
@@ -74,7 +74,7 @@ test("KB4: a recruit made without talents outside events is titled", function (t
     ::World.getTemporaryRoster().clear();
 });
 
-// BUGS.md #5, fixed in 0.7.1: traits and backgrounds of other mods lacking m.Titles (Black
+// BUGS.md KB5, fixed in 0.7.1: traits and backgrounds of other mods lacking m.Titles (Black
 // Pyramid's traits inherit skill, not character_trait). m reaches Titles through its delegates.
 local function withoutTitles(_m, _fn) {
     local holder = _m;

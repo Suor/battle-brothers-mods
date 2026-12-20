@@ -1,4 +1,4 @@
-// DR-KB1 (BUGS.md #1), shared by tale_known_bugs.nut (vanilla) and tale_known_bugs_reforged.nut: summoned beasts
+// DR-KB1 (BUGS.md KB1), shared by tale_known_bugs.nut (vanilla) and tale_known_bugs_reforged.nut: summoned beasts
 // stand idle, face the wrong way, are "both hostile and not". A druid joins the company and summons in the first
 // player turn; the company then ends its turns for two rounds while the beast is watched.
 // Reforged's AI may log its noise in these battles (README, Engine issues).

@@ -6,7 +6,7 @@ with `service/data/nexus_hackflow.jsonl`), per-mod Discord threads (`service/dat
 `discord_legends_bbmodding_mods.jsonl`), Discord searches (`discord_search.jsonl`, `discord_help_hidden.jsonl`,
 `norm/*.jsonl`), the user logs in `service/data/logs/**` (grepped for stack frames inside the mod's dirs), and the fix
 history (CHANGELOG, tags with their dates, `FIX.md`, `TO_RELEASE.md`). Pure feature requests, install errors (missing
-stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entry #4 comes
+stdlib/Modern Hooks, mod unzipped) and "another mod is the culprit" threads are skipped or get one line. Entry KB4 comes
 from a Discord deep search (2026-11-12) of Legends, Reforged and BB Modding: every mod's display name, short forms, id
 and zip name, "hackflow", hackflow's own messages (author id; BB Modding capped at 1000 of 1772) and mentions of him;
 plus a sweep of the 300 newest log.html attachments not collected before (120 Legends, 120 Reforged, 60 BB Modding) for
@@ -30,17 +30,17 @@ files `tale_legends_bugs_bg_perks.nut`, control without the mod `tale_legends_co
 
 ## Open
 
-### 1. Stuck on the loading screen starting a new game (1.5.1, May 2025) — unclear (log requested, none came; 2.6.1 shipped 2025-05-31), not reproduced
+### KB1. Stuck on the loading screen starting a new game (1.5.1, May 2025) — unclear (log requested, none came; 2.6.1 shipped 2025-05-31), not reproduced
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/661?tab=posts&jump_to_comment=153580650
 - Repro: start each vanilla origin with the mod → assert `startNewCampaign` completes and starting bros got their perks.
 - Not reproduced: all 14 vanilla origins (tutorial and random left out) start, and every starting bro gets his roll.
 
-### 3. Legends: endless map generation for some origins (beggar, berserker) — open, won't fix (Legends unsupported), not reproduced
+### KB3. Legends: endless map generation for some origins (beggar, berserker) — open, won't fix (Legends unsupported), not reproduced
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/661?tab=posts&jump_to_comment=126520095
 - Not reproduced on Legends 19.4.23: `legends_bp_origin_{beggar,berserker}::BP-KB3` pass, both origins start (seed
   `bbtest-battle`) with the mod.
 
-### 4. Legends "Supposed Witch" event: first option doesn't advance, a bro is added per click, roster won't open, save then fails to load — open, high under Legends, reproduced (Legends staff blamed this mod; no script error in the users' logs)
+### KB4. Legends "Supposed Witch" event: first option doesn't advance, a bro is added per click, roster won't open, save then fails to load — open, high under Legends, reproduced (Legends staff blamed this mod; no script error in the users' logs)
 - Source: https://discord.com/channels/547043336465154049/1320769393445048381/1320769393445048381 (dachnik228,
   2024-12-23, Legends 19.0.x); Chopeks (Legends dev) https://discord.com/channels/547043336465154049/1320769393445048381/1321079052081168406:
   "there is compat issue with `Starting Perks by Background` mod, that's the cause of this error … remove that mod";
@@ -60,7 +60,7 @@ files `tale_legends_bugs_bg_perks.nut`, control without the mod `tale_legends_co
   `setStartValuesEx(_backgrounds, _addTraits = true)` takes 2 params while Legends' is
   `(_backgrounds, _addTraits = true, _gender = -1, _addEquipment = true)` (`mod_legends/hooks/entity/tactical/player.nut:1224`).
   Legends' `supposed_witch_event.nut:40,46` calls `setStartValuesEx(this.Const.SupposedWitchBackgrounds, true, 1)`.
-  Same class of bug as Nicknames #6 (fixed there with a 4-param Legends wrapper). The 2.4 fix (#2) only covered extra
+  Same class of bug as Nicknames KB6 (fixed there with a 4-param Legends wrapper). The 2.4 fix (KB2) only covered extra
   args in events in a different way; the 2.5 wrapper still drops them.
 - Repro: Legends-stub `player` with the 4-param `setStartValuesEx` that records its args; load the mod; call
   `bro.setStartValuesEx(["legend_witch_background"], true, 1, false)` → assert the stub got `_gender == 1` and
@@ -89,11 +89,11 @@ files `tale_legends_bugs_bg_perks.nut`, control without the mod `tale_legends_co
 
 ## Fixed
 
-### 2. `setStartValuesEx()` called with extra args breaks events under Legends (Kingsguard cripple event shows code, headless bro, soft lock) — fixed in 2.4
+### KB2. `setStartValuesEx()` called with extra args breaks events under Legends (Kingsguard cripple event shows code, headless bro, soft lock) — fixed in 2.4
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/665?tab=bugs&issue_id=760647 (filed against Elite Few; isolated to this mod)
 - Repro (regression): fire `event.kings_guard_joins` (vanilla id) → assert no error and the new bro has a head sprite.
 - Test: the vanilla event `event.kings_guard_1` passes: the cripple has a head, level 3, 2 perk points, is hired. The
-  Legends signature isn't testable on vanilla (see #4 for the Legends run).
+  Legends signature isn't testable on vanilla (see KB4 for the Legends run).
 
 ## Not bugs / skipped
 

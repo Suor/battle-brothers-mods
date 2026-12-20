@@ -34,7 +34,7 @@ None.
 
 ## Fixed
 
-### 1. Lone Wolf origin starts without the soul jars (Legends, no log) — medium, reproduced on Legends, fixed 2026-11-29
+### KB1. Lone Wolf origin starts without the soul jars (Legends, no log) — medium, reproduced on Legends, fixed 2026-11-29
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/763?tab=posts&jump_to_comment=155637604 (2025-06-17)
 - Suspected code: `immortal_warriors/scripts/!mods_preload/mod_immortal_warriors.nut:61-73` (`mods_hookBaseClass` on
   `starting_scenario.onSpawnAssets`; a scenario overriding `onSpawnAssets` without the base call may not be wrapped).
@@ -83,8 +83,8 @@ None.
   "not added", so the jar also went to `CombatResultLoot` (index 0 in an empty loot) and then once more to the stash.
 - **Fixed 2026-12-05**: the indexes are compared with null.
 
-### 2. Can't start: `Unable to open file "ui/mods/i_immortal_warriors_levelup_changes.js"` — fixed in 0.2.1
+### KB2. Can't start: `Unable to open file "ui/mods/i_immortal_warriors_levelup_changes.js"` — fixed in 0.2.1
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/763?tab=posts&jump_to_comment=169450097
 
-### 3. Wrong include path in the second queue — fixed in 0.1.1
+### KB3. Wrong include path in the second queue — fixed in 0.1.1
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/763?tab=bugs&issue_id=858760

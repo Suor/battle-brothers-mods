@@ -15,7 +15,7 @@ test("origin: the starting company", function (t) {
     t.eq([::World.Assets.m.BrothersMax, ::World.Assets.m.BrothersMaxInCombat], [25, 16], "roster limits");
 });
 
-// BUGS.md #4 (fixed in 0.4.2): a crash with 22 bros; 16 of them fight.
+// BUGS.md KB4 (fixed in 0.4.2): a crash with 22 bros; 16 of them fight.
 test("NE-KB4: 22 bros in the Necro origin, 16 in formation", function (t) {
     local roster = ::World.getPlayerRoster();
     while (roster.getSize() < 22) {
