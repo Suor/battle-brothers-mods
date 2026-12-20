@@ -21,6 +21,6 @@ Is safe to add or remove mid-game.
 Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][ModernHooks] and [MSU][].
 
 
-[NexusMods]: ...
+[NexusMods]: https://www.nexusmods.com/battlebrothers/mods/1364
 [ModernHooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [MSU]: https://www.nexusmods.com/battlebrothers/mods/479
