@@ -98,7 +98,7 @@ var RandomPerk = {
 // The roll animation: ms, a share of each light's turn spent slowing down, ms per step at full speed,
 // a chance to turn on a step, a chance to fly off any way on a collision instead of a jump or a mirror bounce,
 // how far a neighbour cell may be, in cells; a finalist's ring glows or its cell gets a background
-RandomPerk.Tune = {Duration: 5000, Pause: 300, Braking: 0.8, Speed: 60, Turns: 0.15, Chaos: 0.3, Radius: 1.5, Look: 'glow', StartSound: 'drums', StopSound: 'chimes (DLC)', CardsSound: 'cheer (DLC)'};
+RandomPerk.Tune = {Duration: 5000, Pause: 300, Braking: 0.8, Speed: 60, Turns: 0.15, Chaos: 0.3, Radius: 1.5, Look: 'glow', StartSound: 'tavern laugh', StopSound: 'chimes (DLC)', CardsSound: 'cheer (DLC)'};
 RandomPerk.Sounds = {
     none: [],
     dice: ['sounds/dice_01.wav', 'sounds/dice_02.wav', 'sounds/dice_03.wav'],
