@@ -31,6 +31,25 @@ cl:
 	echo "--------------------------- UNCOMMITED ---------------------------------";
 	echo "$${changed## }"
 
+status:
+	@set -e;
+	ignore=("__pycache__/" "_includes/" "tmp/" "hook_check/" "fix_reforged/"
+			"mod_vap/" "stupid_game/" "camps_LPE/" "more_blood/" "renamer/" "_scripts/")
+	for d in */ ; do
+		d=$${d%/}
+		if [[ " $${ignore[*]}" =~ "$$d" ]]; then continue; fi
+		n=`git log --pretty='%s %d' -- $$d ":(exclude)$$d/tales" ":(exclude)$$d/README.md" \
+				":(exclude)$$d/mocks.nut" ":(exclude)$$d/test.nut" \
+			| perl -ne "exit if /\btag:/; print if /:/ && !/README|CHANGELOG|Makefile/" | wc -l`
+		dirty=`git status --porcelain -- "$$d" | wc -l`
+		parts=()
+		if [ $$n == 1 ]; then parts+=("1 commit"); elif [ $$n != 0 ]; then parts+=("$$n commits"); fi
+		if [ $$dirty != 0 ]; then parts+=("uncommited"); fi
+		if [ $${#parts[@]} == 0 ]; then continue; fi
+		line="$${parts[0]}"; if [ $${#parts[@]} == 2 ]; then line="$$line + $${parts[1]}"; fi
+		printf "%-21s %s\n" "$$d:" "$$line"
+	done
+
 log:
 	@python3 _scripts/bb_log_errors.py
 
