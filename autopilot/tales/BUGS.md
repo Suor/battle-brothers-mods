@@ -227,6 +227,9 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   Recover has no such condition (9 AP is its only limit), Reforged 0.9.3 adds it.
 - Fix: `actor.nut` `onTurnEnd` unlocks the bar while the auto skills run when he is first in `CurrentEntities`: Recover
   resets Unstoppable, no Recover after an auto bandage. Passes code, engine, ui and game.
+- The stacks lost to the auto Recover are by design, as to Recover used by hand; "Auto recover"
+  (on by default) turns the auto Recover off to keep them:
+  `reforged::KB3: "Auto recover" off keeps Unstoppable stacks…`.
 
 ### KB4. Turn-order status bar shows the previous actor's effect icons — medium (visible), fixed (2026-11-17)
 - Sources: BB Modding https://discord.com/channels/965324395851694140/965325048015646770/1421869893275353099

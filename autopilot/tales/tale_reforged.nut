@@ -29,7 +29,7 @@ test("AI battle under Reforged: autopilot plays it through", function (t) {
 
 // BUGS.md KB3. The bro's first turn, ended by hand with all AP left: Recover (auto, at the
 // end of turn) should reset Unstoppable as Recover used by hand does.
-local function unstoppable(_seen, _byHand) {
+local function unstoppable(_seen, _byHand, _ap = null) {
     return function (_e) {
         local skills = _e.getSkills();
         if (!skills.hasSkill("perk.rf_unstoppable")) skills.add(::new("scripts/skills/perks/perk_rf_unstoppable"));
@@ -49,6 +49,11 @@ local function unstoppable(_seen, _byHand) {
             return ret;
         };
         if (_byHand) recover.use(_e.getTile());
+        if (_ap != null) {
+            _e.getBaseProperties().ActionPoints = 20;
+            skills.update();
+            _e.setActionPoints(_ap);
+        }
         _seen.perk <- perk;
     };
 }
@@ -65,6 +70,20 @@ test("KB3 fixed: auto Recover at the end of turn resets Reforged Unstoppable", f
     t.probe("who", seen.who);
     t.eq(seen.active, [true], "Recover used once, by the active bro");
     t.eq(seen.stacks, 0, "Unstoppable stacks after an auto Recover");
+});
+
+test("KB3: \"Auto recover\" off keeps Unstoppable stacks at the end of turn", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.setting("recover", false);
+    local seen = t.state.seen <- {};
+    // Unstoppable also expires on a turn ended with over half the AP left; 10 of 20 pay Recover
+    local p = ::APT.pilot({press = false, each = @(_st) ::Tales.killAll(),
+        before = [unstoppable(seen, false, 10),
+                  @(_e) ::Tactical.TurnSequenceBar.onNextTurnButtonPressed(),
+                  @(_e, t) t.state.seen.stacks <- t.state.seen.perk.m.Stacks]});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 6000});
+    ::APT.resetSettings();
+    t.eq([seen.active, seen.stacks], [[], 3], "no Recover, Unstoppable stacks");
 });
 
 test("KB3 control: Recover used by hand resets Unstoppable", function (t) {

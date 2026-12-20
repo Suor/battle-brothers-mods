@@ -43,6 +43,8 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
             "Break free out of nets and webs and wake up allies"));
     page.addElement(::MSU.Class.BooleanSetting("reload", true, "Auto reload",
             "Reload crossbows and firearms"));
+    page.addElement(::MSU.Class.BooleanSetting("recover", true, "Auto recover",
+            "Use Recover at the end of turn when fatigued"));
 
     page.addElement(::MSU.Class.SettingsDivider("behaviorsDiv"));
     page.addElement(::MSU.Class.SettingsTitle("behaviorsTitle", "Behaviors"));

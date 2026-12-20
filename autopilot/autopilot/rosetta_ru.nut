@@ -225,6 +225,14 @@ local pairs = [
         ru = "Перезаряжать арбалеты и огнестрельное оружие"
     }
     {
+        en = "Auto recover"
+        ru = "Передышка"
+    }
+    {
+        en = "Use Recover at the end of turn when fatigued"
+        ru = "Применять 'Передышку' в конце хода, если боец устал"
+    }
+    {
         en = "Verbose AI"
         ru = "Подробный лог ИИ"
     }

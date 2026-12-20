@@ -38,7 +38,7 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
     q.onTurnEnd = @(__original) function () {
         if (ClassName == "player" && getMoraleState() != Const.MoraleState.Fleeing
                 && !::Tactical.State.isAutoRetreat() && isPlacedOnMap()) {
-            local freewake = ::Autopilot.conf("freewake"), reload = ::Autopilot.conf("reload");
+            local freewake = ::Autopilot.conf("freewake");
             local bandages = ::Autopilot.conf("bandages");
             local skills = getSkills(), tile = getTile();
             // The turn bar is locked by now and reports no one acting, while some of these skills check
@@ -55,7 +55,7 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
             // see if we can help ourselves first
             if (freewake) tryUseSkill("actives.break_free", tile);
             if (bandages) tryUseSkill("actives.bandage_ally", tile); // reaches range 0, i.e. self
-            if (reload) {
+            if (::Autopilot.conf("reload")) {
                 foreach (s in ["actives.reload_bolt", "actives.reload_handgonne", "actives.sniper_rifle_reload"])
                     tryUseSkill(s, tile);
             }
@@ -81,7 +81,8 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
             }
 
             // finally, use the recover skill if it'd help
-            if (getFatigue() > m.CurrentProperties.FatigueRecoveryRate)
+            if (::Autopilot.conf("recover")
+                    && getFatigue() > m.CurrentProperties.FatigueRecoveryRate)
                 tryUseSkill("actives.recover", tile);
             bar.m.IsLocked = locked;
             ::Tactical.State.m.autopilot_IsTurnEnding = false;
