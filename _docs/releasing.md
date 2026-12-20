@@ -21,7 +21,9 @@ mod's page: `_docs/screenshots.md`.
 7. `make zip` — the name comes from the last tag; a `_MODIFIED` suffix means sources differ from the
    tag, so don't ship that. It also refuses to build with `debug = true` left in sources.
 8. `git push` with `--tags`.
-9. Nexus: `make upload` (= `../_scripts/nexus.py upload`) uploads the newest non-`_MODIFIED` zip as
+9. A new mod first gets an unpublished draft page with media, AI tags and requirements, made in the user's open
+   Nexus tab (Upload → Upload mod), its `URL` going into the Makefile; the user publishes it.
+   Nexus: `make upload` (= `../_scripts/nexus.py upload`) uploads the newest non-`_MODIFIED` zip as
    a new version of the main file and asks for a file description (`-d`): the version's highlights in a few
    words, like "Enemy scaling and more Hiring, Gear and Retinue challenges", not the mod name and version; `-c CHANGELOG` also posts the
    version's changelog entry (`nexus.py add-changelog X.Y.Z CHANGELOG` does it separately). The mod
