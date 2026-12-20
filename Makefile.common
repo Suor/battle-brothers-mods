@@ -1,5 +1,6 @@
-STAMP_BUILD := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/_scripts/stamp_build.sh
-include ../.env
+MODS_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+STAMP_BUILD := $(MODS_DIR)/_scripts/stamp_build.sh
+include $(MODS_DIR)/.env
 export
 
 SHELL := /bin/bash
@@ -62,10 +63,10 @@ check-gfx:
 check: test check-gfx
 
 upload: zip
-	python3 ../_scripts/nexus.py upload
+	python3 $(MODS_DIR)/_scripts/nexus.py upload
 
 log:
-	@python3 ../_scripts/bb_log_errors.py
+	@python3 $(MODS_DIR)/_scripts/bb_log_errors.py
 
 include:
 	@set -e

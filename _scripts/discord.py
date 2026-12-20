@@ -3,7 +3,7 @@
 Run from a mod directory: threads default to DISCORD = <thread id>... in its Makefile, the Nexus link to its URL.
 
 Usage: discord.py announce [-n] VERSION [THREAD...]   post VERSION's CHANGELOG entry, -n only prints it
-       discord.py announce [-n] --new HUB[,HUB] [--tag NAME]...
+       discord.py announce [-n] --new HUB[,HUB] [--tag NAME]... [--file FILE]...
                                                     a new mod: a thread per hub from README
        discord.py post THREAD TEXT_OR_FILE [--file FILE]...
        discord.py thread FORUM NAME TEXT_OR_FILE [--tag TAG_ID]... [--file FILE]...
@@ -127,11 +127,11 @@ GITHUB = "https://github.com/Suor/battle-brothers-mods/tree/master/"
 
 
 def introduction():
-    """README without its title, reference links made inline, NexusMods and Github links last."""
+    """README's lead, up to its first section, links made inline, NexusMods and Github links last."""
     readme = open("README.md").read()
     refs = dict(re.findall(r"^\[([^\]]+)\]:\s*(\S+)$", readme, re.M))
     body = re.sub(r"^\[[^\]]+\]:.*\n?", "", readme, flags=re.M)
-    body = re.sub(r"\A# .*\n", "", body)
+    body = re.sub(r"\A# .*\n", "", body).split("\n## ")[0]
     body = re.sub(r"\[([^\]]+)\]\[([^\]]*)\]", lambda m: f"[{m[1]}](<{refs[m[2] or m[1]]}>)", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     url = makefile_var("URL")
@@ -164,8 +164,7 @@ def announce_new(args):
     preload = open(glob.glob("scripts/!mods_preload/*.nut")[0]).read()
     name = re.search(r'Name\s*=\s*"([^"]+)"', preload)[1]
     text = introduction()
-    banner = [f"../_images/{makefile_var('TAG_NAME')[0]}-banner.png"]
-    print(f"{name}\n{text}\n{banner}")
+    print(f"{name}\n{text}\n{args.file}")
     if args.dry_run:
         return
     d, ids = Discord(), []
@@ -174,7 +173,7 @@ def announce_new(args):
         tag_ids = [t["id"] for t in tags if t["name"] in args.tag]
         t = d.api("POST", f"/channels/{HUBS[hub]}/threads", {
             "name": name, "applied_tags": tag_ids, "message": {"content": text, "flags": 4}},
-            banner)
+            args.file)
         print(f"Created {hub} thread {t['id']}")
         ids.append(t["id"])
     mk = open("Makefile").read()
@@ -214,6 +213,7 @@ p.add_argument("-n", "--dry-run", action="store_true")
 p.add_argument("--new", metavar="HUB[,HUB]",
                help=f"a new mod: start its threads in hubs of {', '.join(HUBS)}")
 p.add_argument("--tag", action="append", default=[], help="with --new: forum tag name, repeatable")
+p.add_argument("--file", action="append", default=[], help="with --new: attach a file, repeatable")
 p.add_argument("version", nargs="?")
 p.add_argument("threads", nargs="*")
 p.set_defaults(func=cmd_announce)
