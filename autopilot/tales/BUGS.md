@@ -162,6 +162,24 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Tests pass: `edge::KB36…` (a skill key during an Autopilot turn changes nothing), `legends_summons::KB36 Legends`
   (same on Legends).
 
+### KB38. A bro on AI choosing Recover hangs the battle under Legends 20 — high, open
+- Source: https://bb.hackflow.ru/log/start-new-lone-wolf (2026-12-18, AP 3.1.1, Legends 20.0.8,
+  Fantasy Brothers 7.2, lone wolf): "everything works as intended until my bro uses recover. then
+  the game lags out".
+- Repro: `probe_tmp_legends_recover.nut` (`tale_recover.nut`'s first test on Legends 20.0.0),
+  `--env code`: the AI picks Recover in round 1, then `Wendel uses skill Recover` endlessly, no
+  other turn starts; the launch times out.
+- Cause: as A6, Legends 20's `recover_skill.onUse` takes its human branch for `isPlayerControlled()`
+  bros: `IsTurnDone = true` and `Tactical.State.updateCurrentEntity()` inside
+  `ai_recover.onExecute`'s `m.Skill.use()`. The nested update calls `agent.think()`, which executes
+  the same `ActiveBehavior` again (not done evaluating), and `use()` passes: Legends' Recover costs
+  all AP left, now 0, and its first-skill flag drops only in `onAnySkillExecuted`, after `onUse`.
+  Each use nests deeper. Legends' AI units take the branch with `setActionPoints(0)` only, so
+  nothing re-enters.
+- Fix idea: skip `updateCurrentEntity` nested in itself (`autopilot/hooks/tactical_state.nut`), the
+  flag over the whole hook body and dropped on an exception; it's polled every frame, so a skipped
+  call runs a frame later.
+
 ## Fixed
 
 ### KB1. AI freeze: `getAmmoType` does not exist in swap-quiver behavior — fixed (2026-11-15: only Ammo-slot items are quivers)
@@ -656,6 +674,20 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   resume) runs from the turn bar, outside the AI, without an error.
 - Fix: a bro under Autopilot takes Full Draw's AI branch (`autopilot/better_behavior.nut`, Legends only): AP to 0, the
   shot at his next turn start, as Legends' own marksmen; human-played bros keep Legends' branch.
+
+### A7. A tired bro on AI recovering at turn end hangs under Legends 20 — high, fixed (2026-12-16)
+- Source: a Discord DM to the author (AP 3.1.1, Legends 20.0.8): a bro's turn ended with fatigue
+  left, stack overflow with `Entity … is about to get removed` repeated; came with a patch mod
+  `zzzz_autopilot_legends20_recover_fix` 1.0.0. Fixed in `313871a`, unreleased after 3.1.1.
+- Test: `legends_bugs[legends20]::Legends: a tired bro on AI recovers on ending his turn, the battle
+  goes on`.
+- Cause: autopilot's `actor.onTurnEnd` uses Recover (auto recover); Legends 20's
+  `recover_skill.onUse` then ends the turn itself through `Tactical.State.updateCurrentEntity()`,
+  inside the `initNextTurn()` already ending it, so the next entity's turn ends too.
+- Fix: `actor.nut` raises `autopilot_IsTurnEnding` while the end-of-turn skills run;
+  `updateCurrentEntity` returns while it is up. Needed besides KB38's fix idea: the end-of-turn
+  Recover runs for every player bro, also one whose turn the player ends by the button or key,
+  outside `updateCurrentEntity`.
 
 ## Not bugs / skipped
 
