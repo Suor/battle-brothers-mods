@@ -1,0 +1,1 @@
+- [ ] check that Факел active skills from crock pot
