@@ -151,6 +151,10 @@ rosetta -c <path/to/translation.nut> <path/to/mod/dir>
 Sprite names in `setBrush(...)`, `spawnIcon(...)` and `m.IconMini` are brush-atlas ids, not PNG paths (unlike
 `m.Icon`). Packing, unpacking and finding sprites: the `brushes` skill.
 
+## README
+
+- A mod not on Nexus yet has `...` for its own link (`[NexusMods]: ...`), never another mod's page.
+
 ## Releasing a mod
 
 The steps, Nexus upload and Discord announcements: `_docs/releasing.md`; screenshots: `_docs/screenshots.md`.
