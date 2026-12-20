@@ -34,9 +34,10 @@ mod's page: `_docs/screenshots.md`.
     `../_scripts/discord.py announce X.Y.Z` posts the full CHANGELOG entry, subheaders included,
     under `**Released X.Y.Z** on [NexusMods](<URL>):` to the threads listed in the Makefile's
     `DISCORD = <thread id>...`; `-n` only prints it. A new mod gets its threads by `discord.py
-    announce --new reforged,modding,legends --tag Gameplay`: README and the banner, `DISCORD`
-    written. It works through the logged-in Discord tab of the CDP browser. A mod has 1 to 3
-    threads; to find missing ones look for `thread_id` in `../service/data/discord_*.jsonl`. The
-    text is the CHANGELOG entry, already reviewed there: post without asking. To fix a posted
-    announcement, `discord.py edit THREAD MESSAGE_ID FILE` in place (`discord.py last THREAD` shows
-    message ids), never post a second one.
+    announce --new reforged,modding,legends --tag Gameplay --file SHOT --file SHOT`: README's lead
+    and 2 screenshots showing different essentials (1 choice and 3, not 3 and 4), `DISCORD` written.
+    It works through the logged-in Discord tab of the CDP browser. A mod has 1 to 3 threads; to find
+    missing ones look for `thread_id` in `../service/data/discord_*.jsonl`. The text is the
+    CHANGELOG entry, already reviewed there: post without asking. To fix a posted announcement,
+    `discord.py edit THREAD MESSAGE_ID FILE` in place (`discord.py last THREAD` shows message ids),
+    never post a second one.
