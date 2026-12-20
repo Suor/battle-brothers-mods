@@ -675,6 +675,10 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   resume) runs from the turn bar, outside the AI, without an error.
 - Fix: a bro under Autopilot takes Full Draw's AI branch (`autopilot/better_behavior.nut`, Legends only): AP to 0, the
   shot at his next turn start, as Legends' own marksmen; human-played bros keep Legends' branch.
+- KB38's guard alone also passes the test (the nested update returns); it fails with neither, in
+  code and engine. Full Draw is the archer's only shot and he stands in the back row, out of its
+  minimum range of 3: the random seed picking it among the shots held in engine only, code's rolls
+  differ.
 
 ### A7. A tired bro on AI recovering at turn end hangs under Legends 20 — high, fixed (2026-12-16)
 - Source: a Discord DM to the author (AP 3.1.1, Legends 20.0.8): a bro's turn ended with fatigue

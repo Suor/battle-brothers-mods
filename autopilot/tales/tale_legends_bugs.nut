@@ -135,6 +135,9 @@ if (::Tales.factor("legends20")) test("A6 Legends: an archer on AI draws Full Dr
     local archer = ::Tales.byName("Wendel");
     ::Tales.equip(archer, "scripts/items/weapons/hunting_bow");
     ::Tales.equip(archer, "scripts/items/ammo/quiver_of_arrows");
+    // Full Draw is his only shot
+    foreach (id in ["actives.quick_shot", "actives.aimed_shot", "actives.legend_mark_target"])
+        archer.getSkills().getSkillByID(id).isUsable <- @() false;
     ::Tales.equip(::Tales.byName("Torkel"), "scripts/items/weapons/lute");
     foreach (name in ["Wendel", "Torkel"]) {
         local items = ::Tales.byName(name).getItems();
@@ -147,7 +150,8 @@ if (::Tales.factor("legends20")) test("A6 Legends: an archer on AI draws Full Dr
         if (item != null) bertel.getItems().unequip(item);
     }
     bertel.setHitpoints((bertel.getHitpointsMax() * 0.2).tointeger());
-    ::Math.seedRandom(1);  // the AI picks among his shots at random: a seed on which Full Draw comes first
+    // Behind the line, out of the bow's minimum range of 3 from the thug as he comes
+    archer.setPlaceInFormation(22);
     local p = ::APT.pilot();
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
     local draw = archer.getSkills().getSkillByID("actives.legend_full_draw");
