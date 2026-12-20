@@ -17,13 +17,13 @@
 .dialog-screen > .l-dialog-container .footer .autopilot-three-buttons > div
 {
     width: 15.5rem;
-    margin-right: 1.75rem;
-    float: left;
+    margin-left: 1.75rem;
+    float: right;
     line-height: 3.0rem;
 }
 .dialog-screen > .l-dialog-container .footer .autopilot-three-buttons > div:last-child
 {
-    margin-right: 0;
+    margin-left: 0;
 }
 .dialog-screen > .l-dialog-container .footer .autopilot-three-buttons .ui-control.button-1
 {
