@@ -8,6 +8,7 @@ Usage: discord.py announce [-n] VERSION [THREAD...]   post VERSION's CHANGELOG e
        discord.py post THREAD TEXT_OR_FILE [--file FILE]...
        discord.py thread FORUM NAME TEXT_OR_FILE [--tag TAG_ID]... [--file FILE]...
        discord.py edit THREAD MESSAGE_ID TEXT_OR_FILE [--file FILE]...
+       discord.py find NAME                             the mod's threads in the hubs, by name
        discord.py last THREAD [N]                       show the last N messages
 """
 import argparse, base64, glob, json, os, re, sys, time
@@ -200,6 +201,31 @@ def cmd_edit(args):
     print("Edited.")
 
 
+def hub_threads(d, forum):
+    """All threads of a forum: the active ones, then the archived ones, page by page."""
+    offset, page = 0, {"has_more": True}
+    while page["has_more"]:
+        page = d.api("GET", f"/channels/{forum}/threads/search?archived=false&limit=25"
+                            f"&offset={offset}")
+        yield from page["threads"]
+        offset += 25
+    before = ""
+    while True:
+        page = d.api("GET", f"/channels/{forum}/threads/archived/public?limit=100{before}")
+        yield from page["threads"]
+        if not page["has_more"]:
+            return
+        before = "&before=" + page["threads"][-1]["thread_metadata"]["archive_timestamp"]
+
+
+def cmd_find(args):
+    d = Discord()
+    for hub, forum in HUBS.items():
+        for t in hub_threads(d, forum):
+            if args.name.lower() in t["name"].lower():
+                print(hub, t["id"], t["name"])
+
+
 def cmd_last(args):
     for m in reversed(Discord().api("GET", f"/channels/{args.thread}/messages?limit={args.n}")):
         print(f"--- {m['id']} {m['timestamp'][:16]} {m['author']['username']}\n{m['content']}")
@@ -231,6 +257,10 @@ p.add_argument("text", help="text or file")
 p.add_argument("--tag", action="append", default=[], help="forum tag id, repeatable")
 p.add_argument("--file", action="append", default=[], help="attach a file, repeatable")
 p.set_defaults(func=cmd_thread)
+
+p = sub.add_parser("find", help="find a mod's threads in the hubs by name")
+p.add_argument("name")
+p.set_defaults(func=cmd_find)
 
 p = sub.add_parser("edit", help="replace the text of an own message")
 p.add_argument("thread")
