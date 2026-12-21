@@ -33,6 +33,15 @@ test("Rosetta is loaded with the mod's Russian", function (t) {
     t.eq(::FFT.ru({Deaths = [::FFT.death(false)]}), ["Помер разок"], "died once");
 });
 
+// The kill verbs' own instance must not take over ::Rosetta._, which every other mod translates by
+test("::Rosetta._ translates as ::Rosetta.translate does", function (t) {
+    local s = "Noone remembers anything fun about this dude.";
+    ::Rosetta.activate("ru");
+    local got = [::Rosetta._(s), ::Rosetta.translate(s)];
+    ::Rosetta.activate(null);
+    t.eq(got[0], got[1]);
+});
+
 // BUGS.md KB5, unclear: struck down twice, once by a bro (the reporter's tooltip broke).
 test("KB5: died twice, once from a bro, in Russian", function (t) {
     t.eq(::FFT.ru({Deaths = [::FFT.death(false), ::FFT.death(true)]}),

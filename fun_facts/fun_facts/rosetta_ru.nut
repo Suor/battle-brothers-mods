@@ -12,7 +12,7 @@ local rosetta = {
 // Independent rosetta instance for kill verbs — its own .maps so it doesn't pollute ::Rosetta.
 // TODO: make an official feature?
 local verbsRosetta = {maps = {}}.setdelegate(::Rosetta);
-verbsRosetta._ = verbsRosetta.translate.bindenv(verbsRosetta);
+verbsRosetta._ <- verbsRosetta.translate.bindenv(verbsRosetta);
 
 // "Bob, John and Mike" <-> ["Bob", "John", "Mike"]
 local function splitAnd(_andWord, _str) {
