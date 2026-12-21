@@ -42,6 +42,8 @@ var RandomPerk = {
         bag_weapon: {'perk.quick_hands': 2},
         heavy_bag_weapon: {'perk.bags_and_belts': 2},
     },
+    // Multipliers until any weapon perk is taken
+    FavoredBeforeWeapon: {'perk.rf_professional': 3},
     // No special multiplier once any of these is taken: it does the same
     CoveredBy: {
         'perk.bags_and_belts': ['perk.rf_tricksters_purses'], 'perk.rf_tricksters_purses': ['perk.bags_and_belts'],
@@ -457,9 +459,10 @@ RandomPerk.favored = function (_perk, _state) {
 };
 
 CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
-    var taken = {}, after = 1, covered = false;
+    var taken = {}, after = 1, covered = false, armed = false;
     [].concat.apply([], this.mPerkTree).forEach(function (p) {
         if (!p.Unlocked) return;
+        armed = armed || RandomPerk.isWeaponPerk(p);
         covered = covered || (RandomPerk.CoveredBy[_perk.ID] || []).indexOf(p.ID) >= 0;
         after = Math.max(after, (RandomPerk.FavoredAfter[p.ID] || {})[_perk.ID] || 1);
         RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
@@ -473,6 +476,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
     if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
         if (!covered) weight *= after * RandomPerk.favored(_perk, state);
         weight *= (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
+        if (!armed) weight *= RandomPerk.FavoredBeforeWeapon[_perk.ID] || 1;
         var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
         if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
     }
@@ -501,6 +505,14 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeights = function (_candidate
         mine.forEach(function (id) { weights[id] = (total - own) * part / (1 - part) / mine.length });
     });
     return weights;
+};
+
+RandomPerk.isWeaponPerk = function (_perk) {
+    var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
+    return Object.keys(RandomPerk.Wielded).some(function (w) {
+        return w != 'shield'
+            && RandomPerk.Wielded[w].some(function (id) { return ids.indexOf(id) >= 0 });
+    });
 };
 
 RandomPerk.groupsOf = function (_perk) {

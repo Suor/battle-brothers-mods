@@ -43,3 +43,26 @@ test("each taken perk makes its group +100% likelier", function (t) {
     t.near(weightOf(t, weapon[2]), 3.0, 0.001, "two of its weapon group taken");
     t.near(weightOf(t, other[1]), 2.0, 0.001, "one of its group taken");
 });
+
+test("Professional is 3x likelier until any weapon perk is taken", function (t) {
+    local bro = t.roster()[0];
+    foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand]) {
+        local item = bro.getItems().getItemAtSlot(slot);
+        if (item != null) bro.getItems().unequip(item);
+    }
+    local professional = "{ID: 'perk.rf_professional',"
+        + " PerkGroupIDs: ['pg.special.rf_professional']}";
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("$('.random-perk-button').length > 0 && " + perks + ".mPerkTree");
+    local weapon = t.js("[].concat.apply([], " + perks + ".mPerkTree).filter(function (p) {"
+        + " return !p.Unlocked && RandomPerk.isWeaponPerk(p) }).map(function (p) { return p.ID })");
+    t.eq(t.js(perks + ".getRandomPerkWeight(" + professional + ")"), 3, "no weapon perk yet");
+
+    bro.unlockPerk(weapon[0]);
+    ::World.State.m.CharacterScreen.hide();
+    yield t.frames(30);
+    ::World.State.showCharacterScreen();
+    yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) {"
+        + " return p.ID == '" + weapon[0] + "' && p.Unlocked })");
+    t.eq(t.js(perks + ".getRandomPerkWeight(" + professional + ")"), 1, "a weapon perk taken");
+});
