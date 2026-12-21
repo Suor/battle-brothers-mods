@@ -75,10 +75,10 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     // page.addElement(::MSU.Class.SettingsDivider("autoDiv"));
 
     page.addElement(::MSU.Class.SettingsDivider("systemDiv"));
-    page.addElement(::MSU.Class.BooleanSetting("enemyFixes", true, "Fix enemy AI bugs",
-            "Fix the game's AI bugs for enemies too, e.g. shooters ignoring taunt"));
     page.addElement(::MSU.Class.BooleanSetting("verbose", false, "Verbose AI",
             "Show AI debugging for auto bros"));
+    page.addElement(::MSU.Class.BooleanSetting("enemyFixes", true, "Fix enemy AI bugs",
+            "Fix the game's AI bugs for enemies too, e.g. shooters ignoring taunt"));
 
     foreach (file in ::IO.enumerateFiles("autopilot/hooks")) ::include(file);
     ::include("autopilot/beasts");
