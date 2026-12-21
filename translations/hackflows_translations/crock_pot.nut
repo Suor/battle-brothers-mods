@@ -653,12 +653,12 @@ local pairs = [
     }
     {
         en = "Sellsword"
-        ru = "Наймит"
+        ru = "Наёмник"
     }
     {
         en = "Sellswords"
-        ru = "Наймиты"
-        fgen = "наймитов"
+        ru = "Наёмники"
+        fgen = "наёмников"
     }
     {
         en = "Firebrand"
