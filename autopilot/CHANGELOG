@@ -1,22 +1,20 @@
 3.2.0
-- taunt a foe off a weaker ally, melee or ranged
+- taunt foes off weaker allies
+- recover next to foes too if it gives extra attack or more Dodge
+- walk to a weapon on the ground when unarmed
 - wounded bros, careful ones and minstrels keep out of the foes' reach behind the line
-- an unarmed bro walks to the best weapon on the ground and picks it up
-- a minstrel draws a weapon only when a foe holds him, then goes back to the lute
-- a tired bro recovers next to foes too, when it beats his swings
-- polearm and banner bros advance instead of idling behind a fleeing ally
-- swap bolts in for powder, don't draw a crossbow or bow with nothing to shoot
-- "Auto recover" setting
-- "Fix enemy AI bugs" setting, enemy shooters heed taunt
-- All is on the right in the AI popup again
-- holding Q no longer pans the camera
+- draw a weapon as a minstrel only when held, then back to the lute
+- 2-tile bros don't get stuck behind a "Play Safe" or fleeing ally or a minstrel
+- swap ammo for different type if needed
+- never draw a ranged weapon a bro doesn't have ammo for
+- add "Auto recover" and "Fix enemy AI bugs" settings
+- put All on the right in the AI popup again
 Fixes:
-- fixed end-of-turn Recover wiping Unstoppable stacks again (Reforged)
-- fixed a broken save after a bro died
-- fixed a hang when a bro bleeds to death with Verbose AI
+- prevent a broken save with half-dead bros, i.e. when an error happens during death
+- stop panning the camera when holding Q
 Compatibility:
-- fixed a hang when a bro on AI uses Recover under Legends 20
-- fixed a hang on Recover at the end of turn under Legends 20
+- fixed end-of-turn Recover wiping Unstoppable again (Reforged)
+- fixed a couple of Recover hangs caused by Legends 20
 - fixed an error on Full Draw under Legends 20
 
 3.1.1
