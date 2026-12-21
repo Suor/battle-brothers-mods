@@ -5,6 +5,10 @@
 // Companions on the combat results screen: a row for each unleashed or leveled up this battle,
 // as vanilla's for a brother, with the quirks and attributes gained.
 
+// A companion's own name, in the run's language
+local function name(_item) {
+    return "Rosetta" in getroottable() ? ::Rosetta.translate(_item.m.Name) : _item.m.Name;
+}
 local bro = @() ::World.getPlayerRoster().getAll()[0];
 local hostile = @() ::Tales.hostiles()[0].getFaction();
 
@@ -78,7 +82,7 @@ test("an unleashed wardog: kills, damage, XP and what its level up gave", functi
     t.ok(out.dealt > 0, "the bite hit");
     t.eq(out.rows.len(), 1, "one companion row");
     t.eq([row.name, row.title, row.killsMade, row.damageDealt, row.xpReceived],
-        [item.m.Name, "", 2, out.dealt, after[4] - out.before[4]],
+        [name(item), "", 2, out.dealt, after[4] - out.before[4]],
         "[name, title, kills, damage dealt, XP]");
     t.eq([row.leveledUp, row.isDead, row.isSurvivor], [true, false, false],
         "[leveled up, dead, survivor]");
@@ -125,7 +129,7 @@ test("a leashed collar shows only when it levels up, by its icon", function (t) 
     t.eq(out.rows.len(), 1, "one companion row");
     local row = out.rows[0];
     t.eq([row.name, row.leveledUp, row.acImages, row.imagePath],
-        [out.leveled.m.Name, true, [], "ui/items/" + out.leveled.getIcon()],
+        [name(out.leveled), true, [], "ui/items/" + out.leveled.getIcon()],
         "[name, leveled up, portraits, image]");
 });
 
@@ -173,7 +177,7 @@ test("the undead a tome raises share its row, a portrait each", function (t) {
     local out = t.state.out;
     t.eq(out.rows.len(), 1, "one row for the tome");
     local row = out.rows[0];
-    t.eq([row.name, row.isDead, row.acImages], [out.tome.m.Name, false, out.raised],
+    t.eq([row.name, row.isDead, row.acImages], [name(out.tome), false, out.raised],
         "[name, dead, portraits]");
 });
 
@@ -308,7 +312,7 @@ test("a companion killed for good goes into the obituary", function (t) {
 
     local out = t.state.out, fallen = ::World.Statistics.getFallen()[0];
     t.eq([fallen.Name, fallen.TimeWithCompany, fallen.Kills, fallen.Battles, fallen.Expendable],
-        [out.item.m.Name, 1, 1, 1, false], "[name, days, kills, battles, expendable]");
+        [name(out.item), 1, 1, 1, false], "[name, days, kills, battles, expendable]");
     local by = " by " + out.killer, killed = fallen.KilledBy;
     t.eq(killed.slice(killed.len() - by.len()), by, "killed by the thug");
 });

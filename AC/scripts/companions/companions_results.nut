@@ -178,7 +178,7 @@ gt.Const.Companions.Results <- {
 
 		local days = ::World.getTime().Days;
 		::World.Statistics.addFallen({
-			Name = item.m.Name,
+			Name = this.getName(item),
 			Time = days,
 			TimeWithCompany = ::Math.max(1, days - flags.getAsInt("ac.Since")),
 			Kills = flags.getAsInt("ac.Kills"),
@@ -244,6 +244,13 @@ gt.Const.Companions.Results <- {
 		return stub;
 	}
 
+	// An unleashed companion's item is named after its collar: the row takes its own name
+	function getName(_item)
+	{
+		local name = _item.m.Name;
+		return "Rosetta" in getroottable() ? ::Rosetta.translate(name) : name;
+	}
+
 	function getAttributeGains(_r)
 	{
 		local ret = [];
@@ -307,7 +314,7 @@ gt.Const.Companions.Results <- {
 			local isKept = r.IsDead && item.getContainer() != null;
 			ret.push({
 				id = key,
-				name = item.m.Name,
+				name = this.getName(item),
 				title = "",
 				imagePath = images.len() != 0 ? images[0] : "ui/items/" + item.getIcon(),
 				imageOffsetX = 0,
