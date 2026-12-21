@@ -223,12 +223,13 @@ local screenSteps = [
         + " && !$('.tactical-combat-result-screen').is(':animated')") == true
     ::Tales.wait(90)
     function (t) {
-        // Per companion row: [name, portraits, level-up overlays, overlays below]
+        // Per companion row: [name, portraits, level-up overlays, overlays below, name fits]
         Screen.rows <- t.js("$('.statistic-container').slice(4).map(function () {"
-            + " var l = $(this).find('.column.is-left');"
-            + " return [[$(this).find('.name').text(), l.children('img').length,"
+            + " var l = $(this).find('.column.is-left'), n = $(this).find('.name')[0];"
+            + " return [[$(n).text(), l.children('img').length,"
             + " l.find('.levelup-overlays-container img').length,"
-            + " l.find('.overlays-container img').length]]; }).get()");
+            + " l.find('.overlays-container img').length,"
+            + " n.scrollWidth <= n.clientWidth]]; }).get()");
         Screen.bro <- t.js("$('.statistic-container:eq(0) .levelup-overlays-container img').length");
         Screen.shot <- t.shot("ac_results");
         t.hover(".statistic-container:eq(4) .overlays-container img:last");
@@ -258,6 +259,8 @@ function (t) {
     // The level up above, a quirk and the attributes below; the tome levels from the brothers' kills
     t.eq([rows[0][2], rows[1][2], rows[2][2], rows[3][2]], [1, 1, 0, 1], "level-up overlays");
     t.eq([rows[0][3], rows[1][3], rows[2][3], rows[3][3]], [2, 2, 0, 2], "overlays below");
+    t.eq([rows[0][4], rows[1][4], rows[2][4], rows[3][4]], [true, true, true, true],
+        "names fit, a long one wrapped");
     t.eq(Screen.tooltip[0], "Attributes Raised", "the arrow's tooltip");
     t.eq(Screen.tooltip.len(), 4, "three attributes raised");
 });

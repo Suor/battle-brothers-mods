@@ -42,6 +42,8 @@ ac_StatisticsPanel.createStatisticEntry = function (_data, _isMiddle)
         })(offset(i));
     }
     left.children('img').each(function () { tooltip($(this), 'portrait'); });
+    // A long name takes the second line a brother's title would
+    entry.find('.name').css('white-space', 'normal');
 
     var levelUp = overlays.children('img');
     if (levelUp.length === 0)
