@@ -1630,7 +1630,9 @@ local pairs = [
         en = "<name:str>'s Schrat Liver Paste"
         ru = "Паста из печени лешего <name:t>"
     }
-    // en = "<::MSU.Array.rand(::Const.Strings.BanditLeaderNames)>'s <::MSU.Array.rand(this.m.NameList)>"
+    // en = "randomname"
+    // en = "randomtown"
+    // en = "<leader>'s <::MSU.Array.rand(this.m.NameList)>"
     // en = "<::MSU.Array.rand(::Const.Strings.KnightNames)>'s <::MSU.Array.rand(this.m.NameList)>"
     // FILE: scripts/items/armor_upgrades/named/ph_named_direwolf_mantle_upgrade.nut
     {
