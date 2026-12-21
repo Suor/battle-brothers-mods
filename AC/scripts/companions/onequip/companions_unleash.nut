@@ -170,6 +170,7 @@ this.companions_unleash <- this.inherit("scripts/skills/skill", {
 		local healthPercentage = (100.0 - this.m.Item.m.Wounds) / 100.0;
 		entity.setHitpoints(this.Math.max(1, this.Math.floor(healthPercentage * entity.m.Hitpoints)));
 		entity.setDirty(true);
+		this.Const.Companions.Results.onUnleashed(this.m.Item, entity);
 
 		this.m.IsUsed = true;
 		this.m.IsHidden = this.isUsed();

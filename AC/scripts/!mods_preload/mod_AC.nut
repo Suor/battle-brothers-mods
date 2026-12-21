@@ -15,6 +15,46 @@ if ("Hooks" in getroottable())
 	}
 
 
+	///// show companions unleashed or leveled up in a battle on its results screen
+	::mods_registerJS("companions_results.js");
+	::mods_hookExactClass("states/tactical_state", function(o)
+	{
+		local onInit = o.onInit;
+		o.onInit = function()
+		{
+			::Const.Companions.Results.reset();
+			onInit();
+		}
+		local onFinish = o.onFinish;
+		o.onFinish = function()
+		{
+			::Const.Companions.Results.clear();
+			onFinish();
+		}
+	});
+	::mods_hookExactClass("ui/screens/tactical/tactical_combat_result_screen", function(o)
+	{
+		local onQueryStatistics = o.onQueryStatistics;
+		o.onQueryStatistics = function()
+		{
+			local ret = onQueryStatistics();
+			if (ret != null)
+				ret.extend(::Const.Companions.Results.toUIData());
+			return ret;
+		}
+	});
+	::mods_hookExactClass("ui/screens/tooltip/tooltip_events", function(o)
+	{
+		local query = o.general_queryUIElementTooltipData;
+		o.general_queryUIElementTooltipData = function(_entityId, _elementId, _elementOwner)
+		{
+			if (typeof _elementId == "string" && _elementId.find("ac.results.") == 0)
+				return ::Const.Companions.Results.getTooltip(_entityId, _elementId.slice(11));
+			return query(_entityId, _elementId, _elementOwner);
+		}
+	});
+
+
 	///// make companions heal their wounds at the same time as brothers heal theirs
 	::mods_hookNewObject("states/world/asset_manager", function(o)
 	{
@@ -1554,14 +1594,14 @@ if ("Hooks" in getroottable())
 					_xp = _xp * this.Const.Combat.GlobalXPVeteranLevelMult;
 				}
 
+				local results = this.Const.Companions.Results.track(this);
+				local xp = this.m.XP;
 				if (this.m.XP + _xp >= this.Const.LevelXP[this.Const.LevelXP.len() - 1])
-				{
 					this.m.XP = this.Const.LevelXP[this.Const.LevelXP.len() - 1];
-					this.updateLevel();
-					return;
-				}
-
-				this.m.XP += this.Math.floor(_xp);
+				else
+					this.m.XP += this.Math.floor(_xp);
+				if (results != null)
+					results.XP += this.m.XP - xp;
 				this.updateLevel();
 			}
 

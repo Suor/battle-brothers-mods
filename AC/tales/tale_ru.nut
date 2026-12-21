@@ -16,3 +16,13 @@ test("ru: a corpse's tooltip agrees with the companion's name", function (t) {
         "Бруно был убит здесь." "Пуля была убита здесь." "Эхо было убито здесь."
         "Сумерки были убиты здесь." "Мишка Волк был убит здесь."]);
 });
+
+test("ru: the results screen's companion tooltips", function (t) {
+    local color = "[color=" + ::Const.UI.Color.PositiveValue + "]+";
+    local gain = @(n, name) color + n + "[/color] " + name;
+    local tr = @(s) ::Rosetta.translate(s);
+    t.eq([tr("Leveled Up"), tr("This companion has reached level 11."), tr("Attributes Raised"),
+        tr(gain(3, "Hitpoints")), tr(gain(2, "Melee Defense"))],
+        ["Новый уровень", "Спутник достиг 11-го уровня.", "Рост характеристик",
+        gain(3, "к очкам здоровья"), gain(2, "к защите в ближнем бою")]);
+});

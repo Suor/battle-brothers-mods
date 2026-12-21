@@ -974,6 +974,71 @@ local pairs = [
     {en = "Drulazar" ru = "Друлазар"}
     {en = "Kiodum" ru = "Киодум"}
 
+    // FILE: scripts/companions/companions_corpse_stub.nut
+    // en = "tacticalentity(<this.getID()>,<this.getID()>)"  // a procedural image path
+
+    // FILE: scripts/companions/companions_results.nut
+    // en = "Hitpoints"  // an attribute key, or glued into a gain line
+    // en = "Bravery"  // an attribute key
+    // en = "Resolve"  // glued into a gain line, Rosetta's own pack translates
+    // en = "Stamina"  // an attribute key
+    // en = "Fatigue"  // glued into a gain line, Rosetta's own pack translates
+    // en = "Initiative"  // an attribute key, or glued into a gain line
+    // en = "Melee Skill"  // glued into a gain line, Rosetta's own pack translates
+    // en = "Ranged Skill"  // glued into a gain line, Rosetta's own pack translates
+    // en = "Melee Defense"  // glued into a gain line, Rosetta's own pack translates
+    // en = "Ranged Defense"  // glued into a gain line, Rosetta's own pack translates
+    // en = "armor"  // internal sprite id
+    // en = "surcoat"  // internal sprite id
+    // en = "face"  // internal sprite id
+    // en = "beard"  // internal sprite id
+    // en = "hair"  // internal sprite id
+    // en = "helmet"  // internal sprite id
+    // en = "ac.<item.getInstanceID()>"  // internal record id
+    {
+        en = "Leveled Up"
+        ru = "Новый уровень"
+    }
+    {
+        // text = "This companion has reached level " + r.Item.m.Level + "."}
+        mode = "pattern"
+        en = "This companion has reached level <level:int>."
+        ru = "Спутник достиг <level>-го уровня."
+    }
+    {
+        en = "Attributes Raised"
+        ru = "Рост характеристик"
+    }
+    {
+        en = "Killed in battle"
+        ru = "Убит в бою"
+    }
+    {
+        en = "Devoured by a Nachzehrer"
+        ru = "Сожран нахцерером"
+    }
+    // en = "Killed by "  // glued to the killer's name, the patterns below
+    // en = "Beheaded by "
+    // en = "Disemboweled by "
+    {
+        skip_unmatched = true  // glued to the killer's name at runtime
+        mode = "pattern"
+        en = "Killed by <killer:str>"
+        ru = "Убит / <killer>"
+    }
+    {
+        skip_unmatched = true  // glued to the killer's name at runtime
+        mode = "pattern"
+        en = "Beheaded by <killer:str>"
+        ru = "Обезглавлен / <killer>"
+    }
+    {
+        skip_unmatched = true  // glued to the killer's name at runtime
+        mode = "pattern"
+        en = "Disemboweled by <killer:str>"
+        ru = "Выпотрошен / <killer>"
+    }
+
     // FILE: scripts/companions/onequip/companions_leash.nut
     {
         // this.m.Name = "Leash " + this.m.Item.m.Name;

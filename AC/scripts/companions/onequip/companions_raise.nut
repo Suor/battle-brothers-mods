@@ -239,6 +239,7 @@ this.companions_raise <- this.inherit("scripts/skills/skill", {
 				e.m.AIAgent.m.Properties.BehaviorMult[this.Const.AI.Behavior.ID.PickupWeapon] = 0.25;
 			}
 
+			this.Const.Companions.Results.onUnleashed(this.m.Item, e);
 			this.Tactical.TurnSequenceBar.removeEntity(e);
 			e.m.IsTurnDone = false;
 			e.m.IsActingImmediately = true;
