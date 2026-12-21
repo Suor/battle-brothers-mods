@@ -28,7 +28,8 @@ local stages = [
         Passive = ["Increase all attributes by " + Text.positive(reforged ? "+3" : "+2") + "."]
         Next = [
             "Upon reaching level 8, this perk has a " + Text.positive("60%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive(reforged ? "+4" : "+3")
-                + (reforged ? ", unlock a new weapon perk group, and can be upgraded further at lvl 11"
+                + (reforged ? ", cure a permanent injury or, if none, unlock a new weapon perk group,"
+                              + " and can be upgraded further at lvl 11"
                             : ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."),
             "If unsuccessful, this perk stops progressing."
         ]
@@ -39,7 +40,8 @@ local stages = [
         Passive = ["Increase all attributes by " + Text.positive(reforged ? "+7" : "+5") + "."]
         Wage = ["Require " + Text.negative("50%") + " more daily wage."]
         OneTime = [
-            reforged ? "Gain " + Text.positive("1") + " random Weapon Perk Group."
+            reforged ? "Cure a random permanent injury or, if none, gain " + Text.positive("1")
+                           + " random Weapon Perk Group."
                      : "Cure a random permanent injury or lose a random bad trait."
         ]
         Next = [

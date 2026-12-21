@@ -19,6 +19,8 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
             function up(_this, _actor) {
                 _actor.improveMood(0.5, "Rising Potential");
                 if (::HackflowsPerks.isVanilla()) return _this.healOrRemoveBadTrait();
+                local cured = _this.cureInjury();
+                if (cured != null) return cured;
                 _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"]);
             }
         }
@@ -195,18 +197,26 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
     }
 
     function healOrRemoveBadTrait() {
+        local cured = cureInjury();
+        if (cured != null) return cured;
         local skills = getContainer();
-        local removed = ::std.Player.removePermanentInjury(skills.getActor());
-        local flags = skills.getActor().getFlags();
-        flags.set("hackflows.potential_cured_injury", removed != null);
-        if (removed == null) {
-            local bad = ::std.Player.BadTraitIds.filter(@(_, id) skills.hasSkill(id));
-            if (bad.len() == 0) return null;
-            removed = skills.getSkillByID(bad[::Math.rand(0, bad.len() - 1)]);
-            skills.remove(removed);
-        }
-        flags.set("hackflows.potential_cured", removed.getName());
-        return {id = removed.getID(), icon = removed.getIcon(), tooltip = removed.getTooltip(), removed = true};
+        local bad = ::std.Player.BadTraitIds.filter(@(_, id) skills.hasSkill(id));
+        if (bad.len() == 0) return null;
+        local removed = skills.getSkillByID(bad[::Math.rand(0, bad.len() - 1)]);
+        skills.remove(removed);
+        return _cured(removed, false);
+    }
+
+    function cureInjury() {
+        local removed = ::std.Player.removePermanentInjury(getContainer().getActor());
+        return removed == null ? null : _cured(removed, true);
+    }
+
+    function _cured(_skill, _injury) {
+        local flags = getContainer().getActor().getFlags();
+        flags.set("hackflows.potential_cured_injury", _injury);
+        flags.set("hackflows.potential_cured", _skill.getName());
+        return {id = _skill.getID(), icon = _skill.getIcon(), tooltip = _skill.getTooltip(), removed = true};
     }
 
     function addPerkTrees(_categories, _exclude = []) {

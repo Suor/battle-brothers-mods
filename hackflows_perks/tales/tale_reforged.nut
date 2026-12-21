@@ -47,3 +47,30 @@ test("Promised Potential grows at level 5 and survives a save", function (t) {
     foreach (b in t.roster()) if (b.getName() == bro.getName()) loaded = b;
     t.eq(loaded.getSkills().getSkillByID(expected) != null, true, "stage kept after load");
 });
+
+// Rising Potential cures a permanent injury, never a bad trait; without one it adds a weapon perk group
+test("Rising Potential cures a permanent injury or adds a perk group", function (t) {
+    local rise = function (_injury) {
+        local bro = ::World.getPlayerRoster().create("scripts/entity/tactical/player");
+        bro.setStartValuesEx(["beggar_background"]);
+        foreach (s in bro.getSkills().query(::Const.SkillType.PermanentInjury)) bro.getSkills().remove(s.get());
+        if (_injury) bro.getSkills().add(::new("scripts/skills/injury_permanent/brain_damage_injury"));
+        bro.getSkills().add(::new("scripts/skills/traits/clumsy_trait"));
+        local pot = ::new("scripts/skills/perks/perk_hackflows_potential");
+        bro.getPerkTree().addPerk(pot.getID());
+        bro.getSkills().add(pot);
+        pot.m.WillSucceed = true;
+        bro.m.XP = ::Const.LevelXP[4];
+        bro.updateLevel();
+        pot.m.WillSucceed = true;
+        local groups = bro.getPerkTree().getPerkGroups().len();
+        bro.m.XP = ::Const.LevelXP[7];
+        bro.updateLevel();
+        return [pot.getID(), bro.getSkills().query(::Const.SkillType.PermanentInjury).len(),
+                bro.getPerkTree().getPerkGroups().len() - groups, bro.getSkills().hasSkill("trait.clumsy")];
+    };
+    t.eq(rise(true), ["perk.hackflows.potential_2", 0, 0, true],
+        "[stage, injuries, groups added, clumsy] with an injury");
+    t.eq(rise(false), ["perk.hackflows.potential_2", 0, 1, true],
+        "[stage, injuries, groups added, clumsy] without one");
+});

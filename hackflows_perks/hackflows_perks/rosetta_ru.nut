@@ -152,11 +152,12 @@ local pairs = [
     }
     {
         // "Upon reaching level 8, this perk has a " + Text.positive("60%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive(reforged ? "+4" : "+3")
-        //     + (reforged ? ", unlock a new weapon perk group, and can be upgraded further at lvl 11"
+        //     + (reforged ? ", cure a permanent injury or, if none, unlock a new weapon perk group,"
+        //                   + " and can be upgraded further at lvl 11"
         //                 : ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."),
         mode = "pattern"
-        en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, unlock a new weapon perk group, and can be upgraded further at lvl 11"
-        ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, откроет новую группу навыков оружия и может быть улучшен на 11 уровне"
+        en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, cure a permanent injury or, if none, unlock a new weapon perk group, and can be upgraded further at lvl 11"
+        ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, исцелит увечье, а если его нет, откроет новую группу навыков оружия и может быть улучшен на 11 уровне"
     }
     {
         en = "If unsuccessful, this perk stops progressing."
@@ -164,14 +165,16 @@ local pairs = [
     }
     {
         // "Upon reaching level 8, this perk has a " + Text.positive("60%") + " chance of being replaced with [b]Rising Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive(reforged ? "+4" : "+3")
-        //     + (reforged ? ", unlock a new weapon perk group, and can be upgraded further at lvl 11"
+        //     + (reforged ? ", cure a permanent injury or, if none, unlock a new weapon perk group,"
+        //                   + " and can be upgraded further at lvl 11"
         //                 : ", cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."),
         mode = "pattern"
         en = "Upon reaching level 8, this perk has a <chance:val_tag> chance of being replaced with [b]Rising Potential[/b] which will increase this character's salary by <salary:val_tag>, increase all attributes by <attr:int_tag>, cure a permanent injury or remove a bad trait, and can be upgraded further at level 11."
         ru = "По достижении 8 уровня есть <chance> шанс, что этот навык заменится на [b]'Растущий потенциал'[/b], который увеличит жалование персонажа на <salary>, повысит все характеристики на <attr>, исцелит увечье или избавит от плохой черты и может быть улучшен на 11 уровне."
     }
     {
-        // reforged ? "Gain " + Text.positive("1") + " random Weapon Perk Group."
+        // reforged ? "Cure a random permanent injury or, if none, gain " + Text.positive("1")
+        //                + " random Weapon Perk Group."
         //          : "Cure a random permanent injury or lose a random bad trait."
         en = "Cure a random permanent injury or lose a random bad trait."
         ru = "Исцеляет случайное увечье или избавляет от случайной плохой черты."
@@ -224,11 +227,12 @@ local pairs = [
         ru = "Требует на <wage> больше ежедневной платы."
     }
     {
-        // reforged ? "Gain " + Text.positive("1") + " random Weapon Perk Group."
+        // reforged ? "Cure a random permanent injury or, if none, gain " + Text.positive("1")
+        //                + " random Weapon Perk Group."
         //          : "Cure a random permanent injury or lose a random bad trait."
         mode = "pattern"
-        en = "Gain <num:int_tag> random Weapon Perk Group."
-        ru = "Получить <num> случайную группу оружейных навыков."
+        en = "Cure a random permanent injury or, if none, gain <num:int_tag> random Weapon Perk Group."
+        ru = "Исцеляет случайное увечье, а если его нет, даёт <num> случайную группу оружейных навыков."
     }
     {
         // "Upon reaching level 11, this perk has a " + Text.positive("50%") + " chance of being replaced with [b]Realized Potential[/b] which will increase this character\'s salary by " + Text.negative("50%") + ", increase all attributes by " + Text.positive("+5")
