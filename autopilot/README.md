@@ -24,6 +24,13 @@ Press Esc -> Mod Options -> Autopilot New. Consult field tooltips there for more
 - whether Autopilot's AI fixes apply to enemies too
 - AI debug for auto bros
 
+AI bugs it fixes for auto bros, and for enemies by the setting:
+
+- a default attack weighs every skill against every target, no turn ends idle with a short-range skill picked
+- Split Man is valued as it hits
+- shooters heed taunt and their targets' value
+- necromancers raise the dead more sensibly
+
 
 ## Hotkeys
 
