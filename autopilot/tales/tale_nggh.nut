@@ -46,3 +46,14 @@ test("spider eggs on AI hatch spiders, those act by themselves too", function (t
     t.eq(t.state.byHand, {}, "left to the player");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
+
+test("a tired unhold with Recover recovers on ending his turn", function (t) {
+    beast("unhold").getSkills().add(::new("scripts/skills/perks/perk_recover"));
+    local p = ::APT.pilot({
+        press = false,
+        before = @(_e, t) ::Tales.byName("Dorr").setFatigue(90),
+        each = function (_st, t) { if (::Time.getRound() > 1) ::Tales.killAll(); }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+    local uses = ::APProbe.uses.filter(@(_, u) u.ok && u.round == 1 && u.who == "Dorr");
+    t.eq(uses.map(@(u) u.what), ["actives.recover"], "skills used on ending his turn");
+});

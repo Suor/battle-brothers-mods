@@ -150,8 +150,8 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
 - What's left isn't new either: the same in AP 2.0.
 - NgGH's Alp fade, `actives.alp_teleport_active`, is listed by no behavior.
-- End-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free, reload) asks
-  `ClassName == "player"`, NgGH's are its descendants with other names and get none.
+- Fixed 2026-12-22: end-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free,
+  reload) is for all player's descendants but guests. Test: `tale_nggh.nut`, "a tired unhold…".
 
 ### KB36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240
