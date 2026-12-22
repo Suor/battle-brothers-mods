@@ -25,6 +25,11 @@ mods/             # THIS DIR, a collection of hackflow's (mine) mods
   ...
 ```
 
+## Commits
+
+A `<abbr>:` prefix (`ap:`, `ff:`) names the mod a commit changes. Commits to docs and scripts have
+none: the subject starts with a verb.
+
 ## Build Commands
 
 All commands run from within a specific mod's directory (e.g. `cd nicknames && make test`).
