@@ -254,6 +254,13 @@ mod.hook("scripts/entity/tactical/player", function (q) {
 
         ::Autopilot.addSkillBehaviors(agent, getSkills());
 
+        // A beast's only attack, good for a lone foe too
+        local ID = ::Const.AI.Behavior.ID;
+        foreach (skill, id in {["actives.uproot"] = ID.Split, ["actives.sweep"] = ID.Swing}) {
+            local behavior = agent.getBehavior(id);
+            if (behavior != null && getSkills().hasSkill(skill)) behavior.m.MinTargets = 1;
+        }
+
         // Do not pick up weapons by unarmed bros nor by those whose hand is blocked, say a beast's
         // Legends before 2025-01-18 names it mastery_fist
         if (getSkills().hasSkill("perk.legend_mastery_unarmed") || getSkills().hasSkill("perk.legend_mastery_fist")

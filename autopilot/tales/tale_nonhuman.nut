@@ -54,3 +54,26 @@ test("a knife next to an unhold: he can't hold it and never goes for it", functi
          "goes for the knife");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
+
+// A lone foe next to him: his only attack hits in an arc or a line
+foreach (kind, attack in {unhold = "actives.sweep", schrat = "actives.uproot"}) {
+    local background = "nhr_" + kind + "_background", skill = attack;
+    test(kind + " on AI hits a lone foe", function (t) {
+        ::APT.probeReset();
+        ::Tales.toughen(null, true);
+        ::Tales.hireTough(background, 4, "Dorr");
+        foreach (bro in t.roster()) if (bro.getName() != "Dorr") bro.m._isIgnored <- true;
+        local p = ::APT.pilot({
+            before = function (_e, t) {
+                local foe = ::Tales.hostiles()[0], dorr = ::Tales.byName("Dorr");
+                ::Tactical.getNavigator().teleport(foe, ::Tales.freeNear(dorr), null, null, false);
+            },
+            each = function (_st, t) {
+                if (::Time.getRound() > 3) ::Tales.killAll();
+            }});
+        yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+        t.probe("picks", ::APT.autoBehaviors("Dorr").map(@(b) [b.round, b.what, b.scores]));
+        t.ok(::APT.autoUses("Dorr").filter(@(_, u) u.what == skill).len() > 0, skill + " used");
+        t.eq(p.st.stuck, [], "no stuck turn");
+    });
+}

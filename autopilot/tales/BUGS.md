@@ -142,9 +142,9 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 
 ### KB41. Hireable beasts on AI use their skills poorly — open
 - Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.
-- A Schrat never uses Uproot on a lone foe, he shieldwalls: `ai_attack_split.m.MinTargets` is 2,
-  vanilla's `schrat_agent` sets 1. The same with an Unhold's Sweep, `ai_attack_swing`,
-  `unhold_agent`.
+- Fixed 2026-12-22: a Schrat hits a lone foe with Uproot, an Unhold with Sweep, `MinTargets` of
+  their behaviors is 1 as in vanilla's `schrat_agent`, `unhold_agent`.
+  Test: `tale_nonhuman.nut`, "… on AI hits a lone foe".
 - Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
   an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
   Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
