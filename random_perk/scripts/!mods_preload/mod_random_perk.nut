@@ -15,7 +15,8 @@ mh.queue(">mod_msu", function () {
     local page = mod.Mod.ModSettings.addPage("General");
     page.addRangeSetting("choices", 3, 1, 4, 1, "Perks to Choose From", "How many perks a roll offers.");
     page.addBooleanSetting("special", true, "Special Weights",
-        "Some perks come up more often: Nine Lives, Underdog, potential perks, armor perks for the player character, Quick Hands after a ranged mastery and so on; melee perks are rarer for ranged bros and vice versa.");
+        "Some perks come up more often. Some just do, like armor ones, "
+      + "some come from your equipment or build so far.");
     page.addBooleanSetting("groups", true, "Favor Groups",
         "Each perk a brother has makes the rest of its group likelier.");
     mod.Mod.Tooltips.setTooltips({
