@@ -27,7 +27,8 @@ this.autopilot_swap_quiver <- this.inherit("scripts/ai/tactical/behavior", {
         }
         if (ammoItem != null && ammoItem.getAmmo() > 0 && ammoItem.getAmmoType() == ammoType) return 0;
 
-        local quivers = ::Autopilot.bagAmmo(_entity, ammoType);
+        local quivers = ::Autopilot.bagAmmo(_entity, ammoType).filter(
+            @(_, item) ::Autopilot.canEquip(_entity, item));
         if (quivers.len() == 0) return 0;
 
         quivers.sort(@(a, b) a.getAmmo() <=> b.getAmmo());
@@ -51,6 +52,7 @@ this.autopilot_swap_quiver <- this.inherit("scripts/ai/tactical/behavior", {
         }
 
         _entity.getItems().equip(this.m.QuiverToEquip);
+        ::Autopilot.putBack(_entity, this.m.QuiverToEquip, ammoItem);
         _entity.getItems().payForAction([]);
         this.m.QuiverToEquip = null;
         return true;

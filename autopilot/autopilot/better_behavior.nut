@@ -75,9 +75,21 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
 // A minstrel plays his lute for the party buff: a melee weapon only while a foe holds him in his zone of control
 local function isLute(_item) { return _item != null && _item.getID() == "weapon.lute"; }
 mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
+    // Vanilla takes the best scored one
+    q.getWeaponScore = @(__original) function (_weapon) {
+        local actor = getAgent().getActor();
+        if (_weapon != null && _weapon.isInBag() && "_autopilot" in actor.m
+            && !::Autopilot.canEquip(actor, _weapon)) return -1.0;
+        return __original(_weapon);
+    }
     q.onEvaluate = @(__original) function (_entity) {
         local score = __original(_entity);
         if (!("_autopilot" in _entity.m)) return score;
+        // The only one in the bag is taken whatever its score
+        if (m.WeaponToEquip != null && !::Autopilot.canEquip(_entity, m.WeaponToEquip)) {
+            m.WeaponToEquip = null;
+            score = ::Const.AI.Behavior.Score.Zero;
+        }
         local items = _entity.getItems();
         local held = _entity.getTile().hasZoneOfControlOtherThan(_entity.getAlliedFactions());
         if (isLute(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;

@@ -119,6 +119,8 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     if (::Hooks.hasMod("mod_extra_keybinds")) def.quickSwitch = false;
 })
 
+mod.queue(@() ::include("autopilot/can_equip"), ::Hooks.QueueBucket.First);
+
 // Reforged keeps a bro from his bow while a melee foe can reach him within a turn,
 // and holding a sword the ranged agent neither walks up nor backs off: he idled to the end of battle.
 // Its hook is in the normal bucket, so the early one sees the evaluation it wraps.
@@ -153,7 +155,8 @@ mod.queue(">mod_reforged", function () {
                 throw e;
             }
             if (dead) hands[0] = hand;
-            if (m.WeaponToEquip != null && !::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)) {
+            if (m.WeaponToEquip != null && !(::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)
+                    && ::Autopilot.canEquip(_entity, m.WeaponToEquip))) {
                 m.WeaponToEquip = null;
                 return 0;
             }
@@ -162,7 +165,8 @@ mod.queue(">mod_reforged", function () {
         q.selectBestRangedWeapon = @(__original) function (_weapons) {
             local actor = getAgent().getActor();
             if (!def.isUnderAIControl(actor)) return __original(_weapons);
-            local armed = _weapons.filter(@(_, w) ::Autopilot.hasAmmoFor(actor, w));
+            local armed = _weapons.filter(
+                @(_, w) ::Autopilot.hasAmmoFor(actor, w) && ::Autopilot.canEquip(actor, w));
             return __original(armed.len() > 0 ? armed : _weapons);
         }
     });

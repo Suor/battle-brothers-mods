@@ -52,7 +52,8 @@ this.autopilot_unbag_net <- this.inherit("scripts/ai/tactical/behavior", {
         if (items.len() == 0) return ::Const.AI.Behavior.Score.Zero;
 
         local netIds = this.m.PossibleNets;
-        local nets = items.filter(@(_, item) netIds.find(item.getID()) != null && !isUseless(item));
+        local nets = items.filter(@(_, item) netIds.find(item.getID()) != null && !isUseless(item)
+            && ::Autopilot.canEquip(_entity, item));
         if (nets.len() == 0) return ::Const.AI.Behavior.Score.Zero;
 
         // Select the best net first
@@ -101,6 +102,7 @@ this.autopilot_unbag_net <- this.inherit("scripts/ai/tactical/behavior", {
         }
 
         _entity.getItems().equip(this.m.NetToEquip);
+        ::Autopilot.putBack(_entity, this.m.NetToEquip, offItem);
 
         _entity.getItems().payForAction([]);
         this.m.NetToEquip = null;

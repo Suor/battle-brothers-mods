@@ -77,6 +77,7 @@ this.autopilot_throw_bomb <- ::inherit("scripts/ai/tactical/behaviors/ai_throw_b
             local id = item.getID();
             if (!(id in Bombs) || id in seen) continue;
             seen[id] <- true;
+            if (!::Autopilot.canEquip(_entity, item)) continue;
             local skill = ::new(Bombs[id]);
             skill.setContainer(_entity.getSkills());
             if (_entity.getActionPoints() - items.getActionCost([item]) < skill.getActionPointCost()) continue;
@@ -96,6 +97,7 @@ this.autopilot_throw_bomb <- ::inherit("scripts/ai/tactical/behaviors/ai_throw_b
         local items = _entity.getItems();
         items.removeFromBag(m.BagItem);
         items.equip(m.BagItem);
+        ::Autopilot.putBack(_entity, m.BagItem, null);
         items.payForAction([m.BagItem]);
         m.BagItem = null;
         return true;

@@ -45,7 +45,8 @@ this.autopilot_unbag_shield <- this.inherit("scripts/ai/tactical/behavior", {
 
         // Find a best shield
         local items = _entity.getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag);
-        local shields = items.filter(@(_, item) item.isItemType(::Const.Items.ItemType.Shield));
+        local shields = items.filter(@(_, item) item.isItemType(::Const.Items.ItemType.Shield)
+            && ::Autopilot.canEquip(_entity, item));
         if (shields.len() == 0) return ::Const.AI.Behavior.Score.Zero;
         // Require no unused nets in bag
         // TODO: smarter interaction with unbag net
@@ -77,6 +78,7 @@ this.autopilot_unbag_shield <- this.inherit("scripts/ai/tactical/behavior", {
         }
 
         _entity.getItems().equip(this.m.ShieldToEquip);
+        ::Autopilot.putBack(_entity, this.m.ShieldToEquip, offItem);
 
         _entity.getItems().payForAction([]);
         this.m.ShieldToEquip = null;

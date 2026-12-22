@@ -622,6 +622,18 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   weapons he can't hold (`autopilot/hooks/player.nut`).
 - Not reproduced: "orc young not working" from the same post, the mod's orcs fight armed or not.
 
+### KB42. An item he may not equip is lost from the bag — high, fixed (2026-12-22)
+- Found 2026-12-22 by us, in AP 3.1.1 as well; no reports.
+- Tests: `tale_refused.nut` (no left hand), `tale_refused_mods.nut` (Challenges' bans, Druid's
+  Beastform), `tale_refused_legends.nut`.
+- Cause: vanilla's `ai_switchto_melee` and `ai_switchto_ranged`, our shield, net, quiver and bomb
+  behaviors take the item out of the bag and don't look whether `equip()` refused it. Mods refuse
+  there, a missing hand by a blocked slot. The same item on the ground drew him, new in 3.2.0,
+  he failed to pick it up and went for no other till the end of battle.
+- Fix: `::Autopilot.canEquip()` (`autopilot/can_equip.nut`) asks `equip()` itself without equipping;
+  whatever it lets through and `equip()` still refuses goes back to the bag, `putBack()`.
+- `autopilot_seek_weapon` is off without `ai_pickup_weapon`: he walked and picked nothing up.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`

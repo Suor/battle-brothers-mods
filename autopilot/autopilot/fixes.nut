@@ -233,9 +233,20 @@ mod.hook("scripts/items/item_container", function (q) {
 mod.hook("scripts/ai/tactical/behaviors/ai_pickup_weapon", function (q) {
     q.onEvaluate = @(__original) function (_entity) {
         if ("_apSkipPickup" in _entity.m) return this.Const.AI.Behavior.Score.Zero;
+        if (::Autopilot.isUnderAIControl(_entity)
+            && ::Autopilot.weaponsToPick(_entity, _entity.getTile()).len() == 0) return 0;
         return __original(_entity);
     }
     q.onExecute = @(__original) function (_entity) {
+        // Vanilla tries the first melee weapon on the tile only
+        if (::Autopilot.isUnderAIControl(_entity)) {
+            local onTile = _entity.getTile().Items;
+            local fit = ::Autopilot.weaponsToPick(_entity, _entity.getTile());
+            if (fit.len() > 0) {
+                onTile.remove(onTile.find(fit[0]));
+                onTile.insert(0, fit[0]);
+            }
+        }
         local ret = __original(_entity);
         if (ret && !_entity.isArmed()) {
             ::logWarning("autopilot: " + _entity.getName() + " failed to pick up weapon, disabling");

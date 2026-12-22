@@ -21,13 +21,13 @@ this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
         local props = _entity.getCurrentProperties();
         if (_entity.isArmed() || props.IsRooted || props.IsStunned || "_apSkipPickup" in _entity.m
             || _entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
+        if (this.getAgent().getBehavior(::Const.AI.Behavior.ID.PickupWeapon) == null) return 0;
         local meleeID = ::Const.AI.Behavior.ID.EngageMelee;
         if (this.getAgent().getBehavior(meleeID) == null || this.getProperties().BehaviorMult[meleeID] == 0) return 0;
         local home = _entity.getTile();
         // Leaving a zone of control is a free hit for the foe
         if (home.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) return 0;
 
-        local isOffhandFree = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Offhand) == null;
         local best = null, bestScore = null;
         local seen = {}, front = [home];
         seen[home.ID] <- true;
@@ -41,12 +41,10 @@ this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
             foreach (tile in front) {
                 if (!tile.IsEmpty || !tile.IsContainingItems) continue;
                 local value = null;
-                foreach (item in tile.Items)
-                    if (item.isItemType(::Const.Items.ItemType.MeleeWeapon)
-                        && (isOffhandFree || item.getBlockedSlotType() == null)) {
-                        local s = weaponScore(_entity, item);
-                        if (value == null || s > value) value = s;
-                    }
+                foreach (item in ::Autopilot.weaponsToPick(_entity, tile)) {
+                    local s = weaponScore(_entity, item);
+                    if (value == null || s > value) value = s;
+                }
                 if (value == null) continue;
                 local cost = ::Autopilot.walkCost(_entity, tile);
                 if (cost == null || !cost.IsComplete || cost.Tiles == 0) continue;
@@ -76,7 +74,7 @@ this.autopilot_seek_weapon <- this.inherit("scripts/ai/tactical/behavior", {
             || nav.isTravelling(_entity)) return false;
         // Picked up at once: Reforged's AI may keep the plan it made on the way
         local pickup = this.getAgent().getBehavior(::Const.AI.Behavior.ID.PickupWeapon);
-        if (pickup != null && pickup.onEvaluate(_entity) > 0) pickup.onExecute(_entity);
+        if (pickup.onEvaluate(_entity) > 0) pickup.onExecute(_entity);
         this.m.TargetTile = null;
         return true;
     }
