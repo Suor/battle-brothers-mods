@@ -49,10 +49,10 @@
     return _entity.getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag).filter(
         @(_, item) item.getSlotType() == ::Const.ItemSlot.Ammo && item.getAmmo() > 0 && item.getAmmoType() == _type);
 }
-// _weapon needs no ammo, or non-empty ammo of its type is in the Ammo slot or the bag
+// _weapon needs no ammo, is loaded, or non-empty ammo of its type is in the Ammo slot or the bag
 ::Autopilot.hasAmmoFor <- function (_entity, _weapon) {
     local type = ::Autopilot.ammoTypeFor(_weapon);
-    if (type == null) return true;
+    if (type == null || "isLoaded" in _weapon && _weapon.isLoaded()) return true;
     local ammo = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Ammo);
     if (ammo != null && ammo.getAmmo() > 0 && ammo.getAmmoType() == type) return true;
     return ::Autopilot.bagAmmo(_entity, type).len() > 0;

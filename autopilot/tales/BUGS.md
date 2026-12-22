@@ -643,6 +643,15 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   whatever it lets through and `equip()` still refuses goes back to the bag, `putBack()`.
 - `autopilot_seek_weapon` is off without `ai_pickup_weapon`: he walked and picked nothing up.
 
+### KB43. A loaded crossbow in the bag isn't drawn when he has no bolts — low, fixed (2026-12-22)
+- Found 2026-12-22 comparing with AP 3.1.1, new in 3.2.0; no reports.
+- 3.1.1 draws it and shoots the bolt it holds, 3.2.0 leaves it in the bag and fights with fists.
+- Only one put away loaded during the battle: the game unloads those in the bag as it starts.
+- Test: `tale_ammo.nut`, "nothing in hand, loaded crossbow in the bag…".
+- Cause: `ai_switchto_ranged` hooks in `scripts/!mods_preload/mod_autopilot_new.nut` asked
+  `hasAmmoFor()` of the weapon in the bag, `isLoaded()` only of the one in hand.
+- Fix: `hasAmmoFor()` counts a loaded one as having ammo.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`

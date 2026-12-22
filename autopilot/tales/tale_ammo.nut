@@ -19,22 +19,33 @@ local function unloadedCrossbow() {
 local function ammoSlot(_bro, _script, _ammo) {
     ::Tales.equip(_bro, _script).setAmmo(_ammo);
 }
-// _name fights alone, the others ignored; foes rooted 2 tiles off him, killed after round 6
-local function alone(_t, _name) {
+local function ring(_home, _dist) {
+    local tiles = [_home];
+    for (local d = 1; d <= _dist; d++) {
+        local next = [];
+        foreach (t in tiles)
+            foreach (a in ::std.Tile.iterAdjacent(t))
+                if (a.getDistanceTo(_home) == d && next.find(a) == null) next.push(a);
+        tiles = next;
+    }
+    return tiles;
+}
+// _name fights alone, the others ignored; foes rooted _dist tiles off him, killed after round 6
+local function alone(_t, _name, _dist = 2, _setup = @(_e, t) null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     foreach (bro in _t.roster()) if (bro.getName() != _name) bro.m._isIgnored <- true;
     local me = ::Tales.byName(_name);
     return ::APT.pilot({
-        before = [function (_e, t) {
+        before = [_setup, function (_e, t) {
             local home = me.getTile(), hs = ::Tales.hostiles(), i = 0;
-            foreach (a in ::std.Tile.iterAdjacent(home))
-                foreach (tile in ::std.Tile.iterAdjacent(a))
-                    if (i < hs.len() && tile.IsEmpty && tile.getDistanceTo(home) == 2) {
-                        ::Tactical.getNavigator().teleport(hs[i], tile, null, null, false);
-                        hs[i++].getSkills().add(::new("scripts/skills/effects/rooted_effect"));
-                    }
-        }, @(_e, t) ::Tales.hostiles().filter(@(_, h) h.getTile().getDistanceTo(me.getTile()) != 2).len() == 0],
+            foreach (tile in ring(home, _dist))
+                if (i < hs.len() && tile.IsEmpty) {
+                    ::Tactical.getNavigator().teleport(hs[i], tile, null, null, false);
+                    hs[i++].getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+                }
+        }, @(_e, t) ::Tales.hostiles().filter(
+            @(_, h) h.getTile().getDistanceTo(me.getTile()) != _dist).len() == 0],
         each = function (_st, t) {
             if (::Time.getRound() > 6) ::Tales.killAll();
         }});
@@ -79,6 +90,23 @@ test("melee in hand, crossbow in the bag, no bolts anywhere: never drawn", funct
     yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
     t.probe("picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
     t.eq(chose("Torkel", "ai_switchto_ranged"), false, "never drew the crossbow");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
+test("nothing in hand, loaded crossbow in the bag, no bolts anywhere: drawn and shot once",
+     function (t) {
+    local torkel = ::Tales.byName("Torkel");
+    local items = torkel.getItems();
+    items.unequip(items.getItemAtSlot(::Const.ItemSlot.Mainhand));
+    ammoSlot(torkel, "scripts/items/ammo/powder_bag", 2);
+    ::APT.clearBag(torkel);
+    t.state.crossbow <- ::APT.bag(torkel, "scripts/items/weapons/light_crossbow");
+    // The game unloads those in the bag as a battle starts
+    local p = alone(t, "Torkel", 6, @(_e, t) t.state.crossbow.setLoaded(true));
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+    t.probe("picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
+    local shots = ::APT.autoUses("Torkel").filter(@(_, u) u.what == "actives.shoot_bolt");
+    t.eq(shots.len(), 1, "shots");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 

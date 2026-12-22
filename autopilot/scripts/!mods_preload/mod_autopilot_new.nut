@@ -145,7 +145,7 @@ mod.queue(">mod_reforged", function () {
             // Vanilla never switches away from a ranged weapon in hand; one that can't shoot is evaluated as no weapon
             local items = _entity.getItems(), hands = items.m.Items[::Const.ItemSlot.Mainhand];
             local hand = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-            local dead = !::Autopilot.hasAmmoFor(_entity, hand) && !("isLoaded" in hand && hand.isLoaded());
+            local dead = !::Autopilot.hasAmmoFor(_entity, hand);
             if (dead) hands[0] = null;
             local score;
             try {
