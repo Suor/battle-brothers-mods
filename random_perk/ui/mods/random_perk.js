@@ -7,6 +7,9 @@ var RandomPerk = {
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
         'perk.hackflows.stabilized': 3,
+        // Few bros have these
+        'pg.special.rf_rising_star': 2, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
+        'pg.special.rf_marksmanship': 2, 'pg.special.rf_back_to_basics': 2, 'pg.special.rf_fencer': 2,
     },
     // Perks by the start of an id, together in about this share of the offers;
     // with Wielded only for a bro holding that
@@ -554,12 +557,12 @@ RandomPerk.light = function (_perk, _on, _chosen) {
 
 RandomPerk.favored = function (_perk, _state) {
     if ((RandomPerk.Unfavored[_state.Style] || []).indexOf(_perk.ID) >= 0) return 1;
-    var result = RandomPerk.Favored[_perk.ID] || 1;
+    var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
+    var result = Math.max.apply(null, ids.map(function (id) { return RandomPerk.Favored[id] || 1 }));
     $.each(RandomPerk.FavoredWith, function (mod, with_) {
         if (_state.Mods.indexOf(mod) < 0) return;
         [with_.any, with_[_state.Weapon]].forEach(function (m) { if (m && m[_perk.ID]) result = m[_perk.ID] });
     });
-    var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
     if (_state.Wielded.some(function (w) { return (RandomPerk.Wielded[w] || []).some(function (id) { return ids.indexOf(id) >= 0 }) }))
         result += RandomPerk.WieldedBonus;
     _state.Wielded.forEach(function (w) {

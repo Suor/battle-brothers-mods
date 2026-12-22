@@ -469,6 +469,9 @@ test("perks at odds with the taken ones are rarer, a group's bonus is capped", f
     settings.getSetting("special").set(true);
 
     t.eq(weight("hackflows.stabilized", ""), 3000, "as other armor perks");
+    // Rare in Reforged, an ordinary perk in vanilla
+    t.eq(["rf_rising_star@special.rf_rising_star", "gifted@special.rf_gifted", "gifted"]
+        .map(@(id) weight(id, "")), [2000, 2000, 1000], "rare perks");
     // By base skills and by perks: the bigger divisor of the two
     style = "ranged";
     t.eq(["", "mastery.bow", "mastery.bow bullseye", "rf_hybridization@rf_throwing"]
