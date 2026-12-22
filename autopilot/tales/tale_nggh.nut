@@ -57,3 +57,23 @@ test("a tired unhold with Recover recovers on ending his turn", function (t) {
     local uses = ::APProbe.uses.filter(@(_, u) u.ok && u.round == 1 && u.who == "Dorr");
     t.eq(uses.map(@(u) u.what), ["actives.recover"], "skills used on ending his turn");
 });
+
+test("an alp on AI fades away when hit, if the player has that on", function (t) {
+    beast("alp").getFlags().set("auto_teleport", true);
+    local p = ::APT.pilot({each = function (_st, t) {
+        local dorr = ::Tales.byName("Dorr"), e = ::Tactical.TurnSequenceBar.getActiveEntity();
+        if (!("from" in t.state)) {
+            // Only off his own turn
+            if (e == null || e.getID() == dorr.getID() || !("_autopilot" in dorr.m)) return;
+            t.state.from <- dorr.getTile().ID;
+            dorr.getSkills().getSkillByID("racial.alp").onDamageReceived(e, 1, 0);
+            t.state.frame <- _st.frame;
+        } else if (_st.frame > t.state.frame + 120) {
+            if (!("to" in t.state)) t.state.to <- dorr.getTile().ID;
+            ::Tales.killAll();
+        }
+        return false;
+    }});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    t.eq(t.state.from == t.state.to, false, "still on the same tile");
+});

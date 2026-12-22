@@ -140,19 +140,6 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   passes: an AI battle under Reforged 0.9.3 + Hardened, 37–47 behaviors per bro, no `Failed to load script`, no stuck
   turn.
 
-### KB41. Hireable beasts on AI use their skills poorly — open
-- Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.
-- Fixed 2026-12-22: a Schrat hits a lone foe with Uproot, an Unhold with Sweep, `MinTargets` of
-  their behaviors is 1 as in vanilla's `schrat_agent`, `unhold_agent`.
-  Test: `tale_nonhuman.nut`, "… on AI hits a lone foe".
-- Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
-  an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
-  Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
-- What's left isn't new either: the same in AP 2.0.
-- NgGH's Alp fade, `actives.alp_teleport_active`, is listed by no behavior.
-- Fixed 2026-12-22: end-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free,
-  reload) is for all player's descendants but guests. Test: `tale_nggh.nut`, "a tired unhold…".
-
 ### KB36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240
   (oldbudss, 2025-01-20, AP 2.5.x); log `service/tools/discord_deep/discord_logs/legends_1330914917917659240_log10.html`.
@@ -677,6 +664,19 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Tests: `tale_nggh.nut`, "spider eggs…".
 - Fix: the agent is told by its ID. On AI they hatch spiders, which act by themselves
   (`autopilot_summon_beast`); more eggs (`actives.add_egg`) they don't lay.
+
+### KB41. Hireable beasts on AI use their skills poorly — fixed (2026-12-22)
+- Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.
+- Fixed 2026-12-22: a Schrat hits a lone foe with Uproot, an Unhold with Sweep, `MinTargets` of
+  their behaviors is 1 as in vanilla's `schrat_agent`, `unhold_agent`.
+  Test: `tale_nonhuman.nut`, "… on AI hits a lone foe".
+- Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
+  an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
+  Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
+- The same fixed NgGH's Alp: with his Auto-Teleportation on he fades away when he or another alp is
+  hit, by `ai_alp_teleport` of his agent, which AI control replaces. Test: `tale_nggh.nut`.
+- Fixed 2026-12-22: end-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free,
+  reload) is for all player's descendants but guests. Test: `tale_nggh.nut`, "a tired unhold…".
 
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
