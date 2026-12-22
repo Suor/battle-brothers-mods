@@ -28,6 +28,11 @@ foreach (kind in ["unhold", "orc_young", "orc_warrior", "orc_berserker"]) {
     test(kind + " on AI fights, no stuck turn", function (t) { yield fights(t, background); });
 }
 
+test("an alp on AI puts foes to sleep", function (t) {
+    yield fights(t, "nhr_alp_background");
+    t.ok(::APT.autoUses("Dorr").filter(@(_, u) u.what == "actives.sleep").len() > 0, "sleep used");
+});
+
 test("a knife next to an unhold: he can't hold it and never goes for it", function (t) {
     ::APT.probeReset();
     ::Tales.toughen(null, true);

@@ -63,3 +63,39 @@
     if (cost == null || !cost.IsComplete || cost.End.getDistanceTo(_tile) > _range) return -1;
     return _entity.getActionPoints() - cost.ActionPointsRequired;
 }
+
+// Skill ID to the IDs of behaviors listing it, other mods' too
+local skillBehaviors = null;
+local function getSkillBehaviors() {
+    if (skillBehaviors != null) return skillBehaviors;
+    skillBehaviors = {};
+    // Bombs and poisons go by their settings, EngageRanged is a way to walk, not a use of the skill,
+    // Merge ends the bro, Rotation takes an archer to the front
+    local ID = ::Const.AI.Behavior.ID;
+    local skip = [ID.ThrowBomb, ID.AlwaysUse, ID.EngageRanged, ID.Merge, ID.Rotation];
+    foreach (id, script in ::MSU.AI.BehaviorIDToScriptMap) {
+        if (skip.find(id) != null) continue;
+        local behavior = ::new(script);
+        if (!("PossibleSkills" in behavior.m)) continue;
+        foreach (skill in behavior.m.PossibleSkills) {
+            if (!(skill in skillBehaviors)) skillBehaviors[skill] <- [];
+            skillBehaviors[skill].push(id);
+        }
+    }
+    return skillBehaviors;
+}
+// Behaviors for the skills that none of the agent's own uses
+::Autopilot.addSkillBehaviors <- function (_agent, _skills) {
+    local ID = ::Const.AI.Behavior.ID, used = {};
+    foreach (b in _agent.m.Behaviors)
+        if ("PossibleSkills" in b.m && b.getID() != ID.EngageRanged)
+            foreach (skill in b.m.PossibleSkills) used[skill] <- true;
+    foreach (skill, ids in getSkillBehaviors()) {
+        if (skill in used || !_skills.hasSkill(skill)) continue;
+        foreach (id in ids) {
+            if (id == ID.ThrowNet && !::Autopilot.conf("nets")) continue;
+            if (_agent.getBehavior(id) == null)
+                _agent.addBehavior(::new(::MSU.AI.getBehaviorScriptFromID(id)));
+        }
+    }
+}

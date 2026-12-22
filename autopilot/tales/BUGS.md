@@ -149,6 +149,18 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   (`::Const.AI.Agent.ID.Player`). `canAuto` is false for them too, so on AI the battle waits for the
   player on each their turn.
 
+### KB41. Hireable beasts on AI use their skills poorly — open
+- Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.
+- A Schrat never uses Uproot on a lone foe, he shieldwalls: `ai_attack_split.m.MinTargets` is 2,
+  vanilla's `schrat_agent` sets 1. The same with an Unhold's Sweep, `ai_attack_swing`,
+  `unhold_agent`.
+- Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
+  an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
+  Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
+- NgGH's Alp fade, `actives.alp_teleport_active`, is listed by no behavior.
+- End-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free, reload) asks
+  `ClassName == "player"`, NgGH's are its descendants with other names and get none.
+
 ### KB36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240
   (oldbudss, 2025-01-20, AP 2.5.x); log `service/tools/discord_deep/discord_logs/legends_1330914917917659240_log10.html`.
