@@ -9,6 +9,7 @@ local mod = ::RandomPerk <- {
 local mh = ::Hooks.register(mod.ID, mod.Version, mod.Name);
 mh.require("mod_msu >= 1.2.0");
 mh.queue(">mod_msu", function () {
+    ::include("random_perk/rosetta_ru");
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
     mod.Mod.Keybinds.addJSKeybind("roll", "p", "Roll a perk",
         "On the perks screen, offers random perks to choose one from.");

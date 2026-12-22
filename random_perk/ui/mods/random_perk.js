@@ -389,6 +389,7 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
     _chosen.forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
     RandomPerk.dimTaken(this.mPerkTree, true);
     this.mDataSource.notifyBackendPopupDialogIsVisible(true);
+    // TODO: translate the title once Rosetta supports strings in JS
     var dialog = $('.character-screen').createPopupDialog('Choose a Perk', null, null, 'random-perk-popup');
 
     var cards = $('<div class="random-perk-cards"/>');
