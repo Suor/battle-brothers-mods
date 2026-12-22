@@ -98,6 +98,35 @@ test("all bros wounded: they fight a foe holding his ground", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
+test("all bros wounded, the foes can't come: they wait a round, then attack", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    foreach (bro in t.roster()) wound(bro);
+    local p = ::APT.pilot({
+        before = function (_e, t) {
+            local nav = ::Tactical.getNavigator(), far = [];
+            local home = ::Tales.byName("Bertel").getTile();
+            for (local x = 0; x < 32; x++)
+                for (local y = 0; y < 32; y++) {
+                    local tile = ::Tactical.getTileSquare(x, y);
+                    if (tile.IsEmpty && tile.getDistanceTo(home) == 7) far.push(tile);
+                }
+            foreach (i, h in ::Tales.hostiles()) {
+                nav.teleport(h, far[i * 3], null, null, false);
+                h.getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+            }
+        },
+        each = function (_st, t) {
+            watchCareful(_st, t);
+            if (::Time.getRound() > 6) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    local walks = ::APT.autoBehaviors("Bertel").filter(@(_, b) b.what == "ai_engage_melee");
+    t.probe("Bertel", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
+    t.eq([t.state.first.Bertel, walks.len() > 0 ? walks[0].round : null], [true, 2],
+         "careful at first, the round he goes for the foes");
+});
+
 test("only an archer and a minstrel are fit: the wounded melee bro waits for the foe, then fights", function (t) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();

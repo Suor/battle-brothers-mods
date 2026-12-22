@@ -652,6 +652,15 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   `hasAmmoFor()` of the weapon in the bag, `isLoaded()` only of the one in hand.
 - Fix: `hasAmmoFor()` counts a loaded one as having ammo.
 
+### KB44. All bros badly wounded, the foes can't come: melee bros idle — fixed (2026-12-22)
+- Found 2026-12-22 comparing with AP 3.1.1, new in 3.2.0; no reports.
+- Everyone at 20% HP, foes rooted: Bertel and Wendel attack in 3.1.1, never do in 3.2.0. With no
+  archer such a battle has no end on AI.
+- Cause: `isCareful` in `autopilot/hooks/player.nut` has them wait for the foes unless those defend
+  (`foeDefends`) or a bro is engaged; foes that stay put for another reason aren't told.
+- Test: `tale_wounded.nut`, "all bros wounded, the foes can't come…".
+- Fix: they go for the foes once none of them came closer over a round (`foesStay`).
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`

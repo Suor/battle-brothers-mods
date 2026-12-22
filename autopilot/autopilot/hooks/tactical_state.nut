@@ -15,6 +15,8 @@ mod.hook("scripts/states/tactical_state", function (q) {
     // Frames, so that an error inside can't leave them set
     q.m.autopilot_TurnEndingFrame <- -1;
     q.m.autopilot_UpdatingFrame <- -1;
+    // {round, tiles = foes' tiles by ID, stay = none of them came closer since the round before}
+    q.m.autopilot_FoesSeen <- null;
 
     q.helper_handleContextualKeyInput = @(__original) function (key) {
         if (helper_handleDeveloperKeyInput(key)) return true;

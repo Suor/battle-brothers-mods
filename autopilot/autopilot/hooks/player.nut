@@ -27,6 +27,24 @@ local function foeDefends() {
     }
     return false;
 }
+// None of the foes got closer to us by himself over the last round: rooted, say, or shooting
+local function foesStay() {
+    local state = ::Tactical.State.m, seen = state.autopilot_FoesSeen, round = ::Time.getRound();
+    if (seen != null && seen.round == round) return seen.stay;
+    local bros = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player)
+        .filter(@(_, b) b.isPlacedOnMap());
+    local function reach(_tile) {
+        return bros.map(@(b) b.getTile().getDistanceTo(_tile)).reduce(@(a, b) ::Math.min(a, b));
+    }
+    local tiles = {}, stay = seen != null && seen.round == round - 1;
+    foreach (e in ::Tactical.Entities.getAllHostilesAsArray()) {
+        if (!e.isPlacedOnMap()) continue;
+        local id = e.getID(), tile = tiles[id] <- e.getTile();
+        if (stay && id in seen.tiles && reach(tile) < reach(seen.tiles[id])) stay = false;
+    }
+    state.autopilot_FoesSeen = {round = round, tiles = tiles, stay = stay};
+    return stay;
+}
 local function lineHeld(_bro, _allies) {
     foreach (a in _allies)
         if (a.getID() != _bro.getID() && ::std.Util.isKindOf(a, "player")
@@ -41,7 +59,7 @@ local function isCareful(_bro, _allies) {
     foreach (a in _allies)
         if (::std.Util.isKindOf(a, "player") && engaged(a)) fight = true;
     // No line to stand behind: let the foes come rather than charge them
-    return !fight && !foeDefends();
+    return !fight && !foeDefends() && !foesStay();
 }
 
 mod.hook("scripts/entity/tactical/player", function (q) {
