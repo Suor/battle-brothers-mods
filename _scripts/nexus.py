@@ -213,7 +213,7 @@ def readme_bbcode(md):
             if not lists or lists[-1][0] < indent:
                 while out and not out[-1]:
                     out.pop()
-                if out and not lists:
+                if out and not lists and not out[-1].endswith("[/heading]"):
                     out.append("")
                 out.append("[list=1]" if item[2] else "[list]")
                 lists.append((indent, "[/list]"))
@@ -221,13 +221,14 @@ def readme_bbcode(md):
             continue
         close()
         if head := re.match(r"#+ (.*)", line):
+            # A heading and a list have margins of their own: a blank line by them adds a line break
             while out and not out[-1]:
                 out.pop()
-            if out:
+            if out and not out[-1].endswith("[/list]"):
                 out.append("")
             out.append(f"[heading]{inline(head[1])}[/heading]")
         elif not line.strip():
-            if out and out[-1] and not out[-1].endswith("[/heading]"):
+            if out and out[-1] and not re.search(r"\[/(heading|list)\]$", out[-1]):
                 out.append("")
         elif out and out[-1] and not re.search(r"<br>$|\[/(heading|list)\]$", out[-1]):
             out[-1] += " " + inline(line)  # a wrapped paragraph
