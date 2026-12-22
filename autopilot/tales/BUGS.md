@@ -141,6 +141,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   turn.
 
 ### KB40. NgGH's Spider Eggs can't be played: no skill bar, no AI — open
+- Not new: the `player_agent` check is there since AP 2.0.
 - Seen 2026-12-22 on NgGH 3.0.0-beta.90 (mnshdw's fork), Legends 19.4.23; no reports.
 - `convertEntityToUIData(eggs).isEnemy` is true on their own turn with Autopilot, AI off, and false
   without it: the UI hides the stats panel and doesn't ask for their skills.
@@ -157,6 +158,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
   an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
   Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
+- What's left isn't new either: the same in AP 2.0.
 - NgGH's Alp fade, `actives.alp_teleport_active`, is listed by no behavior.
 - End-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free, reload) asks
   `ClassName == "player"`, NgGH's are its descendants with other names and get none.
