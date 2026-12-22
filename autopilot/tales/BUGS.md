@@ -140,6 +140,15 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   passes: an AI battle under Reforged 0.9.3 + Hardened, 37–47 behaviors per bro, no `Failed to load script`, no stuck
   turn.
 
+### KB40. NgGH's Spider Eggs can't be played: no skill bar, no AI — open
+- Seen 2026-12-22 on NgGH 3.0.0-beta.90 (mnshdw's fork), Legends 19.4.23; no reports.
+- `convertEntityToUIData(eggs).isEnemy` is true on their own turn with Autopilot, AI off, and false
+  without it: the UI hides the stats panel and doesn't ask for their skills.
+- Cause: `isHumanControlled` (`autopilot/hooks/turn_sequence_bar.nut`) knows a player's agent by
+  `ClassName == "player_agent"`; theirs is `nggh_mod_spider_egg_player_agent`, with the player's ID
+  (`::Const.AI.Agent.ID.Player`). `canAuto` is false for them too, so on AI the battle waits for the
+  player on each their turn.
+
 ### KB36. Critical exception on a skill hotkey (Aimed Shot) — unclear, probably not AP, tests pass
 - Source: Legends AP thread https://discord.com/channels/547043336465154049/1171689990439321620/1330914917917659240
   (oldbudss, 2025-01-20, AP 2.5.x); log `service/tools/discord_deep/discord_logs/legends_1330914917917659240_log10.html`.
