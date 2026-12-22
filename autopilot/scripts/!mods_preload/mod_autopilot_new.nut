@@ -141,7 +141,8 @@ mod.queue(">mod_reforged", function () {
         q.onEvaluate = @(__original) function (_entity) {
             if (!def.isUnderAIControl(_entity)) return __original(_entity);
             // Vanilla never switches away from a ranged weapon in hand; one that can't shoot is evaluated as no weapon
-            local hands = _entity.getItems().m.Items[::Const.ItemSlot.Mainhand], hand = hands[0];
+            local items = _entity.getItems(), hands = items.m.Items[::Const.ItemSlot.Mainhand];
+            local hand = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
             local dead = !::Autopilot.hasAmmoFor(_entity, hand) && !("isLoaded" in hand && hand.isLoaded());
             if (dead) hands[0] = null;
             local score;

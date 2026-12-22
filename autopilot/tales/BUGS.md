@@ -604,6 +604,24 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   on a later frame. The guard holds the frame number, not a flag: an error inside can't leave it
   set, while a `try`/`catch` rethrow would lose the error's stack in the log.
 
+### KB39. A bro with blocked hands hangs on his AI turn — high, fixed (2026-12-22)
+- Source: Nexus post by Nyuubee, 2026-12-22, https://www.nexusmods.com/battlebrothers/mods/675?tab=posts
+  (AP 3.2.0, Non-Human Recruits 1.4.1, log https://pastebin.com/FRrr878S): "it just freezes when it
+  reaches my unhold's turn", fine in 3.1.1.
+- Tests: `nonhuman::unhold on AI fights, no stuck turn`, `nonhuman::a knife next to an unhold…`
+  (`tale_nonhuman.nut`).
+- Cause: `ai_switchto_ranged.onEvaluate` in `scripts/!mods_preload/mod_autopilot_new.nut` read the
+  main hand as `m.Items[Mainhand][0]`, which is `-1` in a blocked slot; Non-Human Recruits blocks
+  the hands of its beasts. `ammoTypeFor(-1)` threw `the index 'isItemType' does not exist`, the
+  evaluation started over each frame. Its other Unholds, Alp, Nachzehrer, Schrat and Geist hung too.
+- NgGH Magic Concept's beasts (3.0.0-beta.90, mnshdw's fork, Legends 19.4.23) block hands the same
+  way and hung too: Spider, Direwolf, Hyena, Serpent, Unhold, Ghoul, Luft, Schrat, Lindwurm and its
+  tail, Trickster God. All go on with the fix.
+- Fix: the hand is read by `getItemAtSlot()`, which gives null for a blocked slot. A bro with a
+  blocked main hand gets no `ai_pickup_weapon` and `autopilot_seek_weapon` either: he walked for
+  weapons he can't hold (`autopilot/hooks/player.nut`).
+- Not reproduced: "orc young not working" from the same post, the mod's orcs fight armed or not.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`

@@ -233,9 +233,10 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             agent.addBehavior(::new(::MSU.AI.getBehaviorScriptFromID(skill.m.AIBehaviorID)));
         }
 
-        // Do not pick up weapons by unarmed bros
+        // Do not pick up weapons by unarmed bros nor by those whose hand is blocked, say a beast's
         // Legends before 2025-01-18 names it mastery_fist
-        if (getSkills().hasSkill("perk.legend_mastery_unarmed") || getSkills().hasSkill("perk.legend_mastery_fist")) {
+        if (getSkills().hasSkill("perk.legend_mastery_unarmed") || getSkills().hasSkill("perk.legend_mastery_fist")
+                || getItems().hasBlockedSlot(::Const.ItemSlot.Mainhand)) {
             agent.removeBehavior(Const.AI.Behavior.ID.PickupWeapon);
             agent.removeBehavior(Const.AI.Behavior.ID.AP_SeekWeapon);
         }
