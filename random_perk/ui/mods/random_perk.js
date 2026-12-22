@@ -4,6 +4,8 @@ var RandomPerk = {
     Favored: {
         'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2,
         'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9,
+        'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
+        'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
     },
     // Perks by the start of an id, together in about this share of the offers;
     // with Wielded only for a bro holding that
@@ -15,8 +17,9 @@ var RandomPerk = {
     ],
     FavoredSpecial: {
         'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
-        'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
-        'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
+        // Armor perks: 3 for everyone, 5 in total here
+        'perk.nimble': 5 / 3, 'perk.battle_forged': 5 / 3, 'perk.brawny': 5 / 3,
+        'perk.rf_poise': 5 / 3, 'perk.rf_skirmisher': 5 / 3, 'perk.rf_bulwark': 5 / 3,
     },
     // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand
     FavoredWith: {

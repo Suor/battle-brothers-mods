@@ -138,14 +138,14 @@ test("some perks are favored, more so for the player character", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("a fixed perk tree");
     local ids = ["perk.nine_lives", "perk.underdog", "perk.colossus", "perk.dodge", "perk.nimble", "perk.battle_forged"];
     local sg = ::Hooks.hasMod("mod_stupid_game");
-    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 5, 1, 1, 1] : [3, 3, 1, 1, 1, 1]);
+    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 5, 1, 3, 3] : [3, 3, 1, 1, 3, 3]);
 
     ::World.State.m.CharacterScreen.hide();
     t.roster()[0].getFlags().set("IsPlayerCharacter", true);
     yield t.frames(30);
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mDataSource.getSelectedBrother().random_perk.Special");
-    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 3, 3] : [3, 3, 2, 3, 3, 3]);
+    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 5, 5] : [3, 3, 2, 3, 5, 5]);
 });
 
 test("druid perks together are in half the offers, necro ones too", function (t) {
@@ -249,7 +249,7 @@ test("vanilla stand-in groups: +100%", function (t) {
     local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
         "perk.rally_the_troops", "perk.pathfinder"];
     local weights = ids.map(@(id) weightOf(t, id));
-    foreach (i, w in [2, 2, 2, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+    foreach (i, w in [6, 2, 6, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });
 
 test("settings turn off special weights and favored groups", function (t) {
@@ -264,7 +264,7 @@ test("settings turn off special weights and favored groups", function (t) {
     settings.getSetting("groups").set(false);
     t.eq(weightOf(t, "perk.nimble"), 1);
     settings.getSetting("special").set(true);
-    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, ::Hooks.hasMod("mod_stupid_game") ? 99 : 9, 1]);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, ::Hooks.hasMod("mod_stupid_game") ? 99 : 9, 3]);
     settings.getSetting("groups").set(true);
 });
 
