@@ -140,16 +140,6 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   passes: an AI battle under Reforged 0.9.3 + Hardened, 37–47 behaviors per bro, no `Failed to load script`, no stuck
   turn.
 
-### KB40. NgGH's Spider Eggs can't be played: no skill bar, no AI — open
-- Not new: the `player_agent` check is there since AP 2.0.
-- Seen 2026-12-22 on NgGH 3.0.0-beta.90 (mnshdw's fork), Legends 19.4.23; no reports.
-- `convertEntityToUIData(eggs).isEnemy` is true on their own turn with Autopilot, AI off, and false
-  without it: the UI hides the stats panel and doesn't ask for their skills.
-- Cause: `isHumanControlled` (`autopilot/hooks/turn_sequence_bar.nut`) knows a player's agent by
-  `ClassName == "player_agent"`; theirs is `nggh_mod_spider_egg_player_agent`, with the player's ID
-  (`::Const.AI.Agent.ID.Player`). `canAuto` is false for them too, so on AI the battle waits for the
-  player on each their turn.
-
 ### KB41. Hireable beasts on AI use their skills poorly — open
 - Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.
 - A Schrat never uses Uproot on a lone foe, he shieldwalls: `ai_attack_split.m.MinTargets` is 2,
@@ -674,6 +664,19 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   (`foeDefends`) or a bro is engaged; foes that stay put for another reason aren't told.
 - Test: `tale_wounded.nut`, "all bros wounded, the foes can't come…".
 - Fix: they go for the foes once none of them came closer over a round (`foesStay`).
+
+### KB40. NgGH's Spider Eggs can't be played: no skill bar, no AI — fixed (2026-12-22)
+- Not new: the `player_agent` check is there since AP 2.0.
+- Seen 2026-12-22 on NgGH 3.0.0-beta.90 (mnshdw's fork), Legends 19.4.23; no reports.
+- `convertEntityToUIData(eggs).isEnemy` is true on their own turn with Autopilot, AI off, and false
+  without it: the UI hides the stats panel and doesn't ask for their skills.
+- Cause: `isHumanControlled` (`autopilot/hooks/turn_sequence_bar.nut`) knew a player's agent by
+  `ClassName == "player_agent"`; theirs is `nggh_mod_spider_egg_player_agent`, with the player's ID
+  (`::Const.AI.Agent.ID.Player`). `canAuto` is false for them too, so on AI the battle waits for the
+  player on each their turn.
+- Tests: `tale_nggh.nut`, "spider eggs…".
+- Fix: the agent is told by its ID. On AI they hatch spiders, which act by themselves
+  (`autopilot_summon_beast`); more eggs (`actives.add_egg`) they don't lay.
 
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —

@@ -10,7 +10,8 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
     q.isHumanControlled <- function (_entity = null) {
         if (_entity == null) _entity = getActiveEntity();
         return _entity != null && _entity.isPlayerControlled()
-            && (_entity.getAIAgent() == null || _entity.getAIAgent().ClassName == "player_agent");
+            && (_entity.getAIAgent() == null
+                || _entity.getAIAgent().getID() == ::Const.AI.Agent.ID.Player);
     }
     // Q: call it shouldAuto()?
     q.canAuto <- function (_entity = null) {

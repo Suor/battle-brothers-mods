@@ -4,6 +4,7 @@ this.autopilot_summon_beast <- this.inherit("scripts/ai/tactical/behavior", {
     m = {
         PossibleSkills = [
             "actives.druid_summon_beast"
+            "actives.spawn_spider" // NgGH's Spider Eggs
         ],
         Skill = null,
         TargetTile = null,
@@ -35,7 +36,8 @@ this.autopilot_summon_beast <- this.inherit("scripts/ai/tactical/behavior", {
         this.m.TargetTile = spot.Tile;
 
         // With Hatch use it more, basically on cooldown. Without it - wait for the moment.
-        if (this.m.Skill.hasHatch()) {
+        // Eggs have nothing else to do.
+        if (!("hasHatch" in this.m.Skill) || this.m.Skill.hasHatch()) {
             if (debug) ::logInfo("summon: hatch, nearest=" + spot.Nearest + " score=" + score);
             return score * 2;
         }
@@ -51,7 +53,13 @@ this.autopilot_summon_beast <- this.inherit("scripts/ai/tactical/behavior", {
             ::logInfo("* " + _entity.getName() + ": Summons a beast!");
         }
 
+        // With this on a hatched spider acts by itself, otherwise it waits for the player.
+        // It's the player's switch, so put it back.
+        local flags = _entity.getFlags(), auto = flags.get("autopilot_spiderling");
+        local isEggs = this.m.Skill.getID() == "actives.spawn_spider";
+        if (isEggs) flags.set("autopilot_spiderling", true);
         this.m.Skill.use(this.m.TargetTile);
+        if (isEggs) flags.set("autopilot_spiderling", auto);
 
         if (!_entity.isHiddenToPlayer()) {
             this.getAgent().declareAction();
