@@ -663,7 +663,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   player on each their turn.
 - Tests: `tale_nggh.nut`, "spider eggs…".
 - Fix: the agent is told by its ID. On AI they hatch spiders, which act by themselves
-  (`autopilot_summon_beast`); more eggs (`actives.add_egg`) they don't lay.
+  (`autopilot_summon_beast`), and lay one more egg if they can't hatch any.
 
 ### KB41. Hireable beasts on AI use their skills poorly — fixed (2026-12-22)
 - Seen 2026-12-22 on NgGH (as KB40) and Non-Human Recruits 1.4.1, by code and battles.

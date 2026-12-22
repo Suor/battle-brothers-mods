@@ -47,6 +47,20 @@ test("spider eggs on AI hatch spiders, those act by themselves too", function (t
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 
+test("spider eggs on AI with no eggs left lay one, then hatch it", function (t) {
+    beast("spider_eggs");
+    local p = ::APT.pilot({
+        before = @(_e, t) ::Tales.byName("Dorr").getSkills().getSkillByID("special.egg_special")
+            .usedEggs(3),
+        each = function (_st, t) { if (::Time.getRound() > 3) ::Tales.killAll(); }});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    local uses = ::APT.autoUses("Dorr").map(@(u) u.what);
+    t.probe("uses", ::APT.autoUses("Dorr").map(@(u) [u.round, u.what]));
+    t.eq(uses.slice(0, ::Math.min(2, uses.len())), ["actives.add_egg", "actives.spawn_spider"],
+         "skills used");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
 test("a tired unhold with Recover recovers on ending his turn", function (t) {
     beast("unhold").getSkills().add(::new("scripts/skills/perks/perk_recover"));
     local p = ::APT.pilot({

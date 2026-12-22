@@ -29,7 +29,13 @@ this.autopilot_summon_beast <- this.inherit("scripts/ai/tactical/behavior", {
 
         // selectSkill also checks AP, Fatigue and the skill's own isUsable (cooldown)
         this.m.Skill = this.selectSkill(this.m.PossibleSkills);
-        if (this.m.Skill == null) return 0;
+        if (this.m.Skill == null) {
+            // NgGH's Spider Eggs lay one more if they can't hatch any
+            this.m.Skill = this.selectSkill(["actives.add_egg"]);
+            if (this.m.Skill == null) return 0;
+            this.m.TargetTile = _entity.getTile();
+            return score;
+        }
 
         local spot = ::Autopilot.summonSpot(this, _entity, this.m.Skill);
         if (spot == null) return 0;
