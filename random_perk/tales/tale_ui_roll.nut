@@ -213,7 +213,31 @@ test("the weapon at hand favors its perks, and more with Stupid Game", function 
         weights.push(tests.map(@(id) weightOf(t, id)));
     }
     local sg = ::Hooks.hasMod("mod_stupid_game");
-    t.eq(weights, [[sg ? 9 : 1, sg ? 5 : 1, 2, 1, 1, 2, 1, 1], [1, sg ? 5 : 1, 1, 2, 1, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
+    t.eq(weights, [[sg ? 9 : 1, sg ? 5 : 1, 2, 1, 1, 2, 1, 1], [1, sg ? 5 : 1, 1, 2, 0.5, 1, 2, 1], [1, 1, 1, 1, 2, 1, 1, 2]]);
+});
+
+test("a two-handed weapon is at odds with shields, duelists and Crippling Strikes, a free hand with shields", function (t) {
+    local bro = t.roster()[0], items = bro.getItems();
+    bro.getBaseProperties().RangedSkill = bro.getBaseProperties().MeleeSkill;
+    local ids = ["perk.shield_expert", "perk.duelist", "perk.crippling_strikes"];
+    local result = [];
+    foreach (gear in [["greatsword"], ["arming_sword"], ["arming_sword", "wooden_shield"],
+                      ["short_bow"], []]) {
+        ::World.State.m.CharacterScreen.hide();
+        foreach (slot in [::Const.ItemSlot.Mainhand, ::Const.ItemSlot.Offhand]) {
+            local item = items.getItemAtSlot(slot);
+            if (item != null) items.unequip(item);
+        }
+        if (gear.len() > 0) items.equip(::new("scripts/items/weapons/" + gear[0]));
+        if (gear.len() > 1) items.equip(::new("scripts/items/shields/" + gear[1]));
+        yield t.frames(30);
+        ::World.State.showCharacterScreen();
+        yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+        result.push(ids.map(@(id) t.js(perks + ".getRandomPerkWeight({ID: '" + id
+            + "', PerkGroupIDs: []})")));
+    }
+    // A shield at hand favors its perks x2
+    t.eq(result, [[0.5, 0.5, 0.5], [0.5, 1, 1], [2, 1, 1], [1, 1, 1], [1, 1, 1]]);
 });
 
 test("potential perks weigh 9, with Stupid Game 99", function (t) {
@@ -223,11 +247,11 @@ test("potential perks weigh 9, with Stupid Game 99", function (t) {
         ::Hooks.hasMod("mod_stupid_game") ? 99 : 9);
 });
 
-test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", function (t) {
+test("a ranged perk doubles Quick Hands, Bags and Belts and Footwork", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("vanilla perk groups");
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
-    local ids = ["perk.quick_hands", "perk.bags_and_belts", "perk.pathfinder"];
+    local ids = ["perk.quick_hands", "perk.bags_and_belts", "perk.footwork", "perk.pathfinder"];
     t.state.before <- ids.map(@(id) weightOf(t, id));
 
     ::World.State.m.CharacterScreen.hide();
@@ -236,7 +260,7 @@ test("a ranged mastery doubles Quick Hands, Bow Mastery also Bags and Belts", fu
     ::World.State.showCharacterScreen();
     yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) { return p.ID == 'perk.mastery.bow' && p.Unlocked })");
     local after = ids.map(@(id) weightOf(t, id));
-    foreach (i, k in [2, 2, 1]) t.near(after[i], t.state.before[i] * k, 0.001, ids[i]);
+    foreach (i, k in [2, 2, 2, 1]) t.near(after[i], t.state.before[i] * k, 0.001, ids[i]);
 });
 
 test("vanilla stand-in groups: +100%", function (t) {
@@ -249,7 +273,8 @@ test("vanilla stand-in groups: +100%", function (t) {
     local ids = ["perk.nimble", "perk.relentless", "perk.battle_forged", "perk.bags_and_belts", "perk.mastery.throwing",
         "perk.rally_the_troops", "perk.pathfinder"];
     local weights = ids.map(@(id) weightOf(t, id));
-    foreach (i, w in [6, 2, 6, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+    // Nimble is at odds with Brawny
+    foreach (i, w in [3, 2, 6, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });
 
 test("settings turn off special weights and favored groups", function (t) {
@@ -324,4 +349,138 @@ test("throwing weapons at hand or in the bag favor their perks x3, a weapon in t
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
     // Hybridization is of the throwing group itself
     t.eq(weightsOf(t, ids), [3, hybrid ? 6 : 3, hybrid ? 1 : 3, 3, 1]);
+});
+
+test("perks at odds with the taken ones are rarer, a group's bonus is capped", function (t) {
+    ::World.State.showCharacterScreen();
+    yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
+    local settings = ::RandomPerk.Mod.ModSettings;
+    local style = "";
+    // A perk is "id" in vanilla, "id@group" in Reforged
+    local weight = @(id, taken) t.js("(function () {"
+        + " var perk = function (s) { var p = s.split('@');"
+        + "   return {ID: 'perk.' + p[0], Unlocked: true,"
+        + "     PerkGroupIDs: p[1] && ['pg.' + p[1]]} };"
+        + " var m = {mPerkTree: ['" + taken + "'.split(' ').filter(Boolean).map(perk)],"
+        + "   mDataSource: {getSelectedBrother: function () { return {random_perk: {Offer: '',"
+        + "     Rejected: '', Style: '" + style + "', Mods: [], Weapon: '', Wielded: []}} }}};"
+        + " return Math.round(1000 * " + perks + ".getRandomPerkWeight.call(m, perk('" + id + "')))"
+        + " })()");
+    // Against the same perk with nothing taken
+    local change = @(id, taken) ::Math.round(1000.0 * weight(id, taken) / weight(id, ""));
+    local sweeping = "rf_sweeping_strikes@rf_power", reaper = "rf_swordmaster_reaper@rf_swordmaster",
+        dealer = "rf_death_dealer@rf_agile", gaps = "rf_through_the_gaps@rf_spear",
+        spear = "mastery.spear@rf_spear", king = "rf_king_of_all_weapons@rf_spear",
+        double = "rf_double_strike@rf_swift";
+    local cases = [
+        [sweeping, "", 1000],
+        [sweeping, gaps, 500],
+        [sweeping, gaps + " " + spear, 333],
+        // No lower than a third
+        [sweeping, gaps + " " + spear + " " + king + " " + double, 333],
+        // Taken perks of the same side cancel, a group mate off the pair does not
+        [sweeping, gaps + " " + dealer, 1000],
+        [sweeping, gaps + " " + spear + " " + dealer, 500],
+        [sweeping, gaps + " crippling_strikes@rf_power", 1000],
+        [gaps, spear + " " + sweeping, 2000],
+        [gaps, sweeping + " " + reaper, 333],
+        // A group gives x3 at most
+        [gaps, "a@rf_spear b@rf_spear", 3000],
+        [gaps, "a@rf_spear b@rf_spear c@rf_spear d@rf_spear", 3000],
+        // Vanilla: Nimble is of a group with Dodge
+        ["nimble", "battle_forged", 500],
+        ["nimble", "battle_forged brawny", 333],
+        ["nimble", "battle_forged dodge", 1000],
+        ["brawny", "nimble", 500],
+        ["lone_wolf", "rf_phalanx@rf_shield", 500],
+        ["rotation", "lone_wolf", 500],
+        ["lone_wolf", "rally_the_troops", 1000],
+        ["nimble", "colossus", 2000],
+        ["colossus", "nimble", 2000],
+        // Injuries
+        ["coup_de_grace", "crippling_strikes", 2000],
+        ["crippling_strikes", "coup_de_grace", 2000],
+        ["coup_de_grace@rf_unstoppable", "crippling_strikes@rf_power", 2000],
+        ["coup_de_grace@rf_unstoppable", "rf_mauler@rf_cleaver", 1500],
+        ["coup_de_grace@rf_unstoppable", "crippling_strikes@rf_power rf_mauler@rf_cleaver", 2500],
+        ["coup_de_grace@rf_unstoppable", "rf_kingfisher@rf_trapper", 1500],
+        ["rf_dismemberment@rf_axe", "crippling_strikes@rf_power", 1500],
+        ["crippling_strikes@rf_power", "rf_dismemberment@rf_axe", 1500],
+        ["crippling_strikes", "reach_advantage", 500],
+        // Initiative
+        ["overwhelm", "dodge", 2000],
+        ["overwhelm", "dodge relentless", 2000],
+        ["dodge", "overwhelm", 1000],
+        ["overwhelm@rf_fast", "rf_skirmisher@rf_medium_armor", 2000],
+        ["rf_calculated_strikes@rf_fast", "relentless@rf_light_armor", 2000],
+        ["overwhelm@rf_fast", "rf_tempo@rf_sword", 1500],
+        ["dodge@rf_light_armor", "rf_tempo@rf_sword", 1500],
+        // Medium armor is at odds with both others
+        ["rf_poise@rf_medium_armor", "nimble@rf_light_armor", 500],
+        ["rf_skirmisher@rf_medium_armor", "battle_forged@rf_heavy_armor", 500],
+        // Hackflow's Perks
+        ["hackflows.full_force", "brawny", 2000],
+        ["hackflows.full_force", "nimble", 500],
+        ["hackflows.full_force", "mastery.bow", 500],
+        ["hackflows.balance", "hackflows.stabilized", 2000],
+        ["hackflows.balance", "battle_forged", 500],
+        ["hackflows.stabilized", "dodge", 2000],
+        ["hackflows.stabilized", "dodge relentless", 3000],
+        // Of two groups together, but it's still one perk
+        ["relentless", "dodge", 2000],
+        ["hackflows.battle_flow", "taunt", 500],
+        ["battle_flow@rf_agile", "shield_expert@rf_shield taunt@rf_tough", 333],
+        ["hackflows.battle_flow", "indomitable", 1000],
+        ["hackflows.stabilized", "nimble", 500],
+        ["hackflows.bloody_harvest", "duelist", 500],
+        ["hackflows.bloody_harvest", "shield_expert", 500],
+        ["hackflows.bloody_harvest", "mastery.bow", 500],
+        // The second hand holds a two-handed weapon, a shield or a net
+        ["shield_expert", "mastery.polearm", 500],
+        ["shield_expert", "reach_advantage", 500],
+        ["shield_expert@rf_shield", sweeping, 500],
+        ["rf_kingfisher@rf_trapper", "shield_expert@rf_shield", 500],
+        ["rf_kingfisher@rf_trapper", "shield_expert@rf_shield mastery.polearm@rf_polearm", 333],
+        // Melee and ranged
+        ["mastery.bow", "mastery.sword", 500],
+        ["mastery.bow", "mastery.sword mastery.axe", 333],
+        ["mastery.sword", "mastery.bow mastery.axe", 1000],
+        ["overwhelm@rf_ranged", "mastery.sword@rf_sword", 1000],
+        // Melee bros throw too
+        ["mastery.throwing", "mastery.sword", 500],
+        ["mastery.sword", "mastery.throwing", 1000],
+        ["mastery.sword@rf_sword", "bullseye@rf_ranged rf_hybridization@rf_throwing", 1000],
+        ["rf_decisive@rf_vigorous", "rf_second_wind@rf_tough", 500],
+        ["rf_vigilant@rf_trained", "rf_unstoppable@rf_unstoppable", 500],
+        // Duelist works with a shield in Reforged
+        ["duelist", "shield_expert", 500],
+        ["duelist", "shield_expert reach_advantage", 333],
+        ["duelist@rf_swift", "shield_expert@rf_shield", 1000],
+    ];
+    foreach (c in cases) t.eq(change(c[0], c[1]), c[2], c[0] + " after " + c[1]);
+
+    settings.getSetting("groups").set(false);
+    t.eq([change("nimble", "battle_forged"), change("nimble", "dodge")], [500, 1000],
+        "Favor Groups is of groups only");
+    settings.getSetting("groups").set(true);
+    settings.getSetting("special").set(false);
+    t.eq([change("nimble", "battle_forged"), change("nimble", "dodge")], [1000, 2000],
+        "opposites are of Special Weights");
+    settings.getSetting("special").set(true);
+
+    t.eq(weight("hackflows.stabilized", ""), 3000, "as other armor perks");
+    // By base skills and by perks: the bigger divisor of the two
+    style = "ranged";
+    t.eq(["", "mastery.bow", "mastery.bow bullseye", "rf_hybridization@rf_throwing"]
+        .map(@(taken) weight("mastery.sword", taken)), [500, 500, 333, 1000], "a ranged bro");
+    t.eq(weight("underdog", ""), 1000, "Underdog is not for ranged bros");
+    style = "melee";
+    t.eq(weight("underdog", ""), 3000);
+    style = "";
+    t.eq([weight("fearsome", "fortified_mind"), weight("fortified_mind", "fearsome")],
+        [2000, 1000], "Fearsome is by Resolve");
+    // Any ranged perk favors these, once
+    foreach (id in ["quick_hands", "bags_and_belts", "footwork", "rf_tricksters_purses@rf_knave"])
+        t.eq(["bullseye", "bullseye mastery.crossbow", "mastery.sword"]
+            .map(@(taken) weight(id, taken)), [2000, 2000, 1000], id);
 });

@@ -6,6 +6,7 @@ var RandomPerk = {
         'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9,
         'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
         'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
+        'perk.hackflows.stabilized': 3,
     },
     // Perks by the start of an id, together in about this share of the offers;
     // with Wielded only for a bro holding that
@@ -20,6 +21,7 @@ var RandomPerk = {
         // Armor perks: 3 for everyone, 5 in total here
         'perk.nimble': 5 / 3, 'perk.battle_forged': 5 / 3, 'perk.brawny': 5 / 3,
         'perk.rf_poise': 5 / 3, 'perk.rf_skirmisher': 5 / 3, 'perk.rf_bulwark': 5 / 3,
+        'perk.hackflows.stabilized': 5 / 3,
     },
     // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand
     FavoredWith: {
@@ -63,38 +65,137 @@ var RandomPerk = {
         sword: ['perk.mastery.sword', 'pg.rf_sword'], throwing: ['perk.mastery.throwing', 'pg.rf_throwing'],
         shield: ['perk.shield_expert', 'pg.rf_shield'],
     },
-    // A taken perk makes these likelier; of several such perks the biggest multiplier counts
-    FavoredAfter: {
-        'perk.mastery.bow': {'perk.quick_hands': 2, 'perk.bags_and_belts': 2, 'perk.rf_tricksters_purses': 2},
-        'perk.mastery.crossbow': {'perk.quick_hands': 2},
-        'perk.mastery.throwing': {'perk.quick_hands': 2},
-        'perk.legend_mastery_slings': {'perk.quick_hands': 2},
+    // Perks and Reforged groups to tell of in Favors and Opposites
+    Groups: {
+        melee: [
+            'perk.mastery.axe', 'perk.mastery.cleaver', 'perk.mastery.dagger', 'perk.mastery.flail',
+            'perk.mastery.hammer', 'perk.mastery.mace', 'perk.mastery.polearm',
+            'perk.mastery.spear', 'perk.mastery.sword', 'perk.duelist', 'perk.reach_advantage',
+            'perk.shield_expert', 'perk.backstabber', 'perk.rf_between_the_eyes',
+            'perk.rf_death_dealer', 'perk.rf_bolster', 'perk.rf_bully', 'perk.rf_double_strike',
+            'perk.rf_feral_rage', 'perk.rf_follow_up', 'perk.rf_leverage', 'perk.rf_line_breaker',
+            'perk.rf_pattern_recognition', 'perk.rf_phalanx', 'perk.rf_sweeping_strikes',
+            'perk.rf_formidable_approach', 'perk.rf_bear_down', 'perk.rf_wear_them_down',
+            'perk.rf_trip_artist', 'perk.rf_bloodlust',
+            'perk.hackflows.full_force', 'perk.hackflows.bloody_harvest', 'pg.rf_axe', 'pg.rf_cleaver',
+            'pg.rf_dagger', 'pg.rf_flail', 'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm',
+            'pg.rf_spear', 'pg.rf_sword', 'pg.rf_shield',
+        ],
+        ranged: [
+            'perk.mastery.bow', 'perk.mastery.crossbow', 'perk.mastery.throwing',
+            'perk.legend_mastery_slings', 'perk.bullseye', 'perk.rf_entrenched',
+            'perk.rf_marksmanship', 'perk.rf_nailed_it', 'perk.rf_through_the_ranks', 'pg.rf_bow',
+            'pg.rf_crossbow', 'pg.rf_throwing', 'pg.rf_ranged',
+        ],
+        throwing: ['perk.mastery.throwing', 'pg.rf_throwing'],
+        ranged_help: [
+            'perk.quick_hands', 'perk.bags_and_belts', 'perk.rf_tricksters_purses', 'perk.footwork',
+        ],
+        area_attack: [
+            'perk.rf_death_dealer', 'perk.rf_sweeping_strikes', 'perk.rf_swordmaster_reaper',
+            'perk.hackflows.bloody_harvest',
+        ],
+        single_target: ['pg.rf_spear', 'perk.rf_double_strike', 'perk.duelist'],
+        light_armor: ['perk.nimble', 'perk.rf_ghostlike'],
+        medium_armor: [
+            'perk.rf_poise', 'perk.rf_skirmisher',
+            'perk.hackflows.stabilized', 'perk.hackflows.balance',
+        ],
+        heavy_armor: [
+            'perk.battle_forged', 'perk.brawny', 'perk.rf_bulwark', 'perk.hackflows.full_force',
+        ],
+        // Area attacks are of two-handed weapons
+        two_handed: [
+            'perk.mastery.polearm', 'perk.reach_advantage', 'perk.rf_leverage',
+            'perk.rf_long_reach', 'perk.rf_swordmaster_juggernaut', 'perk.rf_death_dealer',
+            'perk.rf_sweeping_strikes', 'perk.rf_swordmaster_reaper',
+            'perk.hackflows.bloody_harvest',
+        ],
+        shield: ['perk.shield_expert', 'perk.rf_line_breaker'],
+        // By gear only
+        free_hand: [],
+        net: ['perk.rf_kingfisher', 'perk.rf_angler'],
+        duelist: ['perk.duelist'],
+        alone: ['perk.lone_wolf'],
+        by_allies: [
+            'perk.rf_phalanx', 'perk.rf_strength_in_numbers', 'perk.rf_exude_confidence',
+            'perk.rf_shield_sergeant', 'perk.rf_entrenched', 'perk.rotation',
+        ],
+        never_wait: ['perk.rf_decisive'],
+        wait: ['perk.rf_second_wind'],
+        save_ap: ['perk.rf_vigilant'],
+        spend_ap: ['perk.rf_unstoppable'],
+        resolve: ['perk.fortified_mind'],
+        by_resolve: ['perk.fearsome'],
+        tank: ['perk.taunt', 'perk.shield_expert'],
+        by_kills: ['perk.battle_flow', 'perk.hackflows.battle_flow'],
+        hitpoints: ['perk.colossus'],
+        by_hitpoints: ['perk.nimble'],
+        cripple: ['perk.crippling_strikes'],
+        execute: ['perk.coup_de_grace'],
+        injure: ['perk.rf_dismemberment', 'perk.rf_mauler', 'perk.rf_bone_breaker'],
+        // Reforged's Executioner is for stunned and netted enemies too
+        disable: ['perk.rf_concussive_strikes', 'perk.rf_kingfisher'],
+        initiative: ['perk.dodge', 'perk.relentless', 'perk.rf_skirmisher'],
+        some_initiative: [
+            'perk.rf_tempo', 'perk.rf_swordmaster_blade_dancer', 'perk.rf_the_rush_of_battle',
+            'perk.rf_decisive', 'perk.rf_unstoppable',
+        ],
+        act_first: ['perk.overwhelm', 'perk.rf_calculated_strikes'],
+        dodge: ['perk.dodge'],
     },
+    // In a Reforged group, but good for both styles
+    AnyStyle: ['perk.overwhelm'],
+    // Any taken perk of the first group adds this much to the multiplier of the second one's
+    Favors: [
+        ['ranged', 'ranged_help', 1],
+        ['resolve', 'by_resolve', 1],
+        ['hitpoints', 'by_hitpoints', 1],
+        ['by_hitpoints', 'hitpoints', 1],
+        ['cripple', 'execute', 1],
+        ['execute', 'cripple', 1],
+        ['cripple', 'injure', 0.5],
+        ['injure', 'cripple', 0.5],
+        ['injure', 'execute', 0.5],
+        ['disable', 'execute', 0.5],
+        ['initiative', 'act_first', 1],
+        ['some_initiative', 'act_first', 0.5],
+        ['some_initiative', 'dodge', 0.5],
+    ],
+    // A taken perk of a group makes those of the others in its row rarer
+    Opposites: [
+        ['melee', 'ranged'],
+        ['area_attack', 'single_target'],
+        ['light_armor', 'medium_armor', 'heavy_armor'],
+        ['two_handed', 'shield', 'net'],
+        ['two_handed', 'duelist'],
+        ['free_hand', 'shield'],
+        ['alone', 'by_allies'],
+        ['never_wait', 'wait'],
+        ['save_ap', 'spend_ap'],
+        ['tank', 'by_kills'],
+        // Two-handed weapons injure well enough by themselves
+        ['two_handed', 'cripple'],
+    ],
+    // Gear that takes a side, others may be temporary
+    WieldedSides: ['two_handed', 'free_hand'],
+    // Reforged lets a duelist hold a shield
+    VanillaOpposites: [['two_handed', 'shield', 'duelist']],
+    // Not favored for a bro of the style
+    Unfavored: {ranged: ['perk.underdog']},
     // Each taken perk of a Reforged group makes the rest of the group likelier
     GroupBonus: 1,
-    // Half as likely for a bro of the other style, by perk or by Reforged group
-    Melee: [
-        'perk.mastery.axe', 'perk.mastery.cleaver', 'perk.mastery.dagger', 'perk.mastery.flail', 'perk.mastery.hammer',
-        'perk.mastery.mace', 'perk.mastery.polearm', 'perk.mastery.spear', 'perk.mastery.sword',
-        'perk.duelist', 'perk.reach_advantage', 'perk.shield_expert', 'perk.backstabber',
-        'perk.rf_between_the_eyes', 'perk.rf_death_dealer', 'perk.rf_bolster', 'perk.rf_bully', 'perk.rf_double_strike',
-        'perk.rf_feral_rage', 'perk.rf_follow_up', 'perk.rf_leverage', 'perk.rf_line_breaker',
-        'perk.rf_pattern_recognition', 'perk.rf_phalanx', 'perk.rf_sweeping_strikes', 'perk.rf_formidable_approach',
-        'perk.rf_bear_down', 'perk.rf_wear_them_down', 'perk.rf_trip_artist', 'perk.rf_bloodlust',
-        'pg.rf_axe', 'pg.rf_cleaver', 'pg.rf_dagger', 'pg.rf_flail', 'pg.rf_hammer', 'pg.rf_mace', 'pg.rf_polearm',
-        'pg.rf_spear', 'pg.rf_sword', 'pg.rf_shield',
-    ],
-    Ranged: [
-        'perk.mastery.bow', 'perk.mastery.crossbow', 'perk.mastery.throwing', 'perk.legend_mastery_slings', 'perk.bullseye',
-        'perk.rf_entrenched', 'perk.rf_marksmanship', 'perk.rf_nailed_it', 'perk.rf_through_the_ranks',
-        'pg.rf_bow', 'pg.rf_crossbow', 'pg.rf_throwing', 'pg.rf_ranged',
-    ],
-    // In a style's group, but good for both
-    AnyStyle: ['perk.overwhelm'],
+    // Of groups and Favors together, keeps them from shaping the whole build
+    MaxBonus: 2,
+    // Even a perk at odds with the whole build may come
+    MaxOpposition: 2,
     // Vanilla has no perk groups, these stand in; Reforged's own already pair these perks
     VanillaGroups: {
         'rp.light_armor': ['perk.nimble', 'perk.dodge', 'perk.relentless'],
-        'rp.heavy_armor': ['perk.battle_forged', 'perk.brawny'],
+        'rp.medium_armor': [
+            'perk.hackflows.stabilized', 'perk.hackflows.balance', 'perk.dodge', 'perk.relentless',
+        ],
+        'rp.heavy_armor': ['perk.battle_forged', 'perk.brawny', 'perk.hackflows.full_force'],
         'rp.leadership': ['perk.rally_the_troops', 'perk.fortified_mind'],
         'rp.throwing': ['perk.mastery.throwing', 'perk.bags_and_belts', 'perk.quick_hands'],
     },
@@ -452,6 +553,7 @@ RandomPerk.light = function (_perk, _on, _chosen) {
 };
 
 RandomPerk.favored = function (_perk, _state) {
+    if ((RandomPerk.Unfavored[_state.Style] || []).indexOf(_perk.ID) >= 0) return 1;
     var result = RandomPerk.Favored[_perk.ID] || 1;
     $.each(RandomPerk.FavoredWith, function (mod, with_) {
         if (_state.Mods.indexOf(mod) < 0) return;
@@ -467,26 +569,35 @@ RandomPerk.favored = function (_perk, _state) {
 };
 
 CharacterScreenPerksModule.prototype.getRandomPerkWeight = function (_perk) {
-    var taken = {}, after = 1, covered = false, armed = false;
+    var covered = false, armed = false, unlocked = [];
     [].concat.apply([], this.mPerkTree).forEach(function (p) {
         if (!p.Unlocked) return;
+        unlocked.push(p);
         armed = armed || RandomPerk.isWeaponPerk(p);
         covered = covered || (RandomPerk.CoveredBy[_perk.ID] || []).indexOf(p.ID) >= 0;
-        after = Math.max(after, (RandomPerk.FavoredAfter[p.ID] || {})[_perk.ID] || 1);
-        RandomPerk.groupsOf(p).forEach(function (g) { taken[g] = (taken[g] || 0) + 1 });
     });
     var state = RandomPerk.state(this.mDataSource.getSelectedBrother());
-    var weight = 1;
-    if (MSU.getSettingValue(RandomPerk.ID, 'groups')) RandomPerk.groupsOf(_perk).forEach(function (g) {
-        weight += (taken[g] || 0) * RandomPerk.GroupBonus;
-    });
+    var special = MSU.getSettingValue(RandomPerk.ID, 'special'), bonus = 0, opposed = 0;
+    if (MSU.getSettingValue(RandomPerk.ID, 'groups')) {
+        var groups = RandomPerk.groupsOf(_perk);
+        bonus = RandomPerk.GroupBonus * unlocked.filter(function (p) {
+            return RandomPerk.groupsOf(p).some(function (g) { return groups.indexOf(g) >= 0 });
+        }).length;
+    }
+    if (special) {
+        var sides = state.Wielded.filter(function (w) {
+            return RandomPerk.WieldedSides.indexOf(w) >= 0;
+        }).concat(state.Style);
+        opposed = RandomPerk.opposition(_perk, unlocked, sides);
+        if (!covered) bonus += RandomPerk.favorOf(_perk, unlocked);
+    }
 
-    if (MSU.getSettingValue(RandomPerk.ID, 'special')) {
-        if (!covered) weight *= after * RandomPerk.favored(_perk, state);
+    var weight = 1 + Math.min(bonus, RandomPerk.MaxBonus);
+    weight /= 1 + Math.min(opposed, RandomPerk.MaxOpposition);
+    if (special) {
+        if (!covered) weight *= RandomPerk.favored(_perk, state);
         weight *= (state.Special && RandomPerk.FavoredSpecial[_perk.ID] || 1);
         if (!armed) weight *= RandomPerk.FavoredBeforeWeapon[_perk.ID] || 1;
-        var other = {melee: RandomPerk.Ranged, ranged: RandomPerk.Melee}[state.Style];
-        if (other && RandomPerk.AnyStyle.indexOf(_perk.ID) < 0 && [_perk.ID].concat(_perk.PerkGroupIDs || []).some(function (id) { return other.indexOf(id) >= 0 })) weight /= 2;
     }
 
     // Passed over in the last pick: a third as likely, in the one before: half
@@ -513,6 +624,48 @@ CharacterScreenPerksModule.prototype.getRandomPerkWeights = function (_candidate
         mine.forEach(function (id) { weights[id] = (total - own) * part / (1 - part) / mine.length });
     });
     return weights;
+};
+
+RandomPerk.isIn = function (_perk, _group) {
+    var isStyle = _group == 'melee' || _group == 'ranged';
+    if (isStyle && RandomPerk.AnyStyle.indexOf(_perk.ID) >= 0) return false;
+    var ids = [_perk.ID].concat(_perk.PerkGroupIDs || []);
+    return ids.some(function (id) { return RandomPerk.Groups[_group].indexOf(id) >= 0 });
+};
+
+RandomPerk.isHybrid = function (_taken) {
+    return _taken.some(function (p) { return p.ID == 'perk.rf_hybridization' });
+};
+
+RandomPerk.favorOf = function (_perk, _taken) {
+    return RandomPerk.Favors.reduce(function (sum, f) {
+        var favors = RandomPerk.isIn(_perk, f[1])
+            && _taken.some(function (p) { return RandomPerk.isIn(p, f[0]) });
+        return favors ? sum + f[2] : sum;
+    }, 0);
+};
+
+// How many more taken perks are against this one than on its side, by the worst row;
+// at least one if the bro's skills or gear are on another side
+RandomPerk.opposition = function (_perk, _taken, _sides) {
+    var rows = RandomPerk.Opposites, hybrid = RandomPerk.isHybrid(_taken);
+    if (!_perk.PerkGroupIDs) rows = rows.concat(RandomPerk.VanillaOpposites);
+    return rows.reduce(function (worst, row) {
+        if (hybrid && row[0] == 'melee') return worst;
+        var isOn = function (_p) {
+            return row.filter(function (g) { return RandomPerk.isIn(_p, g) })[0];
+        };
+        var side = isOn(_perk), against = 0;
+        if (!side) return worst;
+        _taken.forEach(function (p) {
+            var its = isOn(p);
+            // Melee bros throw too
+            if (its && !RandomPerk.isIn(p, 'throwing')) against += its == side ? -1 : 1;
+        });
+        if (_sides.some(function (s) { return s != side && row.indexOf(s) >= 0 }))
+            against = Math.max(against, 1);
+        return Math.max(worst, against);
+    }, 0);
 };
 
 RandomPerk.isWeaponPerk = function (_perk) {

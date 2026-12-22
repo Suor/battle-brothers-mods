@@ -42,7 +42,8 @@ mh.queue(">mod_msu", function () {
         if (weapon == null || !weapon.isItemType(::Const.Items.ItemType.Weapon)) return "";
         return weapon.isItemType(::Const.Items.ItemType.RangedWeapon) ? "ranged" : weapon.getRangeMax() >= 2 ? "backrow" : "";
     }
-    // Weapon types of the weapon at hand, "banner" and "shield"; "throwing", "bag_weapon" and "heavy_bag_weapon" by the bag
+    // Weapon types of the weapon at hand, "two_handed" for a melee one, "free_hand" by a one-handed
+    // one, "banner" and "shield"; "throwing", "bag_weapon" and "heavy_bag_weapon" by the bag
     local function wieldedOf(_entity) {
         local items = _entity.getItems(), result = [];
         local weapon = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -52,6 +53,9 @@ mh.queue(">mod_msu", function () {
             if (weapon.getID() == "weapon.player_banner") result.push("banner");
         }
         local offhand = items.getItemAtSlot(::Const.ItemSlot.Offhand);
+        if (weapon != null && weapon.isItemType(::Const.Items.ItemType.TwoHanded)) {
+            if (weapon.isItemType(::Const.Items.ItemType.MeleeWeapon)) result.push("two_handed");
+        } else if (weapon != null && offhand == null) result.push("free_hand");
         if (offhand != null && offhand.isItemType(::Const.Items.ItemType.Shield)) result.push("shield");
         foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) {
             if (!item.isItemType(::Const.Items.ItemType.Weapon)) continue;
