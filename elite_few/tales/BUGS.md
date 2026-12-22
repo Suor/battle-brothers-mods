@@ -101,6 +101,8 @@ mods from `~/projects/bbm/bbtales/mods/VERSIONS.md`: Reforged 0.9.3 + Hardened 1
   text and options: the users' soft lock. Control `tale_hardened_real_control_ef.nut` (same tests without Elite Few):
   both pass, caller `processInput`.
 - Fix: event bros are told by the stack, not by a `setScreen` wrapper.
+- 2026-12-21: Hardened 1.27.1 still lists this in its `documentation.txt` ("Compatibility with mods"); both
+  KB1 tests pass on it with Elite Few 3.0.1 (`--env code` and `--env game`) and fail with 2.5.0.
 
 ### KB2. Exception inside an event/contract screen leaves every later bro rolled as an "event bro" — fixed in 3.0.0 (`96a3a9a`, "fixed an error in any event making all later bros roll as event ones"); found from code + logs, not user-reported as such
 - Source: logs show `inEventOrContract = True` in frames when other mods throw inside `setScreen`
