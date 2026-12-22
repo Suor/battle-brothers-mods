@@ -409,6 +409,10 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
     cards.children().css('min-height', height);
     dialog.find('.popup-dialog:first').centerPopupDialogWithinParent();
     dialog.addPopupDialogCancelButton(close);
+    // Center the title and Cancel between the cards and the frame, which stretches with the popup
+    var popup = dialog.find('.popup-dialog:first'), popupHeight = popup.outerHeight();
+    popup.find('> .header').css('top', 0.1 * rem + 0.0142 * popupHeight);
+    popup.find('> .footer').css('top', -0.3 * rem - 0.0122 * popupHeight);
     $(document).on('keyup', onKey);
 };
 
