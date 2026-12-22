@@ -69,10 +69,9 @@ local skillBehaviors = null;
 local function getSkillBehaviors() {
     if (skillBehaviors != null) return skillBehaviors;
     skillBehaviors = {};
-    // Bombs and poisons go by their settings, EngageRanged is a way to walk, not a use of the skill,
-    // Merge ends the bro, Rotation takes an archer to the front
+    // Bombs and poisons go by their settings, EngageRanged is a way to walk, not a use of the skill
     local ID = ::Const.AI.Behavior.ID;
-    local skip = [ID.ThrowBomb, ID.AlwaysUse, ID.EngageRanged, ID.Merge, ID.Rotation];
+    local skip = [ID.ThrowBomb, ID.AlwaysUse, ID.EngageRanged];
     foreach (id, script in ::MSU.AI.BehaviorIDToScriptMap) {
         if (skip.find(id) != null) continue;
         local behavior = ::new(script);
