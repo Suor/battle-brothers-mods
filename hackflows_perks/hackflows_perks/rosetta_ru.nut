@@ -270,6 +270,14 @@ local pairs = [
     }
     // FILE: scripts/skills/perks/perk_hackflows_potential.nut
     {
+        en = "Rising Potential fixes"
+        ru = "Растущий потенциал исцеляет"
+    }
+    {
+        en = "Rising Potential removes"
+        ru = "Растущий потенциал избавляет от"
+    }
+    {
         // text = ::std.Text.positive("+" + bonus) + " to all attributes"
         mode = "pattern"
         en = "<bonus:int_tag> to all attributes"

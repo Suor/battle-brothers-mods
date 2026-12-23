@@ -20,4 +20,9 @@
         _bro.unlockPerk("perk.hackflows.potential_0");
         return ::HackflowsPerks.getPotential(_bro);
     }
+    // The level up dialog's lines as [title, item ids]
+    function levelUpLines(_bro) {
+        return ::UIDataHelper.convertEntityToUIData(_bro, null).levelUpChanges
+            .map(@(line) [line.title, line.items.map(@(item) item.id)]);
+    }
 }
