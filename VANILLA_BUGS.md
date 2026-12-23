@@ -182,3 +182,19 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   same (seen on 20.0.10).
 - Not worked around; test `bbtales/tales/tale_dog_owner_dies.nut`. Hangs in the game without mods
   and with Legends 20.0.10.
+
+## V17. Contracts keep a party where its ID belongs, and forget it at once
+
+- Eight contracts do `UnitsSpawned.push(party)` instead of `party.getID()`: `contracts/contracts/`
+  `confront_warlord_contract.nut:359`, `raid_caravan_contract.nut:145`,
+  `root_out_undead_contract.nut:428`, `find_artifact_contract.nut:568`,
+  `barbarian_king_contract.nut:498`, `slave_uprising_contract.nut:367,568`,
+  `free_greenskin_prisoners_contract.nut:380`, `decisive_battle_contract.nut:861,1252`.
+  Legends' own versions of some do the same.
+- `World.getEntityByID(party)` is null, so the contract's next `updateSpawnedUnits`
+  (`contracts/contract.nut:890`) drops the party as one that is gone. A save made before that writes
+  0 for it (`:1685`) and loads fine.
+- Shows as: `clearSpawnedUnits` (`:916`) at the contract's end doesn't free that party of its orders
+  or make it attackable by others again.
+- modern-bb-engine raised at both, and such a save didn't load: fixed on its branch `bbtales`.
+  Test `bbtales/tales/tale_party_as_id.nut`.
