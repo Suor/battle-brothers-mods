@@ -180,5 +180,5 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Legends since 20.0.5 replaces `insertEntity` against dog freezes, with 0 for an owner whose turn
   isn't started; `onTurnEnd` clears that flag first (`actor.nut:1358`), so this case hangs all the
   same (seen on 20.0.10).
-- Not worked around; test `bbtales/thirdparty/tale_dog_owner_dies.nut`. Hangs in the game without mods
+- Not worked around; test `bbtales/tales/tale_dog_owner_dies.nut`. Hangs in the game without mods
   and with Legends 20.0.10.
