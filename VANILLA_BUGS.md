@@ -198,3 +198,4 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   or make it attackable by others again.
 - modern-bb-engine raised at both, and such a save didn't load: fixed on its branch `bbtales`.
   Test `bbtales/tales/tale_party_as_id.nut`.
+- Worked around: Fixes (`fixes/fixes/contract_parties.nut`), test `fixes/tales/tale_contract_parties.nut`.
