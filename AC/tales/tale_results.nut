@@ -22,7 +22,8 @@ local function rows() {
 }
 local function tooltip(_row, _element) {
     local events = ::TooltipEvents;
-    return events.general_queryUIElementTooltipData(_row.id, "ac.results." + _element, null);
+    local id = "ac.results." + _row.id + "/" + _element;
+    return events.general_queryUIElementTooltipData(null, id, null);
 }
 local function texts(_tooltip) {
     local ret = [];
@@ -241,16 +242,32 @@ local screenSteps = [
             + ".map(function () { return $(this).text(); }).get()");
         Screen.tooltipShot <- t.shot("ac_results_tooltip");
         t.unhover(".statistic-container:eq(4) .overlays-container img:last");
-        ::Tactical.State.m.TacticalCombatResultScreen.hide();
+        Screen.titles <- [];
     }
 ];
+// The titles of the tooltips every companion row shows alike
+foreach (at in [".column.is-left > img:first", ".value-container:eq(0)", ".value-container:eq(1)",
+    ".value-container:eq(2)", ".value-container:eq(3)"]) {
+    local target = ".statistic-container:eq(4) " + at;
+    screenSteps.extend([
+        @(t) t.js("$('.tooltip-module').hasClass('display-block')") == false
+        @(t) t.hover(target)
+        ::Tales.wait(60)
+        function (t) {
+            Screen.titles.push(t.js("$('.tooltip-module.display-block .title').first().text()"));
+            Screen.numberShot <- t.shot("ac_results_number_tooltip");
+            t.unhover(target);
+        }
+    ]);
+}
+screenSteps.push(@(t) ::Tactical.State.m.TacticalCombatResultScreen.hide());
 
 test("the screen: portraits, level up, quirk and attribute icons, their tooltip", {needs = ["ui"]},
 function (t) {
     ::Tales.hireTough();
     ::Tales.toughen();
     yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted(screenSteps, bro)});
-    t.probe("shots", [Screen.shot, Screen.tooltipShot]);
+    t.probe("shots", [Screen.shot, Screen.tooltipShot, Screen.numberShot]);
     local rows = Screen.rows;
     t.eq(rows.len(), 4, "four companion rows");
     t.eq(Screen.bro, 1, "a brother's level up, as a companion's");
@@ -263,6 +280,8 @@ function (t) {
         "names fit, a long one wrapped");
     t.eq(Screen.tooltip[0], "Attributes Raised", "the arrow's tooltip");
     t.eq(Screen.tooltip.len(), 4, "three attributes raised");
+    t.eq(Screen.titles, [rows[0][0] + "'s Collar (100%)", "Kills", "Damage Dealt",
+        "Experience Gained", "Damage Received"], "tooltips of the portrait and the numbers");
 });
 
 local function stubBrushes(_item) {

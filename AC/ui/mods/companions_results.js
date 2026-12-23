@@ -10,15 +10,19 @@ ac_StatisticsPanel.createStatisticEntry = function (_data, _isMiddle)
     var procedural = Path.PROCEDURAL;
     if (_data.acImages.length === 0)
         Path.PROCEDURAL = Path.GFX;
+    // Vanilla's tooltips look an entity up by an integer id, a companion's is a string
+    var id = _data.id;
+    _data.id = null;
     var entry = ac_createStatisticEntry.call(this, _data, _isMiddle);
+    _data.id = id;
     Path.PROCEDURAL = procedural;
 
-    var id = _data.id;
     var tooltip = function (_element, _name)
     {
         _element.unbindTooltip();
-        _element.bindTooltip({ contentType: 'ui-element', entityId: id,
-            elementId: 'ac.results.' + _name });
+        // Not as entityId: mods take it for a number
+        _element.bindTooltip({ contentType: 'ui-element',
+            elementId: 'ac.results.' + id + '/' + _name });
     };
 
     // Several raised undead overlap, spread so that each shows

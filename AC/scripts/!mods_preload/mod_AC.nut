@@ -49,7 +49,11 @@ if ("Hooks" in getroottable())
 		o.general_queryUIElementTooltipData = function(_entityId, _elementId, _elementOwner)
 		{
 			if (typeof _elementId == "string" && _elementId.find("ac.results.") == 0)
-				return ::Const.Companions.Results.getTooltip(_entityId, _elementId.slice(11));
+			{
+				local at = _elementId.find("/");
+				return ::Const.Companions.Results.getTooltip(_elementId.slice(11, at),
+					_elementId.slice(at + 1));
+			}
 			return query(_entityId, _elementId, _elementOwner);
 		}
 	});
