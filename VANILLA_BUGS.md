@@ -165,3 +165,20 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   Seen on x1, 2026-12-18.
 - Worked around: Hackflow's Fixes (`fixes/fixes/camera_focus.nut`): the camera shows the impact first, the shell
   waits for it; test `fixes/tales/tale_camera_focus.nut`.
+
+## V16. A bro with a dog who dies of his own turn's end hangs the battle
+
+- `ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar.nut:430-433`, `initNextTurn`:
+  locks the bar, runs the active bro's `onTurnEnd()`, then drops `CurrentEntities[0]`, taken for
+  him. If bleeding kills him there, `removeEntity` (`:271-274`) stamps `LastCurrentRemoveTime` and
+  leaves him in place, as the bar is locked; his collar then spawns the dog
+  (`entity/tactical/actor.nut:3574`), and `insertEntity` (`:198`) puts it at 0 by that stamp. So the
+  dog is dropped and the dead bro stays first.
+- Shows as: "… is unconscious" or "has died", the dog spawned, "Turn started for <the dog>", then
+  nothing and no error: `onEntityEnteredFirstSlotFully` (`:1037-1050`) doesn't find the dog in
+  `CurrentEntities`, so never unlocks the bar. The menu still works.
+- Legends since 20.0.5 replaces `insertEntity` against dog freezes, with 0 for an owner whose turn
+  isn't started; `onTurnEnd` clears that flag first (`actor.nut:1358`), so this case hangs all the
+  same (seen on 20.0.10).
+- Not worked around; test `bbtales/thirdparty/tale_dog_owner_dies.nut`. Hangs in the game without mods
+  and with Legends 20.0.10.
