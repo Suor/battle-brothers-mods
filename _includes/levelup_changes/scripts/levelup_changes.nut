@@ -1,4 +1,4 @@
-local version = 0.4, prev = null, debug = false;
+local version = 0.5, prev = null, debug = false;
 ::logInfo("LevelUpChanges " + version + " (<mod_name>)");
 if ("LevelUpChanges" in getroottable()) {
     if (::LevelUpChanges.version >= version) return;
@@ -76,15 +76,11 @@ mod.hook("scripts/ui/global/data_helper", function (q) {
         local ret = __original(_entity, _activeEntity);
         if (!("levelUpChanges" in _entity) || _entity.levelUpChanges.len() == 0) return ret;
 
-
-        local title = "", items = [], last = _entity.levelUpChanges.len() - 1;
-        foreach (i, line in _entity.levelUpChanges) {
-            local sep = i == 0 ? "" : i == last ? " and " : ", ";
-            title += sep + line.title;
-            items.extend(line.items);
-        }
-        ret.levelUpChanges <- {title = title, items = items}
-        _entity.levelUpChanges;
+        local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
+        ret.levelUpChanges <- _entity.levelUpChanges.map(@(line) {
+            title = _(line.title)
+            items = line.items
+        });
         return ret;
     }
 })
