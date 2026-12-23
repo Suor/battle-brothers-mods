@@ -122,14 +122,20 @@ class Survey:
 LOG_ERRORS = r"""(function () {
     var x = new XMLHttpRequest();
     x.open("GET", "coui://log.html", false);
+    // modern-bb-engine sends just the new part, the original ignores Range and sends it all
+    x.setRequestHeader("Range", "bytes=" + (window.__lcLogByte || 0) + "-");
     x.send(null);
     var t = x.responseText || "", from = window.__lcLogAt || 0, seen = window.__lcLogSeen || "";
     if (!t) return "NOLOG";
+    var part = x.status == 206;
+    if (part) from = 0;
     if (from > t.length) from = 0, seen = "";
     // The last row may be still being written: it's read again next time, skipped if it was whole
     var last = Math.max(from, t.lastIndexOf('<div class="row '));
-    window.__lcLogAt = last;
     window.__lcLogSeen = t.slice(last);
+    if (part) window.__lcLogByte = x.getResponseHeader("Content-Range").split("/")[1]
+        - unescape(encodeURIComponent(t.slice(last))).length;
+    else window.__lcLogAt = last;
     var d = document.createElement("div");
     d.innerHTML = t.slice(from);
     var rows = d.querySelectorAll(".row"), out = [];
