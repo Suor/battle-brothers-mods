@@ -228,7 +228,7 @@ local screenSteps = [
         thugAt(::Tales.freeNear(bros[3])).kill(bros[3], ::Tales.attack(bros[3]));
 
         // A brother levels up as the battle ends, the screen opens before it
-        bros[0].addXP(::Const.LevelXP[bros[0].getLevel()]);
+        bros[0].addXP(::Const.LevelXP[bros[0].getLevel()], false);
         bros[0].updateLevel();
         ::Tactical.CombatResultRoster <- bros;
         ::Tactical.State.m.TacticalCombatResultScreen.show();
@@ -265,7 +265,8 @@ foreach (at in [".column.is-left > img:first", ".value-container:eq(0)", ".value
     screenSteps.extend([
         @(t) t.js("$('.tooltip-module').hasClass('display-block')") == false
         @(t) t.hover(target)
-        ::Tales.wait(60)
+        // Not a fixed wait: Nested Tooltips lock one hovered for a second
+        @(t) t.js("$('.tooltip-module.display-block').css('opacity') > 0.95") == true
         function (t) {
             Screen.titles.push(t.js("$('.tooltip-module.display-block .title').first().text()"));
             Screen.numberShot <- t.shot("ac_results_number_tooltip");
