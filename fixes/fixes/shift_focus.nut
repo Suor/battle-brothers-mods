@@ -5,7 +5,33 @@ local mod = ::HackFixes.mh;
 local Shift = null; // while Shift is held: whether no other key came
 local SkipFocus = false;
 
+// The map centers on the press, when a combo can't be told yet, so there it waits for the release.
+// Super and PrintScreen never reach the scripts: Shift held longer than a tap is a combo too.
+local TapTime = 0.3;
+local Tap = null; // {Start, Last, Alone}, real time
+
 mod.queue(">mod_msu", function () {
+    mod.hook("scripts/states/world_state", function (q) {
+        q.onKeyInput = @(__original) function (_key) {
+            if (Tap && _key.getKey() != 96) Tap.Alone = false;
+            return __original(_key);
+        }
+        q.helper_handleContextualKeyInput = @(__original) function (_key) {
+            if (_key.getKey() != 96) return __original(_key);
+
+            local now = ::Time.getRealTimeF();
+            if (_key.getState() != 0) {
+                // a held key comes each frame, a gap means its release was lost with the keyboard
+                if (!Tap || now - Tap.Last > TapTime) Tap = {Start = now, Last = now, Alone = true};
+                Tap.Last = now;
+                return;
+            }
+            local tapped = Tap && Tap.Alone && now - Tap.Start < TapTime;
+            Tap = null;
+            if (tapped) __original({getKey = @() 96, getState = @() 1, getModifier = @() 1});
+            return __original(_key);
+        }
+    });
     mod.hook("scripts/states/tactical_state", function (q) {
         q.onKeyInput = @(__original) function (_key) {
             if (_key.getKey() != 96) {
