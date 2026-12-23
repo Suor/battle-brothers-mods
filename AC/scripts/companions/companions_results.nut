@@ -307,7 +307,8 @@ gt.Const.Companions.Results <- {
 			local quirks = [];
 			foreach (q in this.getNewQuirks(r))
 			{
-				quirks.push(::new(q).getIcon());
+				// An active skill's getIcon() needs an owner
+				quirks.push(::new(q).getIconColored());
 			}
 
 			// A beast struck down but kept by its owner, as by More Love For Dogs

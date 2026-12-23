@@ -108,8 +108,21 @@ test("an unleashed wardog: kills, damage, XP and what its level up gave", functi
     foreach (q in after[7]) if (out.before[7].find(q) == null) quirks.push(::new(q));
     t.eq(row.acQuirks.len(), quirks.len(), "a quirk icon per quirk gained");
     local quirk = quirks[0];
-    t.eq([row.acQuirks[0], out.quirk], [quirk.getIcon(), [quirk.getName(), quirk.getDescription()]],
+    t.eq([row.acQuirks[0], out.quirk],
+        [quirk.getIconColored(), [quirk.getName(), quirk.getDescription()]],
         "[the first quirk's icon, its tooltip]");
+});
+
+test("a quirk that is an active skill shows its icon", function (t) {
+    ::Tales.toughen();
+    local out = t.state.out <- {};
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([function (t) {
+        local item = collar(::Const.Companions.TypeList.Wardog, 200);
+        unleashed(bro(), item);
+        item.m.Quirks.push("scripts/skills/actives/throw_dirt_skill");
+        t.state.out.rows <- rows();
+    }], bro)});
+    t.eq(t.state.out.rows[0].acQuirks, ["skills/active_215.png"], "Throw Dirt's icon");
 });
 
 test("a leashed collar shows only when it levels up, by its icon", function (t) {
