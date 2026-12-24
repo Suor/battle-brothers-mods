@@ -2,7 +2,7 @@ local rosetta = {
     mod = {id = "mod_crock_pot", version = "0.10.6"}
     author = "hackflow"
     lang = "ru"
-    min_rosetta = "0.6.0"
+    min_rosetta = "0.7.0"
 }
 
 if (!("Rosetta" in getroottable())) return;
