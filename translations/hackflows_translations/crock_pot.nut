@@ -609,6 +609,7 @@ local pairs = [
     {
         en = "Caravan Hands"
         ru = "Караванщики"
+        ns = "+vanilla"
         fgen = "караванщиков"
     }
     {
@@ -626,6 +627,7 @@ local pairs = [
     {
         en = "Citizens"
         ru = "Горожане"
+        ns = "+vanilla"
         fgen = "горожан"
     }
     {
@@ -635,6 +637,7 @@ local pairs = [
     {
         en = "Councilmen"
         ru = "Советники"
+        ns = "+vanilla"
         fgen = "советников"
     }
     {
@@ -644,11 +647,13 @@ local pairs = [
     {
         en = "Personal Guards"
         ru = "Телохранители"
+        ns = "+vanilla"
         fgen = "телохранителей"
     }
     {
         en = "Crowntaker"
         ru = "Охотник за наградой"
+        ns = "+vanilla"
         fgen = "охотников за наградой"
     }
     {
@@ -658,6 +663,7 @@ local pairs = [
     {
         en = "Sellswords"
         ru = "Наёмники"
+        ns = "+vanilla"
         fgen = "наёмников"
     }
     {
@@ -667,11 +673,13 @@ local pairs = [
     {
         en = "Firebrands"
         ru = "Поджигатели"
+        ns = "+vanilla"
         fgen = "поджигателей"
     }
     {
         en = "Free Lancer"
         ru = "Вольный копейщик"
+        ns = "+vanilla"
         fgen = "вольных копейщиков"
     }
     {
@@ -681,48 +689,20 @@ local pairs = [
     {
         en = "Ironguards"
         ru = "Железные стражи"
+        ns = "+vanilla"
         fgen = "железных стражей"
-    }
-    // The русификатор glues the count to a group's plural, so these are never in the source
-    {
-        mode = "pattern"
-        en = "Несколько <name:str>"
-        skip_unmatched = true
-        ru = "Несколько <name:fgen>"
-    }
-    {
-        mode = "pattern"
-        en = "Немного <name:str>"
-        skip_unmatched = true
-        ru = "Немного <name:fgen>"
-    }
-    {
-        mode = "pattern"
-        en = "Много <name:str>"
-        skip_unmatched = true
-        ru = "Много <name:fgen>"
-    }
-    {
-        mode = "pattern"
-        en = "Очень много <name:str>"
-        skip_unmatched = true
-        ru = "Очень много <name:fgen>"
-    }
-    {
-        mode = "pattern"
-        en = "Орда <name:str>"
-        skip_unmatched = true
-        ru = "Орда <name:fgen>"
     }
     // FILE: mod_crock_pot/hooks_late/config/faction_greenskins.nut
     {
         en = "Goblin Taskmaster"
         ru = "Гоблин-надсмотрщик"
+        ns = "+vanilla"
         fgen = "гоблинов-надсмотрщиков"
     }
     {
         en = "Goblin Shaman"
         ru = "Гоблин-шаман"
+        ns = "+vanilla"
         fgen = "гоблинов-шаманов"
     }
     // FILE: mod_crock_pot/hooks_late/config/faction_undead.nut
@@ -733,6 +713,7 @@ local pairs = [
     {
         en = "Hooded Men"
         ru = "Люди в капюшонах"
+        ns = "+vanilla"
         fgen = "людей в капюшонах"
     }
     {

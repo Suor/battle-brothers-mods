@@ -23,6 +23,7 @@ test("a lone enemy is translated", function (t) {
 test("a group of enemies is translated", function (t) {
     t.eq(composition(troops("CP_Ironguard", 3)), ["Несколько железных стражей"]);
     t.eq(composition(troops("CP_FreeLancer", 7)), ["Много вольных копейщиков"]);
+    t.eq(composition(troops("CP_FreeLancer", 14)), ["Орда вольных копейщиков"]);
     local thugs = "Несколько " + ::Const.Strings.EntityNamePlural[::Const.EntityType.BanditThug];
     t.eq(composition(troops("BanditThug", 3)), [thugs], "a vanilla group as is");
 });
