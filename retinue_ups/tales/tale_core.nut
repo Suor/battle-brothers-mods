@@ -77,7 +77,7 @@ test("replacing a promoted follower demotes it", function (t) {
     t.eq([smith.m.Cost, smith.m.Effects, R().ru_isPromoted(smith)], [3000, plain, false], "blacksmith demoted");
 });
 
-// RU2: ru_onDemote leaves m.ru_base behind, and ru_onPromote takes it for "already promoted".
+// RU2: a leftover m.ru_base makes ru_onPromote take the follower for already promoted.
 test("RU2: a demoted follower promoted again gets the promotion again", function (t) {
     local smith = hire(2, "follower.blacksmith");
     local plain = smith.m.Effects.len();
@@ -88,8 +88,7 @@ test("RU2: a demoted follower promoted again gets the promotion again", function
     t.eq(state(smith), {cost = 6000, effects = plain + 1, hasBase = true, promoted = true}, "promoted again");
 });
 
-// RU1: the UI sends ctrl-clicks on empty slots too; the handler logs follower.getID() before
-// its null check.
+// RU1: the UI sends ctrl-clicks on empty slots too.
 test("RU1: ctrl-click on an empty slot does nothing", function (t) {
     t.eq(R().m.Slots[1], null, "slot 1 empty");
     t.eq(campfire().ru_onSlotCtrlClicked(1), {Result = 999}, "empty slot does nothing");
@@ -113,7 +112,7 @@ test("RU-KB2: promotion survives save and load", function (t) {
     t.eq(state(g), {cost = 10500, effects = 2, hasBase = true, promoted = true}, "still promoted");
 });
 
-// RU-KB1: loading a save made before the promotion leaves the follower objects promoted.
+// RU-KB1: the follower objects outlive a load, a save made before the promotion must demote them.
 test("RU-KB1: loading an older save undoes the promotion", function (t) {
     local f = hire(0, "follower.trader");
     t.save("ru_kb1");

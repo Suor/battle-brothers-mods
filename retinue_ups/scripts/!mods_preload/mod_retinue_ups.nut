@@ -49,6 +49,7 @@ mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_fo
             // Update costs and effects
             foreach (f in this.m.Followers) {
                 if (this.ru_isPromoted(f)) f.ru_onPromote();
+                else f.ru_onDemote(); // follower objects outlive a load
             }
         }
 
@@ -71,11 +72,11 @@ mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_fo
     mod.hook("scripts/ui/screens/world/world_campfire_screen", function (q) {
         q.ru_onSlotCtrlClicked <- function (_i) {
             local follower = ::World.Retinue.m.Slots[_i];
-            ::logInfo("Promote " + _i + " " + follower.getID());
             if (follower == null
                     || !follower.ru_hasPromotion() || ::World.Retinue.ru_isPromoted(follower)) {
                 return {Result = 999} // Do nothing
             }
+            ::logInfo("Promote " + _i + " " + follower.getID());
 
             local currentMoney = ::World.Assets.getMoney();
             local promoteCost = follower.m.ru_promotion.Cost;
@@ -140,6 +141,7 @@ mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_fo
             if (!("ru_base" in this.m)) return;
             this.m.Cost = this.m.ru_base.Cost;
             this.m.Effects = this.m.ru_base.Effects;
+            delete this.m.ru_base;
         }
     })
 

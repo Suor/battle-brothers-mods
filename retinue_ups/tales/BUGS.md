@@ -30,24 +30,6 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
 
 ## Open
 
-### KB1. Promotion survives loading an older save: cost and effects stay promoted — open, medium, reproduced
-- Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=935478 (1.2.2, 2025-04-18)
-- Setup: vanilla; hire Trader (3500), promote (7000), load an earlier save without restarting the game.
-- Symptoms: the Trader's hiring cost shows 10500 and his tooltip lists the promoted effect, yet "Promote" is still offered. Restarting the game fixes it.
-- Suspected code: `retinue_ups/scripts/!mods_preload/mod_retinue_ups.nut:47-53` — `onDeserialize` only calls
-  `ru_onPromote()` for flagged followers and never `ru_onDemote()` for the rest. Vanilla `retinue_manager.onDeserialize`
-  → `clear()` resets only `Slots`, so the follower objects (with `m.ru_base`, raised `m.Cost`, extended `m.Effects`) survive the load.
-- Repro: new campaign (Desert DLC on); hire `follower.trader`; save A; `World.Retinue.ru_promote(trader)`; load A in the
-  same session → assert `trader.m.Cost == 3500`, `!("ru_base" in trader.m)`, `Effects` have no promotion line.
-- Test: `core::RU-KB1: loading an older save undoes the promotion` — `./bbtales.py -k RU-KB1 ../mods/retinue_ups/tales/tale_core.nut`.
-  Reproduced: hire the Trader, save, promote, load the save:
-  ```
-  ASSERT trader after the load: expected {cost = 3500, effects = 1, hasBase = false, promoted = false},
-         got {cost = 10500, effects = 2, hasBase = true, promoted = false}
-  ```
-  The same follower object survives the load; the flag is gone but cost and effects stay promoted. Root cause shared
-  with RU2 (`ru_onDemote` leaves `m.ru_base`).
-
 ### KB2. Promotions revert after loading a save (Legends 18.2+, More Retinue Slots, "Pandora's Hobby" recruiter) — open, unclear (Legends reworked the retinue; the author does not support it); medium, reproduced on Legends
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/681?tab=posts&jump_to_comment=134630420 (2024-03-10)
   and the reply ...=153879951 (2025-05-10, test save + log on mediafire); `discord_search.jsonl` msg 1503024067035267252 (Reforged #submods-chat, 2026-05-10)
@@ -66,25 +48,6 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
   `mod_legends/hooks/retinue/retinue_manager.nut:151`) shadows the mod's class hook (`preload:47-53`), and it
   re-creates the followers (`clear()` + `create()`), so `ru_onPromote()` never runs on the new objects.
 
-### RU2. A follower demoted and promoted again gets no cost or effects — low/medium
-- Test: `core::RU2: a demoted follower promoted again gets the promotion again`
-- Observed: promote the Blacksmith, replace him with the Cook, hire him back, promote again:
-  ```
-  ASSERT promoted again: expected {cost = 6000, effects = 4, hasBase = true, promoted = true},
-         got {cost = 3000, effects = 3, hasBase = true, promoted = true}
-  ```
-  The player pays 3000 again; the flag is set (the loot effect works) but his cost (the refund
-  base for More Followers / expanded retinue) and the effect line are missing.
-- Cause: `ru_onDemote` (preload:146-150) restores `Cost`/`Effects` but leaves `m.ru_base`, and
-  `ru_onPromote` (preload:131-134) returns early when `ru_base` is there. Same leftover as RU-KB1.
-
-### RU1. Ctrl-click on an empty retinue slot throws — low
-- Test: `core::RU1: ctrl-click on an empty slot does nothing`
-- Observed: `the index 'getID' does not exist` at preload:74.
-- Cause: `ru_onSlotCtrlClicked` logs `follower.getID()` before its `follower == null` check;
-  `ui/mods/retinue_ups.js:18-19` sends ctrl-clicks for every slot, empty ones too. The UI gets
-  no answer; a script error in the log each time.
-
 ### RU-L1. Under Legends a replaced promoted follower isn't demoted — low (new)
 - Test: `legends_bugs_retinue::RU-L1: replacing a promoted follower under Legends demotes it` — the cook replaced
   by the scout stays `[promoted, ru_base] = [true, true]`.
@@ -93,6 +56,20 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
   after Legends'.
 
 ## Fixed
+
+### KB1. Promotion survives loading an older save: cost and effects stay promoted — fixed after 1.3.0
+- Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=935478 (1.2.2, 2025-04-18)
+- Cause: the follower objects survive a load in the same session, `onDeserialize` promoted the
+  flagged ones and never demoted the rest.
+- Test: `core::RU-KB1: loading an older save undoes the promotion`.
+
+### RU2. A follower demoted and promoted again gets no cost or effects — fixed after 1.3.0
+- Cause: `ru_onDemote` left `m.ru_base`, `ru_onPromote` took it for "already promoted".
+- Test: `core::RU2: a demoted follower promoted again gets the promotion again`.
+
+### RU1. Ctrl-click on an empty retinue slot throws — fixed after 1.3.0
+- Cause: `ru_onSlotCtrlClicked` logged `follower.getID()` before its null check.
+- Test: `core::RU1: ctrl-click on an empty slot does nothing`.
 
 ### KB3. Cannot replace an existing retinue member: `the index 'ru_base' does not exist` — fixed in 1.2.2 ("fixed removing a retinue member")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=773194 (0.7);
