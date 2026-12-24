@@ -57,7 +57,7 @@ log:
 install:
 	@set -e;
 	installed=(); fresh=0;
-	for d in */ ../stdlib/ ../rosetta/ ../xbe/ ../cpack/ ../3rdparty/*/; do
+	for d in */ ../stdlib/ ../rosetta/ ../xbe/ ../vibe/ ../cpack/ ../3rdparty/*/; do
 		[ -f $$d/Makefile ] || continue;
 		read -r name sources < <(make -s -C $$d --eval='vars: ; @echo $$(MOD_NAME) $$(SOURCES)' vars 2>/dev/null) || continue;
 		zip=$$(ls $(DATA_DIR){mod_,}$${name}_TMP.zip 2>/dev/null | head -1);
