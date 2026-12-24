@@ -271,7 +271,6 @@ local screenSteps = [
             + " l.find('.overlays-container img').length,"
             + " n.scrollWidth <= n.clientWidth]]; }).get()");
         Screen.bro <- t.js("$('.statistic-container:eq(0) .levelup-overlays-container img').length");
-        Screen.shot <- t.shot("ac_results");
         t.hover(".statistic-container:eq(4) .overlays-container img:last");
     }
     @(t) t.js("$('.tooltip-module').hasClass('display-block')") == true
@@ -279,7 +278,6 @@ local screenSteps = [
     function (t) {
         Screen.tooltip <- t.js("$('.tooltip-module').find('.title, .text')"
             + ".map(function () { return $(this).text(); }).get()");
-        Screen.tooltipShot <- t.shot("ac_results_tooltip");
         t.unhover(".statistic-container:eq(4) .overlays-container img:last");
         Screen.titles <- [];
     }
@@ -296,7 +294,6 @@ foreach (at in [".column.is-left > img:first", ".value-container:eq(0)", ".value
         function (t) {
             Screen.titles.push(t.js("$('.tooltip-module.display-block .title').first().text()"));
             Screen.lines <- t.js("$('.tooltip-module.display-block .text').length");
-            Screen.numberShot <- t.shot("ac_results_number_tooltip");
             t.unhover(target);
         }
     ]);
@@ -308,7 +305,6 @@ function (t) {
     ::Tales.hireTough();
     ::Tales.toughen();
     yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted(screenSteps, bro)});
-    t.probe("shots", [Screen.shot, Screen.tooltipShot, Screen.numberShot]);
     local rows = Screen.rows;
     t.eq(rows.len(), 4, "four companion rows");
     t.eq(Screen.bro, 1, "a brother's level up, as a companion's");

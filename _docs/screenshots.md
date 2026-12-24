@@ -8,14 +8,15 @@ finished shots go to `_screenshots/`.
 
 ```sh
 cd ~/projects/bbm/bbtales
-nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show \
+nice -n 10 ./intel_gpu.sh ./bbtales.py --env app \
     --config video.width=1920,video.height=1080,video.ui_scale=1.2 -r mod_nicknames@dev \
     ../mods/<mod>/tales/probe_shots.nut
 ```
 
 - A probe is not a `tale_*` file, so suites skip it; it runs when named.
-- `--show` keeps the window open after the tests: close it (kill the `target/release/bb` process) once the PNGs
-  are in `work/runs/<run>/1/logs/`. The window takes the real mouse: keep yours off it, or it moves the cursor.
+- `app`'s window is hidden, the PNGs are in `work/runs/<run>/1/logs/`. `--show` opens it and keeps
+  it open after the tests: close it (kill the `target/release/bb` process). It takes the real mouse:
+  keep yours off it, or it moves the cursor.
 - `--config` sets the engine's `settings.txt` keys. Shots are 1920x1080 at UI scale 1.2, 120% in the game's
   options. `--env game` writes the same keys into the game's `config.cfg`.
 - `-r mod_nicknames@dev` gives every bro a nickname. A seed's bro may still go without: Nicknames finds no
@@ -24,7 +25,7 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env ui --show \
   a Russian translation's `data_014.dat` included, whose FreeUniversal (a 2017 edit with Cyrillic, also copied
   loose to `data/gfx/fonts/`) has narrower capitals. The engine leaves
   `data_014` out (`BBTALES_SKIP_DATS`), so its text is vanilla's.
-- Headless `--env ui` runs the same script without a window: check it there first, shots there are the page only.
+- `t.shot` is an error in `--env ui`: it draws neither the map nor the portraits.
 
 ## Making the scene believable
 

@@ -21,11 +21,9 @@ test("the hotkey rolls three perks, a picked one gets unlocked", function (t) {
         "no tuning out of the mod's Debug");
     t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
     yield t.untilJs("$('.random-perk-lit').length > 0", 120);
-    t.shot("rolling");
     yield t.untilJs("$('.random-perk-card').length > 0", 1200);
     t.eq(t.js("$('.random-perk-card').length"), candidates < 3 ? candidates : 3);
     yield t.untilJs("(window.rpWait = (window.rpWait || 0) + 1) > 120", 200);
-    t.shot("cards");
 
     local id = t.js(perks + ".getRandomPerkCandidates().filter("
         + "function (c) { return c.Perk.Name == $('.random-perk-card:first .name').text() })[0].Perk.ID");
@@ -66,8 +64,6 @@ test("the setting sets how many perks a roll offers, the cards in one row", func
     t.eq(t.js("$('.random-perk-card:last').offset().top == $('.random-perk-card:first').offset().top"), true, "one row");
     t.eq(t.js("$('.random-perk-card:first').offset().left >= 0 && $('.random-perk-card:last').offset().left + $('.random-perk-card:last').outerWidth() <= $(window).width()"),
         true, "on the screen");
-    yield t.untilJs("(window.rpWait4 = (window.rpWait4 || 0) + 1) > 120", 200);
-    t.shot("four");
     ::RandomPerk.Mod.ModSettings.getSetting("choices").set(3);
 });
 
@@ -97,7 +93,6 @@ test("an offer survives a reload, passed over perks get rarer", function (t) {
     t.js("$('.random-perk-popup').findPopupDialogCancelButton().click(), true");
     yield t.frames(5);
     t.eq(t.js("$('.random-perk-lit').length"), 3, "the offer stays lit");
-    t.shot("cancelled");
     ::World.State.m.CharacterScreen.hide();
     t.save("offered");
     yield t.load("offered");

@@ -68,9 +68,6 @@ test("KB8: a bro's popup in the character screen shows both mods' lines", functi
     yield t.untilJs("$('.is-brother-slot .brother').length > 0");
     t.hover(".is-brother-slot .brother");
     yield t.untilJs("$('.tooltip-module').hasClass('display-block')", 120);
-    // Let the screen and the tooltip finish fading in before the shot
-    yield t.untilJs("(window.ffShotWait = (window.ffShotWait || 0) + 1) > 60", 120);
-    t.shot("bro_popup");
     local lines = t.js("$('.tooltip-module').find('.title, .description, .text').map(function () { return $(this).text(); }).get()");
     t.probe("bro popup lines", lines);
     t.eq({FunFacts = hasLine(lines, ::Tales.tr({en = "Inflicted", ru = "Нанёс"})), CareerStats = hasLine(lines, "DMG Dealt")}, {FunFacts = true, CareerStats = true},

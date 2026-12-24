@@ -2,7 +2,7 @@
 // mods: mod_immortal_warriors@dev mod_msu stdlib@dev
 // needs: ui
 
-// Screenshot of Immortal Warriors' MSU settings page. Run by name, with --env ui.
+// Screenshot of Immortal Warriors' MSU settings page. Run by name, with --env app.
 
 local SCREEN = "Screens.ModSettingsScreen";
 

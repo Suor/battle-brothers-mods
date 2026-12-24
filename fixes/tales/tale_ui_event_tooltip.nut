@@ -38,6 +38,5 @@ test("a sellsword leaving for a better deal shows his tooltip", function (t) {
     local tip = t.js("fxTip");
     t.eq(tip == null ? null : tip[0], {id = 1, type = "title", text = bro.getName()});
     yield t.untilJs("$('.msu-nested-tooltip:visible').css('opacity') > 0.95");
-    t.shot("leaver_tooltip");
     ::Tales.Autoplay = true;
 });

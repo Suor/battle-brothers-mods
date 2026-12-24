@@ -3,7 +3,7 @@
 // needs: ui
 
 // Screenshots of Autopilot's MSU settings page, in Russian and in English, and of the locked "Throw Backup Weapons"
-// tooltip. Run with --env ui, by name (not a tale_ file, so suites skip it).
+// tooltip. Run with --env app, by name (not a tale_ file, so suites skip it).
 
 local SCREEN = "Screens.ModSettingsScreen";
 local LINES = "$('.tooltip-module').find('.title, .text').map(function () { return $(this).text(); }).get()";

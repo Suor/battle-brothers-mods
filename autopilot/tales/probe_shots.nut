@@ -3,7 +3,7 @@
 // needs: ui
 // include: lib/helpers.nut
 
-// Screenshots of the UI: the turn bar with Autopilot's buttons. Run with --env ui, by name (not a tale_ file, so
+// Screenshots of the UI: the turn bar with Autopilot's buttons. Run with --env app, by name (not a tale_ file, so
 // suites skip it).
 
 local BAR = "Screens.TacticalScreen.getModule('TurnSequenceBarModule')";

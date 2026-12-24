@@ -53,7 +53,6 @@ test("Rising Potential and its cure are separate lines", function (t) {
     t.eq([t.js(titles), t.js(icons), t.js(fits)],
         [["Растущий потенциал", "Растущий потенциал исцеляет"], [1, 1], [true, true]],
         "[titles, icons, fits]");
-    t.shot("levelup_potential");
     t.js(cancel);
 });
 
@@ -68,6 +67,5 @@ test("many causes and changes fit in the dialog", function (t) {
     got.sort();
     t.eq([got, t.js(fits)], [["Бро Студио добавляет", "Повышенный врачеватель исцеляет",
         "Растущий потенциал", "Растущий потенциал исцеляет"], [true, true]], "[titles, fits]");
-    t.shot("levelup_many");
     t.js(cancel);
 });

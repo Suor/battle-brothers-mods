@@ -2,7 +2,7 @@
 // mods: mod_challenges@dev mod_hooks stdlib@dev
 // needs: ui
 
-// Screenshot of Challenges' "Loot" settings page, its sliders are MSU's. Run with --env ui, by name.
+// Screenshot of Challenges' "Loot" settings page, its sliders are MSU's. Run with --env app, by name.
 
 local SCREEN = "Screens.ModSettingsScreen";
 

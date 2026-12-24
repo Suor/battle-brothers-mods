@@ -97,7 +97,6 @@ local function placeTest(place, module, steps) {
         }
         t.hover(".list-entry:visible .name");
         yield t.untilJs("$('.ui-control-tooltip-module:visible').css('opacity') > 0.95");
-        t.shot(place);
     });
 }
 foreach (place, spec in places) placeTest(place, spec[0], spec[1]);

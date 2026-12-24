@@ -3,7 +3,7 @@
 // include: lib/helpers.nut
 // needs: ui
 
-// Screenshots of Elite Few's MSU settings page, a slider's tooltip and a master bro. Run by name, with --env ui.
+// Screenshots of Elite Few's MSU settings page, a slider's tooltip and a master bro. Run by name, with --env app.
 
 local SCREEN = "Screens.ModSettingsScreen";
 

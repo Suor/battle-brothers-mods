@@ -56,7 +56,4 @@ test("switching bros shows each one's tree", function (t) {
     yield t.frames(2);
     t.eq([was, t.js(unlocked), t.js(perks + ".mPerkTree === window.__hpTree")], [true, false, true],
         "[picked by one, not by another, same tree]");
-    t.js("Screens.WorldCharacterScreen.mDataSource.selectedBrotherById(" + bros.b.getID() + "), true");
-    yield t.frames(2);
-    t.shot("pauper_tree");
 });
