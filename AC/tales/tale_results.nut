@@ -46,9 +46,14 @@ local function unleashed(_bro, _item) {
 local function thugAt(_tile) {
     return ::Tales.spawn("scripts/entity/tactical/enemies/bandit_thug", _tile, hostile());
 }
+// [hitpoints, armor]
 local function durability(_actor) {
     local b = ::Const.BodyPart;
-    return _actor.getHitpoints() + _actor.getArmor(b.Body) + _actor.getArmor(b.Head);
+    return [_actor.getHitpoints(), _actor.getArmor(b.Body) + _actor.getArmor(b.Head)];
+}
+local function lost(_before, _actor) {
+    local now = durability(_actor);
+    return [_before[0] - now[0], _before[1] - now[1]];
 }
 
 test("an unleashed wardog: kills, damage, XP and what its level up gave", function (t) {
@@ -66,13 +71,22 @@ test("an unleashed wardog: kills, damage, XP and what its level up gave", functi
         ::Tales.attack(dog).attackEntity(dog, thug);
     }, ::Tales.wait(60), function (t) {
         local out = t.state.out;
-        out.dealt <- out.hp - durability(out.thug);
+        out.dealt <- lost(out.hp, out.thug);
+        local dog = out.item.getEntity();
+        out.hp = durability(dog);
+        t.rolls([1], {range = [1, 100]});
+        ::Tales.attack(out.thug).attackEntity(out.thug, dog);
+    }, ::Tales.wait(60), function (t) {
+        local out = t.state.out;
+        out.received <- lost(out.hp, out.item.getEntity());
         delete out.thug;
         ::Tales.killAll(out.item.getEntity());
         out.rows <- rows();
         out.attributes <- texts(tooltip(out.rows[0], "attributes"));
         out.level <- texts(tooltip(out.rows[0], "level"));
         out.quirk <- texts(tooltip(out.rows[0], "quirk.0"));
+        out.dealtTip <- texts(tooltip(out.rows[0], "dealt"));
+        out.receivedTip <- texts(tooltip(out.rows[0], "received"));
     }], bro)});
 
     local out = t.state.out, item = out.item, row = out.rows[0];
@@ -80,11 +94,23 @@ test("an unleashed wardog: kills, damage, XP and what its level up gave", functi
     t.eq([item.getFlags().getAsInt("ac.Battles"), item.getFlags().getAsInt("ac.Kills")], [1, 2],
         "the collar counts [battles, kills]");
     t.probe("before, after", [out.before, after]);
-    t.ok(out.dealt > 0, "the bite hit");
+    t.ok(out.dealt[0] + out.dealt[1] > 0, "the bite hit");
+    t.ok(out.received[0] > 0, "the thug hit back");
+    local good = "[color=" + ::Const.UI.Color.PositiveValue + "]";
+    local bad = "[color=" + ::Const.UI.Color.NegativeValue + "]";
+    t.eq([out.dealtTip[0], out.dealtTip[2], out.dealtTip[3]], ["Damage Dealt",
+        "Dealt " + good + out.dealt[0] + "[/color] damage to hitpoints",
+        "Dealt " + good + out.dealt[1] + "[/color] damage to armor"], "the damage dealt, split");
+    t.eq([out.receivedTip[0], out.receivedTip[2], out.receivedTip[3]], ["Damage Received",
+        "Received " + bad + out.received[0] + "[/color] hitpoint damage",
+        "Received " + bad + out.received[1] + "[/color] armor damage"],
+        "the damage received, split");
     t.eq(out.rows.len(), 1, "one companion row");
-    t.eq([row.name, row.title, row.killsMade, row.damageDealt, row.xpReceived],
-        [name(item), "", 2, out.dealt, after[4] - out.before[4]],
-        "[name, title, kills, damage dealt, XP]");
+    t.eq([row.name, row.title, row.killsMade, row.xpReceived],
+        [name(item), "", 2, after[4] - out.before[4]], "[name, title, kills, XP]");
+    t.eq([row.damageDealt, row.damageReceived],
+        [out.dealt[0] + out.dealt[1], out.received[0] + out.received[1]],
+        "damage [dealt, received]");
     t.eq([row.leveledUp, row.isDead, row.isSurvivor], [true, false, false],
         "[leveled up, dead, survivor]");
     t.eq(row.acImages, [row.imagePath], "its portrait on the field");
@@ -269,6 +295,7 @@ foreach (at in [".column.is-left > img:first", ".value-container:eq(0)", ".value
         @(t) t.js("$('.tooltip-module.display-block').css('opacity') > 0.95") == true
         function (t) {
             Screen.titles.push(t.js("$('.tooltip-module.display-block .title').first().text()"));
+            Screen.lines <- t.js("$('.tooltip-module.display-block .text').length");
             Screen.numberShot <- t.shot("ac_results_number_tooltip");
             t.unhover(target);
         }
@@ -296,6 +323,7 @@ function (t) {
     t.eq(Screen.tooltip.len(), 4, "three attributes raised");
     t.eq(Screen.titles, [rows[0][0] + "'s Collar (100%)", "Kills", "Damage Dealt",
         "Experience Gained", "Damage Received"], "tooltips of the portrait and the numbers");
+    t.eq(Screen.lines, 2, "the damage received, to hitpoints and to armor");
 });
 
 local function stubBrushes(_item) {

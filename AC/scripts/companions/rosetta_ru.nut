@@ -1010,6 +1010,26 @@ local pairs = [
         ru = "Рост характеристик"
     }
     {
+        mode = "pattern"
+        en = "Dealt <n:int_tag> damage to hitpoints"
+        ru = "Нанесено <n> урона здоровью"
+    }
+    {
+        mode = "pattern"
+        en = "Dealt <n:int_tag> damage to armor"
+        ru = "Нанесено <n> урона броне"
+    }
+    {
+        mode = "pattern"
+        en = "Received <n:int_tag> hitpoint damage"
+        ru = "Получено <n> урона здоровью"
+    }
+    {
+        mode = "pattern"
+        en = "Received <n:int_tag> armor damage"
+        ru = "Получено <n> урона броне"
+    }
+    {
         en = "Killed in battle"
         ru = "Убит в бою"
     }

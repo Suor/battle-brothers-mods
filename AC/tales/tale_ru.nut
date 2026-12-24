@@ -25,4 +25,10 @@ test("ru: the results screen's companion tooltips", function (t) {
         tr(gain(3, "Hitpoints")), tr(gain(2, "Melee Defense"))],
         ["Новый уровень", "Спутник достиг 11-го уровня.", "Рост характеристик",
         gain(3, "к очкам здоровья"), gain(2, "к защите в ближнем бою")]);
+
+    local n = "[color=" + ::Const.UI.Color.NegativeValue + "]12[/color]";
+    t.eq([tr("Dealt " + n + " damage to hitpoints"), tr("Dealt " + n + " damage to armor"),
+        tr("Received " + n + " hitpoint damage"), tr("Received " + n + " armor damage")],
+        ["Нанесено " + n + " урона здоровью", "Нанесено " + n + " урона броне",
+        "Получено " + n + " урона здоровью", "Получено " + n + " урона броне"]);
 });

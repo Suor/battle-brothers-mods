@@ -26,12 +26,14 @@ this.companions_stats_collector <- this.inherit("scripts/skills/skill", {
 
 	function onTargetHit(_skill, _targetEntity, _bodyPart, _damageHitpoints, _damageArmor)
 	{
-		this.m.Record.DamageDealt += _damageHitpoints + _damageArmor;
+		this.m.Record.DealtHitpoints += _damageHitpoints;
+		this.m.Record.DealtArmor += _damageArmor;
 	}
 
 	function onDamageReceived(_attacker, _damageHitpoints, _damageArmor)
 	{
-		this.m.Record.DamageReceived += _damageHitpoints + _damageArmor;
+		this.m.Record.ReceivedHitpoints += _damageHitpoints;
+		this.m.Record.ReceivedArmor += _damageArmor;
 		if (_attacker != null)
 		{
 			this.m.Record.Killer = _attacker.getKilledName();

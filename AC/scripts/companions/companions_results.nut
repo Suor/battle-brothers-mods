@@ -100,8 +100,10 @@ gt.Const.Companions.Results <- {
 			IsDead = false,
 			Kills = 0,
 			XP = 0,
-			DamageDealt = 0,
-			DamageReceived = 0,
+			DealtHitpoints = 0,
+			DealtArmor = 0,
+			ReceivedHitpoints = 0,
+			ReceivedArmor = 0,
 			Killer = null,  // the last to hit it, by name
 			KilledBy = "Killed in battle",
 			Actors = []  // {Actor, Stub}
@@ -322,8 +324,8 @@ gt.Const.Companions.Results <- {
 				imageOffsetY = 0,
 				killsMade = r.Kills,
 				xpReceived = r.XP,
-				damageDealt = r.DamageDealt,
-				damageReceived = r.DamageReceived,
+				damageDealt = r.DealtHitpoints + r.DealtArmor,
+				damageReceived = r.ReceivedHitpoints + r.ReceivedArmor,
 				daysWounded = 0,
 				leveledUp = leveledUp,
 				isDead = r.IsDead && !isKept,
@@ -334,6 +336,16 @@ gt.Const.Companions.Results <- {
 				acAttributes = leveledUp && this.getAttributeGains(r).len() != 0
 			});
 		}
+		return ret;
+	}
+
+	// Vanilla's tooltip of a damage number, with the split it adds for a brother
+	function getDamageTooltip(_element, _hitpoints, _armor)
+	{
+		local ret = ::TooltipEvents.general_queryUIElementTooltipData(null,
+			"tactical-combat-result-screen.statistics-panel." + _element, null);
+		ret.push({id = 1, type = "text", icon = "ui/icons/regular_damage.png", text = _hitpoints});
+		ret.push({id = 2, type = "text", icon = "ui/icons/shield_damage.png", text = _armor});
 		return ret;
 	}
 
@@ -369,6 +381,24 @@ gt.Const.Companions.Results <- {
 				ret.push({id = 10 + i, type = "text", icon = a.Icon, text = gain + a.Name});
 			}
 			return ret;
+		}
+
+		if (_element == "dealt")
+		{
+			return this.getDamageTooltip("DamageDealtValue",
+				"Dealt [color=" + ::Const.UI.Color.PositiveValue + "]"
+					+ r.DealtHitpoints + "[/color] damage to hitpoints",
+				"Dealt [color=" + ::Const.UI.Color.PositiveValue + "]"
+					+ r.DealtArmor + "[/color] damage to armor");
+		}
+
+		if (_element == "received")
+		{
+			return this.getDamageTooltip("DamageReceivedValue",
+				"Received [color=" + ::Const.UI.Color.NegativeValue + "]"
+					+ r.ReceivedHitpoints + "[/color] hitpoint damage",
+				"Received [color=" + ::Const.UI.Color.NegativeValue + "]"
+					+ r.ReceivedArmor + "[/color] armor damage");
 		}
 
 		local quirks = this.getNewQuirks(r);

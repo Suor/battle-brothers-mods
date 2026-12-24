@@ -46,6 +46,10 @@ ac_StatisticsPanel.createStatisticEntry = function (_data, _isMiddle)
         })(offset(i));
     }
     left.children('img').each(function () { tooltip($(this), 'portrait'); });
+    // Kills, damage dealt, XP, damage received
+    var values = entry.find('.value-container');
+    tooltip(values.eq(1), 'dealt');
+    tooltip(values.eq(3), 'received');
     // A long name takes the second line a brother's title would
     entry.find('.name').css('white-space', 'normal');
 
