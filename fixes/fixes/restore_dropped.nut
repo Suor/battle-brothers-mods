@@ -84,8 +84,9 @@ mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
     // stash iteration is left to update, repair runs inside one
     mod.hook("scripts/items/shields/shield", function (q) {
         q.improveCondition = @(__original) function (_a) {
-            __original(_a);
+            local ret = __original(_a);
             if (getFlags().has(Key)) repaired = true;
+            return ret;
         }
     })
     // worn by anyone, it's no longer waiting for its bro
