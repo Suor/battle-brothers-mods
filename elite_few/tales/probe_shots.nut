@@ -156,6 +156,9 @@ test("a master in a town's hiring roster", function (t) {
     local town = null;
     foreach (s in ::World.EntityManager.getSettlements())
         if (s.isEnterable() && s.hasBuilding("building.crowd") && (town == null || s.getSize() > town.getSize())) town = s;
+    // At time 0 entering a town rerolls its roster, so fill it once inside
+    ::World.State.enterLocation(town);
+    yield t.untilJs("$('.world-town-screen').css('opacity') == 1");
     town.m.RosterSeed = 7;
     ::EFT.with({multiplier = "none"}, @() town.updateRoster(true));
     local master = ::EFT.with({multiplier = "all", excludeDubious = true}, function () {
@@ -165,8 +168,6 @@ test("a master in a town's hiring roster", function (t) {
     });
     ::World.Assets.addMoney(9480 - ::World.Assets.getMoney());
     t.probe("recruits", ::World.getRoster(town.getID()).getAll().map(@(b) b.getBackground().getID()));
-    ::World.State.enterLocation(town);
-    yield t.untilJs("$('.world-town-screen').css('opacity') == 1");
     town.getBuilding("building.crowd").onClicked(::World.State.getTownScreen());
     local entries = ".l-hire-dialog-container .list-entry";
     yield t.untilJs("$('" + entries + "').length > 0 && $('.l-hire-dialog-container').css('opacity') == 1");
