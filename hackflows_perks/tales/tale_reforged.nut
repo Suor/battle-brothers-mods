@@ -74,3 +74,44 @@ test("Rising Potential cures a permanent injury or adds a perk group", function 
     t.eq(rise(false), ["perk.hackflows.potential_2", 0, 1, true],
         "[stage, injuries, groups added, clumsy] without one");
 });
+
+test("the level up dialog shows the perk groups Potential adds, a save keeps them", function (t) {
+    local bro = ::World.getPlayerRoster().create("scripts/entity/tactical/player");
+    bro.setStartValuesEx(["beggar_background"]);
+    foreach (s in bro.getSkills().query(::Const.SkillType.PermanentInjury))
+        bro.getSkills().remove(s.get());
+    local potential = ::new("scripts/skills/perks/perk_hackflows_potential");
+    bro.getPerkTree().addPerk(potential.getID());
+    bro.getSkills().add(potential);
+    // The last line of the dialog after the level and what it should be
+    local grow = function (_level, _title) {
+        potential.m.WillSucceed = true;
+        local before = clone bro.getPerkTree().getPerkGroups();
+        bro.m.XP = ::Const.LevelXP[_level - 1];
+        bro.updateLevel();
+        local items = [[potential.getID(), potential.getIcon()]];
+        foreach (id in bro.getPerkTree().getPerkGroups())
+            if (before.find(id) == null)
+                items.push([id, ::DynamicPerks.PerkGroups.findById(id).getIcon()]);
+        local line = bro.levelUpChanges.top();
+        return [[line.title, line.items.map(@(item) [item.id, item.icon])], [_title, items]];
+    };
+    grow(5, "");
+    local rising = grow(8, "Rising Potential grows and unlocks");
+    t.eq(rising[0], rising[1], "[title, [id, icon] of items] at level 8");
+    local realized = grow(11, "Realized Potential grows and unlocks");
+    t.eq([realized[0], realized[0][1].len()], [realized[1], 3],
+        "[[title, [id, icon] of items], number of items] at level 11");
+
+    local groupID = realized[0][1][1][0];
+    local tooltip = ::DynamicPerks.PerkGroups.findById(groupID).getTooltip();
+    t.eq(::TooltipEvents.onQueryStatusEffectTooltipData(bro.getID(), groupID), tooltip,
+        "the group's tooltip");
+    t.save("groups");
+    yield t.load("groups");
+    foreach (b in t.roster()) if (b.getName() == bro.getName()) bro = b;
+    local line = bro.levelUpChanges.top();
+    t.eq([line.title, line.items.map(@(item) [item.id, item.icon])], realized[0], "after load");
+    t.eq(::TooltipEvents.onQueryStatusEffectTooltipData(bro.getID(), groupID), tooltip,
+        "the group's tooltip after load");
+});

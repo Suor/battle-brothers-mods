@@ -278,6 +278,14 @@ local pairs = [
         ru = "Растущий потенциал растёт и избавляет от"
     }
     {
+        en = "Rising Potential grows and unlocks"
+        ru = "Растущий потенциал растёт и открывает"
+    }
+    {
+        en = "Realized Potential grows and unlocks"
+        ru = "Раскрытый потенциал растёт и открывает"
+    }
+    {
         // text = ::std.Text.positive("+" + bonus) + " to all attributes"
         mode = "pattern"
         en = "<bonus:int_tag> to all attributes"

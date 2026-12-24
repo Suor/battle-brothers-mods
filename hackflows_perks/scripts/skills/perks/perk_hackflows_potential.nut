@@ -21,7 +21,10 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 if (::HackflowsPerks.isVanilla()) return _this.healOrRemoveBadTrait();
                 local cured = _this.cureInjury();
                 if (cured != null) return cured;
-                _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"]);
+                return {
+                    title = "Rising Potential grows and unlocks"
+                    items = _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"])
+                };
             }
         }
         {
@@ -35,8 +38,12 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 }
                 _actor.resetPerks();
                 _actor.m.PerkPoints++;
-                _this.addPerkTrees(["pgc.rf_shared_1", "pgc.rf_weapon"], ["pg.rf_tactician"]);
                 _actor.improveMood(1.0, "Realized Potential");
+                return {
+                    title = "Realized Potential grows and unlocks"
+                    items = _this.addPerkTrees(["pgc.rf_shared_1", "pgc.rf_weapon"],
+                                               ["pg.rf_tactician"])
+                };
             }
         }
     ]
@@ -187,10 +194,10 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 tooltip = getTooltip()
             }];
             local title = m.Name;
-            local cured = m.Failed ? null : stage.up(this, actor);
-            if (cured != null) {
-                title = cured.title;
-                changes.push(cured.item);
+            local more = m.Failed ? null : stage.up(this, actor);
+            if (more != null && more.items.len() > 0) {
+                title = more.title;
+                changes.extend(more.items);
             }
             // Show level up change
             actor.addLevelUpChanges(title, changes)
@@ -221,24 +228,35 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
         local removes = "Rising Potential grows and removes";
         return {
             title = _injury ? fixes : removes
-            item = {
+            items = [{
                 id = _skill.getID()
                 icon = _skill.getIcon()
                 tooltip = _skill.getTooltip()
                 removed = true
-            }
+            }]
         };
     }
 
     function addPerkTrees(_categories, _exclude = []) {
         local actor = getContainer().getActor();
         local perkTree = actor.getPerkTree();
+        local added = [];
 
         foreach (categoryID in _categories) {
             // COPYPASTA FROM reforged/scripts/skills/perks/perk_rf_realized_potential
             local newPerkGroup = ::DynamicPerks.PerkGroupCategories.findById(categoryID)
                 .getWeightedRandomPerkGroup(perkTree, @(_pgID) _exclude.find(_pgID) == null);
-            if (newPerkGroup != null) perkTree.addPerkGroup(newPerkGroup);
+            // DynamicPerks gives an ID of no group when none is left
+            local group = ::DynamicPerks.PerkGroups.findById(newPerkGroup);
+            if (group != null) {
+                perkTree.addPerkGroup(newPerkGroup);
+                added.push({
+                    id = newPerkGroup
+                    icon = group.getIcon()
+                    tooltip = group.getTooltip()
+                    removed = false
+                });
+            }
             // local category = ::DynamicPerks.PerkGroupCategories.findById(categoryID);
             // foreach (groupID in category.getGroups()) {
             //     if (perkTree.hasPerkGroup(groupID)) _exclude.push(groupID);
@@ -262,6 +280,7 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 if (tier != 7) perkTree.addPerk(id, tier + 1);
             }
         }
+        return added;
     }
 
     function onSerialize(_out) {
