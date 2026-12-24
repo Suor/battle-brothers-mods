@@ -19,7 +19,7 @@ local pairs = [
     // en = "p"
     {
         en = "Roll a perk"
-        ru = "Вытянуть навык"
+        ru = "Катать перки"
     }
     {
         en = "On the perks screen, offers random perks to choose one from."
@@ -57,7 +57,7 @@ local pairs = [
     }
     {
         en = "Roll a Perk"
-        ru = "Вытянуть навык"
+        ru = "Катать перку"
     }
     {
         en = "Fate offers perks this brother could learn now, pick one of them."

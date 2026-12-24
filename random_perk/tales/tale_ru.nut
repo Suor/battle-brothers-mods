@@ -9,7 +9,7 @@ test("ru: the settings and the roll button's tooltip", function (t) {
     t.eq(page.settings.map(@(s) s.name),
         ["Навыков на выбор", "Особые шансы", "Предпочитать группы"]);
 
-    t.eq(panel.pages[1].settings.map(@(s) s.name), ["Вытянуть навык"]);
+    t.eq(panel.pages[1].settings.map(@(s) s.name), ["Катать перки"]);
 
     local function tip(_data) {
         return ::TooltipScreen.getTooltipEvents().onQueryMSUTooltipData(_data)
@@ -26,6 +26,6 @@ test("ru: the settings and the roll button's tooltip", function (t) {
         "Каждый навык бойца повышает шанс остальных навыков той же группы.",
         "На экране навыков предлагает случайные навыки, из которых можно выбрать один."
     ]);
-    t.eq(tip({modId = "mod_random_perk", elementId = "RollButton"}), ["Вытянуть навык",
+    t.eq(tip({modId = "mod_random_perk", elementId = "RollButton"}), ["Катать перку",
         "Судьба предлагает навыки, которые этот боец может изучить сейчас, выберите один из них."]);
 });
