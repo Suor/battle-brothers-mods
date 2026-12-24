@@ -1,6 +1,10 @@
 // mode: campaign seed=bbtest-battle fresh=1
+// matrix: vanilla, reforged, hardened, legends-19, legends-20
 // mods: mod_bro_studio@dev mod_hooks stdlib@dev
-// allow-errors: stdlib \(stdlib\) version 2\.6 is outdated for mod_bro_studio
-// allow-errors: Errors occured when validating mod compatibility, the game was therefore not loaded correctly
+//       reforged: mod_reforged
+//       hardened: mod_hardened
+//       19: mod_legends~=19.4
+//       20: mod_legends
 
 ::Tales.smokeTests("mod_bro_studio");
+::Tales.originTests();

@@ -87,6 +87,12 @@ files `tale_legends_bugs_bg_perks.nut`, control without the mod `tale_legends_co
 - Cause: without Dynamic Perks `canAddPerk` only checks `!hasPerk`, relying on vanilla `unlockPerk` returning false
   for an unknown id; Legends' throws. Fix: also check `id in ::Const.Perks.LookupMap` (or catch).
 
+### BP-H1. Hardened: the Gladiators origin hangs on start — open, Hardened's bug
+
+- Tests: `smoke[hardened]::origins, part 2 of 4`, the parts after it in the same game fail with it.
+- Hardened 1.27.2's Discovered Talent throws "the index 'getTree' does not exist" when the perk tree
+  already has every fighting style. Fix upstream: https://github.com/Darxo/Hardened/pull/14.
+
 ## Fixed
 
 ### KB2. `setStartValuesEx()` called with extra args breaks events under Legends (Kingsguard cripple event shows code, headless bro, soft lock) — fixed in 2.4
