@@ -6,7 +6,7 @@ local mod = ::HackflowsTranslations <- {
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
 mh.require("mod_rosetta >= 0.6.0");
-mh.queue(function() {
+mh.queue(">blazing_deserts_plus", function() {  // its js comes before what we add to it
     ::include("hackflows_translations/champion_beasts");
     ::include("hackflows_translations/settlement_prices_tooltip");
     ::include("hackflows_translations/background_bonuses");
@@ -17,4 +17,5 @@ mh.queue(function() {
     ::include("hackflows_translations/resist_fx_resilient");
     ::include("hackflows_translations/crock_pot");
     ::include("hackflows_translations/pandoras_hobby");
+    ::include("hackflows_translations/blazing_deserts_plus");
 });

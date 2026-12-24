@@ -1,7 +1,7 @@
 MOD_NAME = hackflows_translations
 TAG_NAME = trans
 URL = https://www.nexusmods.com/battlebrothers/mods/1351
-SOURCES = scripts hackflows_translations
+SOURCES = scripts hackflows_translations ui
 
 include ../Makefile.common
 
@@ -18,3 +18,4 @@ check: test
 	rosetta -qc hackflows_translations/resist_fx_resilient.nut ~/projects/bbm/3rdparty/tnf_resistFXResilient
 	rosetta -qc hackflows_translations/crock_pot.nut ~/projects/bbm/3rdparty/crock_pot
 	rosetta -qc hackflows_translations/pandoras_hobby.nut ~/projects/bbm/3rdparty/pandoras_hobby/scripts ~/projects/bbm/3rdparty/pandoras_hobby/mod_pandoras_hobby
+	rosetta -qc hackflows_translations/blazing_deserts_plus.nut ~/projects/bbm/3rdparty/blazing_deserts_plus
