@@ -2530,21 +2530,34 @@ local pairs = [
         ru = "Заметка исследователя 1069: Перстень с печаткой. Повреждён безвозвратно. Снят с одного из особенно крупных ходячих трупов, в народе именуемых павшими героями. Был ли этот человек и вправду героем? Или то был обычный разбойник, ублюдок или забытый странствующий рыцарь, которому выпал злосчастный дар гнилой нежизни? Ответ может хранить лишь это кольцо."
     }
     // FILE: scripts/items/shields/named/ph_named_craftable_lindwurm_shield.nut
+    // PrefixList, the game puts it before a name from ShieldNames
     {
-        en = "Golden"
-        ru = "Золотой"
+        // en = "Golden"
+        mode = "pattern"
+        en = "Golden <name:str>"
+        ru = "Золотой <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Lindwurm"
-        ru = "Линдвурмов"
+        // en = "Lindwurm"
+        mode = "pattern"
+        en = "Lindwurm <name:str>"
+        ru = "Линдвурмов <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Scaly"
-        ru = "Чешуйчатый"
+        // en = "Scaly"
+        mode = "pattern"
+        en = "Scaly <name:str>"
+        ru = "Чешуйчатый <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Wurm"
-        ru = "Драконий"
+        // en = "Wurm"
+        mode = "pattern"
+        en = "Wurm <name:str>"
+        ru = "Драконий <name:t>"
+        skip_unmatched = true
     }
     {
         en = "This sturdy shield fashioned from the shimmering golden scales of a Lindwurm champion makes for protection nigh indestructible."
@@ -2552,20 +2565,32 @@ local pairs = [
     }
     // FILE: scripts/items/shields/named/ph_named_craftable_schrat_shield.nut
     {
-        en = "Living"
-        ru = "Живой"
+        // en = "Living"
+        mode = "pattern"
+        en = "Living <name:str>"
+        ru = "Живой <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Ever-growing"
-        ru = "Вечнорастущий"
+        // en = "Ever-growing"
+        mode = "pattern"
+        en = "Ever-growing <name:str>"
+        ru = "Вечнорастущий <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Woody"
-        ru = "Древесный"
+        // en = "Woody"
+        mode = "pattern"
+        en = "Woody <name:str>"
+        ru = "Древесный <name:t>"
+        skip_unmatched = true
     }
     {
-        en = "Schrat"
-        ru = "Лешачий"
+        // en = "Schrat"
+        mode = "pattern"
+        en = "Schrat <name:str>"
+        ru = "Лешачий <name:t>"
+        skip_unmatched = true
     }
     {
         en = "A schrat shield that has been fed some sprouts to grow. It's hideous, but it sort of grows on you."
