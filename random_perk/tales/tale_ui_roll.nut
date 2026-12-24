@@ -17,8 +17,9 @@ test("the hotkey rolls three perks, a picked one gets unlocked", function (t) {
     t.eq(t.js("$('.random-perk-lit').length"), 0, "doesn't roll in the stash");
     t.js("Screens.WorldCharacterScreen.mRightPanelModule.switchToPerks(), true");
     yield t.until(@(t) !::World.State.m.CharacterScreen.isAnimating(), 120, "the screen faded in");
-    t.eq(t.js("[$('.random-perk-debug-button').length, $('.random-perk-tuning').length]"), [0, 0],
-        "no tuning out of the mod's Debug");
+    local tuning = ::RandomPerk.Debug ? 1 : 0;
+    t.eq(t.js("[$('.random-perk-debug-button').length, $('.random-perk-tuning').length]"),
+        [tuning, tuning], "tuning only in the mod's Debug");
     t.js("$(document).trigger($.Event('keyup', {keyCode: 80})), true");
     yield t.untilJs("$('.random-perk-lit').length > 0", 120);
     yield t.untilJs("$('.random-perk-card').length > 0", 1200);
@@ -64,6 +65,8 @@ test("the setting sets how many perks a roll offers, the cards in one row", func
     t.eq(t.js("$('.random-perk-card:last').offset().top == $('.random-perk-card:first').offset().top"), true, "one row");
     t.eq(t.js("$('.random-perk-card:first').offset().left >= 0 && $('.random-perk-card:last').offset().left + $('.random-perk-card:last').outerWidth() <= $(window).width()"),
         true, "on the screen");
+    // The game keeps a screen with a popup open, for the next test too
+    t.js("$('.random-perk-popup').findPopupDialogCancelButton().click(), true");
     ::RandomPerk.Mod.ModSettings.getSetting("choices").set(3);
 });
 
