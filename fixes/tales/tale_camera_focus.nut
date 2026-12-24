@@ -2,7 +2,7 @@
 // mods: mod_fixes@dev mod_hooks mod_msu
 
 test("a mortar shell lands where the camera looks", function (t) {
-    if (t.env != "game") return t.skip("a real camera");
+    if (t.env == "code") return t.skip("a real camera");
     ::Tales.toughen();
     t.state.endTurns <- ::Tales.scripted([]);
     yield t.battle({faction = "Bandits", maxFrames = 6000, entities = [
@@ -58,7 +58,7 @@ test("a mortar shell lands where the camera looks", function (t) {
 });
 
 test("a blow at the top of the screen is not left under the round counter", function (t) {
-    if (t.env != "game") return t.skip("a real camera");
+    if (t.env == "code") return t.skip("a real camera");
     ::Tales.toughen();
     t.state.endTurns <- ::Tales.scripted([]);
     yield t.battle({entities = ::Tales.thugs(1), maxFrames = 6000, player = function (t) {
