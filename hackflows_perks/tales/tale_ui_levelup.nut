@@ -4,7 +4,7 @@
 // needs: ui
 // langs: ru
 
-// The level up dialog has a translated line for each cause of a change, other mods' included.
+// The level up dialog has a translated title with icons under it for each mod's changes.
 
 local function openDialog(t, _bro) {
     ::World.State.showCharacterScreen();
@@ -21,12 +21,28 @@ local cancel = "$('.levelup-popup .l-cancel-button .ui-control').click(), true";
 local titles = "$('.levelup-popup .change-title').map(function () { return $(this).text() }).get()";
 local icons = "$('.levelup-popup .change-items')"
     + ".map(function () { return $(this).find('img').length }).get()";
-// Whether the last line ends above the buttons and the buttons are inside the dialog
+// Whether the last line ends above the buttons and the dialog ends right under them
 local fits = @"(function () {
     var box = function (s) { return $('.levelup-popup ' + s).last()[0].getBoundingClientRect() };
     var popup = $('.levelup-popup')[0].getBoundingClientRect();
     var button = box('.footer .ui-control');
-    return [box('.change-items').bottom <= button.top, button.bottom <= popup.bottom];
+    return [box('.change-items').bottom <= button.top, button.bottom <= popup.bottom
+        && popup.bottom - button.bottom < button.height];
+})()";
+
+// Whether each block is under the previous one
+local column = @"$('.levelup-popup .change-block').get().every(function (block, i, all) {
+    return i == 0
+        || all[i - 1].getBoundingClientRect().bottom <= block.getBoundingClientRect().top;
+})";
+// Whether the gaps above the first title's letters and below the last icon differ by 3px at most
+local even = @"(function () {
+    var box = function (s) { return $('.levelup-popup ' + s).last()[0].getBoundingClientRect() };
+    var title = $('.levelup-popup .change-title')[0].getBoundingClientRect();
+    var letters = title.top + title.height * 0.27;
+    var above = letters - box('.levelup-container .row .ui-control').bottom;
+    var below = box('.footer .ui-control').top - box('.change-items img').bottom;
+    return Math.abs(above - below) <= 3 || [above, below];
 })()";
 
 local function rise(_changes) {
@@ -47,25 +63,27 @@ local function skills(_scripts) {
     return _scripts.map(@(s) ::new("scripts/skills/" + s));
 }
 
-test("Rising Potential and its cure are separate lines", function (t) {
+test("Rising Potential and its cure share a title", function (t) {
     local bro = rise({});
     foreach (_ in openDialog(t, bro)) yield _;
-    t.eq([t.js(titles), t.js(icons), t.js(fits)],
-        [["Растущий потенциал", "Растущий потенциал исцеляет"], [1, 1], [true, true]],
-        "[titles, icons, fits]");
+    t.eq([t.js(titles), t.js(icons), t.js(fits), t.js(even)],
+        [["Растущий потенциал растёт и исцеляет"], [2], [true, true], true],
+        "[titles, icons, fits, even gaps]");
     t.js(cancel);
 });
 
 test("many causes and changes fit in the dialog", function (t) {
     local traits = ["strong" "brave" "lucky" "tough" "athletic"].map(@(s) "traits/" + s + "_trait");
-    local bro = rise({
-        ["Bro Studio adds"] = skills(traits),
-        ["Promoted Surgeon fixes"] = skills(["injury_permanent/brain_damage_injury"])
-    });
+    local bro = rise({});
+    // One by one, a table's order isn't the order of adding
+    bro.addLevelUpChanges("Promoted Surgeon fixes",
+        skills(["injury_permanent/brain_damage_injury"]));
+    bro.addLevelUpChanges("Bro Studio adds", skills(traits));
     foreach (_ in openDialog(t, bro)) yield _;
     local got = t.js(titles);
     got.sort();
-    t.eq([got, t.js(fits)], [["Бро Студио добавляет", "Повышенный врачеватель исцеляет",
-        "Растущий потенциал", "Растущий потенциал исцеляет"], [true, true]], "[titles, fits]");
+    t.eq([got, t.js(column), t.js(fits), t.js(even)], [["Бро Студио добавляет", "Повышенный врачеватель исцеляет",
+        "Растущий потенциал растёт и исцеляет"], true, [true, true], true],
+        "[titles, column, fits, even gaps]");
     t.js(cancel);
 });

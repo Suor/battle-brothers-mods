@@ -19,7 +19,8 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
             function up(_this, _actor) {
                 _actor.improveMood(0.5, "Rising Potential");
                 if (::HackflowsPerks.isVanilla()) return _this.healOrRemoveBadTrait();
-                if (_this.cureInjury()) return;
+                local cured = _this.cureInjury();
+                if (cured != null) return cured;
                 _this.addPerkTrees(["pgc.rf_weapon"], ["pg.rf_tactician"]);
             }
         }
@@ -185,41 +186,48 @@ this.perk_hackflows_potential <- ::inherit("scripts/skills/skill", {
                 icon = getIcon()
                 tooltip = getTooltip()
             }];
+            local title = m.Name;
+            local cured = m.Failed ? null : stage.up(this, actor);
+            if (cured != null) {
+                title = cured.title;
+                changes.push(cured.item);
+            }
             // Show level up change
-            actor.addLevelUpChanges(m.Name, changes)
-            if (!m.Failed) stage.up(this, actor);
+            actor.addLevelUpChanges(title, changes)
         }
     }
 
     function healOrRemoveBadTrait() {
-        if (cureInjury()) return;
+        local cured = cureInjury();
+        if (cured != null) return cured;
         local skills = getContainer();
         local bad = ::std.Player.BadTraitIds.filter(@(_, id) skills.hasSkill(id));
-        if (bad.len() == 0) return;
+        if (bad.len() == 0) return null;
         local removed = skills.getSkillByID(bad[::Math.rand(0, bad.len() - 1)]);
         skills.remove(removed);
-        _showCured(removed, false);
+        return _cured(removed, false);
     }
 
     function cureInjury() {
         local removed = ::std.Player.removePermanentInjury(getContainer().getActor());
-        if (removed == null) return false;
-        _showCured(removed, true);
-        return true;
+        return removed == null ? null : _cured(removed, true);
     }
 
-    function _showCured(_skill, _injury) {
-        local actor = getContainer().getActor();
-        local flags = actor.getFlags();
+    function _cured(_skill, _injury) {
+        local flags = getContainer().getActor().getFlags();
         flags.set("hackflows.potential_cured_injury", _injury);
         flags.set("hackflows.potential_cured", _skill.getName());
-        local title = _injury ? "Rising Potential fixes" : "Rising Potential removes";
-        actor.addLevelUpChanges(title, [{
-            id = _skill.getID()
-            icon = _skill.getIcon()
-            tooltip = _skill.getTooltip()
-            removed = true
-        }]);
+        local fixes = "Rising Potential grows and fixes";
+        local removes = "Rising Potential grows and removes";
+        return {
+            title = _injury ? fixes : removes
+            item = {
+                id = _skill.getID()
+                icon = _skill.getIcon()
+                tooltip = _skill.getTooltip()
+                removed = true
+            }
+        };
     }
 
     function addPerkTrees(_categories, _exclude = []) {

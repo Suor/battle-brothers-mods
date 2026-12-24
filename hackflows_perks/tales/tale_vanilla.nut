@@ -35,8 +35,7 @@ test("vanilla: Potential grows through all its stages and survives a save", func
         ["perk.hackflows.potential_2", false, ["trait.clumsy"]], "[stage, clumsy, shown as removed] at level 8");
     t.eq(::HPV.levelUpLines(bro), [
         ["Promising Potential", ["perk.hackflows.potential_1"]],
-        ["Rising Potential", ["perk.hackflows.potential_2"]],
-        ["Rising Potential removes", ["trait.clumsy"]]
+        ["Rising Potential grows and removes", ["perk.hackflows.potential_2", "trait.clumsy"]]
     ], "level up dialog's lines");
     local tree = ::TooltipEvents.general_queryUIPerkTooltipData(bro.getID(), "perk.hackflows.potential_2")
         .filter(@(_, row) row.type == "description")[0].text;
@@ -70,8 +69,8 @@ test("vanilla: Rising Potential cures a permanent injury before a bad trait", fu
     t.eq([::HPV.potentialID(bro), bro.getSkills().query(::Const.SkillType.PermanentInjury).len(),
           bro.getSkills().hasSkill("trait.clumsy")],
         ["perk.hackflows.potential_2", 0, true], "[stage, permanent injuries, clumsy] at level 8");
-    t.eq(::HPV.levelUpLines(bro).top(), ["Rising Potential fixes", ["injury.brain_damage"]],
-        "level up dialog's last line");
+    t.eq(::HPV.levelUpLines(bro).top(), ["Rising Potential grows and fixes",
+        ["perk.hackflows.potential_2", "injury.brain_damage"]], "level up dialog's last line");
     t.eq(potential.getTooltip().filter(@(_, row) row.id == 8)[0].text, "Cured Brain Damage", "the effect tooltip's cured line");
 });
 
