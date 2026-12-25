@@ -6,7 +6,7 @@ this.perk_necro_possess <- this.inherit("scripts/skills/skill", {
         this.m.Name = perk.Name;
         this.m.Description = perk.Tooltip;
         this.m.Icon = perk.Icon;
-        this.m.Icon = perk.IconDisabled;
+        this.m.IconDisabled = perk.IconDisabled;
 
         this.m.Type = this.Const.SkillType.Perk;
         this.m.Order = this.Const.SkillOrder.Perk;
