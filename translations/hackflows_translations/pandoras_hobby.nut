@@ -3498,7 +3498,7 @@ local pairs = [
     // FILE: scripts/retinue/pandora_trainers/ph_alch_00.nut
     {
         en = "101 Ways to Make Snake Oil"
-        ru = "101 способ сварить змеиное масло"
+        ru = "101 рецепт змеиного масла"
     }
     {
         en = "Has a 25% chance of not consuming any crafting component used by you"
@@ -3559,7 +3559,7 @@ local pairs = [
     // FILE: scripts/retinue/pandora_trainers/ph_anat_31.nut
     {
         en = "Purging Transient Infirmity"
-        ru = "Изгнание преходящей немощи"
+        ru = "Изгнание бренной немощи"
     }
     {
         en = "Allows sickness to be treated at the Temple"
@@ -3791,7 +3791,7 @@ local pairs = [
     // FILE: scripts/retinue/pandora_trainers/ph_medic_20.nut
     {
         en = "Emergency Field Medicine"
-        ru = "Неотложная полевая медицина"
+        ru = "Первая помощь в поле"
     }
     {
         en = "Makes every man without a permanent injury guaranteed to survive an otherwise fatal blow"
@@ -3808,12 +3808,12 @@ local pairs = [
     }
     {
         en = "Improved Wound Care and You"
-        ru = "Вы и улучшенный уход за ранами"
+        ru = "Уход за ранами и вы"
     }
     // FILE: scripts/retinue/pandora_trainers/ph_medic_30.nut
     {
         en = "Improved Wound Care & You"
-        ru = "Вы и улучшенный уход за ранами"
+        ru = "Уход за ранами и вы"
     }
     {
         en = "Increases hitpoint recovery by 1 per hour"
@@ -4033,7 +4033,7 @@ local pairs = [
     // FILE: scripts/retinue/pandora_trainers/ph_smith_00.nut
     {
         en = "The Art of Gear Repair"
-        ru = "Искусство починки снаряжения"
+        ru = "Искусство починки"
     }
     {
         en = "Increases repair speed by 20%"
