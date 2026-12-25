@@ -1002,6 +1002,11 @@ local pairs = [
         en = "Papalocoatl"
         ru = "Папалокоатль"
     }
+    // FILE: mod_pandoras_hobby/config/tooltips.nut
+    {
+        en = "Learn Skill"
+        ru = "Выучить умение"
+    }
     // FILE: mod_pandoras_hobby/hooks/entity/tactical/enemies/alp.nut
     // en = "alp"
     // FILE: mod_pandoras_hobby/hooks/entity/tactical/enemies/direwolf.nut
