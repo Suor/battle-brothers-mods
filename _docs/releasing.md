@@ -3,7 +3,8 @@
 `TO_RELEASE.md` tracks what is ready; `make cl` in the repo root lists unreleased commits per mod. Screenshots for a
 mod's page: `_docs/screenshots.md`.
 
-1. Ready check: nothing half-done, known bugs fixed, `make check` and the mod's tales pass; README, screenshots
+1. Ready check: nothing half-done, known bugs fixed, `make check` and the mod's tales pass,
+   in the original game too (`bbtales.py --env game`); README, screenshots
    (`_screenshots/`) and a banner (`_images/<mod>-banner.png`) exist and show the current version. What the steps below do (tag,
    CHANGELOG, version bump, Makefile `URL`/`DISCORD`, committing) is the release itself, never a blocker. Deps the
    new version needs (stdlib, Rosetta, ...) must be released already; raise the mod's guards
