@@ -150,6 +150,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         agent.addBehavior(::new("scripts/ai/autopilot_heal_ally"));
         agent.addBehavior(::new("scripts/ai/autopilot_bestial_vigor"));
         agent.addBehavior(::new("scripts/ai/autopilot_taunt"));
+        agent.addBehavior(::new("scripts/ai/autopilot_play_song"));
         local dogsMode = ::Autopilot.conf("dogsMode");
         if (dogsMode != "never") {
             local dogs = ::new("scripts/ai/autopilot_unleash_dog");

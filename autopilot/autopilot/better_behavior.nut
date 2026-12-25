@@ -14,6 +14,9 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
     ::Const.AI.Behavior.Order.ThrowBomb, ::Const.AI.Behavior.Score.ThrowBomb);
 ::MSU.AI.addBehavior("AP_VoiceOfDavkul", "AP.VoiceOfDavkul",
     ::Const.AI.Behavior.Order.BoostStamina, ::Const.AI.Behavior.Score.Rally);
+// Vanilla's Rally, which Hardened halves for its leaders to fight more
+::MSU.AI.addBehavior("AP_PlaySong", "AP.PlaySong",
+    ::Const.AI.Behavior.Order.BoostStamina, 130);
 ::MSU.AI.addBehavior("AP_Taunt", "AP.Taunt",
     ::Const.AI.Behavior.Order.Shieldwall, ::Const.AI.Behavior.Score.Shieldwall);
 ::MSU.AI.addBehavior("AP_BestialVigor", "AP.BestialVigor",
