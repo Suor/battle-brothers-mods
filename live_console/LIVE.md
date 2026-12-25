@@ -48,6 +48,9 @@ the watcher's `patched` line does.
 - in objects made before: actors with their skills, items, agents and behaviors, the stash, the states with their
   screens, the turn bar, the camera director (`::Live.objects()`).
 
+A fix of the page goes in as `<name>.js` with the same first line, its last expression is the answer. It has nothing
+like `::Live.hook`: change the prototype and the elements already made, and make sending it again harmless.
+
 So a patch lasts the game run, through battles and loads. Sent again, it replaces its own wrappers.
 
 Never hook `use` of `scripts/skills/skill`: under Reforged and MSU every attack then failed with a wrong `this`,

@@ -18,8 +18,8 @@ Serves one command on 127.0.0.1:7779 until the game's page polls it and posts th
 --client and --clients also serve 7780, the Funnel's backend on p1; --client serves only that machine.
 An expression's value is printed; Squirrel statements run as they are (`return x` for a value).
 --watch holds both ports and writes to watch.log; a command or another --watch run meanwhile goes through it.
---watch also sends patches/<client>/*.nut to the game once a run, the live hotfixes till a release: one starts with
-`// patches: <mod> <build>` and calls ::Live.hook() (LIVE.md); on another build of that mod it's obsolete.
+--watch also sends patches/<client>/*.nut and *.js to the game once a run, the live hotfixes till a release: one starts
+with `// patches: <mod> <build>`, a .nut calls ::Live.hook() (LIVE.md); on another build of that mod it's obsolete.
 Exit code: 0 ok, 1 the code failed, 2 no answer from the game.
 """
 import argparse, glob, json, os, queue, re, subprocess, sys, threading, time, uuid
@@ -308,10 +308,11 @@ class Watch:
                 json.dump(known, f, indent=2, ensure_ascii=False)
 
     def patch(self, c, builds):
-        """Sends patches/<client>/*.nut once a run; one made on another build of its mod is obsolete."""
-        for path in sorted(glob.glob(os.path.join(PATCHES, self.names.get(c.id, c.id), "*.nut"))):
-            name = os.path.basename(path)[:-4]
-            if name in c.patched:
+        """Sends patches/<client>/*.nut and *.js once a run; one made on another build of its mod is obsolete."""
+        for path in sorted(glob.glob(os.path.join(PATCHES, self.names.get(c.id, c.id), "*.*"))):
+            name, ext = os.path.splitext(os.path.basename(path))
+            lang = {".nut": "sq", ".js": "js"}.get(ext)
+            if not lang or name in c.patched:
                 continue
             c.patched.add(name)
             with open(path) as f:
@@ -322,7 +323,7 @@ class Watch:
             elif builds.get(m[1]) != m[2]:
                 self.out(c, "patch obsolete", f"{name}: made for {m[1]} {m[2]}, the game has {builds.get(m[1])}")
             else:
-                self.ask(c, "sq", code, lambda r, name=name: self.patched(c, name, r))
+                self.ask(c, lang, code, lambda r, name=name: self.patched(c, name, r))
 
     def patched(self, c, name, r):
         if not r["ok"]:
