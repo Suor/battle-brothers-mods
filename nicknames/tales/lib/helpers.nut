@@ -62,7 +62,8 @@
         local idx = ::Const.Attributes[attr == "Stamina" ? "Fatigue" : attr];
         local stars = idx < talents.len() ? talents[idx] : 0;
         if (stars > 0 && _props[attr] >= high - stars + 1) out.push("attr." + attr + ".high");
-        if (stars == 0 && _props[attr] <= low) out.push("attr." + attr + ".low");
+        if (stars == 0 && _props[attr] <= low && _props[attr] < high)
+            out.push("attr." + attr + ".low");
     }
     out.sort();
     return out;

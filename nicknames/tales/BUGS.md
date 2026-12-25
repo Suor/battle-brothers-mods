@@ -348,6 +348,24 @@ None.
     someone.makeBro()` (a tail call to code whose `this` isn't the event) wouldn't count as in an event. No vanilla,
     Legends or Reforged event recruit is known to be made that way; not checked across all their events.
 
+### KB8. Every non-human recruit counts as cheap — fixed 2026-12-25
+- Mods: Non-Human Recruits (https://www.nexusmods.com/battlebrothers/mods/1326), seen on 1.6.0.
+- Symptoms: `cost.low` and its titles for all of them, a Necrosavant for 120 crowns a day too.
+- Cause: their `DailyCost` is 0, the wage is in the `NHRWage` flag, set after `setStartValuesEx()`
+  and so after the title. An Indebted's 0 is real, so 0 can't mean "unknown".
+- Fix: `background.nhr_*` is always `cost.high`, all their wages are 30 and up.
+- Tale: `nonhuman::KB8`.
+
+### KB9. Non-human recruits have low attributes — fixed 2026-12-25
+- Mods: the same.
+- Symptoms: `attr.*.low` for each attribute without talent stars, so an Unhold could be "the Pale"
+  for low Hitpoints.
+- Cause: most of their attribute ranges have no spread, the only value was taken for the lowest one.
+  A Wolfrider's wolf also lowered two: it's an accessory, but works through an effect, which wasn't
+  subtracted as equipment is.
+- Fix: a value is low only below the range's top; the wolf's effect is subtracted.
+- Tale: `nonhuman::KB9`.
+
 ## Not bugs / skipped
 
 ### N3. Factor sets that vanilla generation can't produce — not a bug (by design), informational

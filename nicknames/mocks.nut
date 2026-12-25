@@ -149,6 +149,7 @@ function makeBro(bgId, bgAttrs = null, traits = [], talents = null, baseProps = 
                     foreach (inj in injuryList) if (inj == id) return true;
                     return false;
                 }
+                function getSkillByID(_id) {return null}
                 function query(_type, _includeHidden = false) {
                     local result = [];
                     if (_type & ::Const.SkillType.Trait) result.extend(getAllSkillsOfType(::Const.SkillType.Trait));

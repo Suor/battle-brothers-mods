@@ -75,6 +75,9 @@ def.buildFactorSet <- function(_bro) {
     local props = _bro.getCurrentProperties();
     local baseProps = _bro.getBaseProperties(), withItems = baseProps.getClone();
     foreach (skill in _bro.getSkills().query(::Const.SkillType.Item, true)) skill.onUpdate(withItems);
+    // Non-Human Recruits' riding wolf is an accessory, but works through an effect
+    local mount = _bro.getSkills().getSkillByID("effects.nhr_wolf_mount");
+    if (mount != null) mount.onUpdate(withItems);
     local talents = _bro.m.Talents; // may be empty for event bros (setStartValuesEx with _addTraits=false)
     foreach (attr, br in def.BaseAttrRanges) {
         local low = br[0] + changeAttrs[attr][0], high =  br[1] + changeAttrs[attr][1];
@@ -83,7 +86,8 @@ def.buildFactorSet <- function(_bro) {
         local value = props[attr] - withItems[attr] + baseProps[attr];
         if (stars > 0 && value >= high - stars + 1)
             set["attr." + attr + ".high"] <- true;
-        if (stars == 0 && value <= low)
+        // a range may have no spread, its only value isn't low then
+        if (stars == 0 && value <= low && value < high)
             set["attr." + attr + ".low"] <- true;
     }
 
@@ -93,8 +97,10 @@ def.buildFactorSet <- function(_bro) {
     else set["type.melee"] <- true;
 
     // elite or cheap
-    if (bg.m.DailyCost >= 20) set["cost.high"] <- true;
-    if (bg.m.DailyCost <= 10) set["cost.low"] <- true;
+    // Non-Human Recruits' DailyCost is 0, their real wage is set after the title and is always high
+    local cost = bg.getID().find("background.nhr_") == 0 ? 30 : bg.m.DailyCost;
+    if (cost >= 20) set["cost.high"] <- true;
+    if (cost <= 10) set["cost.low"] <- true;
 
     // group.* - groups of background
     if (bg.m.IsOffendedByViolence) set["group.peaceful"] <- true;
