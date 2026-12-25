@@ -23,10 +23,11 @@ local songs = {
 local possibleSkills = [];
 foreach (id, _ in songs) possibleSkills.push(id);
 
-// A bard plays for the allies in a fight, comes closer when all of them are out of earshot
+// A bard plays for the allies in a fight, from where more of them hear him and no foe comes at him
 this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost_stamina", {
     m = {
         FoeRange = 5,
+        MaxChecks = 32,
         Radius = 0
     },
     function create() {
@@ -34,6 +35,7 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         this.m.Order = ::Const.AI.Behavior.Order.AP_PlaySong;
         this.m.PossibleSkills = possibleSkills;
         this.behavior.create();
+        this.m.IsThreaded = true;
     }
 
     function getSong(_entity) {
@@ -44,22 +46,55 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         return null;
     }
 
-    function getFighters(_entity) {
-        local foes = [];
+    // Allies in a fight with something to gain from the song
+    function getListeners(_entity, _song) {
+        local foes = [], ret = [];
         foreach (o in this.getAgent().getKnownOpponents())
             if (::std.Actor.isValidTarget(o.Actor)) foes.push(o.Actor.getTile());
-        local id = _entity.getID(), range = this.m.FoeRange;
-        return ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction()).filter(
-            function (_, a) {
-                if (a.getID() == id || !::std.Actor.isValidTarget(a)) return false;
-                if (a.getMoraleState() == ::Const.MoraleState.Ignore) return false;
-                local tile = a.getTile();
-                foreach (foe in foes) if (foe.getDistanceTo(tile) <= range) return true;
-                return false;
-            });
+        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction())) {
+            if (a.getID() == _entity.getID() || !::std.Actor.isValidTarget(a)) continue;
+            local morale = a.getMoraleState(), tile = a.getTile(), range = this.m.FoeRange;
+            if (morale == ::Const.MoraleState.Ignore) continue;
+            if (!::std.Array.any(foes, @(foe) foe.getDistanceTo(tile) <= range)) continue;
+            local gain = _song.gain(a, _entity);
+            if (gain == 0) continue;
+            gain += ::Math.max(0, ::Const.MoraleState.Steady - morale);
+            ret.push({Tile = tile, Gain = gain});
+        }
+        return ret;
+    }
+
+    function getGain(_listeners, _tile, _radius) {
+        local gain = 0;
+        foreach (l in _listeners) if (l.Tile.getDistanceTo(_tile) <= _radius) gain += l.Gain;
+        return gain;
+    }
+
+    // As ai_keep_safe sees it, so that the two agree on where it's safe
+    function getDanger(_keepSafe, _foes, _tile, _entity) {
+        local danger = 0.0;
+        foreach (foe in _foes) danger += _keepSafe.getDangerFromActor(foe, _tile, _entity);
+        return danger;
+    }
+
+    // Tiles a turn's walk may reach where the song is worth over _min, the best first
+    function getSpots(_entity, _listeners, _radius, _min) {
+        local ap = _entity.getActionPoints(), myTile = _entity.getTile(), tiles = [], ret = [];
+        // A tile takes 2 AP at least
+        ::Tactical.queryTilesInRange(myTile, 1, ::Math.max(1, ap / 2), false, [],
+            @(_tile, _tag) _tag.push(_tile), tiles);
+        foreach (tile in tiles) {
+            if (!tile.IsEmpty) continue;
+            local gain = this.getGain(_listeners, tile, _radius);
+            if (gain > _min)
+                ret.push({Tile = tile, Gain = gain, Dist = tile.getDistanceTo(myTile)});
+        }
+        ret.sort(@(a, b) b.Gain <=> a.Gain || a.Dist <=> b.Dist);
+        return ret;
     }
 
     function onEvaluate(_entity) {
+        // Function is a generator.
         this.m.Skill = null;
         this.m.TargetTile = null;
         if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP) return 0;
@@ -68,32 +103,77 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         if (skill == null) return 0;
 
         local song = songs[skill.getID()], radius = song.Radius(skill), myTile = _entity.getTile();
+        local listeners = this.getListeners(_entity, song);
+        if (listeners.len() == 0) return 0;
         local score = ::Const.AI.Behavior.Score.AP_PlaySong
             * this.getProperties().BehaviorMult[this.m.ID];
-        local gain = 0, nearest = null, distance = null;
-        foreach (a in this.getFighters(_entity)) {
-            local d = a.getTile().getDistanceTo(myTile);
-            if (distance == null || d < distance) {
-                nearest = a.getTile();
-                distance = d;
-            }
-            if (d > radius) continue;
-            local worth = song.gain(a, _entity);
-            if (worth > 0)
-                gain += worth + ::Math.max(0, ::Const.MoraleState.Steady - a.getMoraleState());
-        }
-        if (nearest == null) return 0;
+        local gain = this.getGain(listeners, myTile, radius);
+        local canPlay = skill.isUsable() && skill.isAffordable();
+        // A song next turn is worth a half of the one now
+        local worth = canPlay ? gain : gain * 0.5;
 
-        if (distance > radius) {
-            if (_entity.getCurrentProperties().IsRooted || _entity.m._autopilot.careful
-                || myTile.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) return 0;
-            local cost = ::Autopilot.walkCost(_entity, nearest, radius);
-            if (cost == null || cost.Tiles == 0) return 0;
-            this.m.TargetTile = nearest;
-            this.m.Radius = radius;
-            return score * 0.5;
+        if (!_entity.getCurrentProperties().IsRooted && !_entity.m._autopilot.careful
+            && !myTile.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) {
+            local keepSafe = this.getAgent().getBehavior(::Const.AI.Behavior.ID.KeepSafe);
+            local foes = this.getPotentialDanger(true);
+            local danger = this.getDanger(keepSafe, foes, myTile, _entity);
+            // With no line to stand behind he'd only run
+            local flee = danger > 0
+                && this.getProperties().BehaviorMult[::Const.AI.Behavior.ID.KeepSafe] > 0;
+            if (flee) danger = 0;
+            local best = null, bestWorth = flee ? 0 : worth, checks = 0;
+            local fatigueLeft = _entity.getFatigueMax() - _entity.getFatigue();
+            yield null;
+
+            local time = ::Time.getExactTime();
+            foreach (spot in this.getSpots(_entity, listeners, radius, bestWorth)) {
+                if (spot.Gain <= bestWorth || checks >= this.m.MaxChecks) break;
+                if (this.isAllottedTimeReached(time)) {
+                    yield null;
+                    time = ::Time.getExactTime();
+                }
+                local cost = ::Autopilot.walkCost(_entity, spot.Tile);
+                if (cost == null || !cost.IsComplete) continue;
+                local plays = canPlay
+                    && fatigueLeft >= cost.FatigueRequired + skill.getFatigueCost()
+                    && _entity.getActionPoints() >= cost.ActionPointsRequired
+                        + skill.getActionPointCost();
+                local spotWorth = plays ? spot.Gain : spot.Gain * 0.5;
+                if (spotWorth <= bestWorth) continue;
+                checks++;
+                if (this.getDanger(keepSafe, foes, spot.Tile, _entity) > danger) continue;
+                best = spot.Tile;
+                bestWorth = spotWorth;
+            }
+            if (best != null) {
+                this.m.TargetTile = best;
+                this.m.Radius = 0;
+                score *= 0.1 * bestWorth;
+                if (flee) {
+                    score = ::Math.maxf(score, keepSafe.getScore());
+                    keepSafe.m.Score = 0;
+                }
+                return score;
+            }
+
+            // Playing first would leave no AP to walk off
+            if (flee && keepSafe.getScore() > 0) return 0;
+
+            // Everybody is over a turn away
+            if (gain == 0 && !flee) {
+                local nearest = null;
+                foreach (l in listeners)
+                    if (nearest == null || l.Tile.getDistanceTo(myTile)
+                        < nearest.getDistanceTo(myTile)) nearest = l.Tile;
+                local cost = ::Autopilot.walkCost(_entity, nearest, radius);
+                if (cost == null || cost.Tiles == 0
+                    || this.getDanger(keepSafe, foes, cost.End, _entity) > danger) return 0;
+                this.m.TargetTile = nearest;
+                this.m.Radius = radius;
+                return score * 0.5;
+            }
         }
-        if (gain == 0 || !skill.isUsable() || !skill.isAffordable()) return 0;
+        if (gain == 0 || !canPlay) return 0;
         this.m.Skill = skill;
         // As vanilla's rally: 0.1 of the base score per point
         return score * 0.1 * gain * this.getFatigueScoreMult(skill);

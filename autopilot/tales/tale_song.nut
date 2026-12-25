@@ -6,7 +6,8 @@
 // include: lib/helpers.nut
 
 // Torkel with a lute, Bertel and Wendel side by side _away tiles off him, a sturdy rooted thug
-// _foe tiles off Bertel on their far side. All is over after round _rounds.
+// _foe tiles off them on their far side. All is over after round _rounds. Bertel may stand
+// closer, _bertel tiles off Torkel.
 
 local Hardened = ::Tales.factor("hardened");
 local Song = Hardened ? "actives.hd_battle_song" : "actives.bard_play";
@@ -23,7 +24,7 @@ local function freeRow(_spots) {
         }
     throw "no free row";
 }
-local function lute(t, _away, _foe, _rounds, _then = null) {
+local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local bro = ::Tales.byName("Torkel");
@@ -36,7 +37,7 @@ local function lute(t, _away, _foe, _rounds, _then = null) {
         before = [function (_e, t) {
             local nav = ::Tactical.getNavigator(), foe = ::Tales.hostiles()[0];
             local who = [bro, ::Tales.byName("Bertel"), ::Tales.byName("Wendel"), foe];
-            local tiles = freeRow([[0, 0], [_away, 0], [_away, 1], [_away + _foe, 0]]);
+            local tiles = freeRow([[0, 0], [_bertel || _away, 0], [_away, 1], [_away + _foe, 0]]);
             foreach (i, a in who) nav.teleport(a, tiles[i], null, null, false);
             t.state.placed <- [who, tiles.map(@(tile) tile.ID)];
             foe.getBaseProperties().Hitpoints += 1000;
@@ -50,6 +51,9 @@ local function lute(t, _away, _foe, _rounds, _then = null) {
             return who.filter(@(i, a) a.getTile().ID != ids[i]).len() == 0;
         }],
         each = function (_st, t) {
+            local at = bro.getTile();
+            t.state.off <- ["Bertel", "Wendel"].map(
+                @(name) ::Tales.byName(name).getTile().getDistanceTo(at));
             if (::Time.getRound() > _rounds) ::Tales.killAll();
         }});
     return t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
@@ -108,5 +112,42 @@ test("plays from behind the line", {needs = ["map"]}, function (t) {
     t.probe("turn ends", t.state.ends);
     t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
     t.ok(::APT.autoUses("Torkel").filter(@(_, u) u.what == Song).len() > 0, "plays");
+    t.eq(t.state.ends.filter(@(_, e) e[1] > 0), [], "turn ends within a free foe's reach");
+});
+
+test("steps closer for more allies to hear", function (t) {
+    local radius = Hardened ? 4 : 6;
+    yield lute(t, radius + 1, 1, 3, null, radius - 1);
+    t.probe("Bertel and Wendel off", t.state.off);
+    t.ok(songs(t).len() > 0, "plays");
+    t.eq(t.state.off.filter(@(_, d) d > radius), [], "allies out of earshot");
+});
+
+// [round, allies in earshot, all allies] of each song to come
+local function countHeard(_bro, _radius) {
+    local heard = [], play = _bro.getSkills().getSkillByID(Song), use = play.use;
+    play.use <- function (_tile, _forFree = false) {
+        local others = ::APT.company().filter(@(_, a) a.getID() != _bro.getID());
+        local at = _bro.getTile();
+        local near = others.filter(@(_, a) a.getTile().getDistanceTo(at) <= _radius);
+        heard.push([::Time.getRound(), near.len(), others.len()]);
+        return use.call(this, _tile, _forFree);
+    };
+    return heard;
+}
+test("in a bigger fight plays for most, out of the foes' reach", {needs = ["map"]}, function (t) {
+    ::APT.stressCompany();
+    local bro = ::Tales.byName("Torkel"), radius = Hardened ? 4 : 6;
+    ::Tales.equip(bro, "scripts/items/weapons/lute");
+    ::APT.clearBag(bro);
+    t.state.restore <- ::Tales.tolerateRfAI();
+    local heard = countHeard(bro, radius);
+    yield ::APT.behindLine(t, "Torkel", 6);
+    t.state.restore();
+    t.probe("heard", heard);
+    t.probe("turn ends", t.state.ends);
+    t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
+    t.ok(heard.len() > 0, "plays");
+    t.eq(heard.filter(@(_, h) h[1] * 2 < h[2]), [], "songs less than a half hears");
     t.eq(t.state.ends.filter(@(_, e) e[1] > 0), [], "turn ends within a free foe's reach");
 });

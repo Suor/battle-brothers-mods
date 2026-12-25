@@ -260,9 +260,9 @@
     };
 }
 
-// _name kept back, the rest of the company fit, three thugs coming. At the end of each of his turns t.state.ends gets
+// _name kept back, the rest of the company fit, _foes thugs coming. At the end of each of his turns t.state.ends gets
 // [round, foes in no zone of control who can reach him next turn, all who can, tiles to the nearest ally].
-::APT.behindLine <- function (_t, _name) {
+::APT.behindLine <- function (_t, _name, _foes = 3) {
     ::APT.probeReset();
     local last = {who = null}, keepSafe = ::new("scripts/ai/tactical/behaviors/ai_keep_safe");
     local ends = _t.state.ends <- [];
@@ -282,7 +282,7 @@
         }
         last.who = who;
     }});
-    return _t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    return _t.battle({entities = ::Tales.thugs(_foes), player = p.fn, maxFrames = 30000});
 }
 
 // Torkel alone with a hunting bow and an arming sword in the bag; a 1-HP thug next to him, so he draws the sword and
