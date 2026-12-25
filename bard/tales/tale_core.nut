@@ -75,8 +75,11 @@ test("Play: allies within 6 tiles rest and take heart, once a round", function (
         out.bard <- [b.getFatigue(), b.getSkills().hasSkill(Song)];
         out.n <- others.len();
         out.got <- gains();
-        play(b);
-        out.again <- gains();
+        out.again <- [play(b), b.getFatigue()];
+        // Another bard's song
+        foreach (a in others.slice(1))
+            a.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
+        out.second <- gains();
     }]);
     // The first ally stands away, out of reach
     local expected = [[30, 0]];
@@ -84,7 +87,8 @@ test("Play: allies within 6 tiles rest and take heart, once a round", function (
     t.eq(out.used, true, "played");
     t.eq(out.bard, [20, false], "the bard pays and gets nothing");
     t.eq(out.got, expected, "fatigue and resolve gained");
-    t.eq(out.again, expected, "no more on a second play the same round");
+    t.eq(out.again, [false, 20], "not played twice a round");
+    t.eq(out.second, expected, "no more from a second bard the same round");
 });
 
 test("Play: the song fades after the ally's second turn", function (t) {
@@ -100,6 +104,21 @@ test("Play: the song fades after the ally's second turn", function (t) {
     });
     local n = allies(t.state.bard).len();
     t.eq([rounds[0], rounds[1], rounds[3]], [n, n, 0], "allies with the song by round");
+});
+
+test("Play: can be played again next round", function (t) {
+    local out = t.state.out <- {};
+    yield battle(t, function (t) {
+        play(t.state.bard);
+        t.state.start <- ::Tactical.TurnSequenceBar.getCurrentRound();
+    }, function (t) {
+        local bar = ::Tactical.TurnSequenceBar, b = t.state.bard;
+        if (bar.getCurrentRound() == t.state.start) return false;
+        if (bar.getActiveEntity().getID() != b.getID()) return false;
+        t.state.out.again <- play(b);
+        return true;
+    });
+    t.eq(out.again, true);
 });
 
 test("Play: can't be played in an enemy's zone of control", function (t) {

@@ -3,7 +3,9 @@ local function color(_text, _kind) {
 }
 
 this.bard_play_skill <- this.inherit("scripts/skills/skill", {
-    m = {},
+    m = {
+        IsSpent = false
+    },
     function create() {
         this.m.ID = "actives.bard_play";
         this.m.Name = "Play";
@@ -33,7 +35,7 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
                 + color(p.FatigueRelief, "Positive") + " Fatigue and gain "
                 + color("+" + p.Resolve, "Positive") + " Resolve for " + p.Turns + " turns"});
         ret.push({id = 11, type = "text", icon = "ui/icons/warning.png",
-            text = "An ally rests from the music once a round"});
+            text = "Can be used once a round"});
         if (this.isEngaged())
             ret.push({id = 12, type = "text", icon = "ui/tooltips/warning.png",
                 text = color("Can not be used because this character is engaged in melee",
@@ -48,10 +50,15 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
     }
 
     function isUsable() {
-        return this.skill.isUsable() && !this.isEngaged();
+        return this.skill.isUsable() && !this.m.IsSpent && !this.isEngaged();
+    }
+
+    function onTurnStart() {
+        this.m.IsSpent = false;
     }
 
     function onUse(_user, _targetTile) {
+        this.m.IsSpent = true;
         local myTile = _user.getTile();
         foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
             if (a.getID() == _user.getID() || !a.isAlive() || !a.isPlacedOnMap()) continue;
