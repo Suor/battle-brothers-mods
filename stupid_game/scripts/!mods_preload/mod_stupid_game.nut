@@ -12,12 +12,17 @@ mod.queue(">mod_rosetta", ">mod_reforged", ">mod_backgrounds_reforged", "<mod_us
     }
 
     // More Promised Potentials! Mostly for Reforged
+    local function isCheap(_background) {
+        // Non-Human Recruits' DailyCost is 0, their real wage is set later and is always high
+        if (_background.getID().find("background.nhr_") == 0) return false;
+        return _background.m.DailyCost <= 10; // Already get +1 at this stage
+    }
     if (::Hooks.hasMod("mod_reforged")) {
         mod.hookTree("scripts/skills/backgrounds/character_background", function (q) {
             q.onBuildPerkTree = @(__original) function () {
                 __original();
                 ::logInfo("sg: fixing " + this.getName() + " DailyCost=" + this.m.DailyCost);
-                if (this.m.DailyCost <= 10) { // Already get +1 at this stage
+                if (isCheap(this)) {
                     local perkTree = this.getContainer().getActor().getPerkTree();
                     perkTree.addPerkGroup("pg.rf_pauper");
                 }
@@ -26,7 +31,7 @@ mod.queue(">mod_rosetta", ">mod_reforged", ">mod_backgrounds_reforged", "<mod_us
     } else if ("HackflowsPerks" in getroottable() && "isPauper" in ::HackflowsPerks) {
         local isPauper = ::HackflowsPerks.isPauper;
         ::HackflowsPerks.isPauper = function (_bro) {
-            return isPauper(_bro) || _bro.getBackground().m.DailyCost <= 10; // Already got +1 by now
+            return isPauper(_bro) || isCheap(_bro.getBackground());
         }
     }
 
