@@ -108,7 +108,7 @@ NICKNAMES_TITLES = Path(__file__).resolve().parent / "nicknames/titles.nut"
 BGPERKS_CHANCES = BBM / "mods/background_perks/background_perks/chances.nut"
 BGPERKS_FALLBACKS = BBM / "mods/background_perks/background_perks/fallbacks.nut"
 
-GROUPS = ("combat", "lowborn", "noble", "pauper", "peaceful")
+GROUPS = ("combat", "lowborn", "necro", "noble", "pauper", "peaceful")
 
 KNOWN_MODS = ("xbe", "reforged", "background_perks", "necro", "druid",
               "heroic", "lone_chosen", "north", "offp", "black_pyramid")
@@ -1173,6 +1173,7 @@ def _bg_groups(bg, data):
     if "IsNoble" in bg.flags: groups.add("noble")
     if "IsLowborn" in bg.flags: groups.add("lowborn")
     if bg.id in data.paupers: groups.add("pauper")
+    if bg.id == "background.necro": groups.add("necro")
     return groups
 
 

@@ -56,3 +56,21 @@ test("a trait still lowers an attribute with no spread", function (t) {
     t.eq(::NickT.factorsWithPrefix(fs, "attr."), ["attr.Stamina.low"]);
     ::World.getTemporaryRoster().clear();
 });
+
+test("a non-human gets the group of its kind", function (t) {
+    ::NickT.resetState();
+    local got = {};
+    foreach (name in backgrounds) {
+        local fs = ::NickT.factorsWithPrefix(::Nicknames.buildFactorSet(plain(name)), "group.");
+        fs = fs.filter(@(_, f) f != "group.combat" && f != "group.lowborn");
+        if (fs.len() > 0) got[name.slice(4, name.find("_background"))] <- fs;
+    }
+    t.eq(got, {
+        orc_young = ["group.orc"], orc_warrior = ["group.orc"], orc_berserker = ["group.orc"]
+        goblin_skirmisher = ["group.goblin"], goblin_ambusher = ["group.goblin"]
+        goblin_shaman = ["group.goblin"], goblin_wolfrider = ["group.goblin"]
+        unhold = ["group.unhold"], unhold_bog = ["group.unhold"], unhold_frost = ["group.unhold"]
+        necromancer = ["group.necro"]
+    });
+    ::World.getTemporaryRoster().clear();
+});

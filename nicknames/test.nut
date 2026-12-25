@@ -228,6 +228,12 @@ local broNotLowborn = makeBro("background.farmhand");
 assert(!("group.lowborn" in def.buildFactorSet(broNotLowborn)));
 print("group.lowborn OK\n");
 
+// group.necro: Proper Necro's and Non-Human Recruits' necromancers, but not a necrosavant
+foreach (id in ["background.necro", "background.nhr_necromancer"])
+    assert("group.necro" in def.buildFactorSet(makeBro(id)));
+assert(!("group.necro" in def.buildFactorSet(makeBro("background.nhr_necrosavant"))));
+print("group.necro OK\n");
+
 
 // ── def.Aliases tests ────────────────────────────────────────────────────────
 

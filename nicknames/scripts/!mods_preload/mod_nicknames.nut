@@ -41,6 +41,15 @@ def.PauperBackgrounds <- {
     "background.hackflows_drifter": true
 };
 
+// Start of a background id -> its group
+def.BackgroundGroups <- {
+    "background.nhr_orc_": "group.orc"
+    "background.nhr_goblin_": "group.goblin"
+    "background.nhr_unhold": "group.unhold"
+    "background.nhr_necromancer": "group.necro"
+    "background.necro": "group.necro"
+};
+
 // Base attribute ranges before background modifiers
 def.BaseAttrRanges <- {
     Hitpoints = [50, 60],
@@ -108,6 +117,8 @@ def.buildFactorSet <- function(_bro) {
     if (bg.m.IsNoble) set["group.noble"] <- true;
     if (bg.m.IsLowborn) set["group.lowborn"] <- true;
     if (bg.getID() in def.PauperBackgrounds) set["group.pauper"] <- true;
+    foreach (start, group in def.BackgroundGroups)
+        if (bg.getID().find(start) == 0) set[group] <- true;
 
     local weapon = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
     // Rosetta adds Russian names of the same types, for MSU's isWeaponType(): factors are the English ones

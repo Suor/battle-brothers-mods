@@ -52,7 +52,9 @@ local KNOWN = {
         // player-character, shieldmaster/wolfmaster/moonkissed/duel_fighter on
         // already-titled bros, skald is never granted
         // Black Pyramid / Elemental — phobia granted at generation (15%)
-        "elem_fear_fire", "elem_fear_ice", "elem_fear_thunder"
+        "elem_fear_fire", "elem_fear_ice", "elem_fear_thunder",
+        // Pandora's Hobby, Elite Few
+        "ph_fear_nobles", "ph_hate_nobles", "ph_keener_trait", "master"
     ]
     background = [
         // vanilla
@@ -78,7 +80,14 @@ local KNOWN = {
         "hackflows_skirmisher", "hackflows_cartographer", "hackflows_dissenter", "hackflows_leper",
         "hackflows_atilliator", "hackflows_champion", "hackflows_folk_hero", "hackflows_paladin_commander",
         // other mods
-        "aspirant", "shaman", "necro", "oathbreaker"
+        "aspirant", "shaman", "necro", "oathbreaker", "companions_beastmaster",
+        // Blazing Deserts+
+        "crownling", "indemnifier", "priest", "treasure_hunter",
+        // Non-Human Recruits, nhr_necromancer is group.necro
+        "nhr_orc_young", "nhr_orc_warrior", "nhr_orc_berserker", "nhr_goblin_skirmisher",
+        "nhr_goblin_ambusher", "nhr_goblin_shaman", "nhr_goblin_wolfrider", "nhr_unhold",
+        "nhr_unhold_bog", "nhr_unhold_frost", "nhr_alp", "nhr_geist", "nhr_nachzehrer",
+        "nhr_necrosavant", "nhr_hexe", "nhr_schrat"
     ]
     attr = [
         "Hitpoints.high", "Hitpoints.low", "MeleeSkill.high", "MeleeSkill.low",
@@ -91,7 +100,8 @@ local KNOWN = {
               "firearm", "throwing", "sling", "staff", "musical"]
     type   = ["melee", "ranged"]
     cost   = ["high", "low"]
-    group  = ["peaceful", "combat", "noble", "lowborn", "pauper"]
+    group  = ["peaceful", "combat", "noble", "lowborn", "pauper",
+              "orc", "goblin", "unhold", "necro"]
     perk = [
         "adrenaline", "anticipation", "bags_and_belts", "backstabber", "battle_forged",
         "berserk", "brawny", "bullseye", "colossus", "coup_de_grace", "crippling_strikes",

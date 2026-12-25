@@ -52,6 +52,9 @@
 // trait.* (Black Pyramid / Elemental) — one phobia granted at generation (~15%)
 //   elem_fear_fire, elem_fear_ice, elem_fear_thunder
 //
+// trait.* (other mods)
+//   Pandora's Hobby: ph_fear_nobles, ph_hate_nobles, ph_keener_trait (overeager, trains too much)
+//   Elite Few: master
 //
 // background.*  (vanilla)
 //   assassin, farmhand, daytaler, sellsword, militia, servant, mason, miller, poacher, ratcatcher,
@@ -78,6 +81,12 @@
 // Lone Chosen: aspirant (also barbaric), shaman
 // Proper Necromancer: necro
 // Of Flesh and Faith Plus: oathbreaker
+// Accessory Companions: companions_beastmaster
+// Blazing Deserts+: crownling (pricey mercenary), indemnifier (slave guard),
+//   priest (stargazer), treasure_hunter
+// Non-Human Recruits: nhr_orc_young, nhr_orc_warrior, nhr_orc_berserker, nhr_goblin_skirmisher,
+//   nhr_goblin_ambusher, nhr_goblin_shaman, nhr_goblin_wolfrider, nhr_unhold, nhr_unhold_bog,
+//   nhr_unhold_frost, nhr_alp, nhr_geist, nhr_nachzehrer, nhr_necrosavant, nhr_hexe, nhr_schrat
 //
 // attr.*  (compared against background-adjusted base range)
 //   Hitpoints.high/low, MeleeSkill.high/low, RangedSkill.high/low, Bravery.high/low,
@@ -87,7 +96,9 @@
 //   melee   — bro has a melee background
 //   ranged  — bro has a ranged background
 //
-// group.* - groups of backgrounds: peaceful, combat, noble, lowborn, pauper
+// group.* - groups of backgrounds: peaceful, combat, noble, lowborn, pauper,
+//   orc, goblin, unhold (Non-Human Recruits),
+//   necro (Proper Necromancer's and Non-Human Recruits' necromancers)
 //
 // weapon.*  (main-hand weapon type)
 //   sword, axe, hammer, spear, dagger, mace, polearm, bow, crossbow, flail, cleaver, firearm, throwing
@@ -3856,5 +3867,395 @@ def.Titles <- [
     {ru = "Обормот", en = "the Scapegrace", factors = [
         ["trait.dumb", "trait.impatient"],
         ["background.brawler", "trait.dumb"],
+    ]}
+    {ru = "Огурец", en = "the Cucumber", factors = [
+        ["group.orc"],
+        ["group.goblin"],
+        ["trait.drunkard", "trait.tough"],
+        ["trait.drunkard", "attr.Initiative.high"],
+        ["trait.optimist", "trait.tough"],
+        ["group.orc", "trait.drunkard"],
+        ["group.goblin", "trait.tough"],
+    ]}
+    {ru = "Красавчик", en = "Pretty Boy", factors = [
+        ["group.orc"],
+        ["group.goblin", "trait.cocky"],
+        ["background.nhr_nachzehrer"],
+        ["injury.missing_nose"],
+        ["trait.cocky", "trait.athletic"],
+        ["trait.brute", "trait.cocky"],
+        ["background.hackflows_leper", "trait.optimist"],
+    ]}
+    {ru = "Сынок", en = "Sonny", factors = [
+        ["background.nhr_orc_young"],
+        ["background.nhr_orc_young", "trait.insecure"],
+        ["background.apprentice", "trait.insecure"],
+        ["background.squire", "trait.teamplayer"],
+        ["background.bastard", "trait.insecure"],
+        ["trait.tiny", "trait.insecure"],
+        ["trait.huge", "trait.insecure"],
+        ["perk.student", "trait.insecure"],
+    ]}
+    {ru = "Дитятко", en = "Big Baby", factors = [
+        ["background.nhr_orc_young"],
+        ["group.unhold"],
+        ["background.nhr_orc_young", "trait.huge"],
+        ["trait.huge", "trait.insecure"],
+        ["trait.huge", "trait.craven"],
+        ["trait.huge", "trait.fainthearted"],
+        ["background.apprentice", "trait.huge"],
+    ]}
+    {ru = "Детина", en = "Big Lad", factors = [
+        ["background.nhr_orc_young", "trait.strong"],
+        ["group.orc", "trait.dumb"],
+        ["group.unhold", "trait.strong"],
+        ["trait.huge"],
+        ["trait.huge", "trait.strong"],
+        ["trait.huge", "trait.dumb"],
+        ["trait.strong", "trait.dumb"],
+        ["trait.strong", "trait.optimist"],
+        ["trait.huge", "attr.Hitpoints.high"],
+        ["perk.colossus", "trait.huge"],
+        ["perk.brawny", "trait.huge"],
+        ["background.farmhand", "trait.strong"],
+        ["background.lumberjack", "trait.huge"],
+        ["background.apprentice", "trait.strong"],
+        ["background.daytaler", "trait.huge"],
+    ]}
+    {ru = "Капуста", en = "Cabbage Head", factors = [
+        ["background.nhr_orc_warrior"],
+        ["background.nhr_orc_warrior", "trait.tough"],
+        ["trait.paranoid", "trait.fat"],
+        ["background.farmhand", "trait.dumb"],
+        ["background.hackflows_gardener"],
+        ["trait.elem_fear_ice", "trait.fat"],
+    ]}
+    {ru = "Лопух", en = "the Burdock", factors = [
+        ["group.goblin"],
+        ["group.goblin", "trait.dumb"],
+        ["trait.dumb", "trait.optimist"],
+        ["trait.dumb", "trait.insecure"],
+        ["trait.dumb", "trait.loyal"],
+        ["background.farmhand", "trait.dumb"],
+        ["background.miller", "trait.dumb"],
+        ["injury.missing_ear"],
+    ]}
+    {ru = "Карапуз", en = "the Toddler", factors = [
+        ["group.goblin"],
+        ["group.goblin", "trait.tiny"],
+        ["trait.tiny", "trait.fat"],
+        ["trait.tiny", "trait.insecure"],
+        ["trait.tiny", "trait.optimist"],
+        ["trait.tiny", "trait.gluttonous"],
+    ]}
+    {ru = "Ушастый", en = "Big Ears", factors = [
+        ["group.goblin"],
+        ["group.goblin", "trait.night_owl"],
+        ["trait.night_owl", "trait.paranoid"],
+        ["trait.night_owl", "trait.tiny"],
+        ["background.hackflows_town_watchman", "trait.paranoid"],
+        ["background.hunter", "trait.night_owl"],
+        ["background.poacher", "trait.night_owl"],
+        ["injury.missing_ear"],
+    ]}
+    {ru = "Паразит", en = "the Parasite", factors = [
+        ["group.goblin", "trait.greedy"],
+        ["background.nhr_necrosavant"],
+        ["trait.weasel", "trait.gluttonous"],
+        ["trait.greedy", "trait.gluttonous"],
+        ["trait.greedy", "attr.Stamina.low"],
+        ["background.beggar", "trait.gluttonous"],
+        ["background.refugee", "trait.gluttonous"],
+        ["perk.necro.blood_sucking"],
+        ["background.nhr_necrosavant", "trait.greedy"],
+    ]}
+    {ru = "Кусака", en = "the Biter", factors = [
+        ["group.goblin"],
+        ["background.nhr_goblin_wolfrider"],
+        ["background.nhr_nachzehrer"],
+        ["trait.tiny", "trait.bloodthirsty"],
+        ["trait.iron_jaw", "trait.bloodthirsty"],
+        ["trait.tiny", "trait.fearless"],
+        ["background.houndmaster", "trait.bloodthirsty"],
+        ["background.wildman", "trait.bloodthirsty"],
+        ["group.goblin", "trait.bloodthirsty"],
+        ["background.nhr_nachzehrer", "trait.impatient"],
+    ]}
+    {ru = "Полволка", en = "Half a Wolf", factors = [
+        ["background.nhr_goblin_wolfrider"],
+        ["background.houndmaster", "trait.brave"],
+        ["trait.tiny", "trait.bloodthirsty"],
+        ["trait.tiny", "trait.brave"],
+        ["background.hunter", "trait.tiny"],
+        ["trait.feral"],
+        ["background.nhr_goblin_wolfrider", "trait.loyal"],
+    ]}
+    {ru = "Корешок", en = "Little Root", factors = [
+        ["background.nhr_goblin_shaman"],
+        ["background.nhr_schrat"],
+        ["background.nhr_schrat", "trait.teamplayer"],
+        ["trait.teamplayer", "trait.loyal"],
+        ["trait.teamplayer", "trait.optimist"],
+        ["trait.teamplayer", "trait.tiny"],
+        ["background.hackflows_herbalist"],
+        ["background.hackflows_druid"],
+    ]}
+    {ru = "Настойка", en = "the Tincture", factors = [
+        ["background.nhr_goblin_shaman"],
+        ["background.nhr_hexe", "trait.drunkard"],
+        ["background.hackflows_herbalist"],
+        ["background.anatomist"],
+        ["trait.drunkard", "trait.superstitious"],
+        ["background.hackflows_barkeep", "trait.superstitious"],
+    ]}
+    {ru = "Кроха", en = "the Crumb", factors = [
+        ["group.unhold"],
+        ["group.goblin", "trait.tiny"],
+        ["trait.tiny", "trait.gluttonous"],
+        ["trait.tiny", "trait.brave"],
+        ["trait.huge", "trait.optimist"],
+        ["trait.huge", "trait.loyal"],
+        ["group.unhold", "trait.insecure"],
+    ]}
+    {ru = "Шуба", en = "Fur Coat", factors = [
+        ["background.nhr_unhold_frost"],
+        ["background.hunter", "trait.greedy"],
+        ["background.poacher", "trait.greedy"],
+        ["group.noble", "trait.greedy"],
+        ["trait.fat", "trait.tough"],
+        ["trait.elem_fear_ice", "trait.greedy"],
+        ["background.nhr_unhold_frost", "trait.greedy"],
+    ]}
+    {ru = "Снеговик", en = "the Snowman", factors = [
+        ["background.nhr_unhold_frost"],
+        ["background.nhr_unhold_frost", "trait.gluttonous"],
+        ["trait.fat", "trait.dumb"],
+        ["trait.elem_fear_fire", "trait.fat"],
+        ["trait.elem_fear_fire", "trait.hesitant"],
+        ["background.farmhand", "trait.elem_fear_fire"],
+        ["trait.elem_fear_ice", "trait.optimist"],
+    ]}
+    {ru = "Дед Мороз", en = "Father Frost", factors = [
+        ["background.nhr_unhold_frost"],
+        ["background.nhr_unhold_frost", "trait.optimist"],
+        ["background.peddler", "trait.optimist"],
+        ["background.retired_soldier", "trait.optimist"],
+        ["background.retired_soldier", "trait.drunkard"],
+        ["background.thief", "trait.optimist"],
+        ["trait.elem_fear_ice", "trait.optimist"],
+        ["perk.elem_ice_affinity"],
+    ]}
+    {ru = "Зевок", en = "the Yawn", factors = [
+        ["background.nhr_alp"],
+        ["background.nhr_alp", "trait.hesitant"],
+        ["trait.hesitant", "attr.Stamina.low"],
+        ["trait.hesitant", "trait.night_owl"],
+        ["trait.night_owl", "attr.Stamina.low"],
+        ["background.hackflows_town_watchman", "trait.hesitant"],
+        ["background.hackflows_town_watchman", "attr.Stamina.low"],
+    ]}
+    {ru = "Туши Свет", en = "Lights Out", factors = [
+        ["background.nhr_alp"],
+        ["background.nhr_alp", "trait.night_owl"],
+        ["trait.night_owl", "trait.bloodthirsty"],
+        ["trait.night_blind", "trait.paranoid"],
+        ["trait.night_blind", "trait.craven"],
+        ["weapon.mace", "trait.strong"],
+        ["weapon.mace", "trait.night_owl"],
+        ["weapon.mace", "trait.brute"],
+        ["weapon.flail", "trait.brute"],
+        ["trait.brute", "trait.strong"],
+        ["perk.head_hunter"],
+    ]}
+    {ru = "Покойничек", en = "Dear Departed", factors = [
+        ["background.nhr_geist"],
+        ["background.nhr_necrosavant"],
+        ["group.necro", "trait.ailing"],
+        ["background.gravedigger"],
+        ["background.graverobber"],
+        ["perk.nine_lives"],
+        ["trait.ailing", "trait.pessimist"],
+        ["trait.ailing", "attr.Hitpoints.low"],
+        ["trait.deathwish", "trait.pessimist"],
+    ]}
+    {ru = "Гурман", en = "the Gourmet", factors = [
+        ["background.nhr_nachzehrer"],
+        ["trait.gluttonous", "cost.high"],
+        ["group.noble", "trait.gluttonous"],
+        ["background.ratcatcher", "trait.gluttonous"],
+        ["background.beggar", "trait.gluttonous"],
+        ["background.hackflows_cook", "trait.gluttonous"],
+        ["background.fisherman", "trait.gluttonous"],
+        ["background.nhr_nachzehrer", "trait.cocky"],
+        ["background.butcher", "trait.gluttonous"],
+        ["background.hackflows_barkeep", "trait.gluttonous"],
+        ["trait.gluttonous", "trait.fat"],
+        ["trait.gluttonous", "trait.cocky"],
+        ["trait.fat", "trait.cocky"],
+        ["perk.necro.blood_sucking"],
+    ]}
+    {ru = "Проглот", en = "the Gulper", factors = [
+        ["background.nhr_nachzehrer"],
+        ["background.nhr_nachzehrer", "trait.gluttonous"],
+        ["trait.gluttonous"],
+        ["trait.gluttonous", "trait.impatient"],
+        ["trait.gluttonous", "trait.huge"],
+        ["trait.gluttonous", "trait.tiny"],
+        ["background.beggar", "trait.gluttonous"],
+    ]}
+    {ru = "Подъём", en = "Rise and Shine", factors = [
+        ["group.necro"],
+        ["perk.adrenaline", "trait.impatient"],
+        ["perk.nine_lives", "trait.optimist"],
+        ["perk.recover", "trait.survivor"],
+        ["background.retired_soldier", "trait.impatient"],
+        ["background.hackflows_town_watchman", "trait.impatient"],
+        ["group.necro", "trait.impatient"],
+    ]}
+    {ru = "Второй Шанс", en = "Second Chance", factors = [
+        ["group.necro"],
+        ["perk.nine_lives", "trait.optimist"],
+        ["perk.hold_out", "trait.survivor"],
+        ["background.deserter", "trait.survivor"],
+        ["background.deserter", "trait.lucky"],
+        ["background.cripple", "trait.determined"],
+        ["background.thief", "trait.survivor"],
+        ["background.raider", "trait.optimist"],
+        ["group.necro", "trait.optimist"],
+    ]}
+    {ru = "Бабуля", en = "Granny", factors = [
+        ["background.nhr_hexe"],
+        ["trait.ailing", "trait.insecure"],
+        ["trait.superstitious", "trait.insecure"],
+        ["trait.superstitious", "trait.pessimist"],
+        ["background.hackflows_herbalist", "trait.superstitious"],
+        ["background.hackflows_herbalist", "trait.teamplayer"],
+        ["background.servant", "trait.superstitious"],
+        ["background.nhr_hexe", "trait.ailing"],
+    ]}
+    {ru = "Невеста", en = "the Bride", factors = [
+        ["background.nhr_hexe"],
+        ["background.nhr_hexe", "trait.optimist"],
+        ["trait.hesitant", "trait.insecure"],
+        ["trait.tiny", "trait.hesitant"],
+        ["group.noble", "trait.insecure"],
+        ["background.apprentice", "trait.insecure"],
+        ["background.servant", "trait.insecure"],
+        ["background.eunuch"],
+    ]}
+    {ru = "Приворот", en = "Love Potion", factors = [
+        ["background.nhr_hexe"],
+        ["background.hackflows_herbalist", "trait.cocky"],
+        ["background.hackflows_herbalist", "trait.loyal"],
+        ["background.hackflows_con_artist", "trait.cocky"],
+        ["background.hackflows_con_artist", "trait.superstitious"],
+        ["background.hackflows_druid"],
+        ["background.nhr_hexe", "trait.greedy"],
+    ]}
+    {ru = "Табуретка", en = "the Stool", factors = [
+        ["background.nhr_schrat"],
+        ["background.nhr_schrat", "trait.insecure"],
+        ["background.brawler", "trait.drunkard"],
+        ["background.brawler", "trait.strong"],
+        ["background.hackflows_barkeep", "trait.tiny"],
+        ["background.hackflows_barkeep", "trait.drunkard"],
+        ["background.hackflows_carpenter"],
+    ]}
+    {ru = "Дрова", en = "the Firewood", factors = [
+        ["background.nhr_schrat"],
+        ["background.nhr_schrat", "trait.pessimist"],
+        ["trait.drunkard", "trait.clumsy"],
+        ["trait.drunkard", "attr.MeleeSkill.low"],
+        ["weapon.axe", "trait.dumb"],
+        ["weapon.axe", "trait.strong"],
+        ["background.lumberjack", "trait.drunkard"],
+        ["background.lumberjack", "trait.elem_fear_fire"],
+    ]}
+    {ru = "Шишка", en = "Pine Cone", factors = [
+        ["background.nhr_schrat"],
+        ["group.noble", "trait.cocky"],
+        ["cost.high", "trait.cocky"],
+        ["perk.steel_brow", "trait.cocky"],
+        ["perk.steel_brow", "trait.clumsy"],
+        ["trait.clumsy", "trait.impatient"],
+        ["background.lumberjack", "trait.cocky"],
+    ]}
+    {ru = "Дупло", en = "Tree Hollow", factors = [
+        ["background.nhr_schrat", "trait.dumb"],
+        ["background.nhr_schrat"],
+        ["trait.dumb", "trait.hesitant"],
+        ["trait.dumb", "trait.gluttonous"],
+        ["trait.dumb", "trait.iron_jaw"],
+        ["background.lumberjack", "trait.dumb"],
+        ["injury.brain_damage"],
+        ["injury.missing_eye"],
+    ]}
+    {ru = "Клад", en = "Buried Hoard", factors = [
+        ["background.treasure_hunter"],
+        ["background.treasure_hunter", "trait.greedy"],
+        ["trait.greedy", "trait.lucky"],
+        ["trait.greedy", "trait.dumb"],
+        ["background.graverobber", "trait.lucky"],
+        ["background.gravedigger", "trait.lucky"],
+        ["background.farmhand", "trait.lucky"],
+        ["background.thief", "trait.lucky"],
+    ]}
+    {ru = "Зверинец", en = "the Menagerie", factors = [
+        ["background.companions_beastmaster"],
+        ["background.houndmaster", "trait.teamplayer"],
+        ["background.houndmaster", "trait.irrational"],
+        ["background.ratcatcher", "trait.teamplayer"],
+        ["background.hackflows_falconer"],
+        ["background.companions_beastmaster", "trait.teamplayer"],
+    ]}
+    {ru = "Красный Петух", en = "Red Rooster", factors = [
+        ["trait.ph_hate_nobles"],
+        ["trait.ph_hate_nobles", "group.lowborn"],
+        ["trait.cocky", "trait.impatient"],
+        ["trait.cocky", "trait.irrational"],
+        ["background.raider", "trait.impatient"],
+        ["background.raider", "trait.irrational"],
+        ["background.killer_on_the_run", "trait.impatient"],
+        ["background.hackflows_dissenter"],
+        ["perk.elem_fire_affinity"],
+    ]}
+    {ru = "Выскочка", en = "the Upstart", factors = [
+        ["trait.ph_keener_trait"],
+        ["trait.ph_keener_trait", "trait.impatient"],
+        ["trait.cocky", "trait.impatient"],
+        ["trait.cocky", "attr.Initiative.high"],
+        ["perk.student", "trait.cocky"],
+        ["group.lowborn", "trait.cocky"],
+        ["background.bastard", "trait.cocky"],
+        ["background.squire", "trait.impatient"],
+        ["background.apprentice", "trait.cocky"],
+    ]}
+    {ru = "Затейник", en = "the Prankster", factors = [
+        ["trait.bright", "trait.optimist"],
+        ["trait.dexterous", "trait.irrational"],
+        ["trait.dexterous", "trait.optimist"],
+        ["background.minstrel", "trait.bright"],
+        ["background.juggler"],
+        ["background.hackflows_torturer"],
+    ]}
+    {ru = "На Все Руки", en = "Jack of Trades", factors = [
+        ["trait.master"],
+        ["perk.gifted", "trait.dexterous"],
+        ["perk.quick_hands", "trait.bright"],
+        ["background.daytaler", "trait.dexterous"],
+        ["background.daytaler", "trait.bright"],
+        ["background.apprentice", "trait.bright"],
+        ["background.farmhand", "trait.dexterous"],
+        ["background.vagabond", "trait.dexterous"],
+    ]}
+    {ru = "Белая Ворона", en = "White Crow", factors = [
+        ["trait.master"],
+        ["trait.master", "group.lowborn"],
+        ["group.noble", "trait.insecure"],
+        ["group.peaceful", "trait.brave"],
+        ["group.peaceful", "trait.fearless"],
+        ["group.peaceful", "trait.bloodthirsty"],
+        ["group.lowborn", "perk.gifted", "trait.bright"],
+        ["background.hackflows_outlander"],
     ]}
 ];
