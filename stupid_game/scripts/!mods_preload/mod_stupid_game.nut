@@ -10,6 +10,16 @@ mod.queue(">mod_rosetta", ">mod_reforged", ">mod_backgrounds_reforged", "<mod_us
             return true;
         }
     }
+    // It should be the first perk, Discovered Talent before it doesn't count
+    local promised = ::Const.Perks.findById("perk.rf_promised_potential");
+    if (promised != null) {
+        local verify = promised.verifyPrerequisites;
+        promised.verifyPrerequisites = function (_player, _tooltip) {
+            return _player.getPerkPointsSpent() == 1
+                && _player.getSkills().hasSkill("perk.rf_discovered_talent")
+                || verify(_player, _tooltip);
+        }
+    }
 
     // More Promised Potentials! Mostly for Reforged
     local function isCheap(_background) {
