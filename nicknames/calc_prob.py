@@ -88,6 +88,7 @@ Usage:
 
     ./calc_prob.py "background.monk + trait.greedy" --mods xbe,reforged
     ./calc_prob.py "trait.tiny + perk.dodge; trait.tiny + perk.footwork"
+    ./calc_prob.py --draft new_titles.md
     ./calc_prob.py --selftest
 """
 import argparse
@@ -106,6 +107,8 @@ NICKNAMES_MAIN = Path(__file__).resolve().parent / "scripts/!mods_preload/mod_ni
 NICKNAMES_TITLES = Path(__file__).resolve().parent / "nicknames/titles.nut"
 BGPERKS_CHANCES = BBM / "mods/background_perks/background_perks/chances.nut"
 BGPERKS_FALLBACKS = BBM / "mods/background_perks/background_perks/fallbacks.nut"
+
+GROUPS = ("combat", "lowborn", "noble", "pauper", "peaceful")
 
 KNOWN_MODS = ("xbe", "reforged", "background_perks", "necro", "druid",
               "heroic", "lone_chosen", "north", "offp", "black_pyramid")
@@ -728,6 +731,18 @@ def _parse_titles():
         if len(names) > 1:
             label += " (+%d)" % (len(names) - 1)
         entries.append({"label": label, "combos": combos})
+    return entries
+
+
+def _parse_draft(path):
+    """Entries of a drafts file (new_titles.md) not in titles.nut yet: {label, combos}.
+    Rejected ones, commented out with //, are skipped."""
+    added = set(re.findall(r'ru\s*=\s*"([^"]+)"', _read(NICKNAMES_TITLES)))
+    entries = []
+    for name, rest in re.findall(r"(?m)^\*\*(.+?)\*\*(.*)$", _read(path)):
+        combos = [c for c in re.findall(r"`([^`]+)`", rest) if "." in c]
+        if combos and name.split(" / ")[0] not in added:
+            entries.append({"label": name, "combos": combos})
     return entries
 
 
@@ -1671,6 +1686,53 @@ def _fmt(p):
     return "%.0f" % (1 / p) if p > 0 else "-"
 
 
+def _is_modeled(factor, data):
+    prefix, _, name = factor.partition(".")
+    if prefix == "background":
+        ids = set(bg.id for bg in data.backgrounds.values())
+        return factor in ids or factor in data.aliases.values()
+    if prefix == "trait":
+        return factor in data.trait_pool or any(factor in v for v in data.special_traits.values())
+    if prefix == "group":
+        return name in GROUPS
+    return True
+
+
+def cmd_draft(args):
+    """For every drafted title: chance per factor combo, then the rare and impossible ones.
+    A factor the model doesn't know, e.g. of a new mod, is left out and the chance is marked *."""
+    mods = tuple(m for m in args.mods.split(",") if m)
+    modded = dict(mods=mods, extra_trait=args.extra_trait, traits_strict=args.strict,
+                  perma_chance=args.perma, days=args.days, warn=lambda msg: None)
+    data = load_data(tuple(sorted(set(mods))))
+
+    unknown, rare = set(), []
+    print("// 1 in N with mods, '-' = never, '*' = given the factors not modeled")
+    for entry in _parse_draft(args.draft):
+        total, lines = 0.0, []
+        for combo in entry["combos"]:
+            factors = [f.strip() for f in combo.split("+")]
+            skipped = [f for f in factors if not _is_modeled(f, data)]
+            unknown.update(skipped)
+            known = [f for f in factors if f not in skipped]
+            p = calcFactorsProb(known, **modded) if known else 1.0
+            if not skipped:
+                total += p
+            if len(factors) > 1 and p * args.rare < 1:
+                rare.append("%s: %s  %s" % (entry["label"], combo, _fmt(p)))
+            chance = (_fmt(p) if known else "") + ("*" if skipped else "")
+            lines.append("    %-60s %s" % (combo, chance))
+        print("%-64s %s" % (entry["label"], _fmt(total)))
+        print("\n".join(lines))
+
+    print("\nCombos rarer than 1 in %d (%d):" % (args.rare, len(rare)))
+    for line in rare:
+        print("  " + line)
+    print("\nNot modeled (%d):" % len(unknown))
+    for f in sorted(unknown):
+        print("  " + f)
+
+
 def cmd_titles(args):
     """For every title: total chance and chance per factor combo,
     each as a 'vanilla -> modded' pair of 1-in-N numbers."""
@@ -1715,7 +1777,7 @@ def cmd_factors(args):
         + sorted(set(t for v in data.special_traits.values() for t in v))
         + ["attr.%s.%s" % (a, k) for a in sorted(BASE_ATTRS) for k in ("high", "low")]
         + ["type.melee", "type.ranged"]
-        + ["group.combat", "group.lowborn", "group.noble", "group.pauper", "group.peaceful"]
+        + ["group." + g for g in GROUPS]
         + ["cost.high", "cost.low"]
         + sorted(data.perm_injuries)
         + ["perk." + k for k in sorted(perk_keys) if not k.startswith("mastery.")]
@@ -1734,6 +1796,11 @@ def main():
     ap.add_argument("combo", nargs="?", help='e.g. "background.monk + trait.greedy; trait.fat"')
     ap.add_argument("--titles", action="store_true",
                     help="print vanilla/modded chances for every title in titles.nut")
+    ap.add_argument("--draft", metavar="FILE", type=Path,
+                    help="print chances for titles drafted in FILE, e.g. new_titles.md")
+    ap.add_argument("--rare", type=int, default=3500,
+                    help="with --draft: list combos rarer than 1 in RARE "
+                         "(default 3500, 9 in 10 combos of titles.nut are likelier)")
     ap.add_argument("--factors", action="store_true",
                     help="print vanilla/modded chances for every known factor")
     ap.add_argument("--mods", "-m", default=",".join(KNOWN_MODS),
@@ -1755,6 +1822,9 @@ def main():
     if args.selftest:
         _selftest()
         return
+    if args.draft:
+        cmd_draft(args)
+        return
     if args.titles:
         cmd_titles(args)
         return
@@ -1762,7 +1832,7 @@ def main():
         cmd_factors(args)
         return
     if not args.combo:
-        ap.error("combo required (or --selftest / --titles / --factors)")
+        ap.error("combo required (or --selftest / --titles / --draft / --factors)")
 
     mods = tuple(m for m in args.mods.split(",") if m)
     combos = [c.strip() for c in args.combo.split(";") if c.strip()]

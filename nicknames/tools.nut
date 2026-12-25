@@ -692,7 +692,7 @@ switch (cmd) {
     case "stats": cmdStats(); break;
     case "new": cmdNew(vargv.len() > 1 ? vargv[1] : "new_titles.md"); break;
     case "load-new": cmdLoadNew(vargv.len() > 1 ? vargv[1] : "new_titles.md"); break;
-    case "prob": cmdProb("titles"); break;
+    case "prob": cmdProb(vargv.len() > 1 ? "draft '" + vargv[1] + "'" : "titles"); break;
     case "factor-prob": cmdProb("factors"); break;
     default:
         print("Usage: squirrel tools.nut <command>\n");
@@ -703,5 +703,6 @@ switch (cmd) {
         print("  new [file]      check new_titles.md proposals vs titles.nut (default: new_titles.md)\n");
         print("  load-new [file] add new titles from new_titles.md into titles.nut (default: new_titles.md)\n");
         print("  prob            show vanilla/modded chances per title and factor combo\n");
+        print("  prob <file>     show chances for titles drafted in file, list too rare combos\n");
         print("  factor-prob     show vanilla/modded chances per individual factor\n");
 }
