@@ -21,3 +21,7 @@ mh.queue([">blazing_deserts_plus", ">mod_compact_combat_log"], function() {
     ::include("hackflows_translations/blazing_deserts_plus");
     ::include("hackflows_translations/compact_combat_log");
 });
+// Of the patterns matching a string the first added wins, and theirs is a wider "Return to <town>"
+mh.queue("<mod_cpack", function() {
+    ::include("hackflows_translations/turn_it_in");
+});

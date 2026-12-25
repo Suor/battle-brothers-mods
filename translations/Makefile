@@ -19,3 +19,4 @@ check: test
 	rosetta -qc hackflows_translations/crock_pot.nut ~/projects/bbm/3rdparty/crock_pot
 	rosetta -qc hackflows_translations/pandoras_hobby.nut ~/projects/bbm/3rdparty/pandoras_hobby/scripts ~/projects/bbm/3rdparty/pandoras_hobby/mod_pandoras_hobby
 	rosetta -qc hackflows_translations/blazing_deserts_plus.nut ~/projects/bbm/3rdparty/blazing_deserts_plus
+	rosetta -qc hackflows_translations/turn_it_in.nut ~/projects/bbm/3rdparty/turn_it_in
