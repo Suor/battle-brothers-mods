@@ -31,7 +31,13 @@ the rest passed).
 
 ## Open
 
-### KB1. Possess can target enemy undead (buffs an enemy the player can't control) — open (acknowledged, no fix), medium, confirmed
+### KB3. Can't raise a corpse inside an enemy zone of control (Reforged) — unclear (maybe by design)
+- Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/775?tab=posts&jump_to_comment=144578448
+- Not tested (maybe by design).
+
+## Fixed
+
+### KB1. Possess can target enemy undead (buffs an enemy the player can't control) — fixed 2026-12-25
 - Source: https://discord.com/channels/1006908336991645757/1326065228542120016/1388799386359959572 (2025-06-29); also Nexus post
   https://www.nexusmods.com/battlebrothers/mods/775?tab=posts&jump_to_comment=144578448. Raised again in the Discord deep
   search (2025-07-01).
@@ -44,8 +50,9 @@ the rest passed).
 - Cause: vanilla `onVerifyTarget` checks only the `zombie_minion` flag (`skills/actives/possess_undead_skill.nut:59-79`);
   the base check rejects allies only for attacks (`IsAttack` is false here).
 - Note: a raised zombie can't be possessed until it has risen (~1 s of game time).
+- Fix: `onVerifyTarget` also wants the target to be allied with the possessor.
 
-### KB2. Mind Meld doesn't copy stackable perks (Fast Adaptation, Unstoppable, …) — open (acknowledged), medium, cause found
+### KB2. Mind Meld doesn't copy stackable perks (Fast Adaptation, Unstoppable, …) — fixed 2026-12-25
 - Source: same message as KB1; again in the Discord deep search (2025-07-01).
 - Suspected code: `necro/scripts/skills/perks/perk_necro_mind_meld.nut`.
 - Repro: necro with Fast Adaptation + Mind Meld, raise a zombie → assert the zombie has `perk.fast_adaption`.
@@ -57,21 +64,17 @@ the rest passed).
   `getAllSkillsOfType` drops hidden skills (`skill_container.nut:336`, `!skill.isHidden()`). Stackable perks hide
   themselves at 0 stacks (vanilla `perk_fast_adaption` sets `IsHidden = true` in `create` and `IsHidden = Stacks == 0`
   in `onUpdate`; Reforged's stacking perks do the same), so outside the moment they have stacks they are never melded.
-  Iterating `m.Skills` (minus garbage) fixes it.
+- Fix: iterates `m.Skills`. Perks for levels or a partner are skipped, the dead have neither:
+  Hackflow's Potential crashed on `m.Level`.
+- Tale for Reforged: `meld_reforged`.
 
-### KB3. Can't raise a corpse inside an enemy zone of control (Reforged) — unclear (maybe by design)
-- Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/775?tab=posts&jump_to_comment=144578448
-- Not tested (maybe by design).
-
-### NE2. Possess perk overwrites its icon with the disabled one — low (new)
+### NE2. Possess perk overwrites its icon with the disabled one — low, fixed 2026-12-25
 - Test: `reforged::NE2: Possess perk keeps its enabled icon`
 - Observed: `[Icon, IconDisabled]` = `["necro/perk_possess_sw.png", "necro/perk_possess_sw_sw.png"]`.
 - Cause: typo in `necro/scripts/skills/perks/perk_necro_possess.nut:9` — `this.m.Icon = perk.IconDisabled;`
   instead of `this.m.IconDisabled = ...`. The skill instance shows the greyed icon wherever the
   instance's icon is used (Reforged/MSU perk lists, tooltips); `IconDisabled` then gets derived as
   `_sw_sw.png`, a missing file.
-
-## Fixed
 
 ### KB4. Crash on the inventory screen after hiring 22 bros in the Necro origin — fixed in 0.4.2
 - Source: https://discord.com/channels/1006908336991645757/1326065228542120016/1376542735691026492

@@ -22,6 +22,9 @@ this.perk_necro_mind_meld <- this.inherit("scripts/skills/skill", {
             "perk.stabilized"           // mod_stabilized
             "perk.rf_poise"             // Reforged
             "perk.lithe"                // True Balance
+            // The dead neither level up nor choose a partner
+            "perk.rf_rising_star"
+            "perk.rf_dynamic_duo"
         ]
     }
 
@@ -34,8 +37,11 @@ this.perk_necro_mind_meld <- this.inherit("scripts/skills/skill", {
         //     ::logInfo("necro: meld return " + skill.m.ID);
         // }
 
-        foreach (skill in this.getContainer().getAllSkillsOfType(::Const.SkillType.Perk)) {
-            if (this.m.Skip.find(skill.m.ID) != null || skill.m.ID.find("perk.necro.") != null)
+        // Not getAllSkillsOfType(), it drops hidden ones, and a stacking perk hides without stacks
+        foreach (skill in this.getContainer().m.Skills) {
+            if (skill.isGarbage() || !skill.isType(::Const.SkillType.Perk)) continue;
+            if (this.m.Skip.find(skill.m.ID) != null || skill.m.ID.find("perk.necro.") != null
+                    || skill.m.ID.find("perk.hackflows.potential_") != null)
                 continue;
             local script = IO.scriptFilenameByHash(skill.ClassNameHash);
             ::logInfo("necro: to meld " + script);
