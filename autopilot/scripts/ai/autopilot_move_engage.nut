@@ -8,6 +8,8 @@ this.autopilot_move_engage <- ::inherit("scripts/ai/tactical/behaviors/ai_engage
         // Reforged: -1 AP a tile for x1.5 fatigue, until any skill is used
         "actives.rf_sprint": {
             Effect = null
+            // Scored only when it gives more swings, which walking first would lose
+            BeatsWalk = true
             function tweak(_entity, _behavior) {
                 local p = _entity.getCurrentProperties();
                 local saved = [p.MovementAPCostAdditional, p.MovementFatigueCostMult, _entity.m.Fatigue];
@@ -35,7 +37,7 @@ this.autopilot_move_engage <- ::inherit("scripts/ai/tactical/behaviors/ai_engage
                 if (!foe) return 0;
                 local walkLeft = ::Autopilot.apLeftAfterWalk(_entity, b.m.TargetTile, b.m.TargetDistance);
                 local sprintLeft = _entity.getActionPoints() - _path.ActionPointsRequired;
-                if (sprintLeft / swingAP <= (walkLeft < 0 ? -1 : walkLeft / swingAP)) return 0;
+                if (sprintLeft / swingAP <= ::Math.max(0, walkLeft) / swingAP) return 0;
                 local fatigue = _behavior.m.MoveSkill.getFatigueCost() + _path.Fatigue / 3.0;
                 return _score * ::Autopilot.fatigueScoreMult(_entity, fatigue)
                     * (1.0 + _path.Tiles.tofloat() / _entity.getActionPointsMax());

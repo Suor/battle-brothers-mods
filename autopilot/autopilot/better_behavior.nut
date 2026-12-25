@@ -68,6 +68,12 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
         mimicReach2Faction = prev;
 
         if (done && this.m.IsWaitingBeforeMove && _entity.getIdealRange() == 2) this.m.Score /= 5;
+        // Descendants share this evaluate
+        if (done && this.getID() == ::Const.AI.Behavior.ID.EngageMelee) {
+            local move = this.getAgent().getBehavior(::Const.AI.Behavior.ID.AP_MoveEngage);
+            if (move != null && move.getScore() > 0 && move.m.MoveSkill != null
+                && "BeatsWalk" in move.Moves[move.m.MoveSkill.getID()]) this.m.Score = 0;
+        }
         return done;
     }
 });

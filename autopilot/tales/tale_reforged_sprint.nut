@@ -25,6 +25,19 @@ local function sprintSwingTile(_e, _left = @(left, tiles) left < 4 && left + til
     }
     return null;
 }
+// A tile the walk to which takes more than a turn, and the sprint leaves too few AP to swing
+local function sprintNoSwingTile(_e) {
+    local p = _e.getCurrentProperties(), tiles = [];
+    ::Tactical.queryTilesInRange(_e.getTile(), 5, 8, false, [], @(_t, _tag) _tag.push(_t), tiles);
+    foreach (t in tiles) {
+        if (!t.IsEmpty || ::Autopilot.apLeftAfterWalk(_e, t, 1) >= 0) continue;
+        p.MovementAPCostAdditional -= 1;
+        local left = ::Autopilot.apLeftAfterWalk(_e, t, 1);
+        p.MovementAPCostAdditional += 1;
+        if (left >= 0 && left < 4) return {tile = t, tiles = null};
+    }
+    return null;
+}
 local function sprintBattle(_t, _opts = {}) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
@@ -34,7 +47,8 @@ local function sprintBattle(_t, _opts = {}) {
         ::Tales.equip(_e, "weapon" in _opts ? _opts.weapon : "scripts/items/weapons/arming_sword");
         _e.getSkills().add(::new("scripts/skills/actives/rf_sprint_skill"));
         _e.setFatigue(0);
-        local spot = "left" in _opts ? sprintSwingTile(_e, _opts.left) : sprintSwingTile(_e);
+        local spot = "spot" in _opts ? _opts.spot(_e)
+            : "left" in _opts ? sprintSwingTile(_e, _opts.left) : sprintSwingTile(_e);
         t.state.seen.tile <- spot.tile;
         t.state.seen.tiles <- spot.tiles;
         ::Tactical.getNavigator().teleport(::Tales.hostiles()[0], spot.tile, null, null, false);
@@ -47,15 +61,29 @@ local function round1(_who) {
     return ::APProbe.uses.filter(@(_, u) u.who == _who && u.round == 1).map(@(u) u.what);
 }
 
-test("sprint: outscores the walk that reaches the thug, but not a swing", function (t) {
+test("sprint: no walk is rolled against a sprint that gives a swing", function (t) {
     yield sprintBattle(t);
-    local bro = t.state.seen.bro;
-    local scores = ::APT.autoBehaviors(bro)[0].scores;
-    t.probe("first pick scores", scores);
-    // Saved tiles alone give at most this much, the rest is engage's bonus for a swing after the move
-    local ratio = scores.autopilot_move_engage / scores.ai_engage_melee;
-    t.probe("sprint / walk", ratio);
-    t.eq(ratio > 1.0 + t.state.seen.tiles / 9.0, true, "sprint scores a swing after the move");
+    local bro = t.state.seen.bro, first = ::APT.autoBehaviors(bro)[0];
+    t.probe("first pick scores", first.scores);
+    t.eq(first.what, "autopilot_move_engage", "sprints");
+    t.eq("ai_engage_melee" in first.scores ? first.scores.ai_engage_melee : 0, 0, "walk is out");
+    t.eq(t.result.survivors.enemies, 0, "company wins");
+});
+
+test("sprint: no sprint to a foe with no AP left to swing", function (t) {
+    yield sprintBattle(t, {noWalk = true, spot = sprintNoSwingTile});
+    local bro = t.state.seen.bro, rounds = {};
+    foreach (u in ::APProbe.uses) {
+        if (u.who != bro) continue;
+        if (!(u.round in rounds)) rounds[u.round] <- [];
+        rounds[u.round].push(u.what);
+    }
+    t.probe("skills by round", rounds);
+    local idle = [];
+    foreach (round, used in rounds)
+        if (used.find("actives.rf_sprint") != null && used.find("actives.slash") == null)
+            idle.push(round);
+    t.eq(idle, [], "rounds with a sprint and no swing");
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
