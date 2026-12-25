@@ -236,5 +236,9 @@ mod.queue(">mod_reforged", ">mod_msu", "<mod_nonhuman_recruits", function () {
             this.m.Description
                 = "Possess an undead giving it extra speed, skill, defense and damage tolerance.";
         }
+        q.onVerifyTarget = @(__original) function (_originTile, _targetTile) {
+            return __original(_originTile, _targetTile)
+                && _targetTile.getEntity().isAlliedWith(this.getContainer().getActor());
+        }
     })
 })
