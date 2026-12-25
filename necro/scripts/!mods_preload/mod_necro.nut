@@ -24,7 +24,7 @@ local def = ::Necro <- {
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_msu >= 1.6.0", "stdlib >= 2.7");
-mod.queue(">mod_reforged", ">mod_msu", function () {
+mod.queue(">mod_reforged", ">mod_msu", "<mod_nonhuman_recruits", function () {
     ::include("necro/rosetta_ru");
 
     local Util = ::std.Util, Debug = ::std.Debug.with({prefix = "necro: "});
@@ -81,6 +81,10 @@ mod.queue(">mod_reforged", ">mod_msu", function () {
             for (local i = 0; i < 4; i++) _draftList.push("necro_background")
         }
     })
+
+    // Non-Human Recruits has a necromancer too, only ours comes for hire
+    if ("NHR" in getroottable())
+        ::NHR.Kinds = ::NHR.Kinds.filter(@(_, k) k.Make != "makeNecromancer");
 
     // Necromancer should get XP and kills from his zombies, but should not activate on kill effects
     mod.hookTree("scripts/skills/skill", function (q) {
