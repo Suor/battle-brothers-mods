@@ -21,7 +21,9 @@ mod's page: `_docs/screenshots.md`.
    `<TAG_NAME>-X.Y.Z` (lightweight, `TAG_NAME` from the Makefile, e.g. `fun-facts-1.1.0`).
 7. `make zip` — the name comes from the last tag; a `_MODIFIED` suffix means sources differ from the
    tag, so don't ship that. It also refuses to build with `debug = true` left in sources.
-8. `git push` with `--tags`.
+8. `git push` with `--tags`: `.github/workflows/release.yml` builds the zip of each pushed tag and
+   makes a GitHub release with its CHANGELOG entry. GitHub starts nothing when more than 3 tags come
+   at once, then run `gh workflow run release.yml --ref <tag>` for each.
 9. A new mod first gets an unpublished draft page with media, AI tags and requirements, made in the user's open
    Nexus tab (Upload → Upload mod), its `URL` going into the Makefile; the user publishes it.
    Nexus: `make upload` (= `../_scripts/nexus.py upload`) uploads the newest non-`_MODIFIED` zip as

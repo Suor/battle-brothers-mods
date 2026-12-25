@@ -1,0 +1,37 @@
+name: Release
+on:
+  push:
+    tags: ['*-[0-9]*']
+  # GitHub sends no push event when more than 3 tags come at once, run it by hand then:
+  # gh workflow run release.yml --ref <tag>
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the mod
+        run: |
+          makefile=$(grep -lx "TAG_NAME = ${TAG%-*}" */Makefile) || { echo "No mod for $TAG"; exit 1; }
+          echo "MOD=${makefile%/Makefile}" >> "$GITHUB_ENV"
+          echo "VERSION=${TAG##*-}" >> "$GITHUB_ENV"
+      - name: Take the notes from CHANGELOG
+        run: |
+          # A subheader right after a list would be glued to its last item without a blank line
+          awk -v ver="$VERSION" '$1 == ver {on = 1; next} /^[0-9]/ {on = 0}
+            on && /^[^- ].*:$/ {print ""} on' "$MOD/CHANGELOG" > notes.md
+          grep -q . notes.md || { echo "No $VERSION in $MOD/CHANGELOG"; exit 1; }
+      - name: Build the zip
+        run: |
+          touch .env  # Makefile.common includes it
+          make -C "$MOD" -o check zip  # checks need squirrel, rosetta and stdlib
+      - name: Release
+        run: |
+          name=$(sed -n '1s/^# *//p' "$MOD/README.md")
+          gh release create "$TAG" "$MOD"/mod_*_"$VERSION".zip --verify-tag \
+            -t "$name $VERSION" -F notes.md
