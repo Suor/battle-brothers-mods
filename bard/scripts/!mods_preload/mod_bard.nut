@@ -13,6 +13,7 @@ local def = ::Bard <- {
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 // Reforged and Hardened replace lute.onEquip whole, we wrap it on top
 mod.queue(">mod_reforged", ">mod_hardened", function () {
+    ::include("bard/rosetta_ru");
     // Legends already gives its lute songs and minstrels a bard tree
     if (::Hooks.hasMod("mod_legends")) return;
     ::include("bard/hooks");
