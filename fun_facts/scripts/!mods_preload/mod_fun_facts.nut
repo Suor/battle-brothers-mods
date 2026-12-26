@@ -43,6 +43,11 @@ mod.s2ff <- function (_skill) {
     local actor = _skill.getContainer().getActor();
      return "FunFacts" in actor.m ? actor.m.FunFacts : {}.setdelegate({_get = @(k) @(...) null});
 }
+// Not a sickness
+mod.isInjury <- function (_skill) {
+    local T = ::Const.SkillType;
+    return _skill.isType(T.TemporaryInjury | T.PermanentInjury);
+}
 
 // TODO: finish moving to Modern Hooks, beware of hooks' slightly different semantics
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);

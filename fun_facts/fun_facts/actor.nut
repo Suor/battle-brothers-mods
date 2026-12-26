@@ -24,7 +24,9 @@
             return skillAdd(_skill, _order);
         }
 
+        this.m.Skills.m.ff_SkipFrame = ::Time.getFrame();
         local damage = onDamageReceived(_attacker, _damageSkill, _hitInfo);
+        this.m.Skills.m.ff_SkipFrame = null;
         this.m.Skills.add = skillAdd;
 
         foreach (injury in injuries) {

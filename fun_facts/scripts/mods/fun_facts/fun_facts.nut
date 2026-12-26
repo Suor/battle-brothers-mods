@@ -260,7 +260,8 @@ this.fun_facts <- {
     function onInjury(_attacker, _injury) {
         local record = {
             BattleId = ::FunFacts.getBattleId()
-            Injury = _injury.m.ID.slice("injury.".len())
+            // A mod's injury may go under another prefix, like "trait."
+            Injury = _injury.m.ID.slice(_injury.m.ID.find(".") + 1)
             AttackerClass = _attacker ? _attacker.ClassName : null
             AttackerName = _attacker ? _attacker.getName() : null
             Day = this.World.getTime().Days
