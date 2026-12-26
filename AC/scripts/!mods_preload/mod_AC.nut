@@ -3,11 +3,6 @@ if ("Hooks" in getroottable())
 	::Hooks.getMod("mod_AC").conflictWith("mod_legends [use the Legends version of Accessory Companions from the Legends Discord]");
 ::mods_queue("mod_AC", null, function()
 {
-	if (::mods_getRegisteredMod("stupid_game")) {
-		this.Const.Companions.TameChance.Default *= 5;
-		this.Const.Companions.TameChance.Beastmaster *= 5;
-	}
-
 	///// extends maximum tooltip height in order to fit companion details and makes sure long tooltips don't go outside of the window
 	if (!::mods_getRegisteredMod("mod_nested_tooltips")) {
 		::mods_registerCSS("companions_tooltip.css");

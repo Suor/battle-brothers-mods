@@ -8,6 +8,10 @@ gt.Const.Companions.TameChance <- {
 	Default = 30.0
 	Beastmaster = 45.0 // not used anymore
 };
+if (::mods_getRegisteredMod("mod_stupid_game")) {
+	gt.Const.Companions.TameChance.Default *= 5;
+	gt.Const.Companions.TameChance.Beastmaster *= 5;
+}
 gt.Const.Companions.TypeList <- {
 	Wardog = 0,
 	WardogArmor = 1,
