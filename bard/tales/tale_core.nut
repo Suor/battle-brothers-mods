@@ -20,14 +20,31 @@ local function play(_bard) {
     _bard.setActionPoints(9);
     return _bard.getSkills().getSkillByID(Play).use(_bard.getTile());
 }
-// An empty tile of the map's middle over 6 tiles away from the actor
+// An empty tile of the map's middle 5 tiles away from the actor
 local function farFrom(_actor) {
     local here = _actor.getTile();
     for (local x = 8; x < 24; x++)
         for (local y = 8; y < 24; y++) {
             local tile = ::Tactical.getTileSquare(x, y);
-            if (tile.IsEmpty && tile.getDistanceTo(here) > 6) return tile;
+            if (tile.IsEmpty && tile.getDistanceTo(here) == 5) return tile;
         }
+}
+// Two steps: teleports the allies, but the first _skip, next to the bard, waits for them to arrive
+local function gather(_skip = 0) {
+    local tiles = {};
+    return [function (t) {
+        local taken = [];
+        foreach (i, a in allies(t.state.bard)) {
+            if (i < _skip) continue;
+            local tile = ::Tales.freeNear(t.state.bard, taken);
+            taken.push(tile.ID);
+            tiles[a.getID()] <- tile.ID;
+            ::Tactical.getNavigator().teleport(a, tile, null, null, false);
+        }
+    }, function (t) {
+        foreach (a in allies(t.state.bard))
+            if (a.getID() in tiles && a.getTile().ID != tiles[a.getID()]) return false;
+    }];
 }
 // A battle where _steps run on the company's first turn, then the enemies are killed
 // Steps get `t`: a generator's locals read null in closures after a yield
@@ -63,7 +80,7 @@ test("a lute plays and bashes, doesn't knock out", function (t) {
     t.eq(ids, [Play, "actives.bash"]);
 });
 
-test("Play: allies within 6 tiles rest and take heart, once a round", function (t) {
+test("Play: allies within 4 tiles rest and take heart, once a round", function (t) {
     local out = t.state.out <- {};
     local away = function (t) {
         local a = allies(t.state.bard)[0];
@@ -72,7 +89,8 @@ test("Play: allies within 6 tiles rest and take heart, once a round", function (
     };
     // A teleport animates outside code env
     local arrived = @(t) allies(t.state.bard)[0].getTile().ID == t.state.far.ID;
-    yield battle(t, [away, arrived, function (t) {
+    local steps = gather(1);
+    steps.extend([away, arrived, function (t) {
         local b = t.state.bard, out = t.state.out, others = allies(b), before = {};
         local gains = @() others.map(@(a)
             [a.getFatigue(), a.getCurrentProperties().getBravery() - before[a.getID()]]);
@@ -91,6 +109,7 @@ test("Play: allies within 6 tiles rest and take heart, once a round", function (
             a.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
         out.second <- gains();
     }]);
+    yield battle(t, steps);
     // The first ally stands away, out of reach
     local expected = [[30, 0]];
     for (local i = 1; i < out.n; i++) expected.push([25, 10]);
@@ -102,11 +121,12 @@ test("Play: allies within 6 tiles rest and take heart, once a round", function (
 });
 
 test("Play: the song fades after the ally's second turn", function (t) {
-    local rounds = t.state.rounds <- {};
-    yield battle(t, function (t) {
+    local rounds = t.state.rounds <- {}, steps = gather();
+    steps.push(function (t) {
         play(t.state.bard);
         t.state.start <- ::Tactical.TurnSequenceBar.getCurrentRound();
-    }, function (t) {
+    });
+    yield battle(t, steps, function (t) {
         local r = ::Tactical.TurnSequenceBar.getCurrentRound() - t.state.start;
         local sung = allies(t.state.bard).filter(@(_, a) a.getSkills().hasSkill(Song));
         if (!(r in t.state.rounds)) t.state.rounds[r] <- sung.len();
