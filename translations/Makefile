@@ -20,3 +20,4 @@ check: test
 	rosetta -qc hackflows_translations/pandoras_hobby.nut ~/projects/bbm/3rdparty/pandoras_hobby/scripts ~/projects/bbm/3rdparty/pandoras_hobby/mod_pandoras_hobby
 	rosetta -qc hackflows_translations/blazing_deserts_plus.nut ~/projects/bbm/3rdparty/blazing_deserts_plus
 	rosetta -qc hackflows_translations/turn_it_in.nut ~/projects/bbm/3rdparty/turn_it_in
+	rosetta -qc hackflows_translations/modular_vanilla.nut ~/projects/bbm/3rdparty/mod_modular_vanilla/mod_modular_vanilla/hooks
