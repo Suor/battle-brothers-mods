@@ -1,6 +1,6 @@
-::mods_hookExactClass("skills/injury/injury", function (o) {
-    local onNewDay = o.onNewDay;
-    o.onNewDay = function () {
+local function countHerbs(o) {
+    local onNewDay = ::mods_getMember(o, "onNewDay");
+    o.onNewDay <- function () {
         local ff = ::FunFacts.s2ff(this), assets = ::World.Assets.get();
         local addMedicine = assets.addMedicine;
         assets.addMedicine = function (_amount) {
@@ -12,4 +12,7 @@
 
         assets.addMedicine = addMedicine;
     }
-})
+}
+::mods_hookExactClass("skills/injury/injury", countHerbs);
+// Pandora's Hobby heals these
+::mods_hookExactClass("skills/injury_permanent/permanent_injury", countHerbs);
