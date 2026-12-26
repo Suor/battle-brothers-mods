@@ -123,11 +123,11 @@ local pairs = [
         //     + p.Turns + " turns"});
         plural = "turns"
         en = "Allies within <range:int> tiles lose <fatigue:int_tag> Fatigue and gain <resolve:int_tag> Resolve for <turns:int> turns"
-        n1 = "Союзники в радиусе <range> клеток теряют <fatigue> усталости"
+        n1 = "Союзники в радиусе <range> клеток восстанавливают <fatigue> выносливости"
            + " и получают <resolve> к решимости на <turns> ход"
-        n2 = "Союзники в радиусе <range> клеток теряют <fatigue> усталости"
+        n2 = "Союзники в радиусе <range> клеток восстанавливают <fatigue> выносливости"
            + " и получают <resolve> к решимости на <turns> хода"
-        n5 = "Союзники в радиусе <range> клеток теряют <fatigue> усталости"
+        n5 = "Союзники в радиусе <range> клеток восстанавливают <fatigue> выносливости"
            + " и получают <resolve> к решимости на <turns> ходов"
     }
     {
@@ -135,7 +135,7 @@ local pairs = [
         //     + " chance to fall asleep"});
         mode = "pattern"
         en = "Each ally and enemy in range has a <chance:val_tag> chance to fall asleep"
-        ru = "Каждый союзник и враг в этом радиусе может уснуть с вероятностью <chance>"
+        ru = "Каждый союзник и враг в этом радиусе засыпает с шансом <chance>"
     }
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)
