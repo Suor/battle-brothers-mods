@@ -30,3 +30,24 @@
 ## Druid
 
 1. A summoner druid is too strong as well, maybe less so than necro.
+
+## Bard
+
+The bannerman keeps the company from breaking, the bard restores strength and lifts what ails it:
+don't bring him closer to a bannerman.
+
+1. Songs besides Play Lute, one a round among them all. Maybe behind perks, not given at once.
+   - Rousing: allies near shake off daze, stun and sleep. For orcs, alps, maces.
+   - Steady rhythm: poison, bleeding and weakness last a turn less. Not cured outright, or
+     antidotes and bandages lose their worth.
+   - March: allies near walk for less fatigue or get initiative for the next round. Gives him
+     something to do before the lines meet.
+   - Mocking: a foe near hits worse or loses initiative. No use against undead.
+   - Dance: an ally near gets 2-3 more AP, for the bard's whole turn. The strongest and the
+     riskiest for balance.
+   - Lullaby: a chance to put a living foe to sleep. Close to what alps do.
+2. A horn: held in the left hand, he fights with the right. No drum of ours, there are drums
+   already (North Expansion).
+3. A northern variant of the minstrel, comes with a horn instead of a lute.
+4. Background Bonuses: its minstrel eases 3 fatigue of everybody each turn for nothing, next to
+   Play Lute this doesn't read well. Maybe take it away when both mods are on.
