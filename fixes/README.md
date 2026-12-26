@@ -13,7 +13,7 @@ Fixed bugs:
 
 Fixed annoyances:
 
-1. Put back dropped weapons and shields after battle if "Restore equipment" is on. A broken shield goes back on once repaired a bit.
+1. Put back dropped weapons and shields after battle if "Restore equipment" is on. A broken shield goes back on once repaired a bit, or the same one from the stash is taken: in the company colors if it was, a named one is never replaced.
 2. Put back the accessory an arena collar replaced once the collar is off: the same dog, not another one.
 3. Esc in a character screen popup (level up or rename) closes only the popup.
 4. Remember New Campaign settings (difficulty, crisis) across game restarts (with MSU).
