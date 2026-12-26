@@ -26,14 +26,14 @@ test("+ and - change the camera level, as their buttons' tooltips say", function
 });
 
 // Runs act() on the enemy's turn and gives what look() tells before it and some frames later
-local function onEnemyTurn(_look, _act) {
+local function onEnemyTurn(_look, _act, _frames = 5) {
     ::CameraSeen <- [];
     local wait = 0;
     return {entities = ::Tales.thugs(1), maxFrames = 6000, player = function (t) {
         local state = ::Tactical.State, active = ::Tactical.TurnSequenceBar.getActiveEntity();
         if (state.isInLoadingScreen() || active == null) return;
         if (::CameraSeen.len() == 1) {
-            if (wait++ < 5) return;
+            if (wait++ < _frames) return;
             ::CameraSeen.push(_look());
             return ::Tales.killAll();
         }
@@ -68,4 +68,33 @@ test("+ and - change the camera level while an enemy acts", function (t) {
     // at once: the enemy's next move sets a level of its own
     yield t.battle(onEnemyTurn(@() null, @() ::CameraLevels = [level(Plus), level(Minus)]));
     t.eq(::CameraLevels, [2, 1]);
+});
+
+test("a slow frame doesn't make the wheel's step bigger", function (t) {
+    ::Tales.toughen();
+    ::GetDelta <- ::Time.getDelta;
+    yield t.battle(onEnemyTurn(zoom, function () {
+        ::Tactical.getCamera().Zoom = 1.0;
+        ::Time.getDelta = @() 0.25;
+        wheel(4);
+        ::Time.getDelta = ::GetDelta;
+    }, 100));
+    t.eq(::CameraSeen[1] > 1.0 && ::CameraSeen[1] < 1.31, true, "zoom " + ::CameraSeen[1]);
+});
+
+test("scrolling begun before the battle doesn't zoom it out", function (t) {
+    ::Tales.toughen();
+    ::Scroll <- {start = null, carried = null, own = null};
+    yield t.battle({entities = ::Tales.thugs(1), maxFrames = 6000, player = function (_t) {
+        local now = ::Time.getRealTimeF(), s = ::Scroll;
+        if (::Tactical.State.isInLoadingScreen()) return wheel(4);
+        if (s.start == null) s.start = now;
+        if (now < s.start + 0.5) return wheel(4);
+        if (s.carried == null) s.carried = zoom();
+        if (now < s.start + 1.2) return;
+        if (now < s.start + 1.5) return wheel(4);
+        s.own = zoom();
+        ::Tales.killAll();
+    }});
+    t.eq([::Scroll.carried, ::Scroll.own > 1.0], [1.0, true], "after a pause " + ::Scroll.own);
 });
