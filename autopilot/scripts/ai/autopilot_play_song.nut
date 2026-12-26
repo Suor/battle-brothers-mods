@@ -2,7 +2,7 @@
 // more when he is shaken
 local songs = {
     ["actives.bard_play"] = { // Proper Bard
-        Radius = @(_skill) ::Bard.Play.Range,
+        Radius = @(_skill) _skill.m.Radius,
         function gain(_ally, _entity) {
             local song = _ally.getSkills().getSkillByID("effects.bard_song");
             if (song != null && song.m.TurnsLeft >= ::Bard.Play.Turns) return 0;
@@ -20,6 +20,7 @@ local songs = {
         }
     }
 };
+songs["actives.bard_horn"] <- songs["actives.bard_play"];
 local possibleSkills = [];
 foreach (id, _ in songs) possibleSkills.push(id);
 

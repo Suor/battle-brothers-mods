@@ -25,11 +25,12 @@ local function freeRow(_spots, _fits = @(_tiles) true) {
         }
     throw "no free row";
 }
-local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null) {
+local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null,
+    _tool = "scripts/items/weapons/lute") {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local bro = ::Tales.byName("Torkel");
-    ::Tales.equip(bro, "scripts/items/weapons/lute");
+    ::Tales.equip(bro, _tool);
     ::APT.clearBag(bro);
     t.state.restore <- ::Tales.tolerateRfAI();
     // The two hold their place, whatever they'd like
@@ -59,11 +60,11 @@ local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null) {
         }});
     return t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
 }
-local function songs(t) {
+local function songs(t, _song = Song) {
     t.state.restore();
     t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
     t.eq(t.state.p.st.stuck, [], "no stuck turn");
-    return ::APT.autoUses("Torkel").filter(@(_, u) u.what == Song).map(@(u) u.round);
+    return ::APT.autoUses("Torkel").filter(@(_, u) u.what == _song).map(@(u) u.round);
 }
 
 // [round, allies in earshot, all allies] of each song to come
@@ -82,6 +83,13 @@ local function countHeard(_bro, _radius) {
 test("plays each round while allies in reach fight", function (t) {
     yield lute(t, 3, 1, 3);
     t.eq(songs(t), [1, 2, 3], "rounds played");
+});
+
+if (!Hardened) test("blows a horn too", function (t) {
+    // Or he'd rather go and hit
+    local stay = @(_t) ::APT.noWalk(::Tales.byName("Torkel"));
+    yield lute(t, 2, 1, 3, stay, null, "scripts/items/tools/bard_horn");
+    t.eq(songs(t, "actives.bard_horn"), [1, 2, 3], "rounds blown");
 });
 
 test("doesn't play with no foe near", function (t) {
