@@ -454,14 +454,14 @@ test("Rousing explains itself", function (t) {
     t.eq([rousing.m.Overlay, effect.m.Overlay].map(@(id) ::doesBrushExist(id)), [true, true]);
 });
 
-// Minstrels a town has for hire, its surroundings send others too
+// 20 minstrels a town has for hire, its surroundings send others too
 local function minstrels(_north) {
     local town = ::World.EntityManager.getSettlements()[0];
     local roster = ::World.getRoster(town.getID());
     town.m.IsBardNorthern = _north;
     town.m.DraftList = ["minstrel_background"];
     local ret = [];
-    for (local i = 0; i < 6; i++) {
+    for (local i = 0; i < 100 && ret.len() < 20; i++) {
         roster.clear();
         town.updateRoster(true);
         local all = roster.getAll().filter(
@@ -478,11 +478,11 @@ local function minstrels(_north) {
 test("minstrels of the north come with a horn, in hides, armed", function (t) {
     local all = minstrels(true);
     t.probe("north", all);
-    t.ok(all.len() > 5, "enough hired: " + all.len());
+    t.ok(all.len() >= 20, "enough hired: " + all.len());
     t.eq(::Tales.uniq(all.map(@(m) m.tools[1])), ["tool.bard_horn"], "in the left hand");
     local arms = ["weapon.antler_cleaver", "weapon.claw_club"];
     t.eq(all.filter(@(_, m) arms.find(m.tools[0]) == null), [], "in the right hand");
-    local hides = ["armor.body.thick_furs", "armor.body.animal_hide"];
+    local hides = ["armor.body.thick_furs", "armor.body.animal_hide_armor"];
     t.eq(all.filter(@(_, m) hides.find(m.body) == null).map(@(m) m.body), [], "other armor");
 });
 
