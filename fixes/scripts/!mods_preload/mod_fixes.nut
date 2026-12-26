@@ -94,6 +94,6 @@ mod.queue(">mod_msu", function () {
 
 foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "armor_fatigue",
     "arena_collar", "free_perks", "restore_dropped", "no_camps", "event_leavers", "camera_focus",
-    "camera_level", "shift_focus", "space_continues", "esc_cancel", "log_key",
+    "camera_level", "shift_focus", "space_continues", "space_results", "esc_cancel", "log_key",
     "contract_parties"])
     ::include("fixes/" + fix);
