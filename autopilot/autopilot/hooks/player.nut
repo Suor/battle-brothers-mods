@@ -113,6 +113,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
             local mode = m.Actor.m._autopilot, ID = ::Const.AI.Behavior.ID;
+            if (mode.throwing) mode.behindLine <- lineHeld(m.Actor, m.KnownAllies);
             mode.careful <- isCareful(m.Actor, m.KnownAllies);
             if (mode.careful) {
                 foreach (id in [ID.EngageMelee, ID.AP_StepNHit, ID.AP_Leap])
@@ -136,6 +137,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             // agent.m.Properties.BehaviorMult[Const.AI.Behavior.ID.Disengage] = 2.0;
             // This guys are supposed to hit and injure
             agent.removeBehavior(Const.AI.Behavior.ID.Protect);
+            agent.addBehavior(::new("scripts/ai/autopilot_throw_spot"));
         }
         if (mode.ranged) {
             agent.m.Properties.BehaviorMult[Const.AI.Behavior.ID.Disengage] = 5.0;

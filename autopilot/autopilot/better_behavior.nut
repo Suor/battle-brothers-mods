@@ -18,6 +18,9 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // Ordered after ai_keep_safe to overrule it
 ::MSU.AI.addBehavior("AP_PlaySong", "AP.PlaySong",
     ::Const.AI.Behavior.Order.KeepSafe + 1, 130);
+// After those it overrules
+::MSU.AI.addBehavior("AP_ThrowSpot", "AP.ThrowSpot",
+    ::Const.AI.Behavior.Order.AP_PlaySong + 1, ::Const.AI.Behavior.Score.Attack);
 ::MSU.AI.addBehavior("AP_Taunt", "AP.Taunt",
     ::Const.AI.Behavior.Order.Shieldwall, ::Const.AI.Behavior.Score.Shieldwall);
 ::MSU.AI.addBehavior("AP_BestialVigor", "AP.BestialVigor",
