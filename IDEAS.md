@@ -46,8 +46,6 @@ don't bring him closer to a bannerman.
    - Dance: an ally near gets 2-3 more AP, for the bard's whole turn. The strongest and the
      riskiest for balance.
    - Lullaby: a chance to put a living foe to sleep. Close to what alps do.
-2. A horn: held in the left hand, he fights with the right. No drum of ours, there are drums
-   already (North Expansion).
-3. A northern variant of the minstrel, comes with a horn instead of a lute.
-4. Background Bonuses: its minstrel eases 3 fatigue of everybody each turn for nothing, next to
+2. A northern variant of the minstrel, comes with a horn instead of a lute.
+3. Background Bonuses: its minstrel eases 3 fatigue of everybody each turn for nothing, next to
    Play Lute this doesn't read well. Maybe take it away when both mods are on.
