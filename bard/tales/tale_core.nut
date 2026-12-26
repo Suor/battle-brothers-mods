@@ -440,20 +440,23 @@ test("Rousing: takes the instrument's reach, cost and place, needs one", functio
         ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
         out.engaged <- rousing.isUsable();
     }, @() true, rouser);
-    t.eq(out.lute, [false, 4, 6, 20, "sounds/bard/play_01.wav"], "with a lute");
+    t.eq(out.lute, [false, 4, 6, 20, "sounds/bard/rouse_lute_01.wav"], "with a lute");
     t.eq(out.bare, [true, false], "with bare hands: hidden, usable");
-    t.eq(out.horn, [false, 3, 5, 15, "sounds/bard/horn_01.wav"], "with a horn and Music");
+    t.eq(out.horn, [false, 3, 5, 15, "sounds/bard/rouse_horn_01.wav"],
+        "with a horn and Music");
     t.eq(out.engaged, true, "blown amid a melee");
 });
 
-test("the lute and the horn have three tunes each, all in the mod", function (t) {
+test("the lute and the horn have three tunes and three rousing ones, all in the mod", function (t) {
     local files = ::IO.enumerateFiles("sounds/bard/").map(@(f) f + ".wav");
     files.sort();
-    local horn = ::new("scripts/skills/actives/bard_horn_skill").m.SoundOnUse;
-    local lute = ::new("scripts/skills/actives/bard_play_skill").m.SoundOnUse;
-    t.eq([horn.len(), lute.len()], [3, 3]);
-    horn.extend(lute);
-    t.eq(horn, files);
+    local horn = ::new("scripts/skills/actives/bard_horn_skill").m;
+    local lute = ::new("scripts/skills/actives/bard_play_skill").m;
+    local sets = [horn.SoundOnUse, lute.SoundOnUse, horn.RousingSounds, lute.RousingSounds];
+    t.eq(sets.map(@(s) s.len()), [3, 3, 3, 3]);
+    local all = [];
+    foreach (s in sets) all.extend(s);
+    t.eq(all, files);
 });
 
 test("Rousing explains itself", function (t) {

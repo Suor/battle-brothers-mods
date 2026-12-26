@@ -3,7 +3,8 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         IsSpent = false,
         Radius = 0,
         SleepChance = 0,
-        IsPlayedInMelee = false
+        IsPlayedInMelee = false,
+        RousingSounds = null
     },
     function create() {
         this.m.ID = "actives.bard_play";
@@ -15,6 +16,8 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         this.m.Overlay = "bard_play";
         this.m.SoundOnUse = ["sounds/bard/play_01.wav", "sounds/bard/play_02.wav",
             "sounds/bard/play_03.wav"];
+        this.m.RousingSounds = ["sounds/bard/rouse_lute_01.wav", "sounds/bard/rouse_lute_02.wav",
+            "sounds/bard/rouse_lute_03.wav"];
         this.m.Type = ::Const.SkillType.Active;
         this.m.Order = ::Const.SkillOrder.NonTargeted;
         this.m.IsSerialized = false;

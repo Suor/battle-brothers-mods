@@ -21,7 +21,7 @@ this.bard_rousing_skill <- this.inherit("scripts/skills/actives/bard_play_skill"
         if (tool == null) return;
         this.m.Radius = tool.m.Radius;
         this.m.IsPlayedInMelee = tool.m.IsPlayedInMelee;
-        this.m.SoundOnUse = tool.m.SoundOnUse;
+        this.m.SoundOnUse = tool.m.RousingSounds;
         this.m.ActionPointCost = tool.getCost();
         this.m.FatigueCost = tool.m.FatigueCost;
     }
