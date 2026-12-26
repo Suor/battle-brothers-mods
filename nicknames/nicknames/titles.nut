@@ -196,10 +196,13 @@ def.Titles <- [
     // ── Внешность ────────────────────────────────────────────────────────
     {ru = "Коротышка", en = "Shorty", factors = [
         ["trait.tiny"],
+        ["group.goblin"],
     ]}
     {ru = "Малыш", en = "the Little", factors = [
         ["trait.tiny"],  // literal
         ["trait.huge"],  // ironic: для великана
+        ["background.nhr_orc_young"],  // молодой, а выше всех
+        ["group.unhold"],  // ironic: ещё вырастет
     ]}
     {ru = "Длинный", en = "the Lanky", factors = [
         ["trait.huge"],  // высокий и долговязый
@@ -207,6 +210,7 @@ def.Titles <- [
     {ru = "Гора", en = "the Mountain", factors = [
         ["trait.huge"],  // literal: громадный
         ["trait.fat"],   // same with a twist
+        ["group.unhold"],
     ]}
     {names = [
         {ru = "Жердь", en = "the Beanpole"},
@@ -264,6 +268,7 @@ def.Titles <- [
     {ru = "Косматый", en = "the Shaggy", factors = [
         ["background.wildman"],
         ["group.pauper"],
+        ["background.nhr_unhold_frost"],
     ]}
     {ru = "Чумазый", en = "the Grimy", factors = [
         ["background.gravedigger"],
@@ -276,6 +281,9 @@ def.Titles <- [
         ["trait.fragile"],    // хилый, болезненного вида
         ["attr.Hitpoints.low"],
         ["attr.Bravery.low"],
+        ["background.nhr_alp"],
+        ["background.nhr_geist"],
+        ["background.nhr_necrosavant"],
     ]}
     {ru = "Одноглазый", en = "One-Eye", factors = [
         ["injury.missing_eye"],
@@ -300,6 +308,7 @@ def.Titles <- [
         ["perk.taunt"],
         ["perk.rally_the_troops"],
         ["attr.Bravery.high", "attr.Initiative.high"],
+        ["background.nhr_geist"],  // орёт на всё поле
     ]}
     {ru = "Нытик", en = "the Whiner", factors = [
         ["trait.pessimist"],
@@ -327,6 +336,7 @@ def.Titles <- [
         ["trait.bloodthirsty"],
         ["trait.dumb"],
         ["trait.drunkard"],
+        ["background.nhr_orc_berserker"],
     ]}
     {ru = "Буян", en = "the Rowdy", factors = [
         ["trait.brute"],
@@ -352,6 +362,7 @@ def.Titles <- [
     {ru = "Зануда", en = "the Pedant", factors = [
         ["trait.bright"],  // умный, но утомляет
         ["perk.student"],  // вечно учится, вечно поучает
+        ["trait.ph_keener_trait"],
     ]}
     {ru = "Пройдоха", en = "the Schemer", factors = [
         ["background.thief"],
@@ -369,6 +380,7 @@ def.Titles <- [
         ["trait.gluttonous"],
         ["trait.gluttonous", "trait.fat"],   // тучный обжора
         ["trait.legend_appetite_donkey"],    // ест как осёл — хуже не бывает; removed in Legends 20
+        ["background.nhr_nachzehrer"],  // чем больше ест, тем больше становится
     ]}
     {ru = "Пирожок", en = "Little Pie", factors = [
         ["trait.gluttonous"],  // любит поесть
@@ -437,6 +449,7 @@ def.Titles <- [
     {ru = "Баламут", en = "the Stirrer", factors = [
         ["trait.disloyal"],  // мутит воду в отряде
         ["trait.disloyal", "perk.taunt"],
+        ["trait.ph_hate_nobles"],  // подбивает против господ
     ]}
     {ru = "Иуда", en = "Judas", factors = [
         ["trait.greedy", "trait.disloyal"],  // жадный предатель
@@ -449,6 +462,7 @@ def.Titles <- [
     {ru = "Мятежник", en = "the Rebel", factors = [
         ["trait.disloyal", "trait.cocky"],    // наглый и нелояльный
         ["trait.disloyal", "trait.impatient"],
+        ["trait.ph_hate_nobles"],
     ]}
     {ru = "Лиходей", en = "the Villain", factors = [
         ["background.killer_on_the_run"],
@@ -490,6 +504,7 @@ def.Titles <- [
         ["trait.legend_appetite_donkey"],  // жрёт и не наедается; removed in Legends 20
         ["background.beggar"],   // literal: голодает
         ["background.refugee"],  // нищий беженец всегда голоден
+        ["background.nhr_nachzehrer"],
     ]}
     {ru = "Бесстрашный", en = "the Fearless", factors = [
         ["trait.fearless"],
@@ -503,6 +518,7 @@ def.Titles <- [
     {ru = "Неспокойный", en = "the Restless", factors = [
         ["trait.impatient"],
         ["trait.impatient", "trait.brute"],  // не может сидеть на месте — лезет в драку
+        ["background.nhr_geist"],  // умер, а не упокоился
     ]}
     {ru = "Улыбакин", en = "Smiley", factors = [
         ["trait.optimist"],
@@ -557,6 +573,7 @@ def.Titles <- [
     {ru = "Соня", en = "the Sleepy", factors = [
         ["attr.Initiative.low", "attr.Stamina.low"],
         ["attr.Initiative.low", "trait.night_owl"],
+        ["background.nhr_alp"],  // сам не спит, других укладывает
     ]}
     {ru = "Заводила", en = "the Instigator", factors = [
         ["trait.impatient", "perk.rally_the_troops"],
@@ -579,6 +596,8 @@ def.Titles <- [
         ["trait.greedy"],                          // высасывает, прицепился
         ["trait.greedy", "trait.disloyal"],        // забирает и предаёт
         ["perk.hackflows.flesh_on_the_bones"],     // буквально: плоть на костях
+        ["background.nhr_unhold_bog"],  // весь в пиявках
+        ["background.nhr_necrosavant"],
     ]}
     {ru = "Угорь", en = "the Eel", factors = [
         ["trait.dexterous", "trait.weasel"],   // скользкий, изворотливый
@@ -626,6 +645,7 @@ def.Titles <- [
         ["trait.short_sighted"],   // слепо пялится в небо
         ["trait.night_blind"],
         ["trait.bright"],          // ironic: умный — только смотрит не туда
+        ["background.priest"],
     ]}
     {ru = "Сектант", en = "the Zealot", factors = [
         ["background.cultist", "trait.dumb"],  // тупой фанатик с промытыми мозгами
@@ -687,6 +707,7 @@ def.Titles <- [
         ["trait.huge", "trait.brute"],
         ["perk.brawny"],    // muscular
         ["perk.colossus"],  // massive HP
+        ["group.orc"],
     ]}
     {ru = "Валун", en = "the Boulder", factors = [
         ["trait.huge", "trait.tough"],
@@ -694,6 +715,7 @@ def.Titles <- [
         ["trait.tough", "attr.Hitpoints.high"],
         ["trait.huge", "trait.strong", "trait.tough"],
         ["perk.colossus"],  // massive HP pool
+        ["group.unhold"],  // метнёт — и сам как валун
     ]}
     {ru = "Молот", en = "the Hammer", factors = [
         ["weapon.hammer"],
@@ -758,6 +780,7 @@ def.Titles <- [
         ["weapon.cleaver", "trait.irrational"],  // вовсе потерял связь с реальностью
         ["perk.berserk"],          // literally berserk
         ["perk.killing_frenzy"],   // frenzied after kills
+        ["background.nhr_orc_berserker"],
     ]}
     {ru = "Молния", en = "the Lightning", factors = [
         ["trait.swift", "attr.Initiative.high"],  // стремительный в бою
@@ -778,6 +801,7 @@ def.Titles <- [
     {ru = "Экзорцист", en = "the Exorcist", factors = [
         ["trait.hate_undead"],
         ["background.witchhunter"],
+        ["background.nhr_geist"],  // ironic: изгонять надо его самого
     ]}
     {ru = "Зверобой", en = "Beastbane", factors = [
         ["trait.hate_beasts"],
@@ -791,9 +815,12 @@ def.Titles <- [
         {ru = "Набожный", en = "the Devout"},
         {ru = "Крест", en = "the Cross"},
         {ru = "Свечка", en = "the Candle"},
-        {ru = "Чеснок", en = "the Garlic"},
     ], factors = [
         ["trait.fear_undead"],  // молится — авось поможет
+    ]}
+    {ru = "Чеснок", en = "the Garlic", factors = [
+        ["trait.fear_undead"],
+        ["background.nhr_necrosavant"],  // ironic: его-то он и не выносит
     ]}
     // Black Pyramid — стихийные фобии (одна на бро, ~15% при генерации)
     {ru = "Палёный", en = "the Singed", factors = [
@@ -833,6 +860,7 @@ def.Titles <- [
     {ru = "Мастер клинка", en = "the Blade Master", factors = [
         ["type.melee", "attr.MeleeSkill.high", "cost.high"],  // слишком пафосно для дешёвых
         ["background.swordmaster"],
+        ["trait.master", "weapon.sword"],
     ]}
     {ru = "Костелом", en = "the Bonebreaker", factors = [
         ["weapon.hammer", "trait.brute"],    // тупое оружие + грубая сила
@@ -883,6 +911,7 @@ def.Titles <- [
     {ru = "Людоед", en = "the Man Eater", factors = [
         ["trait.huge", "trait.bloodthirsty"],
         ["trait.huge", "trait.brute"],
+        ["background.nhr_nachzehrer"],
     ]}
     {ru = "Перспективный", en = "the Promising", factors = [
         ["type.melee", "attr.MeleeSkill.high", "attr.MeleeDefense.high", "cost.low"],
@@ -940,10 +969,13 @@ def.Titles <- [
         ["trait.iron_jaw", "attr.Hitpoints.high"],
         ["perk.steel_brow"],
         ["perk.steel_brow", "trait.tough"],
+        ["background.nhr_orc_warrior"],
     ]}
     {ru = "Заноза", en = "the Splinter", factors = [
         ["trait.tiny", "trait.impatient"],
         ["weapon.dagger", "attr.MeleeSkill.high"],
+        ["background.nhr_goblin_skirmisher"],  // мелкий и колется
+        ["background.nhr_schrat"],
     ]}
     {ru = "Затычка", en = "the Plug", factors = [
         ["perk.shield_expert", "attr.MeleeDefense.high"],
@@ -1004,9 +1036,11 @@ def.Titles <- [
     {ru = "Клык", en = "the Fang", factors = [
         ["trait.bloodthirsty", "trait.hate_beasts"],  // агрессивный зверобой
         ["weapon.dagger", "trait.hate_beasts"],
+        ["background.nhr_necrosavant"],
     ]}
     {ru = "Коготь", en = "the Claw", factors = [
         ["trait.bloodthirsty", "background.killer_on_the_run"],  // кровожадный убийца
+        ["background.nhr_nachzehrer"],
     ]}
     {ru = "Гвоздь", en = "the Nail", factors = [
         ["trait.determined", "trait.strong"],  // упрямый, вобьёт и не вытащишь
@@ -1027,12 +1061,16 @@ def.Titles <- [
     {ru = "Гроза Орков", en = "the Orc Terror", factors = [
         ["trait.fear_greenskins", "attr.Bravery.low"],   // ironic: бледнеет при слове «зеленокожий»
         ["trait.hate_greenskins", "attr.Bravery.high"],  // и у тех, кто их вправду ненавидит
+        ["group.goblin"],  // ironic: орки его в упор не видят
     ]}
-    {names = [
-        {ru = "Оркоед", en = "the Orc-Eater"},
-        {ru = "Зелёный", en = "Greenie"},
-    ], factors = [
-        ["trait.fear_greenskins"],  // ironic: самый трусливый зовётся Оркоедом / сам позеленел от страха
+    {ru = "Оркоед", en = "the Orc-Eater", factors = [
+        ["trait.fear_greenskins"],  // ironic: самый трусливый зовётся Оркоедом
+        ["group.orc"],  // ironic: сам орк
+    ]}
+    {ru = "Зелёный", en = "Greenie", factors = [
+        ["trait.fear_greenskins"],  // сам позеленел от страха
+        ["group.orc"],
+        ["group.goblin"],
     ]}
     {ru = "Шнырь", en = "the Snooper", factors = [
         ["background.thief", "trait.quick"],  // везде прошмыгнёт без мыла
@@ -1078,6 +1116,7 @@ def.Titles <- [
         ["perk.hold_out"],                      // refuses to go down
         ["perk.hackflows.flesh_on_the_bones"],  // extra flesh to soak damage
         ["perk.necro.regeneration"],            // regenerates wounds
+        ["group.unhold"],  // раны затягиваются на глазах
     ]}
     {ru = "Неудачник", en = "the Loser", factors = [
         ["trait.survivor", "trait.pessimist"],
@@ -1115,6 +1154,7 @@ def.Titles <- [
         ["cost.high", "trait.greedy"],
         ["cost.high", "attr.MeleeSkill.high"],
         ["cost.high", "attr.Bravery.high"],
+        ["background.crownling"],  // берёт втридорога
     ]}
     {ru = "Кроличья лапка", en = "the Rabbit Foot", factors = [
         ["trait.lucky"],
@@ -1128,6 +1168,7 @@ def.Titles <- [
     {ru = "Мертвец", en = "the Corpse", factors = [
         ["trait.fragile", "trait.deathwish"],    // бледный, мёртвый вид
         ["trait.pessimist", "trait.deathwish"],
+        ["group.necro"],
     ]}
     {ru = "Колобок", en = "the Dumpling", factors = [
         ["trait.fat", "trait.survivor"],   // круглый, ушёл от всех проблем
@@ -1148,6 +1189,7 @@ def.Titles <- [
     {ru = "Медведь", en = "the Bear", factors = [
         ["trait.huge", "trait.strong"],
         ["attr.Hitpoints.high", "trait.strong"],
+        ["group.unhold"],
     ]}
     {ru = "Волк", en = "the Wolf", factors = [
         ["trait.bloodthirsty", "attr.MeleeSkill.high"],
@@ -1185,6 +1227,7 @@ def.Titles <- [
         ["trait.determined"],  // не отпускает
         ["trait.determined", "trait.tiny"],
         ["trait.loyal"],       // прицепился и держится
+        ["background.nhr_necrosavant"],  // присосётся — не оторвёшь
     ]}
     {ru = "Ёрш", en = "the Ruffe", factors = [
         ["trait.brute", "trait.impatient"],  // колючий, лезет на рожон
@@ -1211,12 +1254,14 @@ def.Titles <- [
     {ru = "Тролль", en = "the Troll", factors = [
         ["trait.huge", "trait.dumb"],  // большой и тупой
         ["trait.huge", "trait.brute"],
+        ["group.unhold"],
     ]}
     {ru = "Йети", en = "the Yeti", factors = [
         ["background.wildman", "trait.huge"],
         ["trait.huge", "trait.brute"],
         ["background.wildman", "trait.strong"],
         ["background.wildman", "trait.huge", "trait.strong"],  // лесной здоровяк во всей красе
+        ["background.nhr_unhold_frost"],
     ]}
     {ru = "Овчарка", en = "the Sheepdog", factors = [
         ["background.shepherd"],                      // пас овец — теперь пасёт отряд
@@ -1232,6 +1277,7 @@ def.Titles <- [
         ["trait.bloodthirsty", "trait.strong"],
         ["trait.feral"],  // дерётся как дикий зверь
         ["background.wildman", "trait.bloodthirsty"],  // дикарь с кровожадностью
+        ["background.companions_beastmaster"],
     ]}
     {ru = "Пёс", en = "the Hound", factors = [
         ["background.houndmaster"],
@@ -1248,6 +1294,7 @@ def.Titles <- [
         ["trait.tiny", "trait.bright"],
         ["trait.tiny", "trait.bright", "trait.weasel"],  // мелкий, умный, пролезет куда угодно
         ["trait.tiny", "trait.bright", "trait.irrational"],
+        ["group.goblin"],
     ]}
     {ru = "Псина", en = "the Mutt", factors = [
         ["trait.brute", "trait.disloyal"],         // злой и ненадёжный — пёс без хозяина
@@ -1295,6 +1342,9 @@ def.Titles <- [
     {ru = "Жаба", en = "the Toad", factors = [
         ["trait.fat", "attr.Initiative.low"],
         ["trait.paranoid", "attr.Initiative.low"],
+        ["background.nhr_unhold_bog"],
+        ["group.goblin"],  // зелёный и в бородавках
+        ["background.nhr_hexe"],  // что там под красивым личиком
     ]}
     {ru = "Сорока", en = "the Magpie", factors = [
         ["trait.greedy"],
@@ -1321,6 +1371,7 @@ def.Titles <- [
     {ru = "Крот", en = "the Mole", factors = [
         ["background.miner", "trait.night_owl"],  // шахтёр в темноте
         ["trait.short_sighted"],                  // буквально как крот
+        ["background.treasure_hunter"],  // вечно в земле
     ]}
     {ru = "Сыч", en = "the Screech Owl", factors = [
         ["trait.night_owl"],  // маленькая мрачная сова
@@ -1344,6 +1395,7 @@ def.Titles <- [
         ["trait.huge", "trait.strong"],       // упрямый, сильный — прёт напролом
         ["trait.determined", "trait.strong"],
         ["trait.strong", "trait.dumb"],
+        ["background.nhr_orc_young"],  // бежит напролом
     ]}
     {ru = "Тюлень", en = "the Seal", factors = [
         ["trait.fat", "attr.Initiative.low"],  // медленный и жирный
@@ -1352,6 +1404,7 @@ def.Titles <- [
         ["trait.greedy", "trait.disloyal"],
         ["trait.greedy", "background.graverobber"],  // стервятник, жадный до чужого
         ["trait.greedy", "background.ratcatcher"],   // подбирает всё, что плохо лежит
+        ["background.nhr_nachzehrer"],  // кормится падалью
     ]}
     {ru = "Змея", en = "the Snake", factors = [
         ["trait.disloyal", "background.assassin"],    // предатель по натуре
@@ -1363,6 +1416,7 @@ def.Titles <- [
         ["background.gravedigger"],
         ["background.ratcatcher"],
         ["background.miner"],
+        ["background.nhr_unhold_bog"],  // пахнет болотом
     ]}
     {ru = "Замухрышка", en = "the Runt", factors = [
         ["trait.tiny", "trait.fragile"],
@@ -1373,6 +1427,7 @@ def.Titles <- [
         {ru = "Чурбан", en = "the Blockhead"},
     ], factors = [
         ["trait.dumb"],
+        ["background.nhr_schrat"],
     ]}
     {ru = "Руки-крюки", en = "Butterfingers", factors = [
         ["trait.clumsy"],
@@ -1396,6 +1451,7 @@ def.Titles <- [
     ]}
     {ru = "Огрызок", en = "the Remnant", factors = [
         ["trait.tiny", "attr.Hitpoints.low"],  // маленький и потрёпанный
+        ["group.goblin"],
     ]}
     {ru = "Висельник", en = "the Gallows-bird", factors = [
         ["background.killer_on_the_run"],
@@ -1420,6 +1476,7 @@ def.Titles <- [
     ]}
     {ru = "Полено", en = "the Log", factors = [
         ["trait.dumb", "attr.Initiative.low"],  // тупой и неповоротливый
+        ["background.nhr_schrat"],
     ]}
     {ru = "Чумной", en = "the Cracked", factors = [
         ["trait.irrational", "trait.deathwish"],
@@ -1502,6 +1559,7 @@ def.Titles <- [
     {ru = "Бревно", en = "the Timber", factors = [
         ["attr.Initiative.low", "trait.huge"],  // медленный, неуклюжий, но тяжёлый
         ["attr.Initiative.low", "trait.dumb"],
+        ["background.nhr_schrat"],
     ]}
     {ru = "Дрын", en = "the Cudgel", factors = [
         ["trait.huge", "trait.brute"],  // огромный, тупой детина, бьёт с размаху
@@ -1525,6 +1583,7 @@ def.Titles <- [
     {ru = "Сморчок", en = "the Wisp", factors = [
         ["trait.tiny", "trait.ailing"],  // маленький, больной и сморщенный
         ["trait.tiny"],
+        ["group.goblin"],
     ]}
     {ru = "Мордоворот", en = "the Ugly Mug", factors = [
         ["background.brawler", "trait.huge"],              // страшный и квадратный
@@ -1577,6 +1636,7 @@ def.Titles <- [
     {ru = "Телёнок", en = "the Calf", factors = [
         ["trait.fainthearted"],                    // большой, тупой и безвредный для врагов
         ["trait.dumb", "trait.fainthearted"],
+        ["background.nhr_orc_young"],  // здоровый, а молоко на губах не обсохло
     ]}
     {ru = "Тряпка", en = "the Doormat", factors = [
         ["trait.fainthearted", "trait.craven"],   // об него вытирают ноги, а он и рад
@@ -1683,6 +1743,7 @@ def.Titles <- [
     {ru = "Фантом", en = "the Phantom", factors = [
         ["trait.night_owl", "background.thief"],
         ["trait.night_owl", "trait.weasel"],
+        ["background.nhr_geist"],
     ]}
     {ru = "Отмычка", en = "the Picklock", factors = [
         ["background.thief"],
@@ -1699,6 +1760,7 @@ def.Titles <- [
         ["background.lumberjack"],
         ["background.lumberjack", "weapon.axe"],
         ["background.wildman", "weapon.axe"],  // дикарь с топором — та же работа
+        ["background.nhr_schrat"],  // ironic: сам из леса
     ]}
     {ru = "Дуболом", en = "the Oaf Feller", factors = [
         ["background.lumberjack"],
@@ -1769,6 +1831,7 @@ def.Titles <- [
     {ru = "Вилы", en = "the Pitchfork", factors = [
         ["background.farmhand"],
         ["background.farmhand", "weapon.spear"],  // вилы — они и есть вилы
+        ["trait.ph_hate_nobles"],  // с ними на господ и ходят
     ]}
     {ru = "Ходок по доскам", en = "the Plank Walker", factors = [
         ["background.hackflows_pirate"],
@@ -1780,6 +1843,7 @@ def.Titles <- [
     {ru = "Лопата", en = "the Shovel", factors = [
         ["background.gravedigger"],
         ["background.miner"],
+        ["background.treasure_hunter"],
     ]}
     {ru = "Кастрюля", en = "the Stewpot", factors = [
         ["background.hackflows_cook"],
@@ -1787,10 +1851,13 @@ def.Titles <- [
     {ru = "Могила", en = "the Tomb", factors = [
         ["background.gravedigger"],
         ["background.graverobber"],
+        ["background.nhr_nachzehrer"],  // всех примет
+        ["group.necro"],
     ]}
     {ru = "Расхититель", en = "the Tomb Raider", factors = [
         ["background.graverobber"],
         ["background.graverobber", "trait.greedy"],
+        ["background.treasure_hunter"],
     ]}
     {ru = "Подёнщик", en = "Odd Jobs", factors = [
         ["background.daytaler"],
@@ -1829,6 +1896,7 @@ def.Titles <- [
         ["background.hackflows_druid"],
         ["background.cultist"],
         ["background.hackflows_herbalist"],
+        ["group.necro"],
     ]}
     {ru = "Дед", en = "Gramps", factors = [
         ["background.retired_soldier", "attr.Stamina.low"],
@@ -1874,6 +1942,7 @@ def.Titles <- [
         {ru = "Гробовщик", en = "the Undertaker"},
     ], factors = [
         ["background.gravedigger"],  // закапывает трупы профессионально
+        ["group.necro"],  // добывает себе бойцов
     ]}
     {ru = "Шулер", en = "the Cardsharp", factors = [
         ["background.juggler", "trait.greedy"],  // обчистит своих же в кости
@@ -1886,11 +1955,13 @@ def.Titles <- [
     {ru = "Леший", en = "the Woodsprite", factors = [
         ["background.wildman"],                   // лесной дикарь-параноик
         ["background.wildman", "trait.paranoid"],
+        ["background.nhr_schrat"],
     ]}
     {ru = "Знахарь", en = "the Witch Doctor", factors = [
         ["background.shaman"],
         ["background.hackflows_druid"],
         ["background.hackflows_surgeon", "trait.irrational"],  // мутные грибы и странная трава
+        ["background.nhr_goblin_shaman"],
     ]}
     {ru = "Мародёр", en = "the Marauder", factors = [
         ["background.deserter", "trait.greedy"],  // дезертир, который вернулся ради лута
@@ -1909,9 +1980,12 @@ def.Titles <- [
     ]}
     {names = [
         {ru = "Клетка", en = "the Cage"},
-        {ru = "Сетка", en = "the Net Fighter"},
     ], factors = [
         ["background.gladiator"],
+    ]}
+    {ru = "Сетка", en = "the Net Fighter", factors = [
+        ["background.gladiator"],
+        ["background.nhr_goblin_skirmisher"],  // дерётся с сетью
     ]}
     {ru = "Любимчик", en = "the Favourite", factors = [
         ["background.gladiator"],  // любимец арены
@@ -1943,10 +2017,12 @@ def.Titles <- [
         {ru = "Свободный", en = "the Free Blade"},
     ], factors = [
         ["background.sellsword"],          // буквально продавал меч
+        ["background.crownling"],
     ]}
     {ru = "Холоп", en = "the Serf", factors = [
         ["background.servant"],
         ["trait.legend_fear_nobles"],      // страх перед господами — у него в крови
+        ["trait.ph_fear_nobles"],  // гнёт спину перед знатью
     ]}
     {names = [
         {ru = "Лакей", en = "the Lackey"},
@@ -1954,6 +2030,7 @@ def.Titles <- [
         {ru = "Поклон", en = "the Bow"},
     ], factors = [
         ["background.servant"],
+        ["trait.ph_fear_nobles"],  // гнёт спину перед знатью
     ]}
     {ru = "Кирпич", en = "the Brick", factors = [
         ["background.mason"],
@@ -1994,6 +2071,7 @@ def.Titles <- [
     {ru = "Капкан", en = "the Trap", factors = [
         ["background.poacher"],
         ["background.poacher", "trait.irrational"],  // ironic: сам попался в наёмники
+        ["background.nhr_goblin_ambusher"],  // сидит в траве и ждёт
     ]}
     {ru = "Инквизитор", en = "the Inquisitor", factors = [
         ["trait.hate_undead"],
@@ -2002,6 +2080,7 @@ def.Titles <- [
     ]}
     {ru = "Шаман", en = "the Shaman", factors = [
         ["background.shaman"],
+        ["background.nhr_goblin_shaman"],
     ]}
     {ru = "Маменькин сынок", en = "Mama's Boy", factors = [
         ["group.noble", "trait.fainthearted"],  // благородных кровей, при виде крови — в обморок
@@ -2015,12 +2094,15 @@ def.Titles <- [
         {ru = "Упырь", en = "the Ghoul"},
     ], factors = [
         ["perk.necro.blood_sucking"],
+        ["background.nhr_necrosavant"],
     ]}
     {ru = "Кукловод", en = "the Puppeteer", factors = [
         ["perk.necro.mind_meld"],  // bends undead minds to his will
+        ["group.necro"],  // мертвецы под его дудку пляшут
     ]}
     {ru = "Поводырь", en = "the Guide", factors = [
         ["perk.necro.soul_link"],  // водит нежить за собой
+        ["background.companions_beastmaster"],  // водит зверей
     ]}
     {names = [
         {ru = "Голосок", en = "the High Voice"},
@@ -2035,6 +2117,7 @@ def.Titles <- [
         ["perk.berserk"],                  // literally the berserk perk
         ["perk.killing_frenzy"],           // frenzied after kills
         ["perk.hackflows.battle_flow"],    // keeps the momentum going
+        ["background.nhr_orc_berserker"],
     ]}
     {ru = "Светлячок", en = "the Firefly", factors = [
         ["trait.bright"],
@@ -2054,13 +2137,17 @@ def.Titles <- [
     ]}
     {ru = "Сглаз", en = "the Jinx", factors = [
         ["trait.superstitious"],  // всё вокруг — дурной знак
+        ["background.nhr_hexe"],
     ]}
     {names = [
         {ru = "Мука", en = "the Flour"},
-        {ru = "Водяной", en = "the Water Spirit"},
         {ru = "Закрома", en = "the Granary"},
     ], factors = [
         ["background.miller"],  // мельник — мука буквально
+    ]}
+    {ru = "Водяной", en = "the Water Spirit", factors = [
+        ["background.miller"],
+        ["background.nhr_unhold_bog"],  // вырос в камышах
     ]}
     {ru = "Глухарь", en = "the Deaf Grouse", factors = [
         ["injury.missing_ear"],
@@ -2128,21 +2215,25 @@ def.Titles <- [
     {ru = "Скала", en = "the Cliff", factors = [
         ["trait.iron_jaw", "attr.Hitpoints.high"],
         ["trait.determined", "trait.tough"],
+        ["group.unhold"],
     ]}
     {ru = "Призрак", en = "the Ghost", factors = [
         ["perk.dodge", "trait.dexterous"],
         ["attr.MeleeDefense.high", "attr.RangedDefense.high", "trait.swift"],
+        ["background.nhr_geist"],
     ]}
     {ru = "Подушка", en = "the Pillow", factors = [
         ["attr.Hitpoints.high", "attr.MeleeDefense.low", "trait.survivor"],
         ["attr.Hitpoints.high", "trait.tough"],
         ["attr.Hitpoints.high", "trait.fat"],
+        ["background.nhr_alp"],  // после него все спят
     ]}
     {ru = "Дуб", en = "the Oak", factors = [
         ["attr.Bravery.high", "trait.tough"],
         ["attr.Bravery.high", "trait.determined"],
         ["trait.dumb", "trait.tough"],
         ["trait.sure_footing", "attr.Hitpoints.high"],
+        ["background.nhr_schrat"],
     ]}
     {ru = "Булат", en = "Damascus", factors = [
         ["perk.battle_forged", "attr.Bravery.high"],
@@ -2155,6 +2246,7 @@ def.Titles <- [
     {ru = "Чугун", en = "the Pig-Iron", factors = [
         ["trait.iron_jaw", "trait.dumb"],
         ["perk.steel_brow", "trait.dumb"],
+        ["background.nhr_orc_warrior"],  // весь в железе
     ]}
     {ru = "Чуткий", en = "the Hunch", factors = [
         ["perk.anticipation"],
@@ -2163,6 +2255,7 @@ def.Titles <- [
     {ru = "Старожил", en = "the Old-Timer", factors = [
         ["perk.nine_lives", "trait.survivor"],
         ["background.retired_soldier", "trait.tough"],
+        ["background.nhr_necrosavant"],  // молод, но для мертвеца
     ]}
     {ru = "Волчара", en = "the Grey Wolf", factors = [
         ["perk.lone_wolf", "trait.bloodthirsty"],
@@ -2181,6 +2274,7 @@ def.Titles <- [
         ["background.apprentice", "trait.bloodthirsty"],
         ["background.squire", "trait.bloodthirsty"],
         ["background.aspirant", "attr.MeleeSkill.high"],
+        ["background.nhr_goblin_wolfrider"],
     ]}
     {ru = "Зубоскал", en = "the Snickerer", factors = [
         ["trait.cocky", "trait.impatient"],
@@ -2245,6 +2339,7 @@ def.Titles <- [
     {ru = "Служака", en = "the Barracks Man", factors = [
         ["group.combat", "trait.loyal"],
         ["background.retired_soldier", "trait.loyal"],
+        ["background.indemnifier"],  // вымуштрован
     ]}
     {ru = "Сирота", en = "the Orphan", factors = [
         ["background.refugee", "trait.fainthearted"],
@@ -2273,6 +2368,7 @@ def.Titles <- [
     {ru = "Дорогой", en = "the Pricey", factors = [
         ["cost.high", "trait.greedy"],
         ["cost.high", "attr.MeleeSkill.high"],
+        ["background.crownling"],  // берёт втридорога
     ]}
     {ru = "Кубышка", en = "the Piggybank", factors = [
         ["trait.greedy", "attr.Hitpoints.high"],
@@ -2410,6 +2506,7 @@ def.Titles <- [
     {ru = "Старый Волк", en = "the Old Wolf", factors = [
         ["perk.lone_wolf", "background.retired_soldier"],
         ["perk.lone_wolf", "trait.survivor"],
+        ["trait.master"],
     ]}
     {ru = "Мокрая Курица", en = "the Wet Hen", factors = [
         ["trait.craven", "trait.fainthearted"],
@@ -2418,6 +2515,7 @@ def.Titles <- [
     {ru = "Коленки", en = "Shaky Knees", factors = [
         ["trait.craven", "attr.Bravery.low"],
         ["trait.fainthearted", "attr.Initiative.low"],
+        ["trait.ph_fear_nobles"],  // дрожат перед знатью
     ]}
     {ru = "Кислый Хрен", en = "the Bitter Root", factors = [
         ["trait.pessimist", "trait.hesitant"],
@@ -2430,10 +2528,12 @@ def.Titles <- [
     {ru = "Дурной Глаз", en = "the Evil Eye", factors = [
         ["trait.superstitious", "trait.paranoid"],
         ["trait.superstitious", "trait.irrational"],
+        ["background.nhr_hexe"],
     ]}
     {ru = "Бешеный Пёс", en = "the Mad Dog", factors = [
         ["trait.bloodthirsty", "trait.irrational"],
         ["trait.bloodthirsty", "perk.berserk"],
+        ["background.nhr_orc_berserker"],
     ]}
     {ru = "Гнилой Зуб", en = "the Rotten Tooth", factors = [
         ["trait.ailing", "trait.pessimist"],
@@ -2442,6 +2542,7 @@ def.Titles <- [
     {ru = "Сорняк", en = "the Weed", factors = [
         ["trait.survivor", "trait.disloyal"],
         ["trait.survivor", "trait.pessimist"],
+        ["group.goblin"],  // зелёный, и не выведешь
     ]}
     {ru = "Старый Монах", en = "the Old Monk", factors = [
         ["background.monk", "trait.survivor"],
@@ -2462,6 +2563,7 @@ def.Titles <- [
     {ru = "Конокрад", en = "the Horse Thief", factors = [
         ["background.thief", "attr.Initiative.high"],
         ["background.thief", "trait.swift"],
+        ["background.nhr_goblin_wolfrider"],  // коня нет, увёл волка
     ]}
     {ru = "Серая Мышь", en = "the Grey Mouse", factors = [
         ["background.servant", "trait.tiny"],
@@ -2482,6 +2584,7 @@ def.Titles <- [
     {ru = "Сон-трава", en = "the Sleep-Herb", factors = [
         ["background.hackflows_herbalist", "trait.pessimist"],
         ["trait.pessimist", "attr.Initiative.low"],
+        ["background.nhr_alp"],
     ]}
     {ru = "Сухой Сучок", en = "the Dry Twig", factors = [
         ["trait.fragile", "attr.Stamina.low"],
@@ -2503,6 +2606,7 @@ def.Titles <- [
     {ru = "Золотые Руки", en = "the Golden Hands", factors = [
         ["background.tailor", "attr.MeleeSkill.high"],
         ["background.hackflows_blacksmith", "attr.MeleeSkill.high"],
+        ["trait.master"],
     ]}
     {ru = "Лошадиная Сила", en = "the Horse Power", factors = [
         ["attr.Stamina.high", "attr.Hitpoints.high"],
@@ -2545,6 +2649,7 @@ def.Titles <- [
     {ru = "Сучок", en = "the Snag", factors = [
         ["trait.tiny", "trait.determined"],
         ["trait.clubfooted", "trait.tough"],
+        ["background.nhr_schrat"],
     ]}
     {ru = "Пила", en = "the Saw", factors = [
         ["weapon.cleaver", "perk.crippling_strikes"],
@@ -2637,6 +2742,7 @@ def.Titles <- [
         ["background.hackflows_herbalist", "trait.irrational"],
         ["trait.irrational", "trait.weasel"],
         ["background.hackflows_cook", "trait.dumb"],
+        ["background.nhr_goblin_shaman"],
     ]}
     {ru = "Пиявочник", en = "the Leecher", factors = [
         ["background.hackflows_herbalist", "trait.greedy"],
@@ -2666,11 +2772,13 @@ def.Titles <- [
         ["trait.fear_undead"],
         ["background.monk", "trait.fear_undead"],
         ["background.witchhunter", "trait.hate_undead"],
+        ["background.nhr_geist"],  // ironic: её-то он и боится
     ]}
     {ru = "Хлыст", en = "the Whip", factors = [
         ["background.flagellant"],
         ["trait.deathwish", "background.flagellant"],
         ["perk.overwhelm", "weapon.flail"],
+        ["background.companions_beastmaster"],
     ]}
     {ru = "Напёрсток", en = "the Thimble", factors = [
         ["background.tailor", "trait.tiny"],
@@ -2713,6 +2821,7 @@ def.Titles <- [
         ["injury.broken_elbow_joint"],
         ["perk.hold_out", "trait.dumb"],
         ["trait.iron_jaw", "trait.dumb"],
+        ["group.necro"],
     ]}
     {ru = "Копыто", en = "the Hoof", factors = [
         ["trait.sure_footing", "trait.strong"],
@@ -2804,6 +2913,7 @@ def.Titles <- [
         ["perk.battle_forged", "background.hedge_knight"],
         ["perk.battle_forged", "trait.huge"],
         ["background.hedge_knight", "trait.huge"],
+        ["background.nhr_orc_warrior"],  // весь в железе и не остановить
     ]}
     {ru = "Доброе Железо", en = "Goodblade", factors = [
         ["weapon.sword", "attr.MeleeSkill.high"],
@@ -2828,6 +2938,7 @@ def.Titles <- [
     ]}
     {ru = "Барин", en = "Proudfoot", factors = [
         ["trait.cocky", "group.noble"],
+        ["trait.ph_hate_nobles"],  // ironic: дразнят тем, кого не терпит
     ]}
     {ru = "Волчий Глаз", en = "Wolfeye", factors = [
         ["trait.night_owl", "trait.bloodthirsty"],
@@ -2838,6 +2949,7 @@ def.Titles <- [
         ["trait.strong", "trait.huge"],
         ["trait.strong", "perk.steel_brow"],
         ["background.hackflows_bodyguard", "trait.strong"],
+        ["background.nhr_orc_young"],
     ]}
     {ru = "Хряк", en = "Boarhead", factors = [
         ["trait.brute", "trait.huge"],
@@ -2881,6 +2993,8 @@ def.Titles <- [
         ["background.slave", "trait.brute"],
         ["background.houndmaster"],
         ["background.manhunter"],
+        ["background.indemnifier"],  // сторожит рабов
+        ["background.companions_beastmaster"],
     ]}
     {ru = "Аминь", en = "Amen", factors = [
         ["background.paladin"],
@@ -2916,6 +3030,7 @@ def.Titles <- [
     {ru = "Стремя", en = "the Stirrup", factors = [
         ["background.squire"],
         ["background.servant", "trait.loyal"],
+        ["background.nhr_goblin_wolfrider"],
     ]}
     {ru = "Отвес", en = "the Plumb Line", factors = [
         ["background.mason"],
@@ -2940,6 +3055,7 @@ def.Titles <- [
         ["background.swordmaster"],
         ["background.historian"],
         ["background.retired_soldier"],
+        ["trait.master"],
     ]}
     {ru = "Тетива", en = "the Bowstring", factors = [
         ["background.bowyer"],
@@ -2989,6 +3105,7 @@ def.Titles <- [
         ["background.hackflows_gardener"],
         ["background.hackflows_herbalist"],
         ["background.hackflows_dissenter"],
+        ["background.nhr_goblin_ambusher"],  // зелёный, сидит в траве и жалит
     ]}
     {ru = "Тиски", en = "the Vise", factors = [
         ["background.hackflows_torturer"],
@@ -3000,6 +3117,7 @@ def.Titles <- [
         ["background.farmhand"],
         ["background.lumberjack"],
         ["perk.taunt", "group.lowborn"],
+        ["trait.ph_keener_trait"],  // натёр на учениях
     ]}
     {ru = "Верблюд", en = "the Camel", factors = [
         ["background.caravan_hand"],
@@ -3054,6 +3172,7 @@ def.Titles <- [
         ["perk.fortified_mind"],
         ["attr.Bravery.high", "trait.determined"],
         ["trait.dumb", "trait.fearless"],
+        ["group.unhold", "trait.dumb"],
     ]}
     {ru = "Веретено", en = "the Spindle", factors = [
         ["perk.dodge"],
@@ -3072,6 +3191,7 @@ def.Titles <- [
     {ru = "Тень", en = "the Shade", factors = [
         ["background.assassin"],
         ["trait.loyal", "perk.footwork"],
+        ["background.nhr_geist"],
     ]}
     {ru = "Манок", en = "the Bird Call", factors = [
         ["perk.taunt"],
@@ -3085,6 +3205,8 @@ def.Titles <- [
     {ru = "Таран", en = "the Battering Ram", factors = [
         ["perk.berserk", "trait.huge"],
         ["weapon.hammer", "trait.brute"],
+        ["background.nhr_orc_young"],  // бежит напролом
+        ["background.nhr_orc_warrior"],  // проламывает строй
     ]}
     {ru = "Зарубка", en = "the Tally", factors = [
         ["perk.head_hunter", "trait.bloodthirsty"],
@@ -3100,6 +3222,7 @@ def.Titles <- [
     ]}
     {ru = "Сундук", en = "the Coffer", factors = [
         ["trait.fat", "cost.high"],
+        ["background.treasure_hunter"],  // всё ищет свой
     ]}
     {ru = "Осёл", en = "the Donkey", factors = [
         ["trait.determined", "trait.dumb"],
@@ -3113,6 +3236,7 @@ def.Titles <- [
     {ru = "Паук", en = "the Spider", factors = [
         ["background.tailor"],
         ["perk.anticipation", "weapon.crossbow"],
+        ["background.nhr_goblin_ambusher"],  // сидит в засаде, и яд при нём
     ]}
     {ru = "Блоха", en = "the Flea", factors = [
         ["trait.tiny", "perk.dodge"],
@@ -3162,10 +3286,12 @@ def.Titles <- [
         ["trait.superstitious"],
         ["background.hackflows_herbalist", "trait.superstitious"],
         ["trait.paranoid", "trait.superstitious"],
+        ["background.nhr_hexe"],
     ]}
     {ru = "Кликуша", en = "the Wailer", factors = [
         ["trait.superstitious", "trait.pessimist"],
         ["background.cultist", "trait.irrational"],
+        ["background.nhr_geist"],  // воет так, что кровь стынет
     ]}
     // the One — Neo, «Матрица» (1999)
     {ru = "Единственный", en = "the One", setting = false, factors = [
@@ -3181,11 +3307,13 @@ def.Titles <- [
         ["background.hackflows_folk_hero"],
         ["trait.chosen"],
         ["type.melee", "attr.Bravery.high", "attr.MeleeSkill.high"],
+        ["trait.ph_keener_trait"],
     ]}
     {ru = "Звезда", en = "the Star", factors = [
         ["trait.chosen"],
         ["trait.chosen", "trait.lucky"],
         ["trait.cocky", "trait.lucky"],
+        ["background.priest"],  // читает по звёздам
     ]}
     {ru = "Подай-Принеси", en = "Fetch-and-Carry", factors = [
         ["background.squire"],
@@ -3207,6 +3335,7 @@ def.Titles <- [
     {ru = "Школяр", en = "the Schoolboy", factors = [
         ["perk.student"],
         ["background.apprentice", "trait.bright"],
+        ["trait.ph_keener_trait"],
     ]}
     {ru = "Аршин", en = "the Yardstick", factors = [
         ["background.tailor", "trait.huge"],
@@ -3223,6 +3352,7 @@ def.Titles <- [
     {ru = "Кнут", en = "the Knout", factors = [
         ["background.slave", "trait.brute"],
         ["background.manhunter"],
+        ["background.indemnifier"],  // сторожит рабов
     ]}
     {ru = "Опилки", en = "the Sawdust", factors = [
         ["background.hackflows_carpenter", "trait.dumb"],
@@ -3245,6 +3375,7 @@ def.Titles <- [
     {ru = "Большой Куш", en = "the Windfall", factors = [
         ["background.gambler", "trait.lucky"],
         ["trait.greedy", "trait.lucky"],
+        ["background.treasure_hunter"],
     ]}
     {ru = "Недолёт", en = "Short Shot", factors = [
         ["type.ranged", "attr.RangedSkill.low"],
@@ -3263,6 +3394,7 @@ def.Titles <- [
     {ru = "Спиногрыз", en = "the Backbiter", factors = [
         ["perk.backstabber", "trait.tiny"],
         ["perk.backstabber", "trait.weasel"],
+        ["background.nhr_goblin_skirmisher"],  // бьёт в спину
     ]}
     {ru = "Полторы Руки", en = "Hand-and-a-Half", factors = [
         ["injury.missing_hand"],
@@ -3336,15 +3468,18 @@ def.Titles <- [
     {ru = "Сопля", en = "the Snot", factors = [
         ["trait.fragile", "trait.tiny"],
         ["trait.insecure", "attr.Hitpoints.low"],
+        ["group.goblin"],  // зелёная и мелкая
     ]}
     {ru = "Прыщ", en = "the Pimple", factors = [
         ["trait.tiny", "trait.cocky"],
         ["trait.tiny", "trait.impatient"],
+        ["group.goblin"],  // мелкий и вылез не к месту
     ]}
     {ru = "Мешок Костей", en = "Bag o' Bones", factors = [
         ["attr.Hitpoints.low", "trait.fragile"],  // tough даёт +10 HP — Hitpoints.low с ним недостижим
         ["attr.Hitpoints.low", "trait.athletic"],
         ["attr.Hitpoints.low", "trait.survivor"],
+        ["group.necro"],  // таскает с собой запас
     ]}
     {ru = "Тяп-Ляп", en = "Slapdash", factors = [
         ["trait.clumsy"],
@@ -3397,6 +3532,7 @@ def.Titles <- [
     {ru = "Принцесса", en = "the Princess", factors = [
         ["group.noble", "trait.insecure"],
         ["group.noble", "trait.fragile"],
+        ["background.nhr_hexe"],  // личико надела покрасивее
     ]}
     {ru = "Зубодёр", en = "the Tooth-Puller", factors = [
         ["background.hackflows_surgeon", "trait.strong"],
@@ -3417,6 +3553,7 @@ def.Titles <- [
     {ru = "Слон", en = "the Elephant", factors = [
         ["trait.huge", "trait.clumsy"],
         ["trait.huge", "attr.Stamina.high"],
+        ["group.unhold", "trait.clumsy"],
     ]}
     {ru = "Горец", en = "the Highlander", factors = [
         ["background.wildman", "trait.sure_footing"],
@@ -3445,6 +3582,7 @@ def.Titles <- [
     {ru = "Лютый", en = "the Fierce", factors = [
         ["trait.bloodthirsty", "trait.brute"],
         ["trait.legend_aggressive", "weapon.axe"],
+        ["background.nhr_orc_berserker"],
     ]}
     {ru = "Бери Беги", en = "Grab and Run", factors = [
         ["trait.greedy", "trait.craven"],
@@ -3469,6 +3607,7 @@ def.Titles <- [
     {ru = "Дай Лапу", en = "Shake Paw", factors = [
         ["background.houndmaster"],
         ["background.houndmaster", "trait.greedy"],
+        ["background.companions_beastmaster"],
     ]}
     {ru = "Попугай", en = "the Parrot", factors = [
         ["trait.cocky"],
@@ -3550,6 +3689,7 @@ def.Titles <- [
     {ru = "Гоблин", en = "the Goblin", factors = [
         ["trait.tiny", "trait.fear_greenskins"],
         ["trait.tiny", "trait.bloodthirsty"],
+        ["background.nhr_orc_young", "trait.tiny"],  // ironic: не дорос до орка
     ]}
     {names = [
         {ru = "Голодранец", en = "the Ragamuffin"},
@@ -3625,6 +3765,7 @@ def.Titles <- [
         ["trait.impatient"],
         ["trait.impatient", "attr.Initiative.high"],
         ["trait.fat", "trait.asthmatic"],
+        ["background.nhr_orc_warrior"],  // пузатый, железный и пышет
     ]}
     {ru = "Корыто", en = "the Trough", factors = [
         ["trait.gluttonous", "trait.fat"],
@@ -3713,6 +3854,7 @@ def.Titles <- [
     {ru = "Компас", en = "the Compass", factors = [
         ["background.hackflows_cartographer"],
         ["background.hackflows_cartographer", "trait.sure_footing"],
+        ["background.treasure_hunter"],
     ]}
     {ru = "Шпана", en = "the Riffraff", factors = [
         ["background.hackflows_myrmidon"],
@@ -3758,6 +3900,7 @@ def.Titles <- [
         ["background.ratcatcher"],
         ["background.hackflows_herbalist", "trait.bloodthirsty"],
         ["background.hackflows_cook", "trait.clumsy"],
+        ["background.nhr_goblin_ambusher"],  // стрелы мажет ядом
     ]}
     {ru = "Пчела", en = "the Bee", factors = [
         ["background.hackflows_gardener"],

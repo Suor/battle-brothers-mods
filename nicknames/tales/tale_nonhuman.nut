@@ -74,3 +74,16 @@ test("a non-human gets the group of its kind", function (t) {
     });
     ::World.getTemporaryRoster().clear();
 });
+
+test("only orcs and goblins are called Greenie", function (t) {
+    ::NickT.resetState();
+    local got = [];
+    foreach (name in backgrounds) {
+        local titles = ::Nicknames.buildCandidates(plain(name)).map(@(c) c.title);
+        if (titles.find("Greenie") != null) got.push(name.slice(4, name.find("_background")));
+    }
+    got.sort();
+    t.eq(got, ["goblin_ambusher", "goblin_shaman", "goblin_skirmisher", "goblin_wolfrider",
+        "orc_berserker", "orc_warrior", "orc_young"]);
+    ::World.getTemporaryRoster().clear();
+});

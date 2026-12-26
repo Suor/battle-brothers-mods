@@ -37,6 +37,7 @@ local OtherMods = ["trait.legend_", "background.hackflows_", "perk.hackflows.", 
     "trait.elem_", "perk.elem_", "background.bladedancer", "background.legend_bladedancer", "background.aspirant", "background.shaman",
     "background.necro", "background.oathbreaker", "trait.chosen", "trait.feral",
     "background.nhr_", "background.companions_beastmaster", "background.treasure_hunter",
+    "background.crownling", "background.indemnifier", "background.priest",
     "group.orc", "group.goblin", "group.unhold", "group.necro", "trait.ph_", "trait.master"];
 
 local function isOtherMod(_f) {
