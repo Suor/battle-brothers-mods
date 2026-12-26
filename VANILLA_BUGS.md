@@ -236,3 +236,11 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Worked around: Autopilot (`autopilot/autopilot/fixes.nut`, the unit waits, then walks; the error is
   still logged once); test `autopilot/tales/tale_engage_own_tile.nut`. Without mods:
   `bbtales/tales/tale_engage_own_tile.nut`, same in the game and in modern-bb-engine.
+
+## V20. Quitting with the character screen open raises an error — harmless
+
+- `states/world_state.nut`, `onDestroyUI` destroys the menu stack, which runs what closes each
+  screen. That of the character screen (`:2708`) calls `World.Assets.refillAmmo()`, when
+  `World.Assets` is gone already.
+- Shows as: "the index 'refillAmmo' does not exist" at the very end of the log. Seen in the game
+  with Reforged, the code is vanilla's.
