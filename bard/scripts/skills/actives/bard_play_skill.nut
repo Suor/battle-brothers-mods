@@ -11,9 +11,9 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         this.m.Name = "Play";
         this.m.Description = "Strike up a tune, easing the weariness of nearby allies"
             + " and lifting their spirits.";
-        this.m.Icon = "skills/active_88.png";
-        this.m.IconDisabled = "skills/active_88_sw.png";
-        this.m.Overlay = "active_88";
+        this.m.Icon = "bard/active_play.png";
+        this.m.IconDisabled = "bard/active_play_sw.png";
+        this.m.Overlay = "bard_play";
         this.m.Type = ::Const.SkillType.Active;
         this.m.Order = ::Const.SkillOrder.Any;
         this.m.IsSerialized = false;

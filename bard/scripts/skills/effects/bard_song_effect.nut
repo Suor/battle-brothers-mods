@@ -6,8 +6,8 @@ this.bard_song_effect <- this.inherit("scripts/skills/skill", {
     function create() {
         this.m.ID = "effects.bard_song";
         this.m.Name = "Bard's Song";
-        this.m.Icon = "skills/status_effect_105.png";
-        this.m.Overlay = "status_effect_105";
+        this.m.Icon = "bard/effect_song.png";
+        this.m.Overlay = "bard_song";
         this.m.Type = ::Const.SkillType.StatusEffect;
         this.m.IsActive = false;
         this.m.IsStacking = false;

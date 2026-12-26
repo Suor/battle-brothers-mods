@@ -44,6 +44,16 @@ test("the minstrel is called a bard, keeps its id", function (t) {
     t.eq([bg.getID(), bg.m.Name], ["background.minstrel", "Bard"]);
 });
 
+test("the bard, Play and the song have icons of their own", function (t) {
+    local b = bard(), song = ::new("scripts/skills/effects/bard_song_effect");
+    local play = b.getSkills().getSkillByID(Play);
+    t.eq(b.getBackground().getIcon(), "bard/background_bard.png");
+    t.eq([play.m.Icon, play.m.IconDisabled, play.m.Overlay],
+        ["bard/active_play.png", "bard/active_play_sw.png", "bard_play"]);
+    t.eq([song.m.Icon, song.m.Overlay], ["bard/effect_song.png", "bard_song"]);
+    t.eq([::doesBrushExist(play.m.Overlay), ::doesBrushExist(song.m.Overlay)], [true, true]);
+});
+
 test("a lute plays and bashes, doesn't knock out", function (t) {
     local lute = ["actives.bash", "actives.knock_out", "actives.strike_down",
         "actives.hd_battle_song", Play], ids = [];

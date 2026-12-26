@@ -4,6 +4,7 @@ mod.hook("scripts/skills/backgrounds/minstrel_background", function (q) {
     q.create = @(__original) function () {
         __original();
         this.m.Name = "Bard";
+        this.m.Icon = "bard/background_bard.png";
     }
 });
 
