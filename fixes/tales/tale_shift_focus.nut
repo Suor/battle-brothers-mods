@@ -52,3 +52,41 @@ test("Home still centers the map at once", function (t) {
     key(Home, 1);
     t.eq(zoom(), 1.0);
 });
+
+// Whether the battle's camera goes to the active actor after these keys, each {key, state, frames}
+local function battle(_name, _keys, _goes) {
+    test("in battle: " + _name, function (t) {
+        ::Tales.toughen();
+        // the camera is on its way to the active bro as a turn begins
+        foreach (k, v in {went = null, step = 0, away = null, wait = 60}) t.state[k] <- v;
+        yield t.battle({entities = ::Tales.thugs(1), player = function (t) {
+            local st = t.state, bar = ::Tactical.TurnSequenceBar, bro = bar.getActiveEntity();
+            if (bro == null || !bro.isPlayerControlled()) return;
+            local camera = ::Tactical.getCamera(), events = ::Tactical.CameraDirector.m.Events;
+            if (st.wait > 0) return st.wait--;
+            if (st.away == null) {
+                camera.setPos(::Tactical.getTileSquare(0, 0).Pos);
+                st.away = camera.getPos();
+            }
+            if (st.step < _keys.len()) {
+                local k = _keys[st.step++];
+                st.wait = k[2];
+                return ::Tactical.State.onKeyInput({
+                    getKey = @() k[0], getState = @() k[1], getModifier = @() 0
+                });
+            }
+            local pos = camera.getPos();
+            st.went = pos.X != st.away.X || pos.Y != st.away.Y || events.len() != 0;
+            ::Tales.killAll();
+        }});
+        t.eq(t.state.went, _goes);
+    });
+}
+
+local function held(_frames) { return array(_frames, [Shift, 1, 0]); }
+local up = [Shift, 0, 30];
+
+battle("a tap of Shift goes to the active bro", held(5).append(up), true);
+battle("Shift held for a combo leaves the camera alone", held(60).append(up), false);
+battle("Shift with another key leaves the camera alone",
+       [[Shift, 1, 0], [B, 1, 0], [B, 0, 0], up], false);
