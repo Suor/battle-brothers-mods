@@ -1767,6 +1767,7 @@ def.Titles <- [
         ["background.lumberjack", "weapon.axe"],
         ["trait.strong", "weapon.axe"],  // рубит как заправский лесоруб
         ["trait.strong", "trait.dumb"],
+        ["background.nhr_schrat"],  // ironic: сам дубовый
     ]}
     {ru = "Мясной щит", en = "Meatshield", setting = false, factors = [
         ["attr.Hitpoints.high", "attr.MeleeDefense.high"],  // стоит впереди и держит удар
