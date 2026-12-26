@@ -94,7 +94,8 @@ mod.hook("scripts/states/tactical_state", function (q) {
         return this.m.autopilot_IsInputLocked || __original()
     }
     q.updateCurrentEntity = @(__original) function () {
-        // A turn is already ending: a skill ending it again (Legends 20's Recover) would end the next one too
+        // A turn is already ending: a skill ending it again (Legends 20's Recover)
+        // would end the next one too
         local frame = ::Time.getFrame();
         if (this.m.autopilot_TurnEndingFrame == frame) return;
         // A skill calling it from inside (Legends 20's Recover) would rerun the AI's action
