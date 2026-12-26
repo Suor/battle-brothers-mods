@@ -131,11 +131,11 @@ local pairs = [
            + " и получают <resolve> к решимости на <turns> ходов"
     }
     {
-        // text = "Has a " + bad(this.getSleepChance() + "%")
-        //     + " chance to put each ally and enemy in range to sleep"});
+        // text = "Each ally and enemy in range has a " + bad(this.getSleepChance() + "%")
+        //     + " chance to fall asleep"});
         mode = "pattern"
-        en = "Has a <chance:val_tag> chance to put each ally and enemy in range to sleep"
-        ru = "С вероятностью <chance> усыпляет каждого союзника и врага в этом радиусе"
+        en = "Each ally and enemy in range has a <chance:val_tag> chance to fall asleep"
+        ru = "Каждый союзник и враг в этом радиусе может уснуть с вероятностью <chance>"
     }
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)

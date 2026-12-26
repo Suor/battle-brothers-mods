@@ -55,8 +55,8 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
                 + p.Turns + " turns"});
         if (this.getSleepChance() > 0)
             ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
-                text = "Has a " + bad(this.getSleepChance() + "%")
-                    + " chance to put each ally and enemy in range to sleep"});
+                text = "Each ally and enemy in range has a " + bad(this.getSleepChance() + "%")
+                    + " chance to fall asleep"});
         ret.push({id = 12, type = "text", icon = "ui/icons/warning.png",
             text = "Can be used once a round"});
         this.pushEngaged(ret);
