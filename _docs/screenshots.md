@@ -35,7 +35,8 @@ nice -n 10 ./intel_gpu.sh ./bbtales.py --env app \
 - A full company (12), each with background, level (`updateLevel` + `setAttributeLevelUpValues` per level, three
   attributes by role), perks fitting the weapon, equipment by role, a formation: shields and one-handers in the
   front row (slots 0-8), two-tile weapons, bows and crossbows in the second (9-17).
-- Gear fits the level, and a ranged bro carries a spare melee weapon and extra ammo in his bag.
+- Gear fits the level. Everyone whose hands hold no melee weapon (archers, throwers, bards with a
+  lute) carries a spare one in the bag, a ranged bro extra ammo too.
 - Worn gear in the stash (`item.setCondition(max * k)`), not on the bro the shot is of: his doesn't look half-broken.
   Legends' layered armor takes the whole of it: max is `getArmorMax()`, `getConditionMax()` is its base's alone.
 - The stash as players have it (see the user's own shots in `~/Pictures`): cheap grain in stacks of 25, used
