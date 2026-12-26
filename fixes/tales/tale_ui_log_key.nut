@@ -6,7 +6,8 @@
 // needs: ui
 
 local L = 22;
-local expanded = "Screens.TacticalScreen.mTopbarEventLogModule.mIsExpanded";
+local log = "Screens.TacticalScreen.mTopbarEventLogModule";
+local expanded = log + ".mIsExpanded";
 
 local function press(_key, _modifier = 0) {
     ::Tactical.State.onKeyInput({
@@ -27,6 +28,14 @@ test("L expands the combat log and folds it back", function (t) {
     local note = @(t) t.state.got.push(t.js(expanded));
     yield t.battle(inBattle([note, @(t) press(L), note, @(t) press(L), note]));
     t.eq(t.state.got, [false, true, false]);
+});
+
+test("the log unfolds and folds fast by its button too", function (t) {
+    t.state.got <- [];
+    local click = @(t) t.js(log + ".ExpandButton.click(), true");
+    local note = @(t) t.state.got.push(t.js("[" + expanded + ", " + log + ".mExpandDelay]"));
+    yield t.battle(inBattle([click, note, click, note]));
+    t.eq(t.state.got, [[true, 80], [false, 80]]);
 });
 
 test("Ctrl+L and L on the character screen leave the log alone", function (t) {
