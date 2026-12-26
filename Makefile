@@ -54,9 +54,21 @@ log:
 	@python3 _scripts/bb_log_errors.py
 
 # Reinstalls the _TMP zips already in DATA_DIR whose sources changed since, all of them with FORCE=1; a mod not installed stays so.
+# A release we patch in 3rdparty/ gives way to our build and goes to replaced_mods/ next to DATA_DIR.
 install:
 	@set -e;
-	installed=(); fresh=0;
+	installed=(); fresh=0; busy=0;
+	originals=$$(python3 _scripts/originals.py $(DATA_DIR) $$(grep -l 'MOD_NAME.*_FIXED' ../3rdparty/*/Makefile | xargs -n1 dirname));
+	while IFS=$$'\t' read -r d zip; do
+		[ -n "$$zip" ] || continue;
+		echo "--------------------------- $$d ---------------------------------";
+		# The game reads gfx from the zips it has open
+		if fuser -s "$$zip"; then echo "Close the game to replace $$(basename "$$zip")"; busy=$$((busy + 1)); continue; fi;
+		make -sC $$d install < /dev/null;
+		mkdir -p $(DATA_DIR)../replaced_mods;
+		mv --backup=numbered "$$zip" $(DATA_DIR)../replaced_mods/;
+		installed+=("$$(basename $$d) instead of $$(basename "$$zip")");
+	done <<< "$$originals";
 	for d in */ ../stdlib/ ../rosetta/ ../xbe/ ../vibe/ ../cpack/ ../3rdparty/*/; do
 		[ -f $$d/Makefile ] || continue;
 		read -r name sources < <(make -s -C $$d --eval='vars: ; @echo $$(MOD_NAME) $$(SOURCES)' vars 2>/dev/null) || continue;
@@ -73,6 +85,7 @@ install:
 	summary=();
 	[ $${#installed[@]} -eq 0 ] || summary+=("$$(mods $${#installed[@]}) installed");
 	[ $$fresh -eq 0 ] || summary+=("$$(mods $$fresh) up to date");
+	[ $$busy -eq 0 ] || summary+=("$$(mods $$busy) NOT REPLACED, the game is running");
 	summary=$$(printf '%s, ' "$${summary[@]}"); summary=$${summary%, };
 	echo "DONE$${summary:+: $$summary}."
 
