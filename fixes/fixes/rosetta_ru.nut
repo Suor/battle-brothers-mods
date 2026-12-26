@@ -46,5 +46,7 @@ local pairs = [
         n2 = "<name> (<min>-<max> дня)"
         n5 = "<name> (<min>-<max> дней)"
     }
+    // FILE: fixes/log_key.nut
+    // en = " (L)"
 ]
 ::Rosetta.add(rosetta, pairs);
