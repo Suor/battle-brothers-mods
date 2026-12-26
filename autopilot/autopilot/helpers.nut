@@ -49,11 +49,14 @@
     return _entity.getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag).filter(
         @(_, item) item.getSlotType() == ::Const.ItemSlot.Ammo && item.getAmmo() > 0 && item.getAmmoType() == _type);
 }
-// _weapon needs no ammo, is loaded, or non-empty ammo of its type is in the Ammo slot or the bag.
 // A throwing weapon is its own ammo
+::Autopilot.isThrownOut <- function (_weapon) {
+    return _weapon != null && _weapon.isItemType(::Const.Items.ItemType.RangedWeapon)
+        && _weapon.getAmmoMax() > 0 && _weapon.getAmmo() == 0;
+}
+// _weapon needs no ammo, is loaded, or non-empty ammo of its type is in the Ammo slot or the bag
 ::Autopilot.hasAmmoFor <- function (_entity, _weapon) {
-    if (_weapon != null && _weapon.isItemType(::Const.Items.ItemType.RangedWeapon)
-        && _weapon.getAmmoMax() > 0) return _weapon.getAmmo() > 0;
+    if (::Autopilot.isThrownOut(_weapon)) return false;
     local type = ::Autopilot.ammoTypeFor(_weapon);
     if (type == null || "isLoaded" in _weapon && _weapon.isLoaded()) return true;
     local ammo = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Ammo);

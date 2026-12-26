@@ -134,18 +134,24 @@ mod.queue(function () {
 mod.queue(">mod_reforged", function () {
     mod.hook("scripts/ai/tactical/behaviors/ai_switchto_ranged", function (q) {
         if (::Hooks.hasMod("mod_reforged")) q.onEvaluate = @(__original) function (_entity) {
-            if (def.isUnderAIControl(_entity) && _entity.m._autopilot.agent == "military_ranged")
+            // Nor has a thrower out of javelins a weapon to keep
+            if (def.isUnderAIControl(_entity) && (_entity.m._autopilot.agent == "military_ranged"
+                || _entity.m._autopilot.throwing
+                    && _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) == null))
                 return vanillaSwitchToRanged.call(this, _entity);
             return __original(_entity);
         }
 
         // Vanilla takes bows, crossbows and handgonnes for always usable, whatever is in the Ammo slot
         q.onEvaluate = @(__original) function (_entity) {
-            if (!def.isUnderAIControl(_entity)) return __original(_entity);
+            if (!def.fixesAI(_entity)) return __original(_entity);
+            local ours = def.isUnderAIControl(_entity);
             // Vanilla never switches away from a ranged weapon in hand; one that can't shoot is evaluated as no weapon
             local items = _entity.getItems(), hands = items.m.Items[::Const.ItemSlot.Mainhand];
             local hand = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-            local dead = !::Autopilot.hasAmmoFor(_entity, hand);
+            // What shoots from the Ammo slot is left to vanilla for enemies
+            local dead = ours ? !::Autopilot.hasAmmoFor(_entity, hand)
+                : ::Autopilot.isThrownOut(hand);
             if (dead) hands[0] = null;
             local score;
             try {
@@ -155,7 +161,8 @@ mod.queue(">mod_reforged", function () {
                 throw e;
             }
             if (dead) hands[0] = hand;
-            if (m.WeaponToEquip != null && !(::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)
+            if (ours && m.WeaponToEquip != null
+                && !(::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)
                     && ::Autopilot.canEquip(_entity, m.WeaponToEquip))) {
                 m.WeaponToEquip = null;
                 return 0;

@@ -160,3 +160,36 @@ test("javelins: a foe 3 tiles off with an ally at his side is thrown at", functi
     t.eq(picks[0].what, "ai_attack_default", "his first AI action");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
+
+// Torkel alone, staying put, and 3 tiles off him a thug out of javelins, with more in the bag
+local function outOfJavelins(t) {
+    ::Tales.byName("Bertel").setPlaceInFormation(18);
+    ::Tales.byName("Wendel").setPlaceInFormation(19);
+    ::APT.noWalk(::Tales.byName("Torkel"));
+    local p = alone(t, "Torkel", 3, function (_e, t) {
+        local foe = ::Tales.hostiles()[0];
+        ::Tales.equip(foe, "scripts/items/weapons/javelin").setAmmo(0);
+        ::APT.clearBag(foe);
+        ::APT.bag(foe, "scripts/items/weapons/javelin");
+        t.state.foe <- foe.getName();
+    });
+    return t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+}
+local function foeThrew(t) {
+    local mine = @(_, x) !x.auto && x.who == t.state.foe, P = ::APProbe;
+    t.probe("foe's picks", P.behaviors.filter(mine).map(@(b) [b.round, b.what, b.scores]));
+    return [P.behaviors.filter(mine).filter(@(_, b) b.what == "ai_switchto_ranged").len() > 0,
+            P.uses.filter(mine).filter(@(_, u) u.what == "actives.throw_javelin").len() > 0];
+}
+
+test("a foe out of javelins draws a full bundle and throws", function (t) {
+    yield outOfJavelins(t);
+    t.eq(foeThrew(t), [true, true], "drew, threw");
+});
+
+test("without enemy AI fixes a foe out of javelins idles, as in vanilla", function (t) {
+    ::APT.setting("enemyFixes", false);
+    yield outOfJavelins(t);
+    ::APT.setting("enemyFixes", true);
+    t.eq(foeThrew(t), [false, false], "drew, threw");
+});

@@ -273,3 +273,30 @@ test("archer draws a sword: back to the bow once no foe is adjacent", function (
          "slashed, the bow back, shot");
     t.eq(t.state.p.st.stuck, [], "no stuck turn");
 });
+
+test("a thrower out of javelins draws a full bundle with foes a step away", function (t) {
+    ::Tales.tolerateRfAI();
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    local place = 18;
+    foreach (bro in t.roster()) if (bro.getName() != "Torkel") bro.setPlaceInFormation(place++);
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/javelin").setAmmo(0);
+    ::APT.clearBag(torkel);
+    ::APT.bag(torkel, "scripts/items/weapons/javelin");
+    local p = ::APT.pilot({
+        before = function (_e, t) {
+            local home = ::Tales.byName("Torkel").getTile(), tiles = [];
+            ::Tactical.queryTilesInRange(home, 3, 3, false, [], @(_t, _tag) _tag.push(_t), tiles);
+            local free = tiles.filter(@(_, tile) tile.IsEmpty && tile.Level == home.Level);
+            ::Tactical.getNavigator().teleport(::Tales.hostiles()[0], free[0], null, null, false);
+        }
+        each = function (_st, t) {
+            if (::Time.getRound() > 1) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    local picks = ::APT.autoBehaviors("Torkel");
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.eq(picks[0].what, "ai_switchto_ranged", "his first AI action");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
