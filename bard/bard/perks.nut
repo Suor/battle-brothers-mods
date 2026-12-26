@@ -15,7 +15,7 @@ addPerk({
     Name = "Music"
     Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
         + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
-        + " puts nobody to sleep.\n\nPlaying the horn costs " + good(::Bard.Music.HornCost)
+        + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
         + " AP instead of 6."
     Icon = "bard/perk_music.png"
     IconDisabled = "bard/perk_music_sw.png"

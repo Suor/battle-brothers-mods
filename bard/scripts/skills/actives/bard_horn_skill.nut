@@ -10,6 +10,7 @@ this.bard_horn_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
         this.m.IconDisabled = "bard/active_horn_sw.png";
         this.m.Overlay = "bard_horn";
         this.m.SoundOnUse = ["sounds/bard/horn_01.wav"];
+        this.m.FatigueCost = ::Bard.Horn.Fatigue;
         this.m.Radius = ::Bard.Horn.Range;
         this.m.SleepChance = 0;
         this.m.IsPlayedInMelee = true;

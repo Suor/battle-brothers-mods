@@ -46,6 +46,12 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         return this.hasMusic() ? 0 : this.m.SleepChance;
     }
 
+    function getFoeSleepChance() {
+        local chance = this.getSleepChance();
+        return chance > 0 && this.getContainer().hasSkill("trait.lucky")
+            ? ::Bard.Play.LuckyFoeSleepChance : chance;
+    }
+
     function getTooltip() {
         local p = ::Bard.Play, ret = this.getDefaultUtilityTooltip();
         local good = ::std.Text.positive, bad = ::std.Text.negative;
@@ -53,9 +59,14 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
             text = "Allies within " + this.m.Radius + " tiles lose " + good(p.FatigueRelief)
                 + " Fatigue and gain " + good("+" + this.getResolve()) + " Resolve for "
                 + p.Turns + " turns"});
-        if (this.getSleepChance() > 0)
+        local ally = this.getSleepChance(), foe = this.getFoeSleepChance();
+        if (foe > ally)
             ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
-                text = "Each ally and enemy in range has a " + bad(this.getSleepChance() + "%")
+                text = "Each ally in range has a " + bad(ally + "%")
+                    + " chance to fall asleep, and each enemy a " + good(foe + "%") + " one"});
+        else if (ally > 0)
+            ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
+                text = "Each ally and enemy in range has a " + bad(ally + "%")
                     + " chance to fall asleep"});
         ret.push({id = 12, type = "text", icon = "ui/icons/warning.png",
             text = "Can be used once a round"});
@@ -113,9 +124,10 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
     }
 
     function lull() {
-        local chance = this.getSleepChance();
+        local user = this.getContainer().getActor();
+        local ally = this.getSleepChance(), foe = this.getFoeSleepChance();
         foreach (target in this.getDrowsy()) {
-            if (::Math.rand(1, 100) > chance) continue;
+            if (::Math.rand(1, 100) > (target.isAlliedWith(user) ? ally : foe)) continue;
             target.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
             if (!target.isHiddenToPlayer())
                 ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)

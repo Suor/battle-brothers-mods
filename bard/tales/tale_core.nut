@@ -243,6 +243,32 @@ test("Play: may lull each of those near, friend or foe, not the undead", functio
     t.eq(out.always, out.near, "asleep at 100%");
 });
 
+test("Play: a lucky bard lulls foes more often", function (t) {
+    local out = t.state.out <- {};
+    local steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, out = t.state.out, skills = b.getSkills();
+        local thug = ::Tales.spawn(Thug, farFrom(b, 3), ::Tales.hostiles()[0].getFaction());
+        local skill = skills.getSkillByID(Play);
+        local chances = @() [skill.getSleepChance(), skill.getFoeSleepChance()];
+        skills.removeByID("trait.lucky");
+        out.plain <- chances();
+        skills.add(::new("scripts/skills/traits/lucky_trait"));
+        out.lucky <- chances();
+        skills.add(::new("scripts/skills/perks/perk_bard_music"));
+        out.music <- chances();
+        skills.removeByID("perk.bard_music");
+        skill.m.SleepChance = 0;
+        skill.getFoeSleepChance = @() 100;
+        play(b);
+        out.asleep <- sleepers();
+        out.foe <- thug.getID();
+    });
+    yield battle(t, steps);
+    t.eq([out.plain, out.lucky, out.music], [[5, 5], [5, 10], [0, 0]], "chances, ally and foe");
+    t.eq(out.asleep, [out.foe], "foes go by their own chance");
+});
+
 test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lulls nobody",
     function (t) {
     local out = t.state.out <- {}, steps = gather(1);
@@ -256,6 +282,7 @@ test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lull
         out.lute <- b.getSkills().hasSkill(Play);
         ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
         out.chance <- skill.m.SleepChance;
+        out.fatigue <- skill.getFatigueCost();
         out.used <- play(b, Horn);
         out.left <- b.getActionPoints();
         out.heard <- allies(b).map(@(a) a.getSkills().hasSkill(Song));
@@ -265,6 +292,7 @@ test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lull
     heard[0] = false;
     t.eq([out.main, out.lute], ["weapon.arming_sword", false]);
     t.eq([out.chance, out.used, out.left], [0, true, 3], "sleep chance, blown, AP left");
+    t.eq(out.fatigue, 15, "Fatigue");
     t.eq(out.heard, heard, "all but the one 4 tiles away hear");
 });
 
@@ -390,7 +418,7 @@ test("Rousing: allies near shake off all but stun, act sooner, once a round amon
     yield battle(t, steps, @() true, rouser);
     t.eq(out.had, effects, "effects before");
     t.eq(out.left, [], "effects after");
-    t.eq(out.gain, 15, "initiative");
+    t.eq(out.gain, 30, "initiative");
     t.eq([out.stunned, out.song], [true, false], "still stunned, no Resolve song");
     t.eq(out.again, [false, false], "neither song twice a round");
 });
@@ -400,7 +428,7 @@ test("Rousing: takes the instrument's reach, cost and place, needs one", functio
     yield battle(t, function (t) {
         local b = t.state.bard, out = t.state.out, rousing = b.getSkills().getSkillByID(Rousing);
         local at = @() [rousing.isHidden(), rousing.m.Radius, rousing.getActionPointCost(),
-            rousing.m.SoundOnUse[0]];
+            rousing.getFatigueCost(), rousing.m.SoundOnUse[0]];
         b.setActionPoints(9);
         out.lute <- at();
         b.getItems().unequip(held(b, "Mainhand"));
@@ -412,9 +440,9 @@ test("Rousing: takes the instrument's reach, cost and place, needs one", functio
         ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
         out.engaged <- rousing.isUsable();
     }, @() true, rouser);
-    t.eq(out.lute, [false, 4, 6, "sounds/bard/play_01.wav"], "with a lute");
+    t.eq(out.lute, [false, 4, 6, 20, "sounds/bard/play_01.wav"], "with a lute");
     t.eq(out.bare, [true, false], "with bare hands: hidden, usable");
-    t.eq(out.horn, [false, 3, 5, "sounds/bard/horn_01.wav"], "with a horn and Music");
+    t.eq(out.horn, [false, 3, 5, 15, "sounds/bard/horn_01.wav"], "with a horn and Music");
     t.eq(out.engaged, true, "blown amid a melee");
 });
 

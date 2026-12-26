@@ -33,13 +33,13 @@ local pairs = [
     {
         // Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
         //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
-        //     + " puts nobody to sleep.\n\nPlaying the horn costs " + good(::Bard.Music.HornCost)
+        //     + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
         //     + " AP instead of 6."
         mode = "pattern"
-        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep.\n\nPlaying the horn costs <ap:int_tag> AP instead of 6."
+        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep. Playing the horn costs <ap:int_tag> AP instead of 6."
         ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
            + "\n\nИгра на лютне никого не усыпляет."
-           + "\n\nИгра на роге стоит <ap> ОД вместо 6."
+           + " Игра на роге стоит <ap> ОД вместо 6."
     }
     {
         en = "Rousing"
@@ -131,11 +131,18 @@ local pairs = [
            + " и получают <resolve> к решимости на <turns> ходов"
     }
     {
-        // text = "Each ally and enemy in range has a " + bad(this.getSleepChance() + "%")
+        // text = "Each ally and enemy in range has a " + bad(ally + "%")
         //     + " chance to fall asleep"});
         mode = "pattern"
         en = "Each ally and enemy in range has a <chance:val_tag> chance to fall asleep"
         ru = "Каждый союзник и враг в этом радиусе засыпает с шансом <chance>"
+    }
+    {
+        // text = "Each ally in range has a " + bad(ally + "%")
+        //     + " chance to fall asleep, and each enemy a " + good(foe + "%") + " one"});
+        mode = "pattern"
+        en = "Each ally in range has a <ally:val_tag> chance to fall asleep, and each enemy a <foe:val_tag> one"
+        ru = "Каждый союзник в этом радиусе засыпает с шансом <ally>, а каждый враг с шансом <foe>"
     }
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)

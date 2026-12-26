@@ -23,6 +23,7 @@ this.bard_rousing_skill <- this.inherit("scripts/skills/actives/bard_play_skill"
         this.m.IsPlayedInMelee = tool.m.IsPlayedInMelee;
         this.m.SoundOnUse = tool.m.SoundOnUse;
         this.m.ActionPointCost = tool.getCost();
+        this.m.FatigueCost = tool.m.FatigueCost;
     }
 
     function getTooltip() {
