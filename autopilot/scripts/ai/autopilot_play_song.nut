@@ -21,6 +21,16 @@ local songs = {
     }
 };
 songs["actives.bard_horn"] <- songs["actives.bard_play"];
+songs["actives.bard_rousing"] <- {
+    Radius = @(_skill) _skill.m.Radius,
+    // As the plain song for one to shake something off, more for one to get his turn back
+    function gain(_ally, _entity) {
+        local skills = _ally.getSkills(), ret = 0;
+        foreach (id in ::Bard.Rousing.Cures) if (skills.hasSkill(id)) ret = 3;
+        return skills.hasSkill("effects.sleeping") || skills.hasSkill("effects.horrified")
+            ? 6 : ret;
+    }
+};
 local possibleSkills = [];
 foreach (id, _ in songs) possibleSkills.push(id);
 
@@ -41,12 +51,19 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         this.m.IsThreaded = true;
     }
 
+    // The song giving the most with its listeners
     function getSong(_entity) {
+        local best = null, most = -1;
         foreach (id in this.m.PossibleSkills) {
             local skill = _entity.getSkills().getSkillByID(id);
-            if (skill != null) return skill;
+            if (skill == null || skill.isHidden()) continue;
+            local listeners = this.getListeners(_entity, songs[id]), total = 0;
+            foreach (l in listeners) total += l.Gain;
+            if (total <= most) continue;
+            most = total;
+            best = {Skill = skill, Listeners = listeners};
         }
-        return null;
+        return best;
     }
 
     // Allies in a fight with something to gain from the song
@@ -111,15 +128,15 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         this.m.TargetTile = null;
         if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP) return 0;
         if (_entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
-        local skill = this.getSong(_entity);
-        if (skill == null) return 0;
+        local pick = this.getSong(_entity);
+        if (pick == null) return 0;
 
+        local skill = pick.Skill, listeners = pick.Listeners;
         local song = songs[skill.getID()], radius = song.Radius(skill), myTile = _entity.getTile();
         local keepSafe = this.getAgent().getBehavior(::Const.AI.Behavior.ID.KeepSafe);
         local foes = this.getPotentialDanger(false);
         local danger = this.getDanger(foes, myTile, _entity);
         if (danger <= this.m.MaxDanger && !_entity.m._autopilot.careful) keepSafe.m.Score = 0;
-        local listeners = this.getListeners(_entity, song);
         if (listeners.len() == 0) return 0;
         local score = ::Const.AI.Behavior.Score.AP_PlaySong
             * this.getProperties().BehaviorMult[this.m.ID];

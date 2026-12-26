@@ -92,6 +92,23 @@ if (!Hardened) test("blows a horn too", function (t) {
     t.eq(songs(t, "actives.bard_horn"), [1, 2, 3], "rounds blown");
 });
 
+if (!Hardened) test("rouses the shaken rather than plays, plays to others", function (t) {
+    ::Tales.byName("Torkel").getSkills().add(
+        ::new("scripts/skills/perks/perk_bard_rousing"));
+    yield lute(t, 3, 1, 2, function (t) {
+        foreach (name in ["Bertel", "Wendel"]) {
+            local ally = ::Tales.byName(name);
+            ally.getBaseProperties().IsResistantToAnyStatuses = false;
+            ally.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
+        }
+        // Before they wake up themselves
+        ::Tales.byName("Torkel").getBaseProperties().Initiative += 500;
+        ::Tales.byName("Torkel").getSkills().update();
+    });
+    t.eq(songs(t, "actives.bard_rousing"), [1], "rounds roused");
+    t.eq(songs(t), [2], "rounds played");
+});
+
 test("doesn't play with no foe near", function (t) {
     yield lute(t, 3, 12, 2);
     t.eq(songs(t), [], "rounds played");
