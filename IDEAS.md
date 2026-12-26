@@ -47,3 +47,11 @@ don't bring him closer to a bannerman.
    - Lullaby: a chance to put a living foe to sleep. Close to what alps do.
 2. Background Bonuses: its minstrel eases 3 fatigue of everybody each turn for nothing, next to
    Play Lute this doesn't read well. Maybe take it away when both mods are on.
+
+## Autopilot
+
+1. Engage melee for one frail in the front line: no shield, light armor or low defense, as a bard
+   with a horn and a sword. Now he charges like the rest and dies first.
+   - Comes in after the others, to a foe already held by an ally.
+   - Picks a tile next to a single foe, steps back once more of them get to him.
+   - Not a skirmisher or a backliner: he fights each turn, his weapon only reaches a tile.
