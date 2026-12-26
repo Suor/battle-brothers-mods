@@ -16,6 +16,7 @@ var RandomPerk = {
     Shares: [
         {Perks: ['perk.druid.'], Share: 0.5},
         {Perks: ['perk.necro.'], Share: 0.5},
+        {Perks: ['perk.bard_'], Share: 0.5},
         {Perks: ['perk.fortified_mind', 'perk.rally_the_troops', 'perk.mastery.polearm', 'perk.inspiring_presence'],
             Wielded: 'banner', Share: 0.75},
     ],
