@@ -102,7 +102,7 @@ local pairs = [
         // this.m.Description = "Blow the horn, easing the weariness of nearby allies"
         //     + " and lifting their spirits.";
         en = "Blow the horn, easing the weariness of nearby allies and lifting their spirits."
-        ru = "Затрубить в рог, который снимет усталость с ближайших союзников"
+        ru = "Затрубить в рог, который восстановит силы ближайших союзников"
            + " и поднимет им настроение."
     }
     // FILE: scripts/skills/actives/bard_play_skill.nut
@@ -114,7 +114,7 @@ local pairs = [
         // this.m.Description = "Strike up a tune, easing the weariness of nearby allies"
         //     + " and lifting their spirits.";
         en = "Strike up a tune, easing the weariness of nearby allies and lifting their spirits."
-        ru = "Затянуть мотив, который снимет усталость с ближайших союзников"
+        ru = "Затянуть мотив, который восстановит силы ближайших союзников"
            + " и поднимет им настроение."
     }
     {
