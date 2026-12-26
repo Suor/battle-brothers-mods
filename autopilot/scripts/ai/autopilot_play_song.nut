@@ -6,7 +6,9 @@ local songs = {
         function gain(_ally, _entity) {
             local song = _ally.getSkills().getSkillByID("effects.bard_song");
             if (song != null && song.m.TurnsLeft >= ::Bard.Play.Turns) return 0;
-            return _ally.getFatigue() >= ::Bard.Play.FatigueRelief ? 3 : 2;
+            // A song still on only gets longer
+            return (song == null ? 2 : 1)
+                + (_ally.getFatigue() >= ::Bard.Play.FatigueRelief ? 1 : 0);
         }
     },
     ["actives.hd_battle_song"] = { // Hardened

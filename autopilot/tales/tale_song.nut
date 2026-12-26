@@ -244,6 +244,36 @@ test("doesn't come where a free foe can reach him", {needs = ["map"]}, function 
     t.ok(t.state.turns > 1, "out of the foe's reach, his turns: " + t.state.turns);
 });
 
+// What the song is worth over Bertel and Wendel, each of _tired Fatigue
+foreach (what, d in {
+    "fresh, no song yet": {tired = 0, song = false, gain = 4}
+    "tired, no song yet": {tired = 20, song = false, gain = 6}
+    "fresh, the song still on": {tired = 0, song = true, gain = 2}
+    "tired, the song still on": {tired = 20, song = true, gain = 4}
+}) {
+    local d = d;
+    if (!Hardened) test("values the song by its listeners: " + what, function (t) {
+        yield lute(t, 3, 1, 1, function (t) {
+            foreach (name in ["Bertel", "Wendel"]) {
+                local ally = ::Tales.byName(name);
+                ally.setFatigue(d.tired);
+                if (!d.song) continue;
+                local effect = ::new("scripts/skills/effects/bard_song_effect");
+                effect.m.RestedRound = ::Tactical.TurnSequenceBar.getCurrentRound();
+                ally.getSkills().add(effect);
+                effect.m.TurnsLeft = 1;
+                ally.setFatigue(d.tired);
+            }
+            ::Tales.byName("Torkel").getBaseProperties().Initiative += 500;
+            ::Tales.byName("Torkel").getSkills().update();
+        });
+        t.eq(songs(t), [1], "rounds played");
+        // 13 a point, 0.93 for the song's own fatigue
+        local scores = ::APT.autoBehaviors("Torkel")[0].scores;
+        t.eq(::Math.round(scores.autopilot_play_song / 13 / 0.9333), d.gain, "gain");
+    });
+}
+
 test("doesn't play over another's fresh song", function (t) {
     yield lute(t, 3, 1, 1, function (t) {
         foreach (name in ["Bertel", "Wendel"]) {
