@@ -183,8 +183,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Legends since 20.0.5 replaces `insertEntity` against dog freezes, with 0 for an owner whose turn
   isn't started; `onTurnEnd` clears that flag first (`actor.nut:1358`), so this case hangs all the
   same (seen on 20.0.10). On a wait it doesn't hang.
-- Worked around: Hackflow's Fixes (`fixes/fixes/dog_owner_dies.nut`): the dog is next in the queue
-  as in the page; test `fixes/tales/tale_dog_owner_dies.nut`. Without it the
+- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`): the dog is next in the queue
+  as in the page; test `autopilot/tales/tale_dog_owner_dies.nut`. Without it the
   game hangs on a turn's end with and without Reforged, Legends 19 and 20, on a wait seen with
   Reforged and Legends 19. Without mods: `bbtales/tales/tale_dog_owner_dies.nut`.
 
