@@ -48,8 +48,9 @@ mod.queue(">mod_msu", function () {
     // Show enemies immediately after game load.
     // Contributed by Darxo, refined by Enduriel.
     mod.hook("scripts/states/world_state", function (q) {
-        q.onShow = @(__original) function () {
-            __original();
+        // Not onShow: it doesn't come on a load from a running campaign, the map is shown already
+        q.loadCampaign = @(__original) function (_campaignFileName) {
+            __original(_campaignFileName);
             ::World.setPlayerPos(this.getPlayer().getPos())
             ::World.setPlayerVisionRadius(this.getPlayer().getVisionRadius())
         }
