@@ -124,7 +124,7 @@ local pairs = [
     }
     {
         en = "How eagerly to unleash dogs in autopilot mode:\n\n[color=#222222]never[/color] - keep them leashed\n[color=#1e468f]chase[/color] - only to run down fleeing foes\n[color=#1e861e]defensive[/color] - when outnumbered or wounded\n[color=#8f1e1e]at will[/color] - for use and fun"
-        ru = "Насколько охотно автопилот спускает псов:\n\n[color=#222222]никогда[/color] — держать на привязи\n[color=#1e468f]в погоню[/color] — только вдогонку бегущим\n[color=#1e861e]для защиты[/color] — когда окружён или ранен\n[color=#8f1e1e]по желанию[/color] — и для дела, и забавы ради"
+        ru = "Насколько охотно автопилот спускает псов:\n\n[color=#222222]никогда[/color] — держать на привязи\n[color=#1e468f]в погоню[/color] — только вдогонку бегущим\n[color=#1e861e]для защиты[/color] — когда враги в большинстве или боец ранен\n[color=#8f1e1e]по желанию[/color] — и для дела, и забавы ради"
     }
     {
         en = "never"

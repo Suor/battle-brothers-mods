@@ -170,7 +170,7 @@ test("unbag shield: a one-handed bro straps on the shield from his bag", functio
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-local function dogBattle(_t, _mode, _seen) {
+local function dogBattle(_t, _mode, _seen, _n = 4) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::APT.setting("dogsMode", _mode);
@@ -181,7 +181,7 @@ local function dogBattle(_t, _mode, _seen) {
             if (u.isAlive()) _seen.dogUI <- ::Tactical.TurnSequenceBar.convertEntitySkillsToUIData(u) != null;
     }});
     _seen.p <- p;
-    return aiBattle(_t, p, 4);
+    return aiBattle(_t, p, _n);
 }
 
 // Bertel alone against four: outnumbered next to them, as hard pressed as it gets
@@ -206,12 +206,57 @@ test("dogs 'at will': scored in the first round, foes far off", function (t) {
 });
 
 // Defensive is only the hard-pressed part of it: outnumbered or wounded next to a foe
-test("dogs 'defensive': not scored in the first round, foes far off", function (t) {
+test("dogs 'defensive': not scored in the first round, as many foes as us", function (t) {
     local seen = {};
-    yield dogBattle(t, "defensive", seen);
+    yield dogBattle(t, "defensive", seen, 3);
     ::APT.resetSettings();
     local first = ::APT.autoBehaviors("Bertel").filter(@(_, b) b.round == 1 && "autopilot_unleash_dog" in b.scores);
     t.eq(first.len(), 0, "not scored");
+});
+
+// _n foes 5 tiles off Bertel by his first turn, none next to him yet; gives the scores of his first pick
+local function dogScores(_t, _mode, _n) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::APT.setting("dogsMode", _mode);
+    ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/accessory/wardog_item");
+    local near = @() ::Tales.hostiles().filter(@(_, h)
+        h.getTile().getDistanceTo(::Tales.byName("Bertel").getTile()) == 5).len();
+    local p = ::APT.pilot({before = [function (_e, t) {
+        if (_e.getName() != "Bertel") return "pass";
+        local home = _e.getTile(), size = ::Tactical.getMapSize(), tiles = [];
+        for (local x = 0; x < size.X; x++)
+            for (local y = 0; y < size.Y; y++) {
+                local tile = ::Tactical.getTileSquare(x, y);
+                if (tile.IsEmpty && tile.getDistanceTo(home) == 5) tiles.push(tile);
+            }
+        foreach (i, h in ::Tales.hostiles())
+            ::Tactical.getNavigator().teleport(h, tiles[i], null, null, false);
+    }, @(_e, t) near() == _n], each = function (_st, t) {
+        if (::APT.autoBehaviors("Bertel").len() > 0) ::Tales.killAll();
+    }});
+    return aiBattle(_t, p, _n);
+}
+local function dogScore() {
+    ::APT.resetSettings();
+    local scores = ::APT.autoBehaviors("Bertel")[0].scores;
+    ::Tales.ctx().probe("scores", scores);
+    return "autopilot_unleash_dog" in scores ? scores.autopilot_unleash_dog : 0;
+}
+foreach (mode in ["atwill", "defensive"]) {
+    local mode = mode;
+    test("dogs '" + mode + "': eager before contact, more foes near than us", function (t) {
+        yield dogScores(t, mode, 5);
+        t.eq(dogScore(), 1000);
+    });
+}
+test("dogs 'defensive': kept before contact, as many foes as us", function (t) {
+    yield dogScores(t, "defensive", 3);
+    t.eq(dogScore(), 0);
+});
+test("dogs 'at will': only for fun before contact, as many foes as us", function (t) {
+    yield dogScores(t, "atwill", 3);
+    t.eq(dogScore(), 10);
 });
 
 test("dogs 'chase': not scored with no one fleeing", function (t) {

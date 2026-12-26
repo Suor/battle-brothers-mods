@@ -80,9 +80,6 @@ this.autopilot_unleash_dog <- this.inherit("scripts/ai/tactical/behavior", {
             return score * 2;
         }
 
-        if (m.Mode == "defensive") return ::Const.AI.Behavior.Score.Zero;
-
-        // Go for goblins, geists, alps, fleeing and ranged enemies
         local q = {
             Self = this
             Actor = _entity
@@ -92,6 +89,16 @@ this.autopilot_unleash_dog <- this.inherit("scripts/ai/tactical/behavior", {
         ::Tactical.queryActorsInRange(myTile, 1, 7, this.onCollectWeak, q);
         delete q.Self;
         delete q.Actor;
+
+        // Let the dog take some of them on before the lines meet, ahead of walking up to them
+        if (q.Weak + q.Strong > 0 && isCompanyOutnumbered()) {
+            ::logInfo("Evening the odds with dog")
+            return score * 5;
+        }
+
+        if (m.Mode == "defensive") return ::Const.AI.Behavior.Score.Zero;
+
+        // Go for goblins, geists, alps, fleeing and ranged enemies
         if (q.Weak > q.Strong) {
             ::logInfo("Bullying with dog")
             return score / 2 * (q.Weak - q.Strong) //* this.getFatigueScoreMult(this.m.Skill);
@@ -105,6 +112,15 @@ this.autopilot_unleash_dog <- this.inherit("scripts/ai/tactical/behavior", {
         }
 
         return ::Const.AI.Behavior.Score.Zero;
+    }
+
+    // More foes in the battle than of us, dogs let out included, those fleeing don't count
+    function isCompanyOutnumbered()
+    {
+        local fights = @(a) !::std.Util.isNull(a) && a.isAlive()
+            && a.getMoraleState() != ::Const.MoraleState.Fleeing;
+        return getAgent().getKnownOpponents().filter(@(_, o) fights(o.Actor)).len()
+            > getAgent().getKnownAllies().filter(@(_, a) fights(a)).len();
     }
 
     function onCollectWeak( _actor, _tag )
