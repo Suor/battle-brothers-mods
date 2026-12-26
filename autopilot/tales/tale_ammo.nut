@@ -139,3 +139,24 @@ test("empty javelins in hand, a full bundle in the bag: drawn and thrown", funct
          "drawn at once and thrown");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
+
+// A miss at a foe 3 tiles off flies straight on, never to his sides
+test("javelins: a foe 3 tiles off with an ally at his side is thrown at", function (t) {
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/javelin");
+    ::APT.clearBag(torkel);
+    local p = alone(t, "Torkel", 3, @(_e, t) null, function (_e, t) {
+        local home = ::Tales.byName("Torkel").getTile(), tile = ::Tales.hostiles()[0].getTile();
+        local behind = home.getDirectionTo(tile), side = null;
+        foreach (a in ::std.Tile.iterAdjacent(tile)) {
+            if (!a.IsEmpty || tile.getDirectionTo(a) == behind) continue;
+            if (a.getDistanceTo(home) >= 3) side = a;
+        }
+        ::Tactical.getNavigator().teleport(::Tales.byName("Wendel"), side, null, null, false);
+    });
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    local picks = ::APT.autoBehaviors("Torkel");
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.eq(picks[0].what, "ai_attack_default", "his first AI action");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});

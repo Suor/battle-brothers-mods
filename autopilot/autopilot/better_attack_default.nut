@@ -140,9 +140,13 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
         //       afraid of throwing stuff other an ally's shoulder.
         // TODO: take into account how diversions really work and hit chance,
         //       see skill.divertAttack() and .attackEntity()
-        local alliesAdjacent = 0;
-        if (myTile.getDistanceTo(targetTile) > 2) {
+        local alliesAdjacent = 0, dist = myTile.getDistanceTo(targetTile);
+        if (dist > 2) {
+            local behind = myTile.getDirectionTo(targetTile);
             foreach (actor in ::std.Tile.iterAdjacentActors(targetTile)) {
+                // A miss goes to a random side only from afar, straight on otherwise
+                if (dist < ::Const.Combat.DiversionSpreadMinDist
+                    && targetTile.getDirectionTo(actor.getTile()) != behind) continue;
                 if (_entity.isAlliedWith(actor)) {
                     if (this.getProperties().TargetPriorityHittingAlliesMult < 1.0) {
                         // TODO: think about these coefficients
