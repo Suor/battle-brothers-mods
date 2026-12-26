@@ -145,6 +145,17 @@ test("Play: the song fades after the ally's second turn", function (t) {
     t.eq([rounds[0], rounds[1], rounds[3]], [n, n, 0], "allies with the song by round");
 });
 
+test("Play: is heard", function (t) {
+    local heard = t.state.heard <- [];
+    yield battle(t, function (t) {
+        local sound = ::Sound, heard = t.state.heard;
+        ::Sound = {play = @(_file, ...) heard.push(_file)};
+        play(t.state.bard);
+        ::Sound = sound;
+    });
+    t.eq(heard, ["sounds/bard/play_01.wav"]);
+});
+
 test("Play: can be played again next round", function (t) {
     local out = t.state.out <- {};
     yield battle(t, function (t) {
