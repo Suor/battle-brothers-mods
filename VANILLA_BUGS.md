@@ -213,3 +213,21 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Reforged's `rf_zombie_orc.nut:329-347` copies it.
 - Not worked around; test `bbtales/tales/tale_corpse_no_room.nut`, same in the game and in
   modern-bb-engine.
+
+## V19. A melee AI that waits next to where its walk ends hangs the battle
+
+- `ai/tactical/behaviors/ai_engage_melee.nut:893-900`: a careful unit (Adrenaline or initiative 125+)
+  that may still wait and whose AP end a tile short of the goal clips its walk by one more tile, to
+  walk there and wait. When that End is next to its own tile, reached by a detour of 2+ steps (too
+  steep to step straight), the clip distance is 0 and the path is gone. `getCostForPath` then logs
+  "called with no path calculated" and gives 0 for `First`, `End` and `LastBeforeEnd`, and `:915`
+  reads a tile of it.
+- `ai/tactical/behavior.nut:77` keeps the generator the error has killed in `m.Thread` and resumes it
+  every frame. Any error in a threaded behavior's `onEvaluate` hangs the same way.
+- Shows as: "the index 'hasNextTile' does not exist" in `querySpearwallValueForTile` ('Properties' in
+  `hasNegativeTileEffect` if the AI ignores spearwalls), then "resuming dead generator" for good,
+  the turn never ends.
+- Legends skips such a goal in its own `ai_engage_melee` ("Illegal path after clipping" in the log).
+- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`, the unit waits, then walks; the error is
+  still logged once); test `autopilot/tales/tale_engage_own_tile.nut`. Without mods:
+  `bbtales/tales/tale_engage_own_tile.nut`, same in the game and in modern-bb-engine.

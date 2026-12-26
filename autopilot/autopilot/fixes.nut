@@ -115,6 +115,16 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
             this.m.Score = 0;
             return true;
         }
+        // Vanilla resumes the generator an error has killed forever, hanging the battle.
+        // Its own such error comes when he is to wait where he stands, so wait.
+        if (this.m.Thread != null && this.m.Thread.getstatus() == "dead") {
+            this.m.Thread = null;
+            this.m.TargetTile = null;
+            this.m.IsWaitingBeforeMove = _entity.isAbleToWait();
+            this.m.Score = !this.m.IsWaitingBeforeMove ? 0
+                : ::Const.AI.Behavior.Score.Engage * this.getProperties().BehaviorMult[this.m.ID];
+            return true;
+        }
         return __original(_entity);
     }
     q.onBeforeExecute = @(__original) function (_entity) {

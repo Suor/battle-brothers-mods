@@ -678,6 +678,14 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Fixed 2026-12-22: end-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free,
   reload) is for all player's descendants but guests. Test: `tale_nggh.nut`, "a tired unhold…".
 
+### KB45. A bro waiting next to where his walk ends hangs the battle — high, fixed (2026-12-26)
+- Seen 2026-12-26 in a simulated battle (Reforged, a bro with Adrenaline): "the index 'IsEmpty' does
+  not exist" via `better_behavior.nut:72`, then endless "resuming dead generator".
+- Vanilla's bug, `VANILLA_BUGS.md` V19; foes hang the same. Autopilot's guards in `fixes.nut`
+  against a `_tile` of 0 only moved the error on to `movementCosts.End.IsEmpty`.
+- Fixed: `ai_engage_melee` with a dead generator drops it and waits, or scores 0 if he can't.
+  The error is still logged once. Test: `tale_engage_own_tile.nut`.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`
