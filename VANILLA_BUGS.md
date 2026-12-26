@@ -199,3 +199,17 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - modern-bb-engine raised at both, and such a save didn't load: fixed on its branch `bbtales`.
   Test `bbtales/tales/tale_party_as_id.nut`.
 - Worked around: Fixes (`fixes/fixes/contract_parties.nut`), test `fixes/tales/tale_contract_parties.nut`.
+
+## V18. A zombie dying with no room for its corpse throws instead of rising
+
+- `entity/tactical/enemies/zombie.nut:394-412`, `generateCorpse`: schedules `resurrect` before
+  looking at `_tile`, which `findTileToSpawnCorpse` (`entity/tactical/actor.nut:3274-3344`) leaves
+  null when the zombie's tile has a corpse, the tiles around are taken, have corpses or are too
+  high, and the killer's isn't free next to it. `corpse.Tile` stays null, and in 1-2 rounds
+  `resurrect` (`tactical_entity_manager.nut:917`) reads its `IsCorpseSpawned`.
+  `human.nut:415-432` has the same roll inside its `_tile != null`.
+- Shows as: "the index 'IsCorpseSpawned' does not exist" in `resurrect` in a fight crowded with
+  corpses. That zombie doesn't rise, the battle and other scheduled events go on.
+- Reforged's `rf_zombie_orc.nut:329-347` copies it.
+- Not worked around; test `bbtales/tales/tale_corpse_no_room.nut`, same in the game and in
+  modern-bb-engine.
