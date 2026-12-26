@@ -1,6 +1,7 @@
 this.bard_song_effect <- this.inherit("scripts/skills/skill", {
     m = {
         TurnsLeft = 0,
+        Resolve = 0,
         RestedRound = -1
     },
     function create() {
@@ -12,6 +13,14 @@ this.bard_song_effect <- this.inherit("scripts/skills/skill", {
         this.m.IsActive = false;
         this.m.IsStacking = false;
         this.m.IsRemovedAfterBattle = true;
+        this.m.Resolve = ::Bard.Play.Resolve;
+    }
+
+    // A plainer song doesn't spoil a better one still heard
+    function raiseResolve(_resolve) {
+        if (_resolve <= this.m.Resolve) return;
+        this.m.Resolve = _resolve;
+        this.getContainer().update();
     }
 
     function getDescription() {
@@ -23,8 +32,7 @@ this.bard_song_effect <- this.inherit("scripts/skills/skill", {
     function getTooltip() {
         local ret = this.skill.getTooltip();
         ret.push({id = 10, type = "text", icon = "ui/icons/bravery.png",
-            text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Bard.Play.Resolve
-                + "[/color] Resolve"});
+            text = ::std.Text.positive("+" + this.m.Resolve) + " Resolve"});
         return ret;
     }
 
@@ -44,7 +52,7 @@ this.bard_song_effect <- this.inherit("scripts/skills/skill", {
     }
 
     function onUpdate(_properties) {
-        _properties.Bravery += ::Bard.Play.Resolve;
+        _properties.Bravery += this.m.Resolve;
     }
 
     function onTurnEnd() {

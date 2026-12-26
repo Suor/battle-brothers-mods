@@ -38,6 +38,7 @@ test("ru: the background, Play and the song", function (t) {
     t.eq(out.play, ["Игра на лютне",
         "Затянуть мотив, который снимет усталость с ближайших союзников и поднимет им настроение.",
         "Союзники в радиусе 4 клеток теряют 5 усталости и получают +10 к решимости на 2 хода",
+        "С вероятностью 5% усыпляет союзника или врага в этом радиусе",
         "Можно использовать раз в раунд",
         "Нельзя использовать, пока персонаж вовлечён в ближний бой"]);
     t.eq(out.song, ["Песня барда",
@@ -46,4 +47,25 @@ test("ru: the background, Play and the song", function (t) {
         "+10 к решимости"]);
     t.eq(out.last, "В ушах этого персонажа всё ещё звучит мелодия, и на душе у него веселее. "
         + "Эффект спадёт через 1 ход.");
+});
+
+test("ru: the horn and Music", function (t) {
+    local b = ::Tales.hireTough("minstrel_background");
+    ::Tales.equip(b, "scripts/items/tools/bard_horn");
+    local tips = ::TooltipScreen.getTooltipEvents(), id = b.getID();
+    local texts = @(_rows, _ids) _rows.filter(@(_, r) _ids.find(r.id) != null && "text" in r)
+        .map(@(r) plain(r.text));
+    local item = b.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
+    t.eq(texts(tips.onQueryUIItemTooltipData(id, item.getInstanceID(), "entity"),
+        [1, 2, 64, 8]).slice(0, 4), ["Рог",
+        "Бычий рог, окованный латунью. Его зов слышен сквозь шум битвы, а одна рука остаётся "
+            + "свободной для оружия.",
+        "Берётся в левую руку", "Выносливость -2"]);
+    t.eq(texts(tips.onQuerySkillTooltipData(id, "actives.bard_horn"), [1, 2, 10]),
+        ["Игра на роге",
+        "Затрубить в рог, который снимет усталость с ближайших союзников и поднимет им настроение.",
+        "Союзники в радиусе 3 клеток теряют 5 усталости и получают +10 к решимости на 2 хода"]);
+    t.eq(texts(tips.onQueryUIPerkTooltipData(id, "perk.bard_music"), [1, 2]), ["Музыка",
+        "Мастерство игры на лютне и роге.\n\nПесни дают +15 к решимости вместо +10."
+            + "\n\nИгра на лютне никого не усыпляет.\n\nИгра на роге стоит 5 ОД вместо 6."]);
 });

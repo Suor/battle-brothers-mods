@@ -1,10 +1,13 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: vanilla, reforged, hardened
-// mods: mod_bard@dev
+// mods: mod_bard@dev stdlib@dev
 //       reforged: mod_reforged==0.9.3
 //       hardened: mod_hardened==1.27.2
 
 local Play = "actives.bard_play", Song = "effects.bard_song";
+local Horn = "actives.bard_horn", Music = "perk.bard_music";
+local Skeleton = "scripts/entity/tactical/enemies/skeleton_light";
+local Thug = "scripts/entity/tactical/enemies/bandit_thug";
 
 local function bard() {
     foreach (b in ::World.getPlayerRoster().getAll())
@@ -16,17 +19,31 @@ local function bard() {
 local function allies(_bard) {
     return ::World.getPlayerRoster().getAll().filter(@(_, b) b.getID() != _bard.getID());
 }
-local function play(_bard) {
+local function play(_bard, _id = Play) {
     _bard.setActionPoints(9);
-    return _bard.getSkills().getSkillByID(Play).use(_bard.getTile());
+    return _bard.getSkills().getSkillByID(_id).use(_bard.getTile());
 }
-// An empty tile of the map's middle 5 tiles away from the actor
-local function farFrom(_actor) {
+local function hornblower() {
+    local b = bard();
+    ::Tales.equip(b, "scripts/items/weapons/arming_sword");
+    ::Tales.equip(b, "scripts/items/tools/bard_horn");
+    return b;
+}
+local held = @(_bro, _slot) _bro.getItems().getItemAtSlot(::Const.ItemSlot[_slot]);
+// Actors asleep
+local function sleepers() {
+    local ret = [];
+    foreach (faction in ::Tactical.Entities.getAllInstances())
+        foreach (a in faction) if (a.getSkills().hasSkill("effects.sleeping")) ret.push(a.getID());
+    return ret;
+}
+// An empty tile of the map's middle _dist tiles away from the actor
+local function farFrom(_actor, _dist = 5) {
     local here = _actor.getTile();
     for (local x = 8; x < 24; x++)
         for (local y = 8; y < 24; y++) {
             local tile = ::Tactical.getTileSquare(x, y);
-            if (tile.IsEmpty && tile.getDistanceTo(here) == 5) return tile;
+            if (tile.IsEmpty && tile.getDistanceTo(here) == _dist) return tile;
         }
 }
 // Two steps: teleports the allies, but the first _skip, next to the bard, waits for them to arrive
@@ -48,9 +65,9 @@ local function gather(_skip = 0) {
 }
 // A battle where _steps run on the company's first turn, then the enemies are killed
 // Steps get `t`: a generator's locals read null in closures after a yield
-local function battle(t, _steps, _until = @() true) {
+local function battle(t, _steps, _until = @() true, _bard = bard) {
     ::Tales.toughen(null, true);
-    t.state.bard <- bard();
+    t.state.bard <- _bard();
     if (typeof _steps == "function") _steps = [_steps];
     return t.battle({entities = ::Tales.thugs(2, 3), maxFrames = 20000,
         player = ::Tales.scripted(_steps, @() ::Tales.hostiles()[0], _until)});
@@ -177,8 +194,7 @@ test("Play: can't be played in an enemy's zone of control", function (t) {
         local b = t.state.bard, out = t.state.out, skill = b.getSkills().getSkillByID(Play);
         b.setActionPoints(9);
         out.free <- skill.isUsable();
-        local thug = "scripts/entity/tactical/enemies/bandit_thug";
-        ::Tales.spawn(thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
+        ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
         out.engaged <- skill.isUsable();
     });
     t.eq([out.free, out.engaged], [true, false]);
@@ -193,4 +209,145 @@ test("Play and the song explain themselves", function (t) {
     local lines = [song.getDescription()];
     lines.extend(texts(song.getTooltip()));
     t.probe("song", lines);
+});
+
+test("Play: lulls one of those near, friend or foe, not the undead", function (t) {
+    local out = t.state.out <- {};
+    local steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, out = t.state.out, faction = ::Tales.hostiles()[0].getFaction();
+        local thug = ::Tales.spawn(Thug, farFrom(b, 3), faction);
+        ::Tales.spawn(Skeleton, farFrom(b, 2), faction);
+        ::Tales.spawn(Thug, farFrom(b, 5), faction);
+        local skill = b.getSkills().getSkillByID(Play);
+        local near = allies(b).map(@(a) a.getID());
+        near.push(thug.getID());
+        near.sort();
+        out.near <- near;
+        out.can <- skill.getDrowsy().map(@(a) a.getID());
+        out.can.sort();
+        skill.m.SleepChance = 0;
+        play(b);
+        out.never <- sleepers().len();
+        skill.m.SleepChance = 100;
+        skill.m.IsSpent = false;
+        b.setFatigue(0);
+        play(b);
+        out.always <- sleepers().filter(@(_, id) near.find(id) != null).len();
+        out.all <- sleepers().len();
+    });
+    yield battle(t, steps);
+    t.eq(out.can, out.near, "who may fall asleep");
+    t.eq([out.never, out.always, out.all], [0, 1, 1], "asleep at 0% and at 100%");
+});
+
+test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lulls nobody",
+    function (t) {
+    local out = t.state.out <- {}, steps = gather(1);
+    steps.extend([function (t) {
+        t.state.far <- farFrom(t.state.bard, 4);
+        ::Tactical.getNavigator().teleport(allies(t.state.bard)[0], t.state.far, null, null, false);
+    }, @(t) allies(t.state.bard)[0].getTile().ID == t.state.far.ID, function (t) {
+        local b = t.state.bard, out = t.state.out;
+        local skill = b.getSkills().getSkillByID(Horn);
+        out.main <- held(b, "Mainhand").getID();
+        out.lute <- b.getSkills().hasSkill(Play);
+        ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
+        out.chance <- skill.m.SleepChance;
+        out.used <- play(b, Horn);
+        out.left <- b.getActionPoints();
+        out.heard <- allies(b).map(@(a) a.getSkills().hasSkill(Song));
+    }]);
+    yield battle(t, steps, @() true, hornblower);
+    local heard = out.heard.map(@(_) true);
+    heard[0] = false;
+    t.eq([out.main, out.lute], ["weapon.arming_sword", false]);
+    t.eq([out.chance, out.used, out.left], [0, true, 3], "sleep chance, blown, AP left");
+    t.eq(out.heard, heard, "all but the one 4 tiles away hear");
+});
+
+test("Music: no lulling, more resolve", function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, out = t.state.out, ally = allies(b)[0];
+        local bravery = @() ally.getCurrentProperties().getBravery();
+        local was = bravery(), skill = b.getSkills().getSkillByID(Play);
+        b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
+        skill.m.SleepChance = 100;
+        play(b);
+        out.asleep <- sleepers().len();
+        out.gain <- bravery() - was;
+        // One without the perk plays along
+        ally.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
+        out.kept <- bravery() - was;
+        out.ap <- skill.getActionPointCost();
+    });
+    yield battle(t, steps);
+    t.eq([out.asleep, out.gain, out.kept, out.ap], [0, 15, 15, 6]);
+});
+
+test("Music: the better song takes over a plain one", function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, ally = allies(b)[0], was = ally.getCurrentProperties().getBravery();
+        ally.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
+        b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
+        play(b);
+        t.state.out.gain <- ally.getCurrentProperties().getBravery() - was;
+    });
+    yield battle(t, steps);
+    t.eq(out.gain, 15);
+});
+
+test("Music: a horn and a sword's hit fit into a turn", function (t) {
+    local out = t.state.out <- {};
+    yield battle(t, function (t) {
+        local b = t.state.bard, skills = b.getSkills(), out = t.state.out;
+        skills.add(::new("scripts/skills/perks/perk_bard_music"));
+        play(b, Horn);
+        out.left <- b.getActionPoints();
+        out.slash <- skills.getSkillByID("actives.slash").getActionPointCost();
+    }, @() true, hornblower);
+    t.eq(out.left, 4, "AP left");
+    t.eq(out.left >= out.slash, true, "enough for a slash");
+});
+
+test("Music is in the bard's mastery row, in nobody else's", function (t) {
+    local rows = ["minstrel_background", "farmhand_background"].map(function (bg) {
+        local bro = ::Tales.recruit(bg);
+        local data = ::UIDataHelper.convertEntityToUIData(bro, null), ret = [];
+        local tree = "customPerkTree" in data ? data.customPerkTree
+            : "perkTree" in data ? data.perkTree : ::Const.Perks.Perks;
+        foreach (i, row in tree) foreach (p in row) if (p.ID == Music) ret.push(i);
+        return ret;
+    });
+    t.eq(rows, [[3], []]);
+});
+
+// Vanilla saves no trees
+if (!::Tales.factor("vanilla")) test("a bard hired before the mod gets Music on load", function (t) {
+    local b = bard();
+    b.getPerkTree().removePerkGroup("pg.bard");
+    t.eq(b.getPerkTree().hasPerk(Music), false);
+    t.save("old");
+    yield t.load("old");
+    t.eq(bard().getPerkTree().getPerkTier(Music), 4);
+});
+
+test("Music can be learned", function (t) {
+    local b = bard();
+    b.m.PerkPoints = 1;
+    b.unlockPerk(Music);
+    t.eq([b.getSkills().hasSkill(Music), b.m.PerkPoints], [true, 0]);
+});
+
+test("the horn and Music explain themselves", function (t) {
+    local lute = bard().getSkills().getSkillByID(Play).getTooltip();
+    local b = hornblower(), skill = b.getSkills().getSkillByID(Horn);
+    local item = held(b, "Offhand"), texts = @(_tooltip) _tooltip.filter(@(_, l) "text" in l && l.id >= 2).map(@(l) l.text);
+    t.probe("horn item", texts(item.getTooltip()));
+    t.probe("horn", texts(skill.getTooltip()));
+    t.probe("lute", texts(lute));
+    t.probe("perk", ::Const.Perks.findById(Music).Tooltip);
+    t.eq([item.m.ArmamentIcon, skill.m.Overlay].map(@(id) ::doesBrushExist(id)), [true, true]);
 });

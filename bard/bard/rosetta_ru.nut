@@ -16,15 +16,63 @@ local pairs = [
         en = "Bard"
         ru = "Бард"
     }
+    // FILE: bard/perks.nut
+    {
+        en = "Music"
+        ru = "Музыка"
+    }
+    {
+        // Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
+        //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
+        //     + " puts nobody to sleep.\n\nPlaying the horn costs " + good(::Bard.Music.HornCost)
+        //     + " AP instead of 6."
+        mode = "pattern"
+        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep.\n\nPlaying the horn costs <ap:int_tag> AP instead of 6."
+        ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
+           + "\n\nИгра на лютне никого не усыпляет."
+           + "\n\nИгра на роге стоит <ap> ОД вместо 6."
+    }
     // FILE: scripts/!mods_preload/mod_bard.nut
     {
         en = "Proper Bard"
         ru = "Настоящий бард"
     }
+    // FILE: scripts/items/tools/bard_horn.nut
+    // en = "image"
+    {
+        en = "Horn"
+        ru = "Рог"
+    }
+    {
+        // this.m.Description = "An ox horn bound with brass. Its call carries over the din of battle,"
+        //     + " and a hand is left free for a weapon.";
+        en = "An ox horn bound with brass. Its call carries over the din of battle, and a hand is left free for a weapon."
+        ru = "Бычий рог, окованный латунью. Его зов слышен сквозь шум битвы, а одна рука остаётся"
+           + " свободной для оружия."
+    }
+    {
+        en = "Worn in Offhand"
+        ru = "Берётся в левую руку"
+    }
+    {
+        // text = "Maximum Fatigue " + ::std.Text.negative(this.m.StaminaModifier)}
+        mode = "pattern"
+        en = "Maximum Fatigue <stamina:int_tag>"
+        ru = "Выносливость <stamina>"
+    }
+    // FILE: scripts/skills/actives/bard_horn_skill.nut
+    {
+        en = "Play Horn"
+        ru = "Игра на роге"
+    }
+    {
+        // this.m.Description = "Blow the horn, easing the weariness of nearby allies"
+        //     + " and lifting their spirits.";
+        en = "Blow the horn, easing the weariness of nearby allies and lifting their spirits."
+        ru = "Затрубить в рог, который снимет усталость с ближайших союзников"
+           + " и поднимет им настроение."
+    }
     // FILE: scripts/skills/actives/bard_play_skill.nut
-    // en = "[color=<::Const.UI.Color[_kind>Value<]>]<_text>[/color]"
-    // en = "Positive"
-    // en = "Negative"
     {
         en = "Play Lute"
         ru = "Игра на лютне"
@@ -37,9 +85,9 @@ local pairs = [
            + " и поднимет им настроение."
     }
     {
-        // text = "Allies within " + p.Range + " tiles lose "
-        //     + color(p.FatigueRelief, "Positive") + " Fatigue and gain "
-        //     + color("+" + p.Resolve, "Positive") + " Resolve for " + p.Turns + " turns"});
+        // text = "Allies within " + this.m.Radius + " tiles lose " + good(p.FatigueRelief)
+        //     + " Fatigue and gain " + good("+" + this.getResolve()) + " Resolve for "
+        //     + p.Turns + " turns"});
         plural = "turns"
         en = "Allies within <range:int> tiles lose <fatigue:int_tag> Fatigue and gain <resolve:int_tag> Resolve for <turns:int> turns"
         n1 = "Союзники в радиусе <range> клеток теряют <fatigue> усталости"
@@ -50,12 +98,26 @@ local pairs = [
            + " и получают <resolve> к решимости на <turns> ходов"
     }
     {
+        // text = "Has a " + bad(this.getSleepChance() + "%")
+        //     + " chance to put an ally or an enemy in range to sleep"});
+        mode = "pattern"
+        en = "Has a <chance:val_tag> chance to put an ally or an enemy in range to sleep"
+        ru = "С вероятностью <chance> усыпляет союзника или врага в этом радиусе"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)
+        //     + " is lulled to sleep by the music");
+        mode = "pattern"
+        en = "<name:str_tag> is lulled to sleep by the music"
+        ru = "<name> засыпает под музыку"
+    }
+    {
         en = "Can be used once a round"
         ru = "Можно использовать раз в раунд"
     }
     {
-        // text = color("Can not be used because this character is engaged in melee",
-        //     "Negative")});
+        // text = "[color=" + ::Const.UI.Color.NegativeValue
+        //     + "]Can not be used because this character is engaged in melee[/color]"});
         mode = "pattern"
         en = "<open:tag>Can not be used because this character is engaged in melee<close:tag>"
         ru = "<open>Нельзя использовать, пока персонаж вовлечён в ближний бой<close>"

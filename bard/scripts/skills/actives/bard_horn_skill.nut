@@ -1,0 +1,21 @@
+this.bard_horn_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
+    m = {},
+    function create() {
+        this.bard_play_skill.create();
+        this.m.ID = "actives.bard_horn";
+        this.m.Name = "Play Horn";
+        this.m.Description = "Blow the horn, easing the weariness of nearby allies"
+            + " and lifting their spirits.";
+        this.m.Icon = "bard/active_horn.png";
+        this.m.IconDisabled = "bard/active_horn_sw.png";
+        this.m.Overlay = "bard_horn";
+        this.m.SoundOnUse = ["sounds/bard/horn_01.wav"];
+        this.m.Radius = ::Bard.Horn.Range;
+        this.m.SleepChance = 0;
+        this.m.IsPlayedInMelee = true;
+    }
+
+    function onAfterUpdate(_properties) {
+        this.m.ActionPointCost = this.hasMusic() ? ::Bard.Music.HornCost : 6;
+    }
+});

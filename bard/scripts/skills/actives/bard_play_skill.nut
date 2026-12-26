@@ -1,10 +1,9 @@
-local function color(_text, _kind) {
-    return "[color=" + ::Const.UI.Color[_kind + "Value"] + "]" + _text + "[/color]";
-}
-
 this.bard_play_skill <- this.inherit("scripts/skills/skill", {
     m = {
-        IsSpent = false
+        IsSpent = false,
+        Radius = 0,
+        SleepChance = 0,
+        IsPlayedInMelee = false
     },
     function create() {
         this.m.ID = "actives.bard_play";
@@ -27,26 +26,45 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         this.m.FatigueCost = 20;
         this.m.MinRange = 0;
         this.m.MaxRange = 0;
+        this.m.Radius = ::Bard.Play.Range;
+        this.m.SleepChance = ::Bard.Play.SleepChance;
+    }
+
+    function hasMusic() {
+        return this.getContainer().hasSkill("perk.bard_music");
+    }
+
+    function getResolve() {
+        return this.hasMusic() ? ::Bard.Music.Resolve : ::Bard.Play.Resolve;
+    }
+
+    function getSleepChance() {
+        return this.hasMusic() ? 0 : this.m.SleepChance;
     }
 
     function getTooltip() {
         local p = ::Bard.Play, ret = this.getDefaultUtilityTooltip();
+        local good = ::std.Text.positive, bad = ::std.Text.negative;
         ret.push({id = 10, type = "text", icon = "ui/icons/special.png",
-            text = "Allies within " + p.Range + " tiles lose "
-                + color(p.FatigueRelief, "Positive") + " Fatigue and gain "
-                + color("+" + p.Resolve, "Positive") + " Resolve for " + p.Turns + " turns"});
-        ret.push({id = 11, type = "text", icon = "ui/icons/warning.png",
+            text = "Allies within " + this.m.Radius + " tiles lose " + good(p.FatigueRelief)
+                + " Fatigue and gain " + good("+" + this.getResolve()) + " Resolve for "
+                + p.Turns + " turns"});
+        if (this.getSleepChance() > 0)
+            ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
+                text = "Has a " + bad(this.getSleepChance() + "%")
+                    + " chance to put an ally or an enemy in range to sleep"});
+        ret.push({id = 12, type = "text", icon = "ui/icons/warning.png",
             text = "Can be used once a round"});
         if (this.isEngaged())
-            ret.push({id = 12, type = "text", icon = "ui/tooltips/warning.png",
-                text = color("Can not be used because this character is engaged in melee",
-                    "Negative")});
+            ret.push({id = 13, type = "text", icon = "ui/tooltips/warning.png",
+                text = "[color=" + ::Const.UI.Color.NegativeValue
+                    + "]Can not be used because this character is engaged in melee[/color]"});
         return ret;
     }
 
     function isEngaged() {
         local actor = this.getContainer().getActor();
-        return ::Tactical.isActive()
+        return !this.m.IsPlayedInMelee && ::Tactical.isActive()
             && actor.getTile().hasZoneOfControlOtherThan(actor.getAlliedFactions());
     }
 
@@ -58,14 +76,41 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         this.m.IsSpent = false;
     }
 
+    function isHeardBy(_actor) {
+        local user = this.getContainer().getActor();
+        return _actor.getID() != user.getID() && ::std.Actor.isValidTarget(_actor)
+            && _actor.getTile().getDistanceTo(user.getTile()) <= this.m.Radius;
+    }
+
+    // The undead and the like know no morale, nor sleep
+    function getDrowsy() {
+        local ret = [];
+        foreach (actors in ::Tactical.Entities.getAllInstances())
+            foreach (a in actors)
+                if (this.isHeardBy(a) && !a.isNonCombatant()
+                    && a.getMoraleState() != ::Const.MoraleState.Ignore
+                    && !a.getCurrentProperties().IsStunned) ret.push(a);
+        return ret;
+    }
+
     function onUse(_user, _targetTile) {
         this.m.IsSpent = true;
-        local myTile = _user.getTile();
         foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
-            if (a.getID() == _user.getID() || !a.isAlive() || !a.isPlacedOnMap()) continue;
-            if (a.getTile().getDistanceTo(myTile) > ::Bard.Play.Range) continue;
+            if (!this.isHeardBy(a)) continue;
             a.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
+            a.getSkills().getSkillByID("effects.bard_song").raiseResolve(this.getResolve());
         }
+        if (::Math.rand(1, 100) <= this.getSleepChance()) this.lull();
         return true;
+    }
+
+    function lull() {
+        local drowsy = this.getDrowsy();
+        if (drowsy.len() == 0) return;
+        local target = ::std.Rand.choice(drowsy);
+        target.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
+        if (!target.isHiddenToPlayer())
+            ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)
+                + " is lulled to sleep by the music");
     }
 });
