@@ -15,7 +15,11 @@ this.bard_horn_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
         this.m.IsPlayedInMelee = true;
     }
 
+    function getCost() {
+        return this.hasMusic() ? ::Bard.Music.HornCost : this.bard_play_skill.getCost();
+    }
+
     function onAfterUpdate(_properties) {
-        this.m.ActionPointCost = this.hasMusic() ? ::Bard.Music.HornCost : 6;
+        this.m.ActionPointCost = this.getCost();
     }
 });

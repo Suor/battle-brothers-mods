@@ -38,6 +38,10 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         return this.hasMusic() ? ::Bard.Music.Resolve : ::Bard.Play.Resolve;
     }
 
+    function getCost() {
+        return 6;
+    }
+
     function getSleepChance() {
         return this.hasMusic() ? 0 : this.m.SleepChance;
     }
@@ -52,14 +56,18 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         if (this.getSleepChance() > 0)
             ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
                 text = "Has a " + bad(this.getSleepChance() + "%")
-                    + " chance to put an ally or an enemy in range to sleep"});
+                    + " chance to put each ally and enemy in range to sleep"});
         ret.push({id = 12, type = "text", icon = "ui/icons/warning.png",
             text = "Can be used once a round"});
+        this.pushEngaged(ret);
+        return ret;
+    }
+
+    function pushEngaged(_tooltip) {
         if (this.isEngaged())
-            ret.push({id = 13, type = "text", icon = "ui/tooltips/warning.png",
+            _tooltip.push({id = 13, type = "text", icon = "ui/tooltips/warning.png",
                 text = "[color=" + ::Const.UI.Color.NegativeValue
                     + "]Can not be used because this character is engaged in melee[/color]"});
-        return ret;
     }
 
     function isEngaged() {
@@ -100,17 +108,18 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
             a.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
             a.getSkills().getSkillByID("effects.bard_song").raiseResolve(this.getResolve());
         }
-        if (::Math.rand(1, 100) <= this.getSleepChance()) this.lull();
+        this.lull();
         return true;
     }
 
     function lull() {
-        local drowsy = this.getDrowsy();
-        if (drowsy.len() == 0) return;
-        local target = ::std.Rand.choice(drowsy);
-        target.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
-        if (!target.isHiddenToPlayer())
-            ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)
-                + " is lulled to sleep by the music");
+        local chance = this.getSleepChance();
+        foreach (target in this.getDrowsy()) {
+            if (::Math.rand(1, 100) > chance) continue;
+            target.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
+            if (!target.isHiddenToPlayer())
+                ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target)
+                    + " is lulled to sleep by the music");
+        }
     }
 });

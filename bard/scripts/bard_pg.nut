@@ -8,6 +8,6 @@ this.bard_pg <- ::inherit(::DynamicPerks.Class.SpecialPerkGroup, {
         this.m.Name = "Bard";
         this.m.Icon = "bard/background_bard.png";
         this.m.Chance = 0;
-        this.m.Tree = [[], [], [], ["perk.bard_music"], [], [], []];
+        this.m.Tree = [[], [], [], ["perk.bard_music"], [], ["perk.bard_rousing"], []];
     }
 });

@@ -6,6 +6,7 @@
 
 local Play = "actives.bard_play", Song = "effects.bard_song";
 local Horn = "actives.bard_horn", Music = "perk.bard_music";
+local Rousing = "actives.bard_rousing", RousingPerk = "perk.bard_rousing";
 local Skeleton = "scripts/entity/tactical/enemies/skeleton_light";
 local Thug = "scripts/entity/tactical/enemies/bandit_thug";
 
@@ -211,7 +212,7 @@ test("Play and the song explain themselves", function (t) {
     t.probe("song", lines);
 });
 
-test("Play: lulls one of those near, friend or foe, not the undead", function (t) {
+test("Play: may lull each of those near, friend or foe, not the undead", function (t) {
     local out = t.state.out <- {};
     local steps = gather();
     steps.push(function (t) {
@@ -233,12 +234,13 @@ test("Play: lulls one of those near, friend or foe, not the undead", function (t
         skill.m.IsSpent = false;
         b.setFatigue(0);
         play(b);
-        out.always <- sleepers().filter(@(_, id) near.find(id) != null).len();
-        out.all <- sleepers().len();
+        out.always <- sleepers();
+        out.always.sort();
     });
     yield battle(t, steps);
     t.eq(out.can, out.near, "who may fall asleep");
-    t.eq([out.never, out.always, out.all], [0, 1, 1], "asleep at 0% and at 100%");
+    t.eq(out.never, 0, "asleep at 0%");
+    t.eq(out.always, out.near, "asleep at 100%");
 });
 
 test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lulls nobody",
@@ -312,26 +314,28 @@ test("Music: a horn and a sword's hit fit into a turn", function (t) {
     t.eq(out.left >= out.slash, true, "enough for a slash");
 });
 
-test("Music is in the bard's mastery row, in nobody else's", function (t) {
+test("Music is in the bard's mastery row, Rousing in the sixth, in nobody else's", function (t) {
     local rows = ["minstrel_background", "farmhand_background"].map(function (bg) {
         local bro = ::Tales.recruit(bg);
         local data = ::UIDataHelper.convertEntityToUIData(bro, null), ret = [];
         local tree = "customPerkTree" in data ? data.customPerkTree
             : "perkTree" in data ? data.perkTree : ::Const.Perks.Perks;
-        foreach (i, row in tree) foreach (p in row) if (p.ID == Music) ret.push(i);
+        foreach (i, row in tree) foreach (p in row)
+            if (p.ID == Music || p.ID == RousingPerk) ret.push([p.ID, i]);
         return ret;
     });
-    t.eq(rows, [[3], []]);
+    t.eq(rows, [[[Music, 3], [RousingPerk, 5]], []]);
 });
 
 // Vanilla saves no trees
-if (!::Tales.factor("vanilla")) test("a bard hired before the mod gets Music on load", function (t) {
+if (!::Tales.factor("vanilla")) test("a bard hired before the mod gets his perks on load",
+    function (t) {
     local b = bard();
     b.getPerkTree().removePerkGroup("pg.bard");
     t.eq(b.getPerkTree().hasPerk(Music), false);
     t.save("old");
     yield t.load("old");
-    t.eq(bard().getPerkTree().getPerkTier(Music), 4);
+    t.eq([Music, RousingPerk].map(@(id) bard().getPerkTree().getPerkTier(id)), [4, 6]);
 });
 
 test("Music can be learned", function (t) {
@@ -344,10 +348,123 @@ test("Music can be learned", function (t) {
 test("the horn and Music explain themselves", function (t) {
     local lute = bard().getSkills().getSkillByID(Play).getTooltip();
     local b = hornblower(), skill = b.getSkills().getSkillByID(Horn);
-    local item = held(b, "Offhand"), texts = @(_tooltip) _tooltip.filter(@(_, l) "text" in l && l.id >= 2).map(@(l) l.text);
+    local item = held(b, "Offhand");
+    local texts = @(_tooltip) _tooltip.filter(@(_, l) "text" in l && l.id >= 2).map(@(l) l.text);
     t.probe("horn item", texts(item.getTooltip()));
     t.probe("horn", texts(skill.getTooltip()));
     t.probe("lute", texts(lute));
     t.probe("perk", ::Const.Perks.findById(Music).Tooltip);
     t.eq([item.m.ArmamentIcon, skill.m.Overlay].map(@(id) ::doesBrushExist(id)), [true, true]);
+});
+
+local function rouser() {
+    local b = bard();
+    b.getSkills().add(::new("scripts/skills/perks/perk_bard_rousing"));
+    return b;
+}
+local effects = ["sleeping", "dazed", "horrified", "staggered", "distracted", "shellshocked"];
+if (::Tales.factor("reforged")) effects.extend(["rf_worn_down", "rf_grieving_malaise"]);
+
+test("Rousing: allies near shake off all but stun, act sooner, once a round among all songs",
+    function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, out = t.state.out, ally = allies(b)[0], skills = ally.getSkills();
+        local has = @() effects.filter(@(_, e) skills.hasSkill("effects." + e));
+        // Some hardy souls shrug statuses off half the time
+        ally.getBaseProperties().IsResistantToAnyStatuses = false;
+        local initiative = ally.getInitiative();
+        foreach (e in effects) skills.add(::new("scripts/skills/effects/" + e + "_effect"));
+        out.had <- has();
+        play(b, Rousing);
+        out.left <- has();
+        out.gain <- ally.getInitiative() - initiative;
+        skills.add(::new("scripts/skills/effects/stunned_effect"));
+        b.getSkills().getSkillByID(Play).m.IsSpent = false;
+        b.setFatigue(0);
+        play(b, Rousing);
+        out.stunned <- skills.hasSkill("effects.stunned");
+        out.again <- [play(b, Rousing), play(b, Play)];
+        out.song <- skills.hasSkill(Song);
+    });
+    yield battle(t, steps, @() true, rouser);
+    t.eq(out.had, effects, "effects before");
+    t.eq(out.left, [], "effects after");
+    t.eq(out.gain, 15, "initiative");
+    t.eq([out.stunned, out.song], [true, false], "still stunned, no Resolve song");
+    t.eq(out.again, [false, false], "neither song twice a round");
+});
+
+test("Rousing: takes the instrument's reach, cost and place, needs one", function (t) {
+    local out = t.state.out <- {};
+    yield battle(t, function (t) {
+        local b = t.state.bard, out = t.state.out, rousing = b.getSkills().getSkillByID(Rousing);
+        local at = @() [rousing.isHidden(), rousing.m.Radius, rousing.getActionPointCost(),
+            rousing.m.SoundOnUse[0]];
+        b.setActionPoints(9);
+        out.lute <- at();
+        b.getItems().unequip(held(b, "Mainhand"));
+        b.getSkills().update();
+        out.bare <- [rousing.isHidden(), rousing.isUsable()];
+        ::Tales.equip(b, "scripts/items/tools/bard_horn");
+        b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
+        out.horn <- at();
+        ::Tales.spawn(Thug, ::Tales.freeNear(b), ::Tales.hostiles()[0].getFaction());
+        out.engaged <- rousing.isUsable();
+    }, @() true, rouser);
+    t.eq(out.lute, [false, 4, 6, "sounds/bard/play_01.wav"], "with a lute");
+    t.eq(out.bare, [true, false], "with bare hands: hidden, usable");
+    t.eq(out.horn, [false, 3, 5, "sounds/bard/horn_01.wav"], "with a horn and Music");
+    t.eq(out.engaged, true, "blown amid a melee");
+});
+
+test("Rousing explains itself", function (t) {
+    local b = rouser(), rousing = b.getSkills().getSkillByID(Rousing);
+    local effect = ::new("scripts/skills/effects/bard_roused_effect");
+    t.probe("rousing", rousing.getTooltip().filter(@(_, l) l.id >= 10).map(@(l) l.text));
+    t.probe("perk", ::Const.Perks.findById(RousingPerk).Tooltip);
+    t.eq([rousing.m.Overlay, effect.m.Overlay].map(@(id) ::doesBrushExist(id)), [true, true]);
+});
+
+// Minstrels a town has for hire, its surroundings send others too
+local function minstrels(_north) {
+    local town = ::World.EntityManager.getSettlements()[0];
+    local roster = ::World.getRoster(town.getID());
+    town.m.IsBardNorthern = _north;
+    town.m.DraftList = ["minstrel_background"];
+    local ret = [];
+    for (local i = 0; i < 6; i++) {
+        roster.clear();
+        town.updateRoster(true);
+        local all = roster.getAll().filter(
+            @(_, b) b.getBackground().getID() == "background.minstrel");
+        ret.extend(all.map(function (b) {
+            local id = @(_slot) held(b, _slot) == null ? "" : held(b, _slot).getID();
+            return {tools = [id("Mainhand"), id("Offhand")], body = id("Body"), head = id("Head"),
+                cost = b.getHiringCost()};
+        }));
+    }
+    return ret;
+}
+
+test("minstrels of the north come with a horn, in hides, armed", function (t) {
+    local all = minstrels(true);
+    t.probe("north", all);
+    t.ok(all.len() > 5, "enough hired: " + all.len());
+    t.eq(::Tales.uniq(all.map(@(m) m.tools[1])), ["tool.bard_horn"], "in the left hand");
+    local arms = ["weapon.antler_cleaver", "weapon.claw_club"];
+    t.eq(all.filter(@(_, m) arms.find(m.tools[0]) == null), [], "in the right hand");
+    local hides = ["armor.body.thick_furs", "armor.body.animal_hide"];
+    t.eq(all.filter(@(_, m) hides.find(m.body) == null).map(@(m) m.body), [], "other armor");
+});
+
+test("other minstrels keep their lutes", function (t) {
+    local tools = ::Tales.uniq(minstrels(false).map(@(m) ::Tales.join("", m.tools)), true);
+    t.eq(tools, ["", "weapon.lute"]);
+});
+
+test("towns of tundra and snow are the north", function (t) {
+    local types = ["medium_tundra_village", "small_snow_fort", "large_farming_village"];
+    t.eq(types.map(@(s) ::new("scripts/entity/world/settlements/" + s).m.IsBardNorthern),
+        [true, true, false]);
 });

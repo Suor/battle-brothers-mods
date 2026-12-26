@@ -14,6 +14,13 @@ local def = ::Bard <- {
         Resolve = 15
         HornCost = 5
     }
+    Rousing = {
+        Initiative = 15
+        Turns = 2
+        Cures = ["effects.sleeping", "effects.dazed", "effects.horrified", "effects.staggered",
+            "effects.distracted", "effects.shellshocked", "effects.rf_worn_down",
+            "effects.rf_grieving_malaise"]
+    }
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);

@@ -23,3 +23,45 @@ mod.hook("scripts/items/weapons/lute", function (q) {
         this.addSkill(::new("scripts/skills/actives/bard_play_skill"));
     }
 });
+
+::Bard.dressNorthern <- function (_bro) {
+    local items = _bro.getItems();
+    local gear = ["tools/bard_horn"];
+    if (::Const.DLC.Wildmen) {
+        gear.push("weapons/barbarians/" + ::std.Rand.choice(["antler_cleaver", "claw_club"]));
+        gear.push("armor/barbarians/" + ::std.Rand.choice(["thick_furs_armor",
+            "animal_hide_armor"]));
+        local hat = ::std.Rand.choice([null, "leather_headband", "bear_headpiece"]);
+        if (hat != null) gear.push("helmets/barbarians/" + hat);
+        foreach (slot in ["Head", "Body"]) {
+            local item = items.getItemAtSlot(::Const.ItemSlot[slot]);
+            if (item != null) items.unequip(item);
+        }
+    }
+    local lute = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+    if (lute != null) items.unequip(lute);
+    foreach (item in gear) items.equip(::new("scripts/items/" + item));
+    _bro.getBackground().adjustHiringCostBasedOnEquipment();
+}
+
+mod.hook("scripts/entity/world/settlement", function (q) {
+    q.m.IsBardNorthern <- false;
+
+    q.updateRoster = @(__original) function (_force = false) {
+        __original(_force);
+        if (!this.m.IsBardNorthern) return;
+        foreach (bro in ::World.getRoster(this.getID()).getAll())
+            if (bro.getBackground().getID() == "background.minstrel"
+                && !bro.getSkills().hasSkill("actives.bard_horn")) ::Bard.dressNorthern(bro);
+    }
+});
+foreach (size in ["small", "medium", "large"])
+    foreach (land in ["tundra", "snow"])
+        foreach (kind in ["village", "fort"])
+            mod.hook("scripts/entity/world/settlements/" + size + "_" + land + "_" + kind,
+                function (q) {
+                    q.create = @(__original) function () {
+                        __original();
+                        this.m.IsBardNorthern = true;
+                    }
+                });
