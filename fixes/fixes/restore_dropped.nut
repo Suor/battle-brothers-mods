@@ -1,8 +1,8 @@
 local def = ::HackFixes, mod = def.mh;
 
 // With "Restore equipment" on, gear dropped in a battle and looted goes back on the bro who wore it. A broken shield
-// can't be worn: it goes to repair and back on once it has some condition. If there is the same shield in the stash,
-// waited by nobody, the bro takes it instead.
+// can't be worn: it goes to repair and back on once it has some condition.
+// If there is the same shield in the stash, waited by nobody, the bro takes it instead.
 mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
     local Key = "fx_RestoreTo";
     local repaired = false, toRestore = [];
@@ -36,7 +36,7 @@ mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
         painted.onPaintInCompanyColors();
         return _item.m.Variant == painted.m.Variant;
     }
-    // The same shield for this one: in our colors if it was, else better not, they are for the painted ones
+    // The same shield for this one: in our colors if it was, else better not
     local function findSpare(_shield) {
         if (_shield.isItemType(::Const.Items.ItemType.Named)) return null;
         local ours = inOurColors(_shield), best = null, bestScore = -1;
@@ -68,7 +68,10 @@ mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
     }
     // once all the loot is in and everybody has got his own
     local function giveSpares() {
-        foreach (r in toRestore) {
+        // only a painted one will do for them, so they choose first
+        local ours = toRestore.filter(@(_, r) inOurColors(r.item));
+        ours.extend(toRestore.filter(@(_, r) !inOurColors(r.item)));
+        foreach (r in ours) {
             if (!r.item.isItemType(::Const.Items.ItemType.Shield)
                 || r.bro.getItems().getItemAtSlot(::Const.ItemSlot.Offhand) != null) continue;
             local spare = findSpare(r.item);
@@ -96,10 +99,12 @@ mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", function () {
             giveBack();
         }
         // Hardened takes any with the same id: a named one, not painted or waited by another bro
-        if (q.contains("HD_isReplacement")) q.HD_isReplacement = @(__original) function (_item, _entry) {
-            return (_entry.Slot != ::Const.ItemSlot.Offhand || !_item.isItemType(::Const.Items.ItemType.Shield))
-                && __original(_item, _entry);
-        }
+        if (q.contains("HD_isReplacement"))
+            q.HD_isReplacement = @(__original) function (_item, _entry) {
+                return (_entry.Slot != ::Const.ItemSlot.Offhand
+                    || !_item.isItemType(::Const.Items.ItemType.Shield))
+                    && __original(_item, _entry);
+            }
         q.update = @(__original) function (_worldState) {
             __original(_worldState);
             if (!repaired) return;

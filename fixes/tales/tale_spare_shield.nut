@@ -74,6 +74,18 @@ test("an unpainted shield leaves the painted ones to others", function (t) {
     t.eq(worn(t), [1]);
 });
 
+test("the only painted one goes to who had it painted", function (t) {
+    yield broken(t, [shield(Kite, 1), shield(Kite, "ours")], [shield(Kite, "ours")]);
+    t.eq(worn(t), [null, 0]);
+});
+
+test("a shield waited by another bro is left to him", function (t) {
+    local spare = shield(Kite, 3);
+    spare.getFlags().set("fx_RestoreTo", 1000);
+    yield broken(t, [shield(Kite, 1)], [spare]);
+    t.eq(worn(t), [null]);
+});
+
 test("a named shield is never replaced", function (t) {
     yield broken(t, [shield(Named)], [shield(Named)]);
     t.eq(worn(t), [null]);
