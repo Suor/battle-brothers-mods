@@ -31,7 +31,8 @@ local function ring(_home, _dist) {
     return tiles;
 }
 // _name fights alone, the others ignored; foes rooted _dist tiles off him, killed after round 6
-local function alone(_t, _name, _dist = 2, _setup = @(_e, t) null) {
+// _setup runs before they are put there, _then after
+local function alone(_t, _name, _dist = 2, _setup = @(_e, t) null, _then = @(_e, t) null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     foreach (bro in _t.roster()) if (bro.getName() != _name) bro.m._isIgnored <- true;
@@ -45,7 +46,7 @@ local function alone(_t, _name, _dist = 2, _setup = @(_e, t) null) {
                     hs[i++].getSkills().add(::new("scripts/skills/effects/rooted_effect"));
                 }
         }, @(_e, t) ::Tales.hostiles().filter(
-            @(_, h) h.getTile().getDistanceTo(me.getTile()) != _dist).len() == 0],
+            @(_, h) h.getTile().getDistanceTo(me.getTile()) != _dist).len() == 0, _then],
         each = function (_st, t) {
             if (::Time.getRound() > 6) ::Tales.killAll();
         }});
@@ -122,5 +123,19 @@ test("unloaded crossbow in hand, no bolts anywhere, handgonne and powder in the 
     t.probe("picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
     t.eq([chose("Torkel", "ai_switchto_ranged"), did("Torkel", "actives.fire_handgonne")], [true, true],
          "handgonne drawn and fired");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
+test("empty javelins in hand, a full bundle in the bag: drawn and thrown", function (t) {
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/javelin").setAmmo(0);
+    ::APT.clearBag(torkel);
+    ::APT.bag(torkel, "scripts/items/weapons/javelin");
+    local p = alone(t, "Torkel");
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+    local picks = ::APT.autoBehaviors("Torkel");
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.eq([picks[0].what, did("Torkel", "actives.throw_javelin")], ["ai_switchto_ranged", true],
+         "drawn at once and thrown");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
