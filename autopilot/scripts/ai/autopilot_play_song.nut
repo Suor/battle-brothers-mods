@@ -23,11 +23,13 @@ local songs = {
 local possibleSkills = [];
 foreach (id, _ in songs) possibleSkills.push(id);
 
-// A bard plays for the allies in a fight, from where more of them hear him and no foe comes at him
+// A bard plays for the allies in a fight, from where more of them hear him at little risk
 this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost_stamina", {
     m = {
         FoeRange = 5,
         MaxChecks = 32,
+        MaxDanger = 0.9, // Under a single free foe in reach
+        DangerMult = 4.0,
         Radius = 0
     },
     function create() {
@@ -70,10 +72,18 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         return gain;
     }
 
-    // As ai_keep_safe sees it, so that the two agree on where it's safe
-    function getDanger(_keepSafe, _foes, _tile, _entity) {
+    // As ai_engage_ranged sees it, but a foe held by an ally hardly counts: he rarely walks off
+    function getDanger(_foes, _tile, _entity) {
         local danger = 0.0;
-        foreach (foe in _foes) danger += _keepSafe.getDangerFromActor(foe, _tile, _entity);
+        foreach (foe in _foes) {
+            if (foe.getTile().getDistanceTo(_tile) <= foe.getIdealRange()) {
+                danger += 6.0;
+                continue;
+            }
+            local d = this.queryActorTurnsNearTarget(foe, _tile, _entity);
+            if (d.Turns > 1.0) continue;
+            danger += d.InZonesOfControl > 0 ? 0.05 : 1.0 + (1.0 - d.Turns) * 3.0;
+        }
         return danger;
     }
 
@@ -84,7 +94,8 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         ::Tactical.queryTilesInRange(myTile, 1, ::Math.max(1, ap / 2), false, [],
             @(_tile, _tag) _tag.push(_tile), tiles);
         foreach (tile in tiles) {
-            if (!tile.IsEmpty) continue;
+            if (!tile.IsEmpty
+                || tile.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) continue;
             local gain = this.getGain(_listeners, tile, _radius);
             if (gain > _min)
                 ret.push({Tile = tile, Gain = gain, Dist = tile.getDistanceTo(myTile)});
@@ -103,6 +114,10 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         if (skill == null) return 0;
 
         local song = songs[skill.getID()], radius = song.Radius(skill), myTile = _entity.getTile();
+        local keepSafe = this.getAgent().getBehavior(::Const.AI.Behavior.ID.KeepSafe);
+        local foes = this.getPotentialDanger(false);
+        local danger = this.getDanger(foes, myTile, _entity);
+        if (danger <= this.m.MaxDanger && !_entity.m._autopilot.careful) keepSafe.m.Score = 0;
         local listeners = this.getListeners(_entity, song);
         if (listeners.len() == 0) return 0;
         local score = ::Const.AI.Behavior.Score.AP_PlaySong
@@ -114,14 +129,12 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
 
         if (!_entity.getCurrentProperties().IsRooted && !_entity.m._autopilot.careful
             && !myTile.hasZoneOfControlOtherThan(_entity.getAlliedFactions())) {
-            local keepSafe = this.getAgent().getBehavior(::Const.AI.Behavior.ID.KeepSafe);
-            local foes = this.getPotentialDanger(true);
-            local danger = this.getDanger(keepSafe, foes, myTile, _entity);
             // With no line to stand behind he'd only run
-            local flee = danger > 0
+            local flee = danger > this.m.MaxDanger
                 && this.getProperties().BehaviorMult[::Const.AI.Behavior.ID.KeepSafe] > 0;
-            if (flee) danger = 0;
-            local best = null, bestWorth = flee ? 0 : worth, checks = 0;
+            local limit = flee ? this.m.MaxDanger : ::Math.maxf(this.m.MaxDanger, danger);
+            local best = null, checks = 0;
+            local bestWorth = flee ? 0 : worth / (1 + danger * this.m.DangerMult);
             local fatigueLeft = _entity.getFatigueMax() - _entity.getFatigue();
             yield null;
 
@@ -141,7 +154,9 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
                 local spotWorth = plays ? spot.Gain : spot.Gain * 0.5;
                 if (spotWorth <= bestWorth) continue;
                 checks++;
-                if (this.getDanger(keepSafe, foes, spot.Tile, _entity) > danger) continue;
+                local spotDanger = this.getDanger(foes, spot.Tile, _entity);
+                spotWorth /= 1 + spotDanger * this.m.DangerMult;
+                if (spotDanger > limit || spotWorth <= bestWorth) continue;
                 best = spot.Tile;
                 bestWorth = spotWorth;
             }
@@ -166,8 +181,10 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
                     if (nearest == null || l.Tile.getDistanceTo(myTile)
                         < nearest.getDistanceTo(myTile)) nearest = l.Tile;
                 local cost = ::Autopilot.walkCost(_entity, nearest, radius);
+                // Danger misses the foes surrounded or rooted
                 if (cost == null || cost.Tiles == 0
-                    || this.getDanger(keepSafe, foes, cost.End, _entity) > danger) return 0;
+                    || cost.End.hasZoneOfControlOtherThan(_entity.getAlliedFactions())
+                    || this.getDanger(foes, cost.End, _entity) > limit) return 0;
                 this.m.TargetTile = nearest;
                 this.m.Radius = radius;
                 return score * 0.5;

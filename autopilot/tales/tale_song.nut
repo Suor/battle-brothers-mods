@@ -10,17 +10,18 @@
 // closer, _bertel tiles off Torkel.
 
 local Hardened = ::Tales.factor("hardened");
+local Radius = Hardened ? 4 : ::Bard.Play.Range;
 local Song = Hardened ? "actives.hd_battle_song" : "actives.bard_play";
 
-// A row where all of _spots, [x, y] off its start, are free
-local function freeRow(_spots) {
+// A row where all of _spots, [x, y] off its start, are free and _fits them
+local function freeRow(_spots, _fits = @(_tiles) true) {
     for (local y = 4; y < 27; y++)
         for (local x = 2; x < 28; x++) {
             local tiles = _spots.filter(@(_, s) x + s[0] < 32)
                 .map(@(s) ::Tactical.getTileSquare(x + s[0], y + s[1]));
             local good = tiles.filter(@(_, t) t.IsEmpty
                 && t.Type != ::Const.Tactical.TerrainType.Impassable);
-            if (good.len() == _spots.len()) return tiles;
+            if (good.len() == _spots.len() && _fits(tiles)) return tiles;
         }
     throw "no free row";
 }
@@ -65,6 +66,19 @@ local function songs(t) {
     return ::APT.autoUses("Torkel").filter(@(_, u) u.what == Song).map(@(u) u.round);
 }
 
+// [round, allies in earshot, all allies] of each song to come
+local function countHeard(_bro, _radius) {
+    local heard = [], play = _bro.getSkills().getSkillByID(Song), use = play.use;
+    play.use <- function (_tile, _forFree = false) {
+        local others = ::APT.company().filter(@(_, a) a.getID() != _bro.getID());
+        local at = _bro.getTile();
+        local near = others.filter(@(_, a) a.getTile().getDistanceTo(at) <= _radius);
+        heard.push([::Time.getRound(), near.len(), others.len()]);
+        return use.call(this, _tile, _forFree);
+    };
+    return heard;
+}
+
 test("plays each round while allies in reach fight", function (t) {
     yield lute(t, 3, 1, 3);
     t.eq(songs(t), [1, 2, 3], "rounds played");
@@ -82,6 +96,111 @@ test("comes to allies fighting out of reach, then plays", function (t) {
     // Stops short of the fight
     local walks = ::APT.autoBehaviors("Torkel").filter(@(_, b) b.what == "ai_engage_melee");
     t.eq(walks, [], "never charges");
+});
+
+// Bertel and Wendel fight a thug each, free to walk off; Torkel is out of earshot
+local function holding(t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    local bro = ::Tales.byName("Torkel"), away = Radius + 2;
+    ::Tales.equip(bro, "scripts/items/weapons/lute");
+    ::APT.clearBag(bro);
+    t.state.restore <- ::Tales.tolerateRfAI();
+    foreach (name in ["Bertel", "Wendel"]) ::APT.noWalk(::Tales.byName(name));
+    t.state.heard <- countHeard(bro, Radius);
+    local p = t.state.p <- ::APT.pilot({
+        before = [function (_e, t) {
+            local nav = ::Tactical.getNavigator(), foes = ::Tales.hostiles();
+            local who = [bro, ::Tales.byName("Bertel"), ::Tales.byName("Wendel"), foes[0], foes[1]];
+            local tiles = freeRow([[0, 0], [away, 0], [away, 1], [away, -1], [away, 2]]);
+            foreach (i, a in who) nav.teleport(a, tiles[i], null, null, false);
+            t.state.placed <- [who, tiles.map(@(tile) tile.ID)];
+            foreach (foe in foes) {
+                foe.getBaseProperties().Hitpoints += 1000;
+                foe.getSkills().update();
+                foe.setHitpoints(foe.getHitpointsMax());
+            }
+        }, function (_e, t) {
+            local who = t.state.placed[0], ids = t.state.placed[1];
+            return who.filter(@(i, a) a.getTile().ID != ids[i]).len() == 0;
+        }],
+        each = function (_st, t) {
+            if (::Time.getRound() > 4) ::Tales.killAll();
+        }});
+    return t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+}
+test("comes to allies holding foes that could reach him", {needs = ["map"]}, function (t) {
+    yield holding(t);
+    songs(t);
+    t.probe("heard", t.state.heard);
+    // Hardened's song leaves AP to come and play the same turn
+    local expected = [[2, 2], [3, 2], [4, 2]];
+    if (Hardened) expected.insert(0, [1, 2]);
+    t.eq(t.state.heard.map(@(h) h.slice(0, 2)), expected,
+        "rounds played, who heard");
+});
+
+// Torkel acts first with _ap, Bertel and Wendel stand _away and _away + 1 off him, a thug at _foe;
+// t.state.end is his [tiles to Bertel, tiles to the thug] after the first turn, t.state.turns
+// the thug's turns to reach him then
+local function approach(t, _away, _foe, _ap, _fits, _rooted) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    local bro = ::Tales.byName("Torkel"), bertel = ::Tales.byName("Bertel");
+    ::Tales.equip(bro, "scripts/items/weapons/lute");
+    ::APT.clearBag(bro);
+    bro.getBaseProperties().Initiative += 500;
+    bro.getBaseProperties().ActionPoints = _ap;
+    bro.getSkills().update();
+    t.state.restore <- ::Tales.tolerateRfAI();
+    foreach (name in ["Bertel", "Wendel"]) ::APT.noWalk(::Tales.byName(name));
+    local end = bro.onTurnEnd;
+    bro.onTurnEnd <- function () {
+        end();
+        if ("end" in t.state) return;
+        local at = this.getTile();
+        local foe = ::Tales.hostiles()[0];
+        t.state.end <- [bertel, foe].map(@(a) a.getTile().getDistanceTo(at));
+        t.state.turns <- ::new("scripts/ai/tactical/behaviors/ai_keep_safe")
+            .queryActorTurnsNearTarget(foe, at, this).Turns;
+    };
+    local p = t.state.p <- ::APT.pilot({
+        before = [function (_e, t) {
+            local nav = ::Tactical.getNavigator(), foe = ::Tales.hostiles()[0];
+            local who = [bro, bertel, ::Tales.byName("Wendel"), foe];
+            local tiles = freeRow([[0, 0], [_away, 0], [_away + 1, 0], _foe], _fits);
+            foreach (i, a in who) nav.teleport(a, tiles[i], null, null, false);
+            t.state.placed <- [who, tiles.map(@(tile) tile.ID)];
+            if (_rooted) foe.getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+        }, function (_e, t) {
+            local who = t.state.placed[0], ids = t.state.placed[1];
+            return who.filter(@(i, a) a.getTile().ID != ids[i]).len() == 0;
+        }],
+        each = function (_st, t) {
+            if (::Time.getRound() > 1) ::Tales.killAll();
+        }});
+    return t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+}
+
+test("doesn't step next to a foe pinned down to be heard", {needs = ["map"]}, function (t) {
+    // The only step into earshot is by the thug
+    yield approach(t, Radius + 1, [2, 0], 3, function (_tiles) {
+        for (local i = 0; i < 6; i++) {
+            if (!_tiles[0].hasNextTile(i)) return false;
+            local next = _tiles[0].getNextTile(i);
+            if (next.getDistanceTo(_tiles[1]) <= Radius && next.getDistanceTo(_tiles[3]) > 1)
+                return false;
+        }
+        return true;
+    }, true);
+    songs(t);
+    t.eq(t.state.end, [Radius + 1, 2], "tiles to the ally and to the foe");
+});
+
+test("doesn't come where a free foe can reach him", {needs = ["map"]}, function (t) {
+    yield approach(t, Radius + 2, [Radius + 1, 2], 9, @(_tiles) true, false);
+    songs(t);
+    t.ok(t.state.turns > 1, "out of the foe's reach, his turns: " + t.state.turns);
 });
 
 test("doesn't play over another's fresh song", function (t) {
@@ -116,32 +235,19 @@ test("plays from behind the line", {needs = ["map"]}, function (t) {
 });
 
 test("steps closer for more allies to hear", function (t) {
-    local radius = Hardened ? 4 : 6;
-    yield lute(t, radius + 1, 1, 3, null, radius - 1);
+    yield lute(t, Radius + 1, 1, 3, null, Radius - 1);
     t.probe("Bertel and Wendel off", t.state.off);
     t.ok(songs(t).len() > 0, "plays");
-    t.eq(t.state.off.filter(@(_, d) d > radius), [], "allies out of earshot");
+    t.eq(t.state.off.filter(@(_, d) d > Radius), [], "allies out of earshot");
 });
 
-// [round, allies in earshot, all allies] of each song to come
-local function countHeard(_bro, _radius) {
-    local heard = [], play = _bro.getSkills().getSkillByID(Song), use = play.use;
-    play.use <- function (_tile, _forFree = false) {
-        local others = ::APT.company().filter(@(_, a) a.getID() != _bro.getID());
-        local at = _bro.getTile();
-        local near = others.filter(@(_, a) a.getTile().getDistanceTo(at) <= _radius);
-        heard.push([::Time.getRound(), near.len(), others.len()]);
-        return use.call(this, _tile, _forFree);
-    };
-    return heard;
-}
 test("in a bigger fight plays for most, out of the foes' reach", {needs = ["map"]}, function (t) {
     ::APT.stressCompany();
-    local bro = ::Tales.byName("Torkel"), radius = Hardened ? 4 : 6;
+    local bro = ::Tales.byName("Torkel");
     ::Tales.equip(bro, "scripts/items/weapons/lute");
     ::APT.clearBag(bro);
     t.state.restore <- ::Tales.tolerateRfAI();
-    local heard = countHeard(bro, radius);
+    local heard = countHeard(bro, Radius);
     yield ::APT.behindLine(t, "Torkel", 6);
     t.state.restore();
     t.probe("heard", heard);
