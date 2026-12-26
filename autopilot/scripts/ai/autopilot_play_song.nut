@@ -28,7 +28,7 @@ songs["actives.bard_rousing"] <- {
         local skills = _ally.getSkills(), ret = 0;
         foreach (id in ::Bard.Rousing.Cures) if (skills.hasSkill(id)) ret = 3;
         return skills.hasSkill("effects.sleeping") || skills.hasSkill("effects.horrified")
-            ? 6 : ret;
+            ? 20 : ret;
     }
 };
 local possibleSkills = [];

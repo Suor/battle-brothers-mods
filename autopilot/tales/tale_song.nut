@@ -109,6 +109,22 @@ if (!Hardened) test("rouses the shaken rather than plays, plays to others", func
     t.eq(songs(t), [2], "rounds played");
 });
 
+if (!Hardened) test("rouses one asleep of a tired company", function (t) {
+    ::Tales.byName("Torkel").getSkills().add(
+        ::new("scripts/skills/perks/perk_bard_rousing"));
+    foreach (i, _ in array(2)) ::Tales.hireTough("sellsword_background");
+    yield lute(t, 3, 1, 1, function (t) {
+        foreach (b in ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player))
+            b.setFatigue(20);
+        local ally = ::Tales.byName("Bertel");
+        ally.getBaseProperties().IsResistantToAnyStatuses = false;
+        ally.getSkills().add(::new("scripts/skills/effects/sleeping_effect"));
+        ::Tales.byName("Torkel").getBaseProperties().Initiative += 500;
+        ::Tales.byName("Torkel").getSkills().update();
+    });
+    t.eq(songs(t, "actives.bard_rousing"), [1], "rounds roused");
+});
+
 test("doesn't play with no foe near", function (t) {
     yield lute(t, 3, 12, 2);
     t.eq(songs(t), [], "rounds played");
