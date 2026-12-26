@@ -61,10 +61,11 @@ test("the minstrel is called a bard, keeps its id", function (t) {
     t.eq([bg.getID(), bg.m.Name], ["background.minstrel", "Bard"]);
 });
 
-test("the bard, Play and the song have icons of their own", function (t) {
+test("the bard, Play Lute and the song have names and icons of their own", function (t) {
     local b = bard(), song = ::new("scripts/skills/effects/bard_song_effect");
     local play = b.getSkills().getSkillByID(Play);
     t.eq(b.getBackground().getIcon(), "bard/background_bard.png");
+    t.eq(play.m.Name, "Play Lute");
     t.eq([play.m.Icon, play.m.IconDisabled, play.m.Overlay],
         ["bard/active_play.png", "bard/active_play_sw.png", "bard_play"]);
     t.eq([song.m.Icon, song.m.Overlay], ["bard/effect_song.png", "bard_song"]);
@@ -78,6 +79,14 @@ test("a lute plays and bashes, doesn't knock out", function (t) {
         if (lute.find(s.getID()) != null) ids.push(s.getID());
     ids.sort();
     t.eq(ids, [Play, "actives.bash"]);
+});
+
+test("Play goes between Bash and Recover", function (t) {
+    local b = bard(), ids = ["actives.bash", Play, "actives.recover"];
+    b.getSkills().add(::new("scripts/skills/perks/perk_recover"));
+    local shown = b.getSkills().query(::Const.SkillType.Active, false, true)
+        .map(@(s) s.getID()).filter(@(_, id) ids.find(id) != null);
+    t.eq(shown, ids);
 });
 
 test("Play: allies within 4 tiles rest and take heart, once a round", function (t) {

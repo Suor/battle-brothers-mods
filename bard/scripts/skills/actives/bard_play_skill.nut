@@ -8,14 +8,14 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
     },
     function create() {
         this.m.ID = "actives.bard_play";
-        this.m.Name = "Play";
+        this.m.Name = "Play Lute";
         this.m.Description = "Strike up a tune, easing the weariness of nearby allies"
             + " and lifting their spirits.";
         this.m.Icon = "bard/active_play.png";
         this.m.IconDisabled = "bard/active_play_sw.png";
         this.m.Overlay = "bard_play";
         this.m.Type = ::Const.SkillType.Active;
-        this.m.Order = ::Const.SkillOrder.Any;
+        this.m.Order = ::Const.SkillOrder.NonTargeted;
         this.m.IsSerialized = false;
         this.m.IsActive = true;
         this.m.IsTargeted = false;
