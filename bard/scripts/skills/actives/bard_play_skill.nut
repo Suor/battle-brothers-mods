@@ -13,7 +13,8 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
         this.m.Icon = "bard/active_play.png";
         this.m.IconDisabled = "bard/active_play_sw.png";
         this.m.Overlay = "bard_play";
-        this.m.SoundOnUse = ["sounds/bard/play_01.wav"];
+        this.m.SoundOnUse = ["sounds/bard/play_01.wav", "sounds/bard/play_02.wav",
+            "sounds/bard/play_03.wav"];
         this.m.Type = ::Const.SkillType.Active;
         this.m.Order = ::Const.SkillOrder.NonTargeted;
         this.m.IsSerialized = false;

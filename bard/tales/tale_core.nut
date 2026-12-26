@@ -171,7 +171,7 @@ test("Play: is heard", function (t) {
         play(t.state.bard);
         ::Sound = sound;
     });
-    t.eq(heard, ["sounds/bard/play_01.wav"]);
+    t.eq(heard.map(@(f) f.slice(0, 18)), ["sounds/bard/play_0"]);
 });
 
 test("Play: can be played again next round", function (t) {
@@ -444,6 +444,16 @@ test("Rousing: takes the instrument's reach, cost and place, needs one", functio
     t.eq(out.bare, [true, false], "with bare hands: hidden, usable");
     t.eq(out.horn, [false, 3, 5, 15, "sounds/bard/horn_01.wav"], "with a horn and Music");
     t.eq(out.engaged, true, "blown amid a melee");
+});
+
+test("the lute and the horn have three tunes each, all in the mod", function (t) {
+    local files = ::IO.enumerateFiles("sounds/bard/").map(@(f) f + ".wav");
+    files.sort();
+    local horn = ::new("scripts/skills/actives/bard_horn_skill").m.SoundOnUse;
+    local lute = ::new("scripts/skills/actives/bard_play_skill").m.SoundOnUse;
+    t.eq([horn.len(), lute.len()], [3, 3]);
+    horn.extend(lute);
+    t.eq(horn, files);
 });
 
 test("Rousing explains itself", function (t) {
