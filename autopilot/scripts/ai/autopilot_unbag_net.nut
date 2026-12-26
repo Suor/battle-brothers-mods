@@ -10,6 +10,8 @@ this.autopilot_unbag_net <- this.inherit("scripts/ai/tactical/behavior", {
         this.m.ID = ::Const.AI.Behavior.ID.AP_UnbagNet;
         this.m.Order = ::Const.AI.Behavior.Order.AP_UnbagNet;
         this.m.ActiveSkill <- ::new("scripts/skills/actives/throw_net");
+        // Else MSU adds its behavior to the agent on setContainer(), re-sorting them mid-evaluation
+        this.m.ActiveSkill.m.AIBehaviorID <- null;
         this.behavior.create();
     }
 
