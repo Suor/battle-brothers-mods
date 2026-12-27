@@ -102,19 +102,23 @@ test("endurance: naked at a quarter of health", function (t) {
     t.eq(bonuses(dressed), {}, "dressed");
 });
 
-test("endurance: not for one struck down with a scar", function (t) {
-    local naked = ::Tales.hireTough(), dressed = ::Tales.hireTough();
-    ::World.Assets.m.IsSurvivalGuaranteed = true;
-    local strikeDown = function () {
-        local bro = ::Tales.byId(naked.getID());
+local function strikeNaked(_id) {
+    return function () {
+        local bro = ::Tales.byId(_id);
         foreach (slot in [::Const.ItemSlot.Head, ::Const.ItemSlot.Body]) {
             local item = bro.getItems().getItemAtSlot(slot);
             if (item != null) item.setArmor(0);
         }
         bro.setHitpoints(1);
         bro.kill(null, null, ::Const.FatalityType.None);
-    };
-    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([strikeDown], byId(dressed.getID()))});
+    }
+}
+
+test("endurance: not for one struck down with a scar", function (t) {
+    local naked = ::Tales.hireTough(), dressed = ::Tales.hireTough();
+    ::World.Assets.m.IsSurvivalGuaranteed = true;
+    yield t.battle({entities = ::Tales.thugs(1),
+        player = ::Tales.scripted([strikeNaked(naked.getID())], byId(dressed.getID()))});
     ::World.Assets.m.IsSurvivalGuaranteed = false;
     local bro = ::Tales.byId(naked.getID());
     t.eq(bro.getSkills().query(::Const.SkillType.PermanentInjury).len(), 1, "scarred");
