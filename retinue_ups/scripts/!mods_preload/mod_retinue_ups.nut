@@ -19,8 +19,8 @@ local _ = "Rosetta" in getroottable() ? Rosetta.translate.bindenv(Rosetta) : @(s
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("stdlib >= 2.5");
-mod.queue(">mod_msu", ">mod_legends", ">sato_balance_mod", ">tnf_expandedRetinue",
-        ">mod_more_followers", function () {
+mod.queue(">mod_msu", ">mod_legends", ">mod_hardened", ">sato_balance_mod",
+        ">tnf_expandedRetinue", ">mod_more_followers", function () {
     ::include("retinue_ups/rosetta_ru");
 
     if (::Hooks.hasMod("mod_msu")) {
@@ -160,7 +160,8 @@ mod.queue(">mod_msu", ">mod_legends", ">sato_balance_mod", ">tnf_expandedRetinue
         q.m.ru_promotion <- {Cost = 7000, Tease = "for even more champions"}
 
         q.onUpdate = @(__original) function () {
-            ::World.Assets.m.ChampionChanceAdditional = ::World.Retinue.ru_isPromoted(this) ? 7 : 3;
+            __original();
+            if (::World.Retinue.ru_isPromoted(this)) ::World.Assets.m.ChampionChanceAdditional += 4;
         }
 
         q.ru_onPromote <- function () {
