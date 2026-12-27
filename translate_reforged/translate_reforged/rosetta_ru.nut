@@ -13863,7 +13863,8 @@ local pairs = [
     {
         // text = ::MSU.Text.colorNegative("Removes") + " all skills from the currently equipped sword and adds the " + ::Reforged.Mod.Tooltips.parseString(skillsString) + " skills"
         mode = "pattern"
-        en = "<o:tag>Removes<c:tag> all skills from the currently equipped sword and adds the <a1:tag><a:str><a2:tag> and <b1:tag><b:str><b2:tag> skills"
+        // The links are translated by now, along with "and" between them
+        en = "<o:tag>Removes<c:tag> all skills from the currently equipped sword and adds the <a1:tag><a:str><a2:tag> и <b1:tag><b:str><b2:tag> skills"
         ru = "<o>Убирает<c> все умения меча в руках и добавляет умения <a1><a><a2> и <b1><b><b2>"
         skip_unmatched = true
     }
