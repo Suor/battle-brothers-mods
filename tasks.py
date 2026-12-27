@@ -8,7 +8,7 @@ from pathlib import Path
 
 import base
 import mod
-from build import installed, run
+from build import git, has_repo, installed, is_known, run
 
 MODS = mod.ROOT / "mods"
 SCRIPTS = MODS / "_scripts"
@@ -60,13 +60,15 @@ def install():
 def install_all():
     """reinstall the _TMP zips in the game whose sources changed, all with FORCE=1
 
-    A mod not installed stays so.
+    A mod not installed stays so. A release we patch in 3rdparty/ gives way to our build, unless
+    it's newer than the patched one.
     """
     done, fresh, busy = [], 0, 0
 
     def make(dir):
         print(RULE.format(dir.name), flush=True)
-        own = (dir / "Makefile").exists()  # some authors' mods install in a way of their own
+        # Some authors' mods install in a way of their own
+        own = dir in others and (dir / "Makefile").exists()
         run(*(["make", "-sC", dir] if own else [sys.executable, mod.ROOT / "bb.py", "-d", dir]),
             "install", stdin=subprocess.DEVNULL)
 
@@ -78,14 +80,14 @@ def install_all():
         mod.set_dir(dir)
         find = lambda: next(iter(installed("mod_" + mod.MOD_NAME) or installed(mod.MOD_NAME)), None)
         path = find()
-        if not path:
+        copies = [p for p in base.copies() if p != path]
+        if not path and not (dir in others and is_patched() and any(map(is_known, copies))):
             continue
-        copies = base.copies()
         if any(map(base.in_use, copies)):
             busy += 1
             continue
         files = [f for d in mod.SOURCES for f in [dir / d, *(dir / d).rglob("*")] if f.is_file()]
-        built = path.stat().st_mtime
+        built = path.stat().st_mtime if path else 0
         current = not copies and all(f.stat().st_mtime <= built for f in files)
         if current and not os.environ.get("FORCE"):
             fresh += 1
@@ -101,6 +103,13 @@ def install_all():
     parts = [(len(done), "installed"), (fresh, "up to date"),
              (busy, "NOT REPLACED, the game is running")]
     print("DONE: " + ", ".join(f"{n} mod{'s' * (n != 1)} {what}" for n, what in parts if n))
+
+
+# Has our commits on its main branch: a clone made for a PR is on a branch of its own
+def is_patched():
+    main = git("rev-parse", "--abbrev-ref", "origin/HEAD").strip().removeprefix("origin/")
+    return (has_repo() and main in {"HEAD", git("branch", "--show-current").strip()}
+            and bool(git("rev-list", "-1", "HEAD", "--not", "--remotes=origin", "--tags")))
 
 
 def update_all():
