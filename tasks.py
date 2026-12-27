@@ -37,7 +37,7 @@ def include():
 
 
 def test():
-    """syntax, then test.nut"""
+    """check syntax and run test.nut"""
     mod.tasks["include"]()
     base.test()
 
@@ -125,7 +125,7 @@ def install_all():
 
 
 def update_all():
-    """same as install_all"""
+    """do install_all"""
     install_all()
 
 
@@ -136,7 +136,7 @@ def upload():
 
 
 def status():
-    """my mods with unreleased commits or uncommitted changes"""
+    """list my mods with unreleased commits or uncommitted changes"""
     for d, log, dirty in unreleased():
         parts = [f"{len(log)} commit{'s' * (len(log) > 1)}"] * bool(log)
         parts += ["uncommited"] * bool(dirty)
@@ -145,7 +145,7 @@ def status():
 
 
 def cl():
-    """my mods' unreleased commits, for the changelogs"""
+    """list my mods' unreleased commits, for the changelogs"""
     rows = list(unreleased())
     for d, log, _ in rows:
         if log:
