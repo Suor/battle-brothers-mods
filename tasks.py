@@ -83,6 +83,9 @@ def install_all():
         copies = [p for p in base.copies() if p != path]
         if not path and not (dir in others and is_patched() and any(map(is_known, copies))):
             continue
+        if packs := [p.name for p in copies if base.is_pack(p)]:
+            print(f"SKIP {dir.name}, it's in a pack with other mods: " + ", ".join(packs))
+            continue
         if any(map(base.in_use, copies)):
             busy += 1
             continue
