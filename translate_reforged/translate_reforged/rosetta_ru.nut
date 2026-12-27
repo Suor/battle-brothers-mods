@@ -1333,22 +1333,34 @@ local pairs = [
     // FILE: mod_reforged/dynamic_spawns/units/zombie_units.nut
     // en = "Zombie"
     // FILE: mod_reforged/hitchance_overlay.nut
-    // en = "Overlay"
+    {
+        en = "Overlay"
+        ru = "На поле"
+    }
     {
         en = "Labels next to opponents."
         ru = "Метки рядом с противниками."
     }
-    // en = "Overlay + Tooltip"
+    {
+        en = "Overlay + Tooltip"
+        ru = "На поле и в подсказке"
+    }
     {
         en = "Labels next to opponents and a list in the tile tooltip during movement preview."
         ru = "Метки рядом с противниками и список в подсказке клетки при предпросмотре перемещения."
     }
-    // en = "Tooltip"
+    {
+        en = "Tooltip"
+        ru = "В подсказке"
+    }
     {
         en = "A list in the tile tooltip during movement preview."
         ru = "Список в подсказке клетки при предпросмотре перемещения."
     }
-    // en = "Off"
+    {
+        en = "Off"
+        ru = "Выключено"
+    }
     {
         en = "No hit chances are shown."
         ru = "Шансы попадания не показываются."
@@ -7057,7 +7069,10 @@ local pairs = [
         ru = "Кости одеты в золото и меха, как при жизни. И они охраняют их теми же руками."
     }
     // FILE: mod_reforged/hooks/contracts/contract.nut
-    // en = "Negotiation"
+    {
+        en = "Negotiation"
+        ru = "Переговоры"
+    }
     {
         // local characterString = ::MSU.isNull(this.getCharacter()) ? "someone" : format("[%s|Tooltip+%s]", this.getCharacter().getName(), ::Reforged.Mod.Tooltips.parseTooltip([{id = 1, type = "title", text = this.getCharacter().getName()}]));
         en = "someone"
@@ -10362,10 +10377,22 @@ local pairs = [
         en = "Misc"
         ru = "Разное"
     }
-    // en = "One Ingredient Available"
-    // en = "Always"
-    // en = "All Ingredients Available"
-    // en = "Vanilla"
+    {
+        en = "One Ingredient Available"
+        ru = "Есть хотя бы один ингредиент"
+    }
+    {
+        en = "Always"
+        ru = "Всегда"
+    }
+    {
+        en = "All Ingredients Available"
+        ru = "Есть все ингредиенты"
+    }
+    {
+        en = "Vanilla"
+        ru = "Как в оригинале"
+    }
     {
         en = "Blueprints Visible When"
         ru = "Отображать рецепты, когда:"
@@ -10390,7 +10417,10 @@ local pairs = [
         en = "Disabled"
         ru = "Отключено"
     }
-    // en = "Overview"
+    {
+        en = "Overview"
+        ru = "Обзор"
+    }
     {
         en = "Skip Contracts To"
         ru = "Пропустить описание контрактов"
@@ -10431,8 +10461,14 @@ local pairs = [
         en = "If enabled, the maximum and minimum Base Attribute Ranges for every background is displayed during Hiring, when hovering over the background icon."
         ru = "Если включено, то наведение курсора на значок предыстории во время найма отобразит максимальный и минимальный диапазон базовых характеристик для данной предыстории."
     }
-    // en = "Only New Recruits"
-    // en = "Never"
+    {
+        en = "Only New Recruits"
+        ru = "Только новобранцы"
+    }
+    {
+        en = "Never"
+        ru = "Никогда"
+    }
     {
         en = "Show Base Attribute Ranges (Regular)"
         ru = "Показать диапазоны базовых характеристик (обычные)"
@@ -10441,7 +10477,10 @@ local pairs = [
         en = "When this condition is met, the minimum and maximum Base Attribute Ranges for backgrounds are displayed, when looking at their tooltips. 'Only New Recruits' stops displaying the info, once you have spent one level-up."
         ru = "При выполнении выбранного условия наведение курсора на значок предыстории отобразит минимальный и максимальный диапазоны базовых характеристик. При включении 'Only New Recruits' эта информация перестаёт отображаться после первого повышения уровня."
     }
-    // en = "On Keypress"
+    {
+        en = "On Keypress"
+        ru = "По нажатию клавиши"
+    }
     {
         en = "Compare With Equipped Item"
         ru = "Сравнивать с надетым"
@@ -10454,10 +10493,22 @@ local pairs = [
         en = "Characters in Combat"
         ru = "Тактические подсказки"
     }
-    // en = "All"
-    // en = "AI Only"
-    // en = "Player Only"
-    // en = "None"
+    {
+        en = "All"
+        ru = "Все"
+    }
+    {
+        en = "AI Only"
+        ru = "Только ИИ"
+    }
+    {
+        en = "Player Only"
+        ru = "Только игрок"
+    }
+    {
+        en = "None"
+        ru = "Ничьи"
+    }
     {
         en = "Show Values"
         ru = "Показывать значения"
@@ -10578,7 +10629,10 @@ local pairs = [
         en = "Which predicted hit chances are shown in the overlay and the tooltip. Player Only: chances of your character to hit opponents. AI Only: chances of opponents to hit your character."
         ru = "Какие шансы показывать на поле и в подсказке. Только игрок: шансы вашего персонажа попасть по противникам. Только ИИ: шансы противников попасть по вашему персонажу."
     }
-    // en = "Follow Display Settings"
+    {
+        en = "Follow Display Settings"
+        ru = "По общим настройкам показа"
+    }
     {
         en = "Attacks on Movement"
         ru = "Атаки при перемещении"
@@ -10587,8 +10641,14 @@ local pairs = [
         en = "Attacks of opponents when your character leaves their zone of control or arrives next to them (e.g. Spearwall) during movement preview.\n\nAlways: listed in the tooltip of the tile, whatever the 'Hit Chance Display' and 'Shown Hit Chances' settings, and marked by a warning icon on overlay labels.\n\nFollow Display Settings: shown only like the chances of opponents to hit your character."
         ru = "Атаки противников, когда ваш персонаж покидает их зону контроля или подходит к ним (например, к 'Стене копий'), при предпросмотре перемещения.\n\nВсегда: перечислены в подсказке клетки, что бы ни было выбрано в 'Где показывать шансы попадания' и 'Чьи шансы показывать', и отмечены значком предупреждения на метках.\n\nПо общим настройкам показа: показываются так же, как и шансы противников попасть по вашему персонажу."
     }
-    // en = "Primary Attack"
-    // en = "Best Hit Chance"
+    {
+        en = "Primary Attack"
+        ru = "Основная атака"
+    }
+    {
+        en = "Best Hit Chance"
+        ru = "С лучшим шансом"
+    }
     {
         en = "Opponent Attack"
         ru = "Атака противника"
@@ -10609,8 +10669,14 @@ local pairs = [
         en = "Hit-Chance Overlay Labels"
         ru = "Метки шансов на поле"
     }
-    // en = "Hoverable"
-    // en = "Click-through"
+    {
+        en = "Hoverable"
+        ru = "Отзываются на мышь"
+    }
+    {
+        en = "Click-through"
+        ru = "Пропускают щелчки"
+    }
     {
         en = "Overlay Label Interaction"
         ru = "Поведение меток"
@@ -10619,9 +10685,18 @@ local pairs = [
         en = "Hoverable: hovering an overlay label shows details in a tooltip. While the mouse is over a label, the tile below it can't be hovered, e.g. for movement preview. Hold the 'Hit Chance Overlay Interaction' key (default X) to make the labels click-through.\n\nClick-through: the labels never block the map. Hold the key to make them hoverable."
         ru = "Отзываются на мышь: при наведении на метку видны подробности. Пока указатель над меткой, на клетку под ней навести нельзя, например для предпросмотра перемещения. Удерживайте клавишу 'Поведение меток шансов' (по умолчанию X), чтобы метки пропускали щелчки.\n\nПропускают щелчки: метки никогда не загораживают карту. Удерживайте клавишу, чтобы они отзывались на мышь."
     }
-    // en = "Skill Icons"
-    // en = "Compact"
-    // en = "Parchment"
+    {
+        en = "Skill Icons"
+        ru = "Значки умений"
+    }
+    {
+        en = "Compact"
+        ru = "Компактный"
+    }
+    {
+        en = "Parchment"
+        ru = "Пергамент"
+    }
     {
         en = "Overlay Label Style"
         ru = "Вид меток"
@@ -10630,8 +10705,14 @@ local pairs = [
         en = "Compact: a sword pointing at the opponent for your character's chance to hit it and a sword pointing back for its chance to hit your character, without a background.\n\nSkill Icons: the icons of the attacking skills instead of the swords, without a background.\n\nParchment: a parchment label with the icons of the attacking skills.\n\nA warning icon marks opponents that attack your character when he moves (zone of control) or arrives (e.g. Spearwall). The label's tooltip shows the details."
         ru = "Компактный: меч, направленный на противника, – шанс вашего персонажа попасть по нему, меч в обратную сторону – шанс противника попасть по вашему персонажу, без фона.\n\nЗначки умений: вместо мечей значки атакующих умений, без фона.\n\nПергамент: метка на пергаменте со значками атакующих умений.\n\nЗначок предупреждения отмечает противников, которые атакуют вашего персонажа при уходе (зона контроля) или приходе (например, 'Стена копий'). Подробности – в подсказке метки."
     }
-    // en = "Beside"
-    // en = "Above"
+    {
+        en = "Beside"
+        ru = "Сбоку"
+    }
+    {
+        en = "Above"
+        ru = "Сверху"
+    }
     {
         en = "Overlay Label Placement"
         ru = "Расположение меток"
