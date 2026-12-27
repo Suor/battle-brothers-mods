@@ -1,6 +1,7 @@
 import base
 import mod
 
+STORE = "../bbtales/mods/"
 # A translation, then the mods it covers, from 3rdparty/
 TRANSLATIONS = [
     ("champion_beasts.nut", "champion_beasts"),
@@ -16,7 +17,8 @@ TRANSLATIONS = [
     ("pandoras_hobby.nut", "pandoras_hobby/scripts", "pandoras_hobby/mod_pandoras_hobby"),
     ("blazing_deserts_plus.nut", "blazing_deserts_plus"),
     ("turn_it_in.nut", "turn_it_in"),
-    ("modular_vanilla.nut", "mod_modular_vanilla/mod_modular_vanilla/hooks"),
+    ("modular_vanilla.nut", "mod_modular_vanilla"),
+    ("modular_vanilla.nut", STORE + "mod_modular_vanilla-0.9.4.zip"),
 ]
 
 

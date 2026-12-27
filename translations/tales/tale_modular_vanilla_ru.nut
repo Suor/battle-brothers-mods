@@ -1,7 +1,9 @@
 // mode: campaign
 // needs: worldgen ui
-// mods: mod_modular_vanilla@sha:6475c1b0a9df
-//       mod_hackflows_translations@dev mod_rosetta@dev mod_hooks
+// matrix: old, new
+// mods: mod_hackflows_translations@dev mod_rosetta@dev mod_hooks
+//       old: mod_modular_vanilla[default]==0.9.3
+//       new: mod_modular_vanilla[default]==0.9.4
 // langs: ru
 
 // Modular Vanilla writes the battle log's lines in English over the русификатор's.
@@ -44,6 +46,12 @@
         ::MVRu.strip(foe);
         ::MVRu.hit(foe, 5);
     }, "Тело персонажа Разбойник получает N урона."]
+    // The game's own line since 0.9.4
+    explode = [function (foe) {
+        local skill = ::new("scripts/skills/actives/explode_skill");
+        foe.getSkills().add(skill);
+        skill.onUse(foe, foe.getTile());
+    }, "Разбойник разорван в клочья!"]
 };
 
 foreach (name, event in ::MVRu.Events) {

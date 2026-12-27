@@ -1,6 +1,6 @@
 // It writes the game's battle log lines anew, in English over the русификатор's, worded as there
 local rosetta = {
-    mod = {id = "mod_modular_vanilla", version = "0.9.3"}
+    mod = {id = "mod_modular_vanilla", version = "0.9.4"}
     author = "hackflow"
     lang = "ru"
     min_rosetta = "0.6.0"
@@ -59,13 +59,6 @@ local pairs = [
     // en = "Vision"
     // FILE: mod_modular_vanilla/hooks/items/weapons/named/named_weapon.nut
     // en = "Ammo"
-    // FILE: mod_modular_vanilla/hooks/skills/actives/explode_skill.nut
-    {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " explodes into shrapnel of bone!");
-        mode = "pattern"
-        en = "<actor:str_tag> explodes into shrapnel of bone!"
-        ru = "<actor> разорван в клочья!"
-    }
     // FILE: mod_modular_vanilla/hooks/skills/actives/fire_mortar_skill.nut
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " fires a shell high in the air");
@@ -124,7 +117,22 @@ local pairs = [
         en = "Destination Item is not changable in battle."
         ru = "Предмет, на место которого вы кладёте, нельзя сменить в бою."
     }
+    // FILE: mod_modular_vanilla/hooks/skills/actives/assault_skill.nut
+    // en = "Name"
+    // FILE: mod_modular_vanilla/mod_conflicts.nut
+    // Shown as the game quits, before any translation is loaded
+    // en = "Better Combat Log is incompatible with Modular Vanilla as it overwrites actor.checkMorale and breaks Modular Vanilla functionality. For a compatible mod that shows morale checks in the combat log use MoraleCheck Log by UnauthorizedShell from https://www.nexusmods.com/battlebrothers/mods/663"
     // FILE: scripts/!mods_preload/mod_modular_vanilla.nut
     // en = "Modular Vanilla"
 ]
 ::Rosetta.add(rosetta, pairs);
+// Later versions leave it to the game
+::Rosetta.add(rosetta, "<0.9.4", [
+    // FILE: mod_modular_vanilla/hooks/skills/actives/explode_skill.nut
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " explodes into shrapnel of bone!");
+        mode = "pattern"
+        en = "<actor:str_tag> explodes into shrapnel of bone!"
+        ru = "<actor> разорван в клочья!"
+    }
+]);
