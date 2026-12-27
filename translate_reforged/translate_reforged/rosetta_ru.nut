@@ -9375,32 +9375,63 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Skill|Concept.MeleeSkill]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Melee Skill|Concept.MeleeSkill]"
+        en = "<v:val_tag> <w:word> [Melee Skill|Concept.MeleeSkill]"
         ru = "<w:fs><v> к [навыку ближнего боя|Concept.MeleeSkill]"
+    }
+    // MSU leaves a zero plain. Not `:str`, it is slow in rules with no word to be found by
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Melee Skill|Concept.MeleeSkill]"
+        ru = "<w:fs>0% к [навыку ближнего боя|Concept.MeleeSkill]"
+        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Skill|Concept.RangeSkill]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Ranged Skill|Concept.RangeSkill]"
+        en = "<v:val_tag> <w:word> [Ranged Skill|Concept.RangeSkill]"
         ru = "<w:fs><v> к [навыку дальнего боя|Concept.RangeSkill]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Ranged Skill|Concept.RangeSkill]"
+        ru = "<w:fs>0% к [навыку дальнего боя|Concept.RangeSkill]"
+        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Defense|Concept.MeleeDefense]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Melee Defense|Concept.MeleeDefense]"
+        en = "<v:val_tag> <w:word> [Melee Defense|Concept.MeleeDefense]"
         ru = "<w:fs><v> к [защите в ближнем бою|Concept.MeleeDefense]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Melee Defense|Concept.MeleeDefense]"
+        ru = "<w:fs>0% к [защите в ближнем бою|Concept.MeleeDefense]"
+        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Defense|Concept.RangeDefense]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Ranged Defense|Concept.RangeDefense]"
+        en = "<v:val_tag> <w:word> [Ranged Defense|Concept.RangeDefense]"
         ru = "<w:fs><v> к [защите в дальнем бою|Concept.RangeDefense]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Ranged Defense|Concept.RangeDefense]"
+        ru = "<w:fs>0% к [защите в дальнем бою|Concept.RangeDefense]"
+        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Resolve|Concept.Bravery]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Resolve|Concept.Bravery]"
+        en = "<v:val_tag> <w:word> [Resolve|Concept.Bravery]"
         ru = "<w:fs><v> к [решимости|Concept.Bravery]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Resolve|Concept.Bravery]"
+        ru = "<w:fs>0% к [решимости|Concept.Bravery]"
+        skip_unmatched = true
     }
     // FILE: mod_reforged/hooks/skills/effects/net_effect.nut
     {
@@ -9412,8 +9443,14 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InitiativeMult) + " [Initiative|Concept.Initiative]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Initiative|Concept.Initiative]"
+        en = "<v:val_tag> <w:word> [Initiative|Concept.Initiative]"
         ru = "<w:fs><v> к [инициативе|Concept.Initiative]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Initiative|Concept.Initiative]"
+        ru = "<w:fs>0% к [инициативе|Concept.Initiative]"
+        skip_unmatched = true
     }
     // FILE: mod_reforged/hooks/skills/effects/nine_lives_effect.nut
     {
@@ -9724,8 +9761,14 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InjuryThresholdMult) + " [Injury Threshold|Concept.InjuryThreshold]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Injury Threshold|Concept.InjuryThreshold]"
+        en = "<v:val_tag> <w:word> [Injury Threshold|Concept.InjuryThreshold]"
         ru = "<w:fs><v> к [порогу нанесения травмы|Concept.InjuryThreshold]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Injury Threshold|Concept.InjuryThreshold]"
+        ru = "<w:fs>0% к [порогу нанесения травмы|Concept.InjuryThreshold]"
+        skip_unmatched = true
     }
     {
         // text = "Moving costs " + ::MSU.Text.colorizeValue(this.m.MovementAPCostModifier, {AddSign = true, InvertColor = true}) + ::Reforged.Mod.Tooltips.parseString(" [Action Points|Concept.ActionPoints] per tile")
@@ -14750,8 +14793,14 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Maximum Fatigue|Concept.Fatigue]")
         mode = "pattern"
-        en = "<v:str> <w:word> [Maximum Fatigue|Concept.Fatigue]"
+        en = "<v:val_tag> <w:word> [Maximum Fatigue|Concept.Fatigue]"
         ru = "<w:fs><v> к [выносливости|Concept.Fatigue]"
+    }
+    {
+        mode = "pattern"
+        en = "0% <w:word> [Maximum Fatigue|Concept.Fatigue]"
+        ru = "<w:fs>0% к [выносливости|Concept.Fatigue]"
+        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("These effects only apply during battle. Will expire %s", daysRemaining == 0 ? "soon" : "in " + daysRemaining + " days"))
