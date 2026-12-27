@@ -13,6 +13,7 @@ else
 # GitHub Actions check out mods/ alone: only the release zip is made there
 SOURCES ?= $(filter-out _% tales tests docs unpacked unpacked_brushes work $(EXCLUDE), \
 	$(patsubst %/,%,$(wildcard */)))
+INCLUDES := $(shell sed -n 's/^INCLUDES = \[\(.*\)\]/\1/p' tasks.py 2>/dev/null | tr -d '",')
 
 .ONESHELL:
 zip: include

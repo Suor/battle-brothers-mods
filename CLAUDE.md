@@ -11,8 +11,8 @@ none: the subject starts with a verb.
 ## Build commands
 
 `make TASK` in a mod is `../../bb.py TASK`. A mod's `Makefile` declares MOD_NAME, TAG_NAME, URL
-(Nexus), DISCORD (threads) and INCLUDES (dirs of `_includes/` it takes); its own checks are in its
-`tasks.py`, those common to all mods here in `tasks.py` beside this file. In this dir:
+(Nexus) and DISCORD (threads). INCLUDES (dirs of `_includes/` it takes) and its own checks are in
+its `tasks.py`, those common to all mods here in `tasks.py` beside this file. In this dir:
 
 ```bash
 make install        # Reinstall the mods already installed whose sources changed

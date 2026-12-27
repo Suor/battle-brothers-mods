@@ -1,5 +1,7 @@
 import base
 
+INCLUDES = ["levelup_changes"]
+
 
 def check():
     base.check()
