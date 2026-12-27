@@ -768,3 +768,7 @@ local pairs = [
     // en = "show"
 ]
 ::Rosetta.add(rosetta, pairs);
+
+// The late ones come after the main menu is made
+if (::Hooks.hasMod("mod_msu") && ::Rosetta.active == "ru")
+    ::Hooks.registerJS("ui/mods/hackflows_translations/msu.js");

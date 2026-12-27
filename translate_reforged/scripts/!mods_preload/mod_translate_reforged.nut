@@ -4,12 +4,11 @@ local mod = ::TranslateReforged <- {
     Version = "0.1.0"
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
-mh.require("mod_rosetta >= 0.7.0", "mod_reforged >= 0.10.0");
+mh.require("mod_rosetta >= 0.7.0", "mod_reforged >= 0.10.0", "mod_hackflows_translations");
 
-mh.queue("<mod_reforged", function () {
+mh.queue(">mod_hackflows_translations", "<mod_reforged", function () {
     if (::Rosetta.active != "ru") return;
-    foreach (file in ["msu_ru", "nested_tooltips_ru", "dynamic_perks_ru", "upd_ru", "rosetta_ru"])
-        ::include("translate_reforged/" + file);
+    ::include("translate_reforged/rosetta_ru");
     ::include("translate_reforged/vanilla_phrases");
 });
 mh.queue(">mod_reforged", function () {

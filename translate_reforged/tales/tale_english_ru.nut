@@ -1,5 +1,6 @@
 // mode: campaign seed=bbtest-battle fresh=0
-// mods: mod_translate_reforged@dev mod_rosetta@dev stdlib@dev mod_reforged[default]==0.10.0
+// mods: mod_translate_reforged@dev mod_hackflows_translations@dev mod_rosetta@dev stdlib@dev
+//       mod_reforged[default]==0.10.0
 // langs: ru
 
 // What's left of English in a text after tags, links' digits, %vars%, names of keys and of code,

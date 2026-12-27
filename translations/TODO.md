@@ -50,6 +50,7 @@ Mods without Russian translation (rosetta_ru.nut).
 - champion_beasts (translated here)
 - BackgroundBonuses (translated here, source in `3rdparty/BackgroundBonuses`)
 - settlement_prices_tooltip (translated here, decompiled source in `3rdparty/settlement_prices_tooltip`)
+- msu, nested_tooltips, dynamic_perks, unified_perk_descriptions (translated here)
 
 ## Nothing to translate here
 
@@ -79,7 +80,6 @@ Mods without Russian translation (rosetta_ru.nut).
 ## Don't Care
 
 - item_spawner ???
-- unified_perk_descriptions (part of Reforged)
 - random_perk (not even finished)
 - renamer
 - mod_vap

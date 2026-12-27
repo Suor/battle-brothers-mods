@@ -22,6 +22,13 @@ mh.queue([">blazing_deserts_plus", ">mod_compact_combat_log"], function() {
     ::include("hackflows_translations/modular_vanilla");
     ::include("hackflows_translations/compact_combat_log");
 });
+// Reforged composes its texts of theirs as it loads
+mh.queue(">mod_msu", "<mod_reforged", function() {
+    ::include("hackflows_translations/msu");
+    ::include("hackflows_translations/nested_tooltips");
+    ::include("hackflows_translations/dynamic_perks");
+    ::include("hackflows_translations/upd");
+});
 // Of the patterns matching a string the first added wins, and theirs is a wider "Return to <town>"
 mh.queue("<mod_cpack", function() {
     ::include("hackflows_translations/turn_it_in");

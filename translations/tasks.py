@@ -19,6 +19,10 @@ TRANSLATIONS = [
     ("turn_it_in.nut", "turn_it_in"),
     ("modular_vanilla.nut", "mod_modular_vanilla"),
     ("modular_vanilla.nut", STORE + "mod_modular_vanilla-0.9.4.zip"),
+    ("msu.nut", STORE + "mod_msu-1.9.0.zip"),
+    ("nested_tooltips.nut", STORE + "mod_nested_tooltips-0.5.7.zip"),
+    ("dynamic_perks.nut", STORE + "mod_dynamic_perks-0.5.1.zip"),
+    ("upd.nut", STORE + "mod_unified_perk_descriptions-0.1.2.zip"),
 ]
 
 
