@@ -4,7 +4,7 @@ local mod = ::TranslateReforged <- {
     Version = "0.1.0"
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
-mh.require("mod_rosetta >= 0.7.0", "mod_reforged >= 0.10.0", "mod_hackflows_translations");
+mh.require("mod_rosetta >= 0.7.0", "mod_reforged >= 0.10.0", "mod_hackflows_translations >= 0.6.0");
 
 mh.queue(">mod_hackflows_translations", "<mod_reforged", function () {
     if (::Rosetta.active != "ru") return;
