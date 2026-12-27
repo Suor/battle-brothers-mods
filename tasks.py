@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 import base
-import config
 import mod
 from build import installed, run
 
@@ -61,10 +60,8 @@ def install():
 def install_all():
     """reinstall the _TMP zips in the game whose sources changed, all with FORCE=1
 
-    A mod not installed stays so. A release we patch in 3rdparty/ gives way to our build and goes to
-    replaced_mods/ next to the data dir.
+    A mod not installed stays so.
     """
-    data = config.data_dir()
     done, fresh, busy = [], 0, 0
 
     def make(dir):
@@ -74,22 +71,6 @@ def install_all():
             "install", stdin=subprocess.DEVNULL)
 
     others = sorted(p.parent.parent for p in mod.ROOT.glob("3rdparty/*/scripts/!mods_preload"))
-    fixed = [d for d in others if (d / "Makefile").exists()
-             and re.search("MOD_NAME.*_FIXED", (d / "Makefile").read_text())]
-    rows = subprocess.run([sys.executable, SCRIPTS / "originals.py", data, *fixed],
-                          capture_output=True, text=True, check=True).stdout.splitlines()
-    for dir, path in ((Path(p) for p in row.split("\t")) for row in rows):
-        # The game reads gfx from the zips it has open
-        if subprocess.run(["fuser", "-s", path]).returncode == 0:
-            print(f"Close the game to replace {path.name}")
-            busy += 1
-            continue
-        make(dir)
-        replaced = data.parent / "replaced_mods"
-        replaced.mkdir(exist_ok=True)
-        run("mv", "--backup=numbered", path, replaced)
-        done.append(f"{dir.name} instead of {path.name}")
-
     siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console")]
     for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings, *others]:
         if not dir.exists():
@@ -99,9 +80,14 @@ def install_all():
         path = find()
         if not path:
             continue
+        copies = base.copies()
+        if any(map(base.in_use, copies)):
+            busy += 1
+            continue
         files = [f for d in mod.SOURCES for f in [dir / d, *(dir / d).rglob("*")] if f.is_file()]
         built = path.stat().st_mtime
-        if not os.environ.get("FORCE") and all(f.stat().st_mtime <= built for f in files):
+        current = not copies and all(f.stat().st_mtime <= built for f in files)
+        if current and not os.environ.get("FORCE"):
             fresh += 1
             continue
         make(dir)
