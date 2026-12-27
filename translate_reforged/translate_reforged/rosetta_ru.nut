@@ -14925,7 +14925,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.FatigueMult, {InvertColor = true}) + " [Fatigue|Concept.Fatigue] built per tile traveled")
         mode = "pattern"
-        en = "<v:str> <w:word> [Fatigue|Concept.Fatigue] built per tile traveled"
+        en = "<v:val_tag> <w:word> [Fatigue|Concept.Fatigue] built per tile traveled"
         ru = "<w:fs><v> к затратам [выносливости|Concept.Fatigue] за каждую пройденную клетку"
     }
     {
@@ -16050,7 +16050,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BraveryMult) + " [Resolve|Concept.Bravery]" + (::Tactical.isActive() ? "" : " during battle"))
         mode = "pattern"
-        en = "<v:str> <w:word> [Resolve|Concept.Bravery] during battle"
+        en = "<v:val_tag> <w:word> [Resolve|Concept.Bravery] during battle"
         ru = "<w:fs><v> к [решимости|Concept.Bravery] во время боя"
     }
     {
@@ -16141,7 +16141,7 @@ local pairs = [
     {
         // entry.text = ::Reforged.Mod.Tooltips.parseString(format("%s [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]", ::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text = ["higher", "lower"]})))
         mode = "pattern"
-        en = "<v:str> <w:word> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
+        en = "<v:val_tag> <w:word> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
         ru = "[Порог|Concept.InjuryThreshold] для получения [травм|Concept.InjuryTemporary] на <v> <w:t?>"
         skip_unmatched = true
     }
