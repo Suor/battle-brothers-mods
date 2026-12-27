@@ -39,6 +39,25 @@ test("vanilla perks described by Unified Perk Descriptions are Russian", functio
     t.eq(strs.filter(@(_, s) s.find(passive) != null).len() > 0, true);
 });
 
+test("categories MSU makes of a weapon's types are Russian", function (t) {
+    local types = ::Const.Items.WeaponType;
+    local shown = function (_name, _types) {
+        local item = ::new("scripts/items/weapons/" + _name);
+        item.setWeaponType(_types);
+        return ::Rosetta._(item.getCategories());
+    }
+    t.eq(shown("arming_sword", types.Sword), "Меч, одноручное");
+    t.eq(shown("greatsword", types.Polearm), "Древковое оружие, двуручное");
+    t.eq(shown("light_crossbow", types.Crossbow), "Арбалет, двуручное");
+    // Their order is of a table
+    local two = shown("arming_sword", types.Sword | types.Dagger);
+    t.eq([two == "Меч/кинжал, одноручное", two == "Кинжал/меч, одноручное"].find(true) != null,
+        true, two);
+    local three = shown("greatsword", types.Sword | types.Axe | types.Throwing);
+    t.eq(untranslated([three]), []);
+    t.eq(split(three, "/").len(), 3, three);
+});
+
 test("labels of MSU's settings screen are Russian", function (t) {
     ::MSU.SettingsScreen.show(::MSU.SettingsFlags.World);
     local screen = "Screens.ModSettingsScreen.mContainer";

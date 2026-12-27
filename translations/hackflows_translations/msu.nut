@@ -47,66 +47,119 @@ local pairs = [
     {
         en = "Axe"
         ru = "Топор"
+        fl = "топор"
     }
     {
         en = "Bow"
         ru = "Лук"
+        fl = "лук"
     }
     {
         en = "Cleaver"
         ru = "Тесак"
+        fl = "тесак"
     }
     {
         en = "Crossbow"
         ru = "Арбалет"
+        fl = "арбалет"
     }
     {
         en = "Dagger"
         ru = "Кинжал"
+        fl = "кинжал"
     }
     {
         en = "Firearm"
         ru = "Пищаль"
+        fl = "пищаль"
     }
     {
         en = "Flail"
         ru = "Кистень"
+        fl = "кистень"
     }
     {
         en = "Hammer"
         ru = "Молот"
+        fl = "молот"
     }
     {
         en = "Mace"
         ru = "Булава"
+        fl = "булава"
     }
     {
         en = "Polearm"
         ru = "Древковое оружие"
+        fl = "древковое оружие"
     }
     {
         en = "Sling"
         ru = "Праща"
+        fl = "праща"
     }
     {
         en = "Spear"
         ru = "Копьё"
+        fl = "копьё"
     }
     {
         en = "Sword"
         ru = "Меч"
+        fl = "меч"
     }
     {
         en = "Staff"
         ru = "Посох"
+        fl = "посох"
     }
     {
         en = "Throwing Weapon"
         ru = "Метательное оружие"
+        fl = "метательное оружие"
     }
     {
         en = "Musical Instrument"
         ru = "Музыкальный инструмент"
+        fl = "музыкальный инструмент"
+    }
+    // Categories made of these. The one with fewer types matches more too, so goes later
+    {
+        mode = "pattern"
+        en = "<a:str>/<b:str>/<c:str>, One-Handed"
+        ru = "<a:t>/<b:fl>/<c:fl>, одноручное"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<a:str>/<b:str>/<c:str>, Two-Handed"
+        ru = "<a:t>/<b:fl>/<c:fl>, двуручное"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<a:str>/<b:str>, One-Handed"
+        ru = "<a:t>/<b:fl>, одноручное"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<a:str>/<b:str>, Two-Handed"
+        ru = "<a:t>/<b:fl>, двуручное"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<a:str>, One-Handed"
+        ru = "<a:t>, одноручное"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<a:str>, Two-Handed"
+        ru = "<a:t>, двуручное"
+        skip_unmatched = true
     }
     // FILE: msu/hooks/states/tactical_state.nut
     {
