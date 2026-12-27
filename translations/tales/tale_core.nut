@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_settlement_prices_tooltip==6 mod_hackflows_translations@dev mod_rosetta@dev mod_hooks stdlib@dev
+// mods: mod_settlement_prices_tooltip mod_hackflows_translations@dev mod_rosetta@dev mod_hooks stdlib@dev
 
 // Russian for a third-party mod, through Rosetta switched on by hand (the game is English here).
 local ru = function (_texts) {

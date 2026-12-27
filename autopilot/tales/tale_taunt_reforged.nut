@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// mods: mod_reforged mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
 // Taunt under Reforged, whose defense debuff alone doesn't make it worth it: Wendel, who doesn't walk, with one sturdy

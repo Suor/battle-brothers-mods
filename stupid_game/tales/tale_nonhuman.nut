@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: vanilla, reforged
-// mods: mod_nonhuman_recruits==1.6.0 mod_stupid_game@dev mod_hooks stdlib@dev
+// mods: mod_nonhuman_recruits mod_stupid_game@dev mod_hooks stdlib@dev
 //       vanilla: mod_hackflows_perks@dev mod_msu
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
 
 // Non-Human Recruits' DailyCost is 0, the real wage is in a flag
 test("a non-human recruit is no pauper", function (t) {

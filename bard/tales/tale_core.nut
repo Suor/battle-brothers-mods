@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: vanilla, reforged, hardened
 // mods: mod_bard@dev stdlib@dev
-//       reforged: mod_reforged==0.9.3
-//       hardened: mod_hardened==1.27.2
+//       reforged: mod_reforged
+//       hardened: mod_hardened
 
 local Play = "actives.bard_play", Song = "effects.bard_song";
 local Horn = "actives.bard_horn", Music = "perk.bard_music";

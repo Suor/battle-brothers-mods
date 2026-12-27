@@ -2,7 +2,7 @@
 // matrix: bard, hardened
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 //       bard: mod_bard@dev
-//       hardened: mod_hardened==1.27.2
+//       hardened: mod_hardened
 // include: lib/helpers.nut
 
 // Torkel with a lute, Bertel and Wendel side by side _away tiles off him, a sturdy rooted thug

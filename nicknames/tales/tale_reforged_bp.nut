@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-nick origin=scenario.militia fresh=1
-// mods: mod_black_pyramid==1.4.4 mod_nicknames@dev mod_hooks stdlib@dev
+// mods: mod_black_pyramid mod_nicknames@dev mod_hooks stdlib@dev
 // include: lib/helpers.nut
 
 // Reforged + Black Pyramid (its elemental part needs Reforged; its beasts part the

@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_events_delayed_fix==0.7 mod_more_blood@dev mod_msu stdlib@dev
+// mods: mod_events_delayed_fix mod_more_blood@dev mod_msu stdlib@dev
 
 test("actors and splatters bleed twice as much", function (t) {
     local m = t.roster()[0].m;

@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1 origin=scenario.shorn
-// mods: mod_fixes@dev backgroundBonuses==1.16.1 mod_the_shorn@~/projects/bbm/3rdparty/the_shorn mod_hooks mod_msu stdlib@dev
+// mods: mod_fixes@dev backgroundBonuses mod_the_shorn@~/projects/bbm/3rdparty/the_shorn mod_hooks mod_msu stdlib@dev
 
 local function make(_background) {
     local roster = ::World.getTemporaryRoster();

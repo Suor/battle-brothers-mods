@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_hackflows_perks@dev mod_hooks stdlib@dev
+// mods: mod_reforged mod_hackflows_perks@dev mod_hooks stdlib@dev
 // needs: ui
 // langs: ru
 

@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_rosetta==0.4.0 mod_fun_facts@dev stdlib@dev
+// mods: mod_rosetta mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// The Russian tooltips through Rosetta 0.4.0 (the game runs in English here: the language is
+// The Russian tooltips through Rosetta (the game runs in English here: the language is
 // switched on by hand, the tooltip queried as the JS does on hovering a bro in the roster).
 
 ::FFT.ru <- function (_stats) {
@@ -29,7 +29,6 @@
 local red = ::FFT.red, ally = ::FFT.ally;
 
 test("Rosetta is loaded with the mod's Russian", function (t) {
-    t.eq(::Rosetta.Version, "0.4.0", "Rosetta version");
     t.eq(::FFT.ru({Deaths = [::FFT.death(false)]}), ["Помер разок"], "died once");
 });
 

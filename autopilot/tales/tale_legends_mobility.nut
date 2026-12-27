@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: legends19, legends20
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
-//       legends19: mod_legends==19.4.23
-//       legends20: mod_legends==20.0.0
+//       legends19: mod_legends~=19.4
+//       legends20: mod_legends
 // include: lib/helpers.nut
 
 // Legends' Quick Step (perk Fast) and Leap (perk Juggler) used by bros on AI. One thug, put off the bro

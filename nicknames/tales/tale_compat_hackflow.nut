@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-nick fresh=1
-// mods: mod_backgrounds_and_events@dev mod_hackflows_perks==1.6.3 mod_background_perks==2.6.2 mod_nicknames@dev mod_msu stdlib@dev
+// mods: mod_backgrounds_and_events@dev mod_hackflows_perks@dev mod_background_perks@dev mod_nicknames@dev mod_msu stdlib@dev
 // include: lib/helpers.nut
 
 // With the author's companion mods: XBE backgrounds, Hackflow's Perks, Starting Perks by Background.

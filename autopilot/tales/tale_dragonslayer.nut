@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_legends==19.4.23 mod_guts_dragonslayer==1.0.4 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// mods: mod_legends~=19.4 mod_guts_dragonslayer==1.0.4 mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
 // Guts' Dragonslayer: its sword's own copies of vanilla strikes, used by a bro on AI.

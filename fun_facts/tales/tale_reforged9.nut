@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_fun_facts@dev stdlib@dev
+// mods: mod_reforged mod_fun_facts@dev stdlib@dev
 // include: lib/helpers.nut
 
-// Fun Facts with the current Reforged 0.9.3 (its loot rules).
+// Fun Facts with the current Reforged (its loot rules).
 
 // BUGS.md KB1 on the current Reforged: its nested tooltips still wrap getName with getID during events.
 test("KB1: the vanilla event that crashed", function (t) {

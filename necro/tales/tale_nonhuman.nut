@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_nonhuman_recruits==1.6.0 mod_necro@dev mod_msu mod_hooks stdlib@dev
+// mods: mod_nonhuman_recruits mod_necro@dev mod_msu mod_hooks stdlib@dev
 
 // Non-Human Recruits has a necromancer of its own, only ours should come for hire
 test("Non-Human Recruits brings everyone but its necromancer", function (t) {

@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_hackflows_perks@dev mod_hooks stdlib@dev
+// mods: mod_reforged mod_hackflows_perks@dev mod_hooks stdlib@dev
 
-// Hackflow's Perks under Reforged 0.9.3: perks in Reforged's perk groups, Promised Potential
+// Hackflow's Perks under Reforged: perks in Reforged's perk groups, Promised Potential
 // replaced by the graded one.
 
 test("HP1: perks are added to Reforged's perk groups", function (t) {

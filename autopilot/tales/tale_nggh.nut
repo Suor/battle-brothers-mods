@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_nggh_magic_concept[mnshdw]==3.0.0-beta.90 mod_legends==19.4.23
+// mods: mod_nggh_magic_concept[mnshdw]==3.0.0-beta.90 mod_legends~=19.4
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 

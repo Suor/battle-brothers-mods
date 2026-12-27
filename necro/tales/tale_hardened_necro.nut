@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_hardened==1.26.3 mod_necro@dev mod_hooks stdlib@dev
+// mods: mod_hardened mod_necro@dev mod_hooks stdlib@dev
 
-// Skipped report "Hardened breaks perks" (no log), checked on Reforged 0.9.3 + Hardened 1.26.3:
+// Skipped report "Hardened breaks perks" (no log), checked on Reforged + Hardened:
 // a necromancer bro can learn every necro perk.
 
 test("NE-HD: a necromancer under Hardened unlocks every necro perk", function (t) {

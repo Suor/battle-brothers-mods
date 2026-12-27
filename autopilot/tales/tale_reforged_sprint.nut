@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// mods: mod_reforged mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
 // Reforged's Sprint used by a bro on AI, with an arming sword (4 AP a swing). One thug, put where the bro

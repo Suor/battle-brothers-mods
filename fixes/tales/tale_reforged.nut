@@ -2,7 +2,7 @@
 // matrix: reforged_old, reforged
 // mods: mod_fixes@dev stdlib@dev
 //       reforged_old: mod_reforged==0.8.18
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
 
 // Before Reforged 0.9.3 Nimble and Poise don't tell the armor's weight, we add it; since then they do it themselves.
 foreach (id in ["perk_nimble", "perk_rf_poise"]) {

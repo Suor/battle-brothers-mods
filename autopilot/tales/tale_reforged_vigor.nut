@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// mods: mod_reforged mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
 // Reforged's Bestial Vigor used on AI by Bertel (woodcutter's axe: 5 AP and 15 fatigue a Split Man under

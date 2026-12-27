@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-nick fresh=1
-// mods: mod_nicknames@dev mod_nonhuman_recruits==1.6.0 stdlib@dev
+// mods: mod_nicknames@dev mod_nonhuman_recruits stdlib@dev
 // include: lib/helpers.nut
 
 // Non-Human Recruits' bros: DailyCost is 0, the wage is in a flag, most attributes have no spread

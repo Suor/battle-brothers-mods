@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_stupid_game@dev mod_hooks stdlib@dev
+// mods: mod_reforged mod_stupid_game@dev mod_hooks stdlib@dev
 
 test("cheap backgrounds get Reforged's pauper perk group", function (t) {
     local got = {};

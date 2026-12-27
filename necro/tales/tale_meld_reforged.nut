@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_hackflows_perks@dev mod_necro@dev mod_hooks stdlib@dev
+// mods: mod_reforged mod_hackflows_perks@dev mod_necro@dev mod_hooks stdlib@dev
 
 // Mind Meld gives perks hidden at the moment too, but not the ones for levels or a partner
 test("Mind Meld under Reforged: stacking perks are shared, player only ones aren't", function (t) {

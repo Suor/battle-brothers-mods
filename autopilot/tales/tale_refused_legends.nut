@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: legends19, legends20
 // mods: mod_autopilot_new@dev mod_ap_probe mod_challenges@dev stdlib@dev
-//       legends19: mod_legends==19.4.23
-//       legends20: mod_legends==20.0.0
+//       legends19: mod_legends~=19.4
+//       legends20: mod_legends
 // include: lib/helpers.nut lib/legends_helpers.nut
 
 // Legends' equip() puts a second one-hander into a free offhand and refuses one from the bag.

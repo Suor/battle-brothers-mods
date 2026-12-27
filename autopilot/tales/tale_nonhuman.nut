@@ -1,5 +1,5 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_autopilot_new@dev mod_ap_probe mod_nonhuman_recruits==1.4.1 stdlib@dev
+// mods: mod_autopilot_new@dev mod_ap_probe mod_nonhuman_recruits stdlib@dev
 // include: lib/helpers.nut
 
 // Non-Human Recruits' bros: players in a monster's body, a beast's hands and armor are blocked.

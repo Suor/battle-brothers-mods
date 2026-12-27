@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_reforged==0.9.3 mod_AC@dev stdlib@dev
+// mods: mod_reforged mod_AC@dev stdlib@dev
 // include: lib/helpers.nut lib/kin.nut
 
-// AC under Reforged 0.9.3. Companions are AC's own actor classes, so Reforged's per-enemy hooks
+// AC under Reforged. Companions are AC's own actor classes, so Reforged's per-enemy hooks
 // (Reach, perks) don't run on them; compared with the Reforged enemy of the same kind.
 
 test("AC-KB1: companions have the perks and Reach of their Reforged kin", ::ACT.kinGaps);

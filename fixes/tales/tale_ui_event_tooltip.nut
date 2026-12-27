@@ -2,7 +2,7 @@
 // matrix: reforged_old, reforged
 // mods: mod_fixes@dev stdlib@dev
 //       reforged_old: mod_reforged==0.8.18
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
 // needs: ui
 
 // Keeps the tooltip data the page gets next in window.fxTip

@@ -1,9 +1,9 @@
 // mode: campaign
 // matrix: vanilla, reforged, legends, breditor
 // mods: mod_fixes@dev stdlib@dev
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
 //       legends: mod_legends
-//       breditor: mod_reforged==0.9.3 mod_hooks mod_breditor[vanilla]
+//       breditor: mod_reforged mod_hooks mod_breditor[vanilla]
 // needs: ui worldgen
 
 // Keeps the tooltip query and the data the page gets next in window.fxTip

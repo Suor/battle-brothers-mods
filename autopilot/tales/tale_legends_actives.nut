@@ -1,8 +1,8 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: legends19, legends20
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
-//       legends19: mod_legends==19.4.23
-//       legends20: mod_legends==20.0.0
+//       legends19: mod_legends~=19.4
+//       legends20: mod_legends
 // include: lib/helpers.nut
 
 // Legends' actives used by bros on AI: Root, the animal summons and the backup throws of one-handed weapons.
@@ -47,7 +47,7 @@ test("root: a bro with the Roots perk roots a foe", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-// Bertel, a melee bro. Wolf and hound come with their perks, the bear skill with nothing in Legends 19.4.23, so it's
+// Bertel, a melee bro. Wolf and hound come with their perks, the bear skill with nothing in Legends 19, so it's
 // added as is (Legends 20 has no bear skill). Verbose AI logs the unleash, by the item for vanilla dogs, these skills
 // have none. Whether the unleash, once it scores, wins the weighted pick over his attacks is a roll.
 local function unleashBattle(_t, _skill) {

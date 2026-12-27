@@ -1,7 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: vanilla, reforged, legends-19, legends-20
 // mods: mod_autopilot_new@dev stdlib@dev
-//       reforged: mod_reforged==0.9.3
+//       reforged: mod_reforged
 //       19: mod_legends~=19.4
 //       20: mod_legends
 
