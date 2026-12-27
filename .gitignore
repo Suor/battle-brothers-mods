@@ -1,9 +1,5 @@
 _images
-live_console/clients.json
-live_console/watch.log
-live_console/notify.json
-live_console/known.json
-live_console/patches
+/live_console
 _screenshots
 .env
 *.zip

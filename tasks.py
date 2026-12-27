@@ -50,15 +50,6 @@ def clean():
             p.unlink()
 
 
-# Besides the name of its zip, live.py needs a mod's build inside the game
-def extra_files(build):
-    id = mod.zip_name()
-    # The game takes all after the first dot for the extension
-    name = f"scripts/!mods_preload/zz_build_{id.replace('.', '_')}.nut"
-    return {name: 'if (!("_HackflowBuilds" in getroottable())) ::_HackflowBuilds <- {};\n'
-                  f'::_HackflowBuilds["{id}"] <- "{build}";\n'}
-
-
 def install():
     """check and put the mod into the game's data dir; in mods/ see install_all"""
     if mod.MOD_NAME:
@@ -78,7 +69,9 @@ def install_all():
 
     def make(dir):
         print(RULE.format(dir.name), flush=True)
-        run("make", "-sC", dir, "install", stdin=subprocess.DEVNULL)
+        own = (dir / "Makefile").exists()  # some authors' mods install in a way of their own
+        run(*(["make", "-sC", dir] if own else [sys.executable, mod.ROOT / "bb.py", "-C", dir]),
+            "install", stdin=subprocess.DEVNULL)
 
     makefiles = sorted((mod.ROOT / "3rdparty").glob("*/Makefile"))
     fixed = [m.parent for m in makefiles if re.search("MOD_NAME.*_FIXED", m.read_text())]
@@ -96,10 +89,10 @@ def install_all():
         run("mv", "--backup=numbered", path, replaced)
         done.append(f"{dir.name} instead of {path.name}")
 
-    siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack")]
+    siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console")]
     for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings,
                 *(m.parent for m in makefiles)]:
-        if not (dir / "Makefile").exists():
+        if not any((dir / f).exists() for f in ("Makefile", "tasks.py")):
             continue
         mod.set_dir(dir)
         find = lambda: next(iter(installed("mod_" + mod.MOD_NAME) or installed(mod.MOD_NAME)), None)

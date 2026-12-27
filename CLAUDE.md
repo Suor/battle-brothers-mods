@@ -27,13 +27,6 @@ GitHub Actions make the release zip from a checkout of this repo alone, by the s
 
 See `nicknames/mocks.nut` and `nicknames/test.nut` for a full example of a well-tested mod.
 
-## Live game
-
-To inspect the state of the user's running game (positions, items, skills, AP), query it with
-`live_console/live.py sq|js '<code>'`. Queries, the watcher and live
-patches (hotfixes into a running game): `live_console/LIVE.md`. Before a live patch, subscribe to
-that game's events with `live.py --notify` (LIVE.md, "The watcher").
-
 ## README
 
 - A mod not on Nexus yet has `...` for its own link (`[NexusMods]: ...`), never another mod's page.
