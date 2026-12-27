@@ -12,6 +12,7 @@
         function() {
 
     ::EliteFew.Mod <- ::MSU.Class.Mod(::EliteFew.ID, ::EliteFew.Version, ::EliteFew.Name);
+    ::include("elite_few/rosetta_ru");
 
     local page = ::EliteFew.Mod.ModSettings.addPage("General");
     local function add(elem) {
