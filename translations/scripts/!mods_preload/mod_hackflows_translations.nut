@@ -5,7 +5,7 @@ local mod = ::HackflowsTranslations <- {
     // FIX: add nexus, github urls and set up MSU update thing (only if MSU is present, not require it)
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
-mh.require("mod_rosetta >= 0.6.0");
+mh.require("mod_rosetta >= 0.7.0");
 // Their code comes before what we add to it
 mh.queue([">blazing_deserts_plus", ">mod_compact_combat_log"], function() {
     ::include("hackflows_translations/champion_beasts");
