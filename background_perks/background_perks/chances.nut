@@ -586,4 +586,151 @@
 ::BgPerks.chances.cultist_commander.reach_advantage <- 20;
 ::BgPerks.chances.cultist_commander.berserk <- 10;
 
+// Blazing Deserts+
+::BgPerks.chances.blade_dancer <- {
+    "mastery.sword": 50
+    "dodge": 20
+    "footwork": 20
+    "duelist": 10
+    "nimble": 10
+    "hackflows.balance": 15
+}
+::BgPerks.chances.crownling <- {
+    "mastery.mace": 6
+    "mastery.polearm": 6
+    "mastery.sword": 5
+    "mastery.dagger": 4
+    "mastery.crossbow": 4
+    "bags_and_belts": 15
+    "quick_hands": 10
+    "recover": 5
+    "hackflows.stabilized": 5
+}
+::BgPerks.chances.indemnifier <- {
+    "mastery.mace": 10
+    "mastery.polearm": 10
+    "mastery.cleaver": 7
+    "brawny": 25
+    "fortified_mind": 15
+    "battle_forged": 7
+    "hackflows.full_force": 10
+}
+::BgPerks.chances.priest <- {
+    "fortified_mind": 50
+    "student": 20
+    "rally_the_troops": 10
+    "gifted": 5
+}
+::BgPerks.chances.treasure_hunter <- {
+    "pathfinder": 25
+    "bags_and_belts": 25
+    "quick_hands": 10
+    "fast_adaption": 10
+    "nine_lives": 7
+    "mastery.dagger": 7
+}
+
+// Non-Human Recruits, mostly what enemies of their kind have.
+// Goblins master their weapons and a geist is Fearsome as is.
+::BgPerks.chances.nhr_orc_young <- {
+    "adrenaline": 20
+    "colossus": 10
+    "relentless": 10
+    "berserk": 3
+}
+::BgPerks.chances.nhr_orc_warrior <- {
+    "hold_out": 20
+    "shield_expert": 15
+    "brawny": 15
+    "steel_brow": 10
+    "battle_forged": 7
+}
+::BgPerks.chances.nhr_orc_berserker <- {
+    "berserk": 15
+    "adrenaline": 15
+    "pathfinder": 10
+    "hold_out": 7
+    "killing_frenzy": 3
+    "hackflows.battle_flow": 10
+}
+::BgPerks.chances.nhr_goblin_skirmisher <- {
+    "dodge": 20
+    "relentless": 15
+    "footwork": 10
+    "nimble": 7
+    "nine_lives": 7
+}
+::BgPerks.chances.nhr_goblin_ambusher <- {
+    "bullseye": 15
+    "fast_adaption": 15
+    "dodge": 10
+    "relentless": 7
+    "head_hunter": 5
+    "overwhelm": 5
+}
+::BgPerks.chances.nhr_goblin_wolfrider <- {
+    "relentless": 20
+    "dodge": 15
+    "coup_de_grace": 15
+    "backstabber": 10
+}
+::BgPerks.chances.nhr_goblin_shaman <- {
+    "fortified_mind": 25
+    "student": 15
+    "gifted": 10
+    "dodge": 7
+}
+::BgPerks.chances.nhr_hexe <- {
+    "fortified_mind": 20
+    "nine_lives": 15
+    "gifted": 10
+    "dodge": 5
+}
+::BgPerks.chances.nhr_necromancer <- {
+    "fortified_mind": 10
+    "lone_wolf": 7
+    "mastery.dagger": 5
+    "fearsome": 2
+}
+::BgPerks.chances.nhr_necrosavant <- {
+    "crippling_strikes": 10
+    "anticipation": 10
+    "head_hunter": 5
+    "nine_lives": 5
+    "mastery.cleaver": 5
+}
+::BgPerks.chances.nhr_alp <- {
+    "underdog": 20
+    "dodge": 10
+    "anticipation": 10
+    "nine_lives": 5
+}
+::BgPerks.chances.nhr_geist <- {
+    "backstabber": 15
+    "dodge": 10
+    "lone_wolf": 10
+}
+::BgPerks.chances.nhr_nachzehrer <- {
+    "pathfinder": 33
+    "colossus": 10
+    "nine_lives": 10
+    "relentless": 7
+}
+::BgPerks.chances.nhr_schrat <- {
+    "pathfinder": 20
+    "steel_brow": 15
+    "hold_out": 10
+    "crippling_strikes": 7
+    "shield_expert": 5
+}
+::BgPerks.chances.nhr_unhold <- {
+    "pathfinder": 20
+    "steel_brow": 15
+    "crippling_strikes": 10
+    "hold_out": 7
+    "colossus": 5
+}
+::BgPerks.chances.nhr_unhold_bog <- ::BgPerks.chances.nhr_unhold;
+::BgPerks.chances.nhr_unhold_frost <- ::BgPerks.chances.nhr_unhold;
+
 // TODO: Lone Bladedancer
