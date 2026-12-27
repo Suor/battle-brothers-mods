@@ -11,6 +11,9 @@ $(TASKS):
 	@python3 $(BB) $@
 else
 # GitHub Actions check out mods/ alone: only the release zip is made there
+SOURCES ?= $(filter-out _% tales tests docs unpacked unpacked_brushes work $(EXCLUDE), \
+	$(patsubst %/,%,$(wildcard */)))
+
 .ONESHELL:
 zip: include
 	@set -e;
