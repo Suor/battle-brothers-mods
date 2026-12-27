@@ -59,6 +59,8 @@ foreach (how, leave in leaves) {
         t.expectErrors("is about to get removed");  // the page, on a death by waiting
         t.expectErrors("Failed to add entity");
         t.expectErrors("Failed to query entity data");  // the active foe killed at the end
+        t.expectErrors("mSkillsContainer.find");  // late replies to the bar of a closed battle
+        t.expectErrors("mStatusEffectsContainer.find");
         ::Tales.toughen(null, true);
         local seen = t.state.seen <- {frames = 0, turns = []};
         local player = driver(seen, leave);
