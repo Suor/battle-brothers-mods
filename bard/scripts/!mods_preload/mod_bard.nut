@@ -28,8 +28,14 @@ local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("stdlib >= 2.0");
 mod.conflictWith("mod_legends [it has lute songs and a bard tree of its own]");
 // Reforged and Hardened replace lute.onEquip whole, we wrap it on top
-mod.queue(">stdlib", ">mod_reforged", ">mod_hardened", ">mod_dynamic_perks", function () {
+mod.queue(">stdlib", ">mod_reforged", ">mod_hardened", ">mod_dynamic_perks",
+          ">mod_background_perks", function () {
     ::include("bard/rosetta_ru");
     ::include("bard/hooks");
     ::include("bard/perks");
+
+    if ("BgPerks" in getroottable()) {
+        ::BgPerks.chances.minstrel["bard_music"] <- 10;
+        ::BgPerks.chances.minstrel["bard_rousing"] <- 4;
+    }
 });
