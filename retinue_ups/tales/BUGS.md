@@ -30,32 +30,24 @@ passes); packed and `--isolate` agree. A Legends follower whose requirements are
 
 ## Open
 
-### KB2. Promotions revert after loading a save (Legends 18.2+, More Retinue Slots, "Pandora's Hobby" recruiter) — open, unclear (Legends reworked the retinue; the author does not support it); medium, reproduced on Legends
+None.
+
+## Fixed
+
+### KB2. Promotions revert after loading a save (Legends 18.2+, More Retinue Slots, "Pandora's Hobby" recruiter) — fixed on Legends after 1.3.0, not reproduced elsewhere
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/681?tab=posts&jump_to_comment=134630420 (2024-03-10)
   and the reply ...=153879951 (2025-05-10, test save + log on mediafire); `discord_search.jsonl` msg 1503024067035267252 (Reforged #submods-chat, 2026-05-10)
 - Symptoms: works within a session; after quitting to the menu and loading, promoted effects (e.g. cheaper tryouts) are gone.
-- Suspected code: same `onDeserialize` hook (`mod_retinue_ups.nut:47`); depends on `World.Flags` being deserialized before
-  `World.Retinue` (true in vanilla `world_state.onDeserialize`); a mod that reorders this or rebuilds followers loses the promotion.
-- Repro: promote the Recruiter, save, restart the world state (fresh `world_state`), load → assert
-  `World.Retinue.ru_isPromoted(recruiter)` and the tryout cost multiplier still applies. Also with More Retinue Slots if available.
-- Vanilla: not reproduced within a session — promote, save, load → still promoted, cost 10500, two effect lines. The
-  users' cases (game restart, More Retinue Slots) aren't reproducible here.
-- Legends 19.4.23: reproduced, `legends_bugs_retinue::RU-KB2 legends: a promotion survives save and load` —
-  `got {cost = 3500, effects = 1, hasBase = false, promoted = true}` after the load: the flag is kept, the follower is a
-  new object, the promotion's cost and effect lines are gone (the reported "promoted effects are gone"; the Promote
-  option isn't offered again since the flag says promoted).
-- Cause on Legends: Legends' `retinue_manager.onDeserialize` (a `mods_hookNewObject` instance function,
-  `mod_legends/hooks/retinue/retinue_manager.nut:151`) shadows the mod's class hook (`preload:47-53`), and it
-  re-creates the followers (`clear()` + `create()`), so `ru_onPromote()` never runs on the new objects.
+- Cause on Legends 19: its `retinue_manager.onDeserialize` (a `mods_hookNewObject` instance function) shadows the
+  mod's class hook and re-creates the followers, so `ru_onPromote()` never ran on the new objects. The flag is kept,
+  so the Promote option wasn't offered again either. Now the mod wraps the instance function too, after Legends.
+- Test: `legends_bugs_retinue::RU-KB2 legends: a promotion survives save and load`; without Legends
+  `core::RU-KB2: promotion survives save and load`.
+- More Retinue Slots and a game restart weren't tried.
 
-### RU-L1. Under Legends a replaced promoted follower isn't demoted — low (new)
-- Test: `legends_bugs_retinue::RU-L1: replacing a promoted follower under Legends demotes it` — the cook replaced
-  by the scout stays `[promoted, ru_base] = [true, true]`.
-- Cause: Legends' instance `setFollower` (`retinue_manager.nut:45`) shadows the mod's `setFollower` hook (preload:40-45).
-  Both this and KB2 on Legends are the mod being unsupported on Legends; a Legends hook would need `::mods_hookNewObject`
-  after Legends'.
-
-## Fixed
+### RU-L1. Under Legends a replaced promoted follower isn't demoted — fixed after 1.3.0
+- Cause: Legends 19's instance `setFollower` shadows the mod's class hook, as in KB2.
+- Test: `legends_bugs_retinue::RU-L1: replacing a promoted follower under Legends demotes it`.
 
 ### KB1. Promotion survives loading an older save: cost and effects stay promoted — fixed after 1.3.0
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=935478 (1.2.2, 2025-04-18)

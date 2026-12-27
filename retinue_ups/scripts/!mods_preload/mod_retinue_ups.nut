@@ -19,7 +19,8 @@ local _ = "Rosetta" in getroottable() ? Rosetta.translate.bindenv(Rosetta) : @(s
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("stdlib >= 2.5");
-mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_followers", function () {
+mod.queue(">mod_msu", ">mod_legends", ">sato_balance_mod", ">tnf_expandedRetinue",
+        ">mod_more_followers", function () {
     ::include("retinue_ups/rosetta_ru");
 
     if (::Hooks.hasMod("mod_msu")) {
@@ -36,22 +37,24 @@ mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_fo
     if ("mods_registerJS" in getroottable()) ::mods_registerJS("retinue_ups.js");
     else ::Hooks.registerLateJS("ui/mods/retinue_ups.js");
 
-    mod.hook("scripts/retinue/retinue_manager", function (q) {
-        q.setFollower = @(__original) function (_slot, _follower) {
-            // When follower is replaced it looses its promotion
-            local prev = this.m.Slots[_slot];
-            if (prev != null) this.ru_demote(prev);
-            return __original(_slot, _follower);
+    local wrapSetFollower = @(__original) function (_slot, _follower) {
+        // When follower is replaced it looses its promotion
+        local prev = this.m.Slots[_slot];
+        if (prev != null) this.ru_demote(prev);
+        return __original(_slot, _follower);
+    }
+    local wrapOnDeserialize = @(__original) function ( _in ) {
+        __original(_in);
+        // Update costs and effects
+        foreach (f in this.m.Followers) {
+            if (this.ru_isPromoted(f)) f.ru_onPromote();
+            else f.ru_onDemote(); // follower objects outlive a load
         }
+    }
 
-        q.onDeserialize = @(__original) function ( _in ) {
-            __original(_in);
-            // Update costs and effects
-            foreach (f in this.m.Followers) {
-                if (this.ru_isPromoted(f)) f.ru_onPromote();
-                else f.ru_onDemote(); // follower objects outlive a load
-            }
-        }
+    mod.hook("scripts/retinue/retinue_manager", function (q) {
+        q.setFollower = wrapSetFollower;
+        q.onDeserialize = wrapOnDeserialize;
 
         // TODO: check the presense of a follower, i.e. one might remove the mod,
         //       replace the follower, reinstall the mod and reap the promotion effects sometimes.
@@ -68,6 +71,13 @@ mod.queue(">mod_msu", ">sato_balance_mod", ">tnf_expandedRetinue", ">mod_more_fo
             follower.ru_onDemote();
         }
     })
+    // Legends 19 sets these on the object, which shadows class hooks
+    if (::Hooks.hasMod("mod_legends")) {
+        ::mods_hookNewObject("retinue/retinue_manager", function (o) {
+            o.setFollower = wrapSetFollower(o.setFollower);
+            o.onDeserialize = wrapOnDeserialize(o.onDeserialize);
+        });
+    }
 
     mod.hook("scripts/ui/screens/world/world_campfire_screen", function (q) {
         q.ru_onSlotCtrlClicked <- function (_i) {
