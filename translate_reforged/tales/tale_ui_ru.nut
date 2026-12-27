@@ -25,3 +25,24 @@ test("the pause message is Russian", function (t) {
         + "return got.concat(s.mRF_PausedSpacebarDiv.h); })()"),
         ["Пауза", "(Shift+P – продолжить)", null]);
 });
+
+test("choices of settings are Russian, their values stay as Reforged compares them", function (t) {
+    ::MSU.SettingsScreen.show(::MSU.SettingsFlags.World);
+    yield t.untilJs("Screens.ModSettingsScreen.mOrderedPanels.length > 0");
+    // Of every choice of every setting: its label if there is any English in it, its value if wrong
+    t.eq(t.js("(function (screen) {"
+        + "var panel = screen.getPanel('mod_reforged'), seen = 0, bad = [];"
+        + "screen.switchToPanel(panel);"
+        + "panel.pages.forEach(function (page) {"
+        + "  screen.switchToPage(panel, page);"
+        + "  screen.mActiveSettings.forEach(function (setting) {"
+        + "    if (!(setting instanceof EnumSetting)) return;"
+        + "    setting.data.array.forEach(function () {"
+        + "      seen++;"
+        + "      if (/[A-Za-z]/.test(setting.button.text())) bad.push(setting.button.text());"
+        + "      if (setting.data.value !== setting.data.array[setting.idx])"
+        + "        bad.push(setting.data.value);"
+        + "      setting.cycle(true); });"
+        + "  }); });"
+        + "return [seen > 28, bad]; })(Screens.ModSettingsScreen)"), [true, []]);
+});

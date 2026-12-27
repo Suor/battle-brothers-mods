@@ -41,3 +41,30 @@ test("titles of Reforged's names are Russian", function (t) {
     t.eq(::Const.Strings.RF_KnightAnointedNames.filter(@(_, n) n.find("Лорд ") != 0), []);
     t.eq(::Const.Strings.BanditLeaderNames.find("Разбойный барон"), null);
 });
+
+// Reforged puts them into HTML, which patterns don't have
+test("headers of attribute ranges and unknown foes are Russian", function (t) {
+    local div = @(_s) "<div class='attributePredictionHeader'>" + _s + "</div>";
+    local span = @(_s) "<span style=\"color:#8f1e1e\">" + _s + "</span>";
+    local max = ::Const.XP.MaxLevelWithPerkpoints;
+    local parse = @(_s) ::Reforged.Mod.Tooltips.parseString(_s);
+    t.eq(parse(div("Projection of this character's [base|Concept.BaseAttribute]"
+            + " [attributes|Concept.CharacterAttribute] at [level|Concept.Level] " + max
+            + " including the effects of traits and"
+            + " [permanent injuries|Concept.InjuryPermanent].")),
+        parse(div("Прогноз [базовых|Concept.BaseAttribute]"
+            + " [характеристик|Concept.CharacterAttribute] персонажа на [уровне|Concept.Level] "
+            + max + " с учётом черт и [увечий|Concept.InjuryPermanent].")));
+    t.eq(::Rosetta._(div("Base Attribute Ranges for this Background:") + "<i>1</i>"),
+        div("Базовые диапазоны характеристик для этой предыстории:") + "<i>1</i>");
+    // In a combat dialog and in a location's tooltip
+    foreach (red in [span, ::MSU.Text.colorNegative.bindenv(::MSU.Text)])
+        t.eq([red("An unknown unit") + " of Дом", red("An unknown") + " Волк",
+                red("Много unknown units") + " of Дом", red("Много unknown") + " Волки"]
+                .map(::Rosetta._),
+            [red("Неизвестный боец") + ": Дом", red("Неизвестный противник") + ": Волк",
+                red("Много неизвестных бойцов") + ": Дом", red("Много неизвестных") + ": Волки"]);
+    t.eq(::Rosetta._(span("Unknown garrison")), span("Неизвестный гарнизон"));
+    local other = "Slain by unknown attackers of the north";
+    t.eq(::Rosetta._(other), other);
+});

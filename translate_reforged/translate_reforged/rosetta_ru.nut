@@ -10,6 +10,12 @@ if ("checkVersion" in ::Rosetta) { if (!::Rosetta.checkVersion(rosetta)) return 
 else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
 
 local pairs = [
+    {
+        mode = "pattern"
+        en = "[<name:str>|Skill+<id:str>] (<ap:str_tag>, <f:str_tag>)"
+        ru = "[<name:t>|Skill+<id>] (<ap>, <f>)"
+        skip_unmatched = true
+    }
     // Forms of words
     {
         mode = "pattern"
@@ -89,8 +95,9 @@ local pairs = [
     }
     {
         mode = "pattern"
-        en = "<div class='attributePredictionHeader'>Base Attribute Ranges for this Background:</div><rows:str>"
-        ru = "<div class='attributePredictionHeader'>Базовые диапазоны характеристик для этой предыстории:</div><rows>"
+        // Patterns have no HTML tags, so their "<" goes into captures
+        en = "<o:str>Base Attribute Ranges for this Background:<rows:str>"
+        ru = "<o>Базовые диапазоны характеристик для этой предыстории:<rows>"
         skip_unmatched = true
     }
     {
@@ -257,13 +264,13 @@ local pairs = [
     }
     {
         mode = "pattern"
-        en = "Costs <v:val_tag> [Action Point(s)|Concept.ActionPoints] and builds <v2:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        en = "Costs <v:str> [Action Point(s)|Concept.ActionPoints] and builds <v2:str> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
         ru = "Потребляет <v> [ОД|Concept.ActionPoints] и <v2> [выносливости|Concept.Fatigue] дополнительно к обычным затратам на передвижение в целевую клетку"
         skip_unmatched = true
     }
     {
         mode = "pattern"
-        en = "Costs <v:val_tag> [Action Points|Concept.ActionPoints] and builds <v2:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        en = "Costs <v:str> [Action Points|Concept.ActionPoints] and builds <v2:str> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
         ru = "Потребляет <v> [ОД|Concept.ActionPoints] и <v2> [выносливости|Concept.Fatigue] дополнительно к обычным затратам на передвижение в целевую клетку"
         skip_unmatched = true
     }
@@ -1326,34 +1333,22 @@ local pairs = [
     // FILE: mod_reforged/dynamic_spawns/units/zombie_units.nut
     // en = "Zombie"
     // FILE: mod_reforged/hitchance_overlay.nut
-    {
-        en = "Overlay"
-        ru = "На поле"
-    }
+    // en = "Overlay"
     {
         en = "Labels next to opponents."
         ru = "Метки рядом с противниками."
     }
-    {
-        en = "Overlay + Tooltip"
-        ru = "На поле и в подсказке"
-    }
+    // en = "Overlay + Tooltip"
     {
         en = "Labels next to opponents and a list in the tile tooltip during movement preview."
         ru = "Метки рядом с противниками и список в подсказке клетки при предпросмотре перемещения."
     }
-    {
-        en = "Tooltip"
-        ru = "В подсказке"
-    }
+    // en = "Tooltip"
     {
         en = "A list in the tile tooltip during movement preview."
         ru = "Список в подсказке клетки при предпросмотре перемещения."
     }
-    {
-        en = "Off"
-        ru = "Выключено"
-    }
+    // en = "Off"
     {
         en = "No hit chances are shown."
         ru = "Шансы попадания не показываются."
@@ -7062,10 +7057,7 @@ local pairs = [
         ru = "Кости одеты в золото и меха, как при жизни. И они охраняют их теми же руками."
     }
     // FILE: mod_reforged/hooks/contracts/contract.nut
-    {
-        en = "Negotiation"
-        ru = "Переговоры"
-    }
+    // en = "Negotiation"
     {
         // local characterString = ::MSU.isNull(this.getCharacter()) ? "someone" : format("[%s|Tooltip+%s]", this.getCharacter().getName(), ::Reforged.Mod.Tooltips.parseTooltip([{id = 1, type = "title", text = this.getCharacter().getName()}]));
         en = "someone"
@@ -7655,8 +7647,8 @@ local pairs = [
     {
         // Name = format("<span style=\"color:%s\">Unknown garrison</span>", ::Const.UI.Color.NegativeValue),
         mode = "pattern"
-        en = "<span style=\"color:<c:str>\">Unknown garrison</span>"
-        ru = "<span style=\"color:<c>\">Неизвестный гарнизон</span>"
+        en = "<o:str>span style=\"color:<h:str>Unknown garrison<c:str>"
+        ru = "<o>span style=\"color:<h>Неизвестный гарнизон<c>"
         skip_unmatched = true
     }
     // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\">Unknown garrison</span>"
@@ -7666,24 +7658,8 @@ local pairs = [
         //  ? colorNeg("An unknown") + " " + singular
         //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
-        en = "<span style=\"color:<c:str>\">An unknown</span> <who:str>"
-        ru = "<span style=\"color:<c>\">Неизвестный противник</span>: <who:t?>"
-        skip_unmatched = true
-    }
-    {
-        mode = "pattern"
-        en = "<o:tag>An unknown<c:tag> <who:str>"
-        ru = "<o>Неизвестный противник<c>: <who:t?>"
-        skip_unmatched = true
-    }
-    // en = "<colorNeg(An unknown)> <singular>"
-    {
-        // return singular != null
-        //  ? colorNeg("An unknown") + " " + singular
-        //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
-        mode = "pattern"
-        en = "<span style=\"color:<c:str>\">An unknown unit</span> of <who:str>"
-        ru = "<span style=\"color:<c>\">Неизвестный боец</span>: <who:t?>"
+        en = "<o:str>span style=\"color:<h:str>An unknown unit<c:str> of <who:str>"
+        ru = "<o>span style=\"color:<h>Неизвестный боец<c>: <who:t?>"
         skip_unmatched = true
     }
     {
@@ -7692,20 +7668,36 @@ local pairs = [
         ru = "<o>Неизвестный боец<c>: <who:t?>"
         skip_unmatched = true
     }
+    // en = "<colorNeg(An unknown)> <singular>"
+    {
+        // return singular != null
+        //  ? colorNeg("An unknown") + " " + singular
+        //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
+        mode = "pattern"
+        en = "<o:str>span style=\"color:<h:str>An unknown<c:str> <who:str>"
+        ru = "<o>span style=\"color:<h>Неизвестный противник<c>: <who:t?>"
+        skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>An unknown<c:tag> <who:str>"
+        ru = "<o>Неизвестный противник<c>: <who:t?>"
+        skip_unmatched = true
+    }
     // en = "<colorNeg(An unknown unit)> of <_faction.RF_getScoutingName()>"
     {
         // return singular != null
         //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
         //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
-        en = "<span style=\"color:<c:str>\"><n:str> unknown</span> <who:str>"
-        ru = "<span style=\"color:<c>\"><n:t?> неизвестных</span>: <who:t?>"
+        en = "<o:str>span style=\"color:<h:str> unknown units<c:str> of <who:str>"
+        ru = "<o>span style=\"color:<h> неизвестных бойцов<c>: <who:t?>"
         skip_unmatched = true
     }
     {
         mode = "pattern"
-        en = "<o:tag><n:str> unknown<c:tag> <who:str>"
-        ru = "<o><n:t?> неизвестных<c>: <who:t?>"
+        en = "<o:tag><n:str> unknown units<c:tag> of <who:str>"
+        ru = "<o><n:t?> неизвестных бойцов<c>: <who:t?>"
         skip_unmatched = true
     }
     // en = "<colorNeg(num +  unknown)> <_faction.RF_getScoutingName()>"
@@ -7714,14 +7706,14 @@ local pairs = [
         //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
         //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
-        en = "<span style=\"color:<c:str>\"><n:str> unknown units</span> of <who:str>"
-        ru = "<span style=\"color:<c>\"><n:t?> неизвестных бойцов</span>: <who:t?>"
+        en = "<o:str>span style=\"color:<h:str> unknown<c:str> <who:str>"
+        ru = "<o>span style=\"color:<h> неизвестных<c>: <who:t?>"
         skip_unmatched = true
     }
     {
         mode = "pattern"
-        en = "<o:tag><n:str> unknown units<c:tag> of <who:str>"
-        ru = "<o><n:t?> неизвестных бойцов<c>: <who:t?>"
+        en = "<o:tag><n:str> unknown<c:tag> <who:str>"
+        ru = "<o><n:t?> неизвестных<c>: <who:t?>"
         skip_unmatched = true
     }
     // en = "<colorNeg(num +  unknown units)> of <_faction.RF_getScoutingName()>"
@@ -8760,8 +8752,8 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("Attacks do not suffer from %s when it is not your [turn|Concept.Turn]", ::Reforged.NestedTooltips.getNestedSkillName(crowded)))
         mode = "pattern"
-        en = "Attacks do not suffer from <link:tag> when it is not your [turn|Concept.Turn]"
-        ru = "Вне своего [хода|Concept.Turn] атаки не страдают от эффекта <link>"
+        en = "Attacks do not suffer from [<name:str>|<id:str>] when it is not your [turn|Concept.Turn]"
+        ru = "Вне своего [хода|Concept.Turn] атаки не страдают от эффекта [<name:t>|<id>]"
     }
     // FILE: mod_reforged/hooks/skills/actives/spider_bite_skill.nut
     {
@@ -9136,17 +9128,14 @@ local pairs = [
     // FILE: mod_reforged/hooks/skills/backgrounds/character_background.nut
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><min + max/2></span> <span class='attributePredictionRange'>[<min> - <max>]</span></span>"
     {
-        // local ret = ::Reforged.Mod.Tooltips.parseString("<div class='attributePredictionHeader'>Projection of this character\'s [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] " + ::Const.XP.MaxLevelWithPerkpoints + " including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>");
         mode = "pattern"
-        en = "<div class='attributePredictionHeader'>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <n:int> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>"
-        ru = "<div class='attributePredictionHeader'>Прогноз [базовых|Concept.BaseAttribute] [характеристик|Concept.CharacterAttribute] персонажа на [уровне|Concept.Level] <n> с учётом черт и [увечий|Concept.InjuryPermanent].</div>"
+        en = "<o:str>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <n:int> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].<c:str>"
+        ru = "<o>Прогноз [базовых|Concept.BaseAttribute] [характеристик|Concept.CharacterAttribute] персонажа на [уровне|Concept.Level] <n> с учётом черт и [увечий|Concept.InjuryPermanent].<c>"
+        skip_unmatched = true
     }
+    // en = "<div class='attributePredictionHeader'>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <::Const.XP.MaxLevelWithPerkpoints> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>"
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><baseValue></span> <span class='attributePredictionRange'>[<minValue> - <maxValue>]</span></span>"
-    {
-        // local html = "<div class='attributePredictionHeader'>Base Attribute Ranges for this Background:</div>";
-        en = "<div class='attributePredictionHeader'>Base Attribute Ranges for this Background:</div>"
-        ru = "<div class='attributePredictionHeader'>Базовые диапазоны характеристик для этой предыстории:</div>"
-    }
+    // en = "<div class='attributePredictionHeader'>Base Attribute Ranges for this Background:</div>"
     // en = "<formatString(gfx/ui/icons/health.png, Hitpoints)>"
     // en = "<formatString(gfx/ui/icons/fatigue.png, Stamina)>"
     // en = "<formatString(gfx/ui/icons/bravery.png, Bravery)>"
@@ -9371,31 +9360,31 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Skill|Concept.MeleeSkill]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Melee Skill|Concept.MeleeSkill]"
+        en = "<v:str> <w:word> [Melee Skill|Concept.MeleeSkill]"
         ru = "<w:fs><v> к [навыку ближнего боя|Concept.MeleeSkill]"
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Skill|Concept.RangeSkill]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Ranged Skill|Concept.RangeSkill]"
+        en = "<v:str> <w:word> [Ranged Skill|Concept.RangeSkill]"
         ru = "<w:fs><v> к [навыку дальнего боя|Concept.RangeSkill]"
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Defense|Concept.MeleeDefense]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Melee Defense|Concept.MeleeDefense]"
+        en = "<v:str> <w:word> [Melee Defense|Concept.MeleeDefense]"
         ru = "<w:fs><v> к [защите в ближнем бою|Concept.MeleeDefense]"
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Defense|Concept.RangeDefense]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Ranged Defense|Concept.RangeDefense]"
+        en = "<v:str> <w:word> [Ranged Defense|Concept.RangeDefense]"
         ru = "<w:fs><v> к [защите в дальнем бою|Concept.RangeDefense]"
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Resolve|Concept.Bravery]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Resolve|Concept.Bravery]"
+        en = "<v:str> <w:word> [Resolve|Concept.Bravery]"
         ru = "<w:fs><v> к [решимости|Concept.Bravery]"
     }
     // FILE: mod_reforged/hooks/skills/effects/net_effect.nut
@@ -9408,7 +9397,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InitiativeMult) + " [Initiative|Concept.Initiative]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Initiative|Concept.Initiative]"
+        en = "<v:str> <w:word> [Initiative|Concept.Initiative]"
         ru = "<w:fs><v> к [инициативе|Concept.Initiative]"
     }
     // FILE: mod_reforged/hooks/skills/effects/nine_lives_effect.nut
@@ -9720,7 +9709,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InjuryThresholdMult) + " [Injury Threshold|Concept.InjuryThreshold]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Injury Threshold|Concept.InjuryThreshold]"
+        en = "<v:str> <w:word> [Injury Threshold|Concept.InjuryThreshold]"
         ru = "<w:fs><v> к [порогу нанесения травмы|Concept.InjuryThreshold]"
     }
     {
@@ -10364,6 +10353,7 @@ local pairs = [
         ru = "В папке Data есть дополнительные файлы Reforged assets. Удалите лишние файлы и сохраните только последнюю версию."
     }
     // FILE: mod_reforged/msu_systems/mod_settings.nut
+    // Choices of the settings are translated in labels.js
     {
         en = "General"
         ru = "Общие"
@@ -10372,22 +10362,10 @@ local pairs = [
         en = "Misc"
         ru = "Разное"
     }
-    {
-        en = "One Ingredient Available"
-        ru = "Есть хотя бы один ингредиент"
-    }
-    {
-        en = "Always"
-        ru = "Всегда"
-    }
-    {
-        en = "All Ingredients Available"
-        ru = "Есть все ингредиенты"
-    }
-    {
-        en = "Vanilla"
-        ru = "Как в оригинале"
-    }
+    // en = "One Ingredient Available"
+    // en = "Always"
+    // en = "All Ingredients Available"
+    // en = "Vanilla"
     {
         en = "Blueprints Visible When"
         ru = "Отображать рецепты, когда:"
@@ -10412,10 +10390,7 @@ local pairs = [
         en = "Disabled"
         ru = "Отключено"
     }
-    {
-        en = "Overview"
-        ru = "Обзор"
-    }
+    // en = "Overview"
     {
         en = "Skip Contracts To"
         ru = "Пропустить описание контрактов"
@@ -10456,14 +10431,8 @@ local pairs = [
         en = "If enabled, the maximum and minimum Base Attribute Ranges for every background is displayed during Hiring, when hovering over the background icon."
         ru = "Если включено, то наведение курсора на значок предыстории во время найма отобразит максимальный и минимальный диапазон базовых характеристик для данной предыстории."
     }
-    {
-        en = "Only New Recruits"
-        ru = "Только новобранцы"
-    }
-    {
-        en = "Never"
-        ru = "Никогда"
-    }
+    // en = "Only New Recruits"
+    // en = "Never"
     {
         en = "Show Base Attribute Ranges (Regular)"
         ru = "Показать диапазоны базовых характеристик (обычные)"
@@ -10472,10 +10441,7 @@ local pairs = [
         en = "When this condition is met, the minimum and maximum Base Attribute Ranges for backgrounds are displayed, when looking at their tooltips. 'Only New Recruits' stops displaying the info, once you have spent one level-up."
         ru = "При выполнении выбранного условия наведение курсора на значок предыстории отобразит минимальный и максимальный диапазоны базовых характеристик. При включении 'Only New Recruits' эта информация перестаёт отображаться после первого повышения уровня."
     }
-    {
-        en = "On Keypress"
-        ru = "По нажатию клавиши"
-    }
+    // en = "On Keypress"
     {
         en = "Compare With Equipped Item"
         ru = "Сравнивать с надетым"
@@ -10488,22 +10454,10 @@ local pairs = [
         en = "Characters in Combat"
         ru = "Тактические подсказки"
     }
-    {
-        en = "All"
-        ru = "Все"
-    }
-    {
-        en = "AI Only"
-        ru = "Только ИИ"
-    }
-    {
-        en = "Player Only"
-        ru = "Только игрок"
-    }
-    {
-        en = "None"
-        ru = "Ничьи"
-    }
+    // en = "All"
+    // en = "AI Only"
+    // en = "Player Only"
+    // en = "None"
     {
         en = "Show Values"
         ru = "Показывать значения"
@@ -10624,10 +10578,7 @@ local pairs = [
         en = "Which predicted hit chances are shown in the overlay and the tooltip. Player Only: chances of your character to hit opponents. AI Only: chances of opponents to hit your character."
         ru = "Какие шансы показывать на поле и в подсказке. Только игрок: шансы вашего персонажа попасть по противникам. Только ИИ: шансы противников попасть по вашему персонажу."
     }
-    {
-        en = "Follow Display Settings"
-        ru = "По общим настройкам показа"
-    }
+    // en = "Follow Display Settings"
     {
         en = "Attacks on Movement"
         ru = "Атаки при перемещении"
@@ -10636,14 +10587,8 @@ local pairs = [
         en = "Attacks of opponents when your character leaves their zone of control or arrives next to them (e.g. Spearwall) during movement preview.\n\nAlways: listed in the tooltip of the tile, whatever the 'Hit Chance Display' and 'Shown Hit Chances' settings, and marked by a warning icon on overlay labels.\n\nFollow Display Settings: shown only like the chances of opponents to hit your character."
         ru = "Атаки противников, когда ваш персонаж покидает их зону контроля или подходит к ним (например, к 'Стене копий'), при предпросмотре перемещения.\n\nВсегда: перечислены в подсказке клетки, что бы ни было выбрано в 'Где показывать шансы попадания' и 'Чьи шансы показывать', и отмечены значком предупреждения на метках.\n\nПо общим настройкам показа: показываются так же, как и шансы противников попасть по вашему персонажу."
     }
-    {
-        en = "Primary Attack"
-        ru = "Основная атака"
-    }
-    {
-        en = "Best Hit Chance"
-        ru = "С лучшим шансом"
-    }
+    // en = "Primary Attack"
+    // en = "Best Hit Chance"
     {
         en = "Opponent Attack"
         ru = "Атака противника"
@@ -10664,14 +10609,8 @@ local pairs = [
         en = "Hit-Chance Overlay Labels"
         ru = "Метки шансов на поле"
     }
-    {
-        en = "Hoverable"
-        ru = "Отзываются на мышь"
-    }
-    {
-        en = "Click-through"
-        ru = "Пропускают щелчки"
-    }
+    // en = "Hoverable"
+    // en = "Click-through"
     {
         en = "Overlay Label Interaction"
         ru = "Поведение меток"
@@ -10680,18 +10619,9 @@ local pairs = [
         en = "Hoverable: hovering an overlay label shows details in a tooltip. While the mouse is over a label, the tile below it can't be hovered, e.g. for movement preview. Hold the 'Hit Chance Overlay Interaction' key (default X) to make the labels click-through.\n\nClick-through: the labels never block the map. Hold the key to make them hoverable."
         ru = "Отзываются на мышь: при наведении на метку видны подробности. Пока указатель над меткой, на клетку под ней навести нельзя, например для предпросмотра перемещения. Удерживайте клавишу 'Поведение меток шансов' (по умолчанию X), чтобы метки пропускали щелчки.\n\nПропускают щелчки: метки никогда не загораживают карту. Удерживайте клавишу, чтобы они отзывались на мышь."
     }
-    {
-        en = "Skill Icons"
-        ru = "Значки умений"
-    }
-    {
-        en = "Compact"
-        ru = "Компактный"
-    }
-    {
-        en = "Parchment"
-        ru = "Пергамент"
-    }
+    // en = "Skill Icons"
+    // en = "Compact"
+    // en = "Parchment"
     {
         en = "Overlay Label Style"
         ru = "Вид меток"
@@ -10700,14 +10630,8 @@ local pairs = [
         en = "Compact: a sword pointing at the opponent for your character's chance to hit it and a sword pointing back for its chance to hit your character, without a background.\n\nSkill Icons: the icons of the attacking skills instead of the swords, without a background.\n\nParchment: a parchment label with the icons of the attacking skills.\n\nA warning icon marks opponents that attack your character when he moves (zone of control) or arrives (e.g. Spearwall). The label's tooltip shows the details."
         ru = "Компактный: меч, направленный на противника, – шанс вашего персонажа попасть по нему, меч в обратную сторону – шанс противника попасть по вашему персонажу, без фона.\n\nЗначки умений: вместо мечей значки атакующих умений, без фона.\n\nПергамент: метка на пергаменте со значками атакующих умений.\n\nЗначок предупреждения отмечает противников, которые атакуют вашего персонажа при уходе (зона контроля) или приходе (например, 'Стена копий'). Подробности – в подсказке метки."
     }
-    {
-        en = "Beside"
-        ru = "Сбоку"
-    }
-    {
-        en = "Above"
-        ru = "Сверху"
-    }
+    // en = "Beside"
+    // en = "Above"
     {
         en = "Overlay Label Placement"
         ru = "Расположение меток"
@@ -14745,7 +14669,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Maximum Fatigue|Concept.Fatigue]")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Maximum Fatigue|Concept.Fatigue]"
+        en = "<v:str> <w:word> [Maximum Fatigue|Concept.Fatigue]"
         ru = "<w:fs><v> к [выносливости|Concept.Fatigue]"
     }
     {
@@ -14871,7 +14795,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.FatigueMult, {InvertColor = true}) + " [Fatigue|Concept.Fatigue] built per tile traveled")
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Fatigue|Concept.Fatigue] built per tile traveled"
+        en = "<v:str> <w:word> [Fatigue|Concept.Fatigue] built per tile traveled"
         ru = "<w:fs><v> к затратам [выносливости|Concept.Fatigue] за каждую пройденную клетку"
     }
     {
@@ -15996,7 +15920,7 @@ local pairs = [
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BraveryMult) + " [Resolve|Concept.Bravery]" + (::Tactical.isActive() ? "" : " during battle"))
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [Resolve|Concept.Bravery] during battle"
+        en = "<v:str> <w:word> [Resolve|Concept.Bravery] during battle"
         ru = "<w:fs><v> к [решимости|Concept.Bravery] во время боя"
     }
     {
@@ -16087,7 +16011,7 @@ local pairs = [
     {
         // entry.text = ::Reforged.Mod.Tooltips.parseString(format("%s [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]", ::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text = ["higher", "lower"]})))
         mode = "pattern"
-        en = "<v:val_tag> <w:word> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
+        en = "<v:str> <w:word> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
         ru = "[Порог|Concept.InjuryThreshold] для получения [травм|Concept.InjuryTemporary] на <v> <w:t?>"
         skip_unmatched = true
     }
