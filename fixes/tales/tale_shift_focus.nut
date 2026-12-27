@@ -9,6 +9,8 @@ local function key(_key, _state) {
         getKey = @() _key, getState = @() _state, getModifier = @() _key == Shift ? _state : 0
     });
 }
+// A tap is told by real time, and frames may be faster than 60 a second
+local function now() { return ::Time.getRealTimeF(); }
 local function zoom() { return ::World.getCamera().Zoom; }
 
 test("a tap of Shift centers the map on the company", function (t) {
@@ -22,7 +24,7 @@ test("a tap of Shift centers the map on the company", function (t) {
 test("Shift held for a combo leaves the map alone", function (t) {
     ::World.getCamera().Zoom = 3.0;
     // Super and PrintScreen never reach the scripts
-    for (local i = 0; i < 60; i++) { key(Shift, 1); yield t.frames(1); }
+    for (local end = now() + 0.5; now() < end;) { key(Shift, 1); yield t.frames(1); }
     t.eq(zoom(), 3.0, "while held");
     key(Shift, 0);
     t.eq(zoom(), 3.0, "released");
@@ -30,8 +32,8 @@ test("Shift held for a combo leaves the map alone", function (t) {
 
 test("a tap centers the map after a release lost with the keyboard", function (t) {
     ::World.getCamera().Zoom = 3.0;
-    for (local i = 0; i < 60; i++) { key(Shift, 1); yield t.frames(1); }
-    yield t.frames(60);
+    for (local end = now() + 0.5; now() < end;) { key(Shift, 1); yield t.frames(1); }
+    for (local end = now() + 0.5; now() < end;) yield t.frames(1);
     for (local i = 0; i < 5; i++) { key(Shift, 1); yield t.frames(1); }
     key(Shift, 0);
     t.eq(zoom(), 1.0);
@@ -83,10 +85,13 @@ local function battle(_name, _keys, _goes) {
     });
 }
 
-local function held(_frames) { return array(_frames, [Shift, 1, 0]); }
-local up = [Shift, 0, 30];
+local function held(_frames) {
+    local keys = array(_frames, [Shift, 1, 0]);
+    keys.push([Shift, 0, 30]);
+    return keys;
+}
 
-battle("a tap of Shift goes to the active bro", held(5).append(up), true);
-battle("Shift held for a combo leaves the camera alone", held(60).append(up), false);
+battle("a tap of Shift goes to the active bro", held(5), true);
+battle("Shift held for a combo leaves the camera alone", held(600), false);
 battle("Shift with another key leaves the camera alone",
-       [[Shift, 1, 0], [B, 1, 0], [B, 0, 0], up], false);
+       [[Shift, 1, 0], [B, 1, 0], [B, 0, 0], [Shift, 0, 30]], false);

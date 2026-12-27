@@ -43,8 +43,13 @@ local function eventShown() {
     local s = ::World.State.getEventScreen();
     return s.isVisible() && !s.isAnimating();
 }
+// True once left: the terms' screen on top hides for a while first
 local function leaveTown() {
-    if (::World.State.getCurrentTown() != null) ::World.State.getTownScreen().onModuleClosed();
+    local event = ::World.State.getEventScreen(), screen = ::World.State.getTownScreen();
+    if (event.isVisible() || event.isAnimating() || screen.isAnimating()) return false;
+    if (!screen.isVisible()) return true;
+    screen.onModuleClosed();
+    return false;
 }
 
 local function define(_end, _reload) {
@@ -66,8 +71,7 @@ local function define(_end, _reload) {
         local cs = ::World.State.m.CharacterScreen;
         cs.onEquipInventoryItem([bro.getID(), stashed(Collar)[0].getInstanceID(), null, null]);
         t.eq([accessory(bro), stashDogs()], ["collar", ["other", "own"]], "[accessory, dogs in the stash] collared");
-        leaveTown();
-        yield t.frames(10);
+        yield t.until(leaveTown, 600, "the town left");
 
         if (_reload) {
             t.save("arena_collar");
@@ -94,8 +98,7 @@ local function define(_end, _reload) {
             ::World.State.getEventScreen().onButtonPressed(0);
             yield t.frames(10);
             t.eq(::World.Contracts.getActiveContract(), null, "the contract is over");
-            leaveTown();
-            yield t.frames(10);
+            yield t.until(leaveTown, 600, "the town left again");
         }
 
         local legends = ::Tales.factor("legends");
