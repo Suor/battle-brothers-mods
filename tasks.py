@@ -70,7 +70,7 @@ def install_all():
     def make(dir):
         print(RULE.format(dir.name), flush=True)
         own = (dir / "Makefile").exists()  # some authors' mods install in a way of their own
-        run(*(["make", "-sC", dir] if own else [sys.executable, mod.ROOT / "bb.py", "-C", dir]),
+        run(*(["make", "-sC", dir] if own else [sys.executable, mod.ROOT / "bb.py", "-d", dir]),
             "install", stdin=subprocess.DEVNULL)
 
     makefiles = sorted((mod.ROOT / "3rdparty").glob("*/Makefile"))
