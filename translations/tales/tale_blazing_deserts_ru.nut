@@ -71,6 +71,13 @@ test("the arena's event is in Russian", function (t) {
     t.eq(untranslated(strs), []);
 });
 
+test("the arena's bonuses are in Russian", function (t) {
+    local gain = @(_n, _for) ::Rosetta._("You gain [color=#1e861e]" + _n + "[/color] Crowns" + _for);
+    t.eq([gain(170, " for fielding a partial force"), gain(130, " for your casualties")],
+         ["Вы получаете [color=#1e861e]170[/color] крон за бой неполным составом",
+          "Вы получаете [color=#1e861e]130[/color] крон за павших братьев"]);
+});
+
 test("the arena window's buttons are in Russian", function (t) {
     t.eq(t.js("(function () {"
         + "var m = new WorldTownScreenArenaDialogModule(null), box = $('<div/>');"

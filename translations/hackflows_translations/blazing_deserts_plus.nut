@@ -2990,12 +2990,28 @@ local pairs = [
         ru = "Проклятье!"
     }
     {
-        // list.push({ id = 10, icon = "ui/icons/asset_money.png", text = "You gain [color=" + Const.UI.Color.PositiveEventValue + "]" + rewards.Pay + "[/color] Crowns" });
+        // list.push({ id = 10, icon = "ui/icons/asset_money.png", text = "You gain [color=" + Const.UI.Color.PositiveEventValue + "]" + rewards.BasePay + "[/color] Crowns" });
         plural = "n"
         en = "You gain <n:int_tag> Crowns"
         n1 = "Вы получаете <n> крону"
         n2 = "Вы получаете <n> кроны"
         n5 = "Вы получаете <n> крон"
+    }
+    {
+        // list.push({ id = 10, icon = "ui/icons/asset_money.png", text = "You gain [color=" + Const.UI.Color.PositiveEventValue + "]" + rewards.PartialForceBonus + "[/color] Crowns for fielding a partial force" });
+        plural = "n"
+        en = "You gain <n:int_tag> Crowns for fielding a partial force"
+        n1 = "Вы получаете <n> крону за бой неполным составом"
+        n2 = "Вы получаете <n> кроны за бой неполным составом"
+        n5 = "Вы получаете <n> крон за бой неполным составом"
+    }
+    {
+        // list.push({ id = 10, icon = "ui/icons/asset_money.png", text = "You gain [color=" + Const.UI.Color.PositiveEventValue + "]" + rewards.CasualtyBonus + "[/color] Crowns for your casualties" });
+        plural = "n"
+        en = "You gain <n:int_tag> Crowns for your casualties"
+        n1 = "Вы получаете <n> крону за павших братьев"
+        n2 = "Вы получаете <n> кроны за павших братьев"
+        n5 = "Вы получаете <n> крон за павших братьев"
     }
     {
         // promotions.push({ id = 10, icon = skill.getIcon(), text = bro.getName() + " is now " + Const.Strings.getArticle(skill.getName()) + skill.getName() });
