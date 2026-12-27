@@ -7,7 +7,7 @@ This directory is the `hackflows_translations` mod — a collection of Russian R
 1. Generate boilerplate: `cd ~/projects/bbm/3rdparty/<mod_dir> && rosetta -lru . > ~/projects/bbm/mods/translations/hackflows_translations/<name>.nut`
 2. Fill translations in the generated file.
 3. Add `::include("hackflows_translations/<name>");` to `scripts/!mods_preload/mod_hackflows_translations.nut`.
-4. Add `rosetta -qc hackflows_translations/<name>.nut ~/projects/bbm/3rdparty/<mod_dir>` to `Makefile`'s `check` target.
+4. Add `("<name>.nut", "<mod_dir>")` to `TRANSLATIONS` in `tasks.py`, for `make check`.
 
 To validate a single file: `rosetta -qc hackflows_translations/<file>.nut ~/projects/bbm/3rdparty/<mod_dir>`
 

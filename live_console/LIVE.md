@@ -31,7 +31,7 @@ A fix not yet in the player's build goes in as `patches/<client>/<name>.nut`. Th
 while the mod's build is the one its first line names, and marks it obsolete once the player installs another:
 
 ```squirrel
-// patches: mod_autopilot_new tmp.20261217.1618.741121b
+// patches: mod_autopilot_new 3.0.0+741121b
 return ::Live.hook("autopilot_hold_q", "scripts/states/tactical_state", function (q) {
     q.helper_handleContextualKeyInput = @(__original) function (_key) { ... }
 });

@@ -7,6 +7,3 @@ INCLUDES = levelup_changes
 SUBDIR = scripts/\!mods_preload
 
 include ../Makefile.common
-
-check:
-	@$(call rosetta_check,bro_studio/rosetta_ru.nut)

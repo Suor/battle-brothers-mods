@@ -6,6 +6,3 @@ SOURCES = immortal_warriors scripts gfx ui
 INCLUDES = levelup_changes
 
 include ../Makefile.common
-
-check:
-	@$(call rosetta_check,immortal_warriors/rosetta_ru.nut)

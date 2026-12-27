@@ -6,6 +6,3 @@ SOURCES = hackflows_perks scripts gfx ui
 INCLUDES = levelup_changes
 
 include ../Makefile.common
-
-check:
-	@$(call rosetta_check,hackflows_perks/rosetta_ru.nut)
