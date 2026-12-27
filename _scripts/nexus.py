@@ -15,7 +15,7 @@ import argparse, atexit, base64, calendar, glob, json, os, re, socket, struct, s
 import requests
 from urllib.parse import urlparse
 
-ENV_FILE = os.path.join(os.path.dirname(__file__), "..", ".env")
+ENV_FILE = os.path.join(os.path.dirname(__file__), "../../.env")
 ENV_DICT = dict(l.strip().split("=", 1) for l in open(ENV_FILE) if "=" in l)
 API_KEY = os.environ.get("NEXUSMODS_KEY") or ENV_DICT.get("NEXUSMODS_KEY") \
     or sys.exit("NEXUSMODS_KEY not found in environment or %s" % ENV_FILE)

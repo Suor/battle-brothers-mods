@@ -5,14 +5,12 @@ write built-in.nut for use by tools.nut."""
 import re
 import os
 
-# Read ../.env
-env = {}
-with open(os.path.join(os.path.dirname(__file__), "../.env")) as f:
-    for line in f:
-        line = line.strip()
-        if line and not line.startswith("#") and "=" in line:
-            k, v = line.split("=", 1)
-            env[k] = v.replace("\\ ", " ")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
+env = {
+    "SCRIPTS_DIR": os.path.join(ROOT, "base/data_001/scripts/"),
+    "LEGENDS_DIR": os.path.join(ROOT, "legends/scripts/"),
+    "XBE_DIR": os.path.join(ROOT, "xbe/scripts/"),
+}
 # e.g. LEGENDS_DIR=<a Legends release>/scripts/ to scan another version
 env.update({k: os.environ[k] for k in env if k in os.environ})
 

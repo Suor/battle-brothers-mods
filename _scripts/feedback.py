@@ -10,7 +10,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../service/prep"))
 OUT = os.path.join(HERE, "../_data/feedback/raw")
-ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, "../.env")) if "=" in l)
+ENV = dict(l.strip().split("=", 1) for l in open(os.path.join(HERE, "../../.env")) if "=" in l)
 
 NEXUS_UPLOADER = "97435548"  # hackflow
 DISCORD_FORUMS = {"Reforged": "1036776950397677630", "Legends": "1155096015926480947", "BB Modding": "1050068376178925609"}
