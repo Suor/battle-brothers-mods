@@ -23,10 +23,8 @@ explicit it says so. Code paths are relative to `mods/`; `preload` = `retinue_up
 Tests: headless scenario tests (tales) in this dir, run 2026-11-12 on the working tree (1.3.0) from
 `~/projects/bbm/bbtales`; overview with commands in `~/projects/bbm/bbtales/OTHER_MODS_RESULTS.md`. Test ids `RU-KB<n>`
 are entry <n>; `RU1`, `RU2`, `RU-L1` are bugs the tests found. "Reproduced" = a test fails now naming the bug, the same
-packed and with `--isolate`; "passes" = regression test green. Legends 19.4.23 runs: `tale_legends_bugs_retinue.nut`
-(`// mods: mod_legends==19.4.23 mod_retinue_ups`) and control `tale_legends_control_retinue.nut` (Legends alone,
-passes); packed and `--isolate` agree. A Legends follower whose requirements aren't met is dropped after a load (its
-"retinue brother lost" event), so the tests give the Trader 25 trade goods sold and a peddler.
+packed and with `--isolate`; "passes" = regression test green. `core` and `smoke` run on every overhaul by their
+matrix, Legends 20 has nobody to promote: `legends_20`.
 
 ## Open
 
@@ -41,13 +39,22 @@ None.
 - Cause on Legends 19: its `retinue_manager.onDeserialize` (a `mods_hookNewObject` instance function) shadows the
   mod's class hook and re-creates the followers, so `ru_onPromote()` never ran on the new objects. The flag is kept,
   so the Promote option wasn't offered again either. Now the mod wraps the instance function too, after Legends.
-- Test: `legends_bugs_retinue::RU-KB2 legends: a promotion survives save and load`; without Legends
-  `core::RU-KB2: promotion survives save and load`.
+- Test: `core::RU-KB2: promotion survives save and load`, its `legends-19` column.
 - More Retinue Slots and a game restart weren't tried.
 
 ### RU-L1. Under Legends a replaced promoted follower isn't demoted — fixed after 1.3.0
 - Cause: Legends 19's instance `setFollower` shadows the mod's class hook, as in KB2.
-- Test: `legends_bugs_retinue::RU-L1: replacing a promoted follower under Legends demotes it`.
+- Test: `core::replacing a promoted follower demotes it`, its `legends-19` column.
+
+### RU3. A click on a locked slot opens hiring, a follower may be hired there — fixed after 1.3.0
+- Cause: `createSlot` in `retinue_ups.js` bound a click to every slot, vanilla leaves the locked ones without any.
+  Under Legends 20 it was the tools already bought. Hardened opens hiring on locked slots itself.
+- Test: `core::clicks on slots...`, `legends_20::a click on a tool...`.
+
+### RU4. Under Hardened the Bounty Hunter's promotion doesn't raise the champion chance — fixed after 1.3.0
+- Cause: Hardened's `onUpdate` drops what the hooks before it have set and adds its own 5%. Now the mod goes after
+  Hardened and adds 4% to whatever is there: 7% in vanilla, 9% in Hardened.
+- Test: `core::bounty hunter promotion raises the champion chance`.
 
 ### KB1. Promotion survives loading an older save: cost and effects stay promoted — fixed after 1.3.0
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/681?tab=bugs&issue_id=935478 (1.2.2, 2025-04-18)
