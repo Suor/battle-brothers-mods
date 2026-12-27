@@ -1,3 +1,11 @@
+NEXT
+- rotate archers out of melee
+- compat with Non-Human Recruits and NgGH Magic Origins
+Fixes:
+- fixed losing a bag item a bro can't equip
+- fixed badly wounded bros idling when foes can't come
+- draw a loaded crossbow when out of bolts
+
 3.2.0
 - taunt foes off weaker allies
 - recover next to foes too if it gives extra attack or more Dodge

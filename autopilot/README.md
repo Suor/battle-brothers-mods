@@ -59,7 +59,8 @@ Plays nice with:
 - North Expansion (beat the drums)
 - Heroic Scenario Pack
 - Fantasy Brothers (only some custom skills will be used)
-- NgGH Magic Origins
+- NgGH Magic Origins (hired beasts use their skills)
+- [Non-Human Recruits][nonhuman] (same)
 - Guts (Dragonslayer skills are used)
 - Time-Crossing Commando (sniper rifle shots and reload)
 
@@ -147,3 +148,4 @@ Fixes:
 
 [necro]: https://www.nexusmods.com/battlebrothers/mods/775
 [druid]: https://www.nexusmods.com/battlebrothers/mods/1061
+[nonhuman]: https://www.nexusmods.com/battlebrothers/mods/1326
