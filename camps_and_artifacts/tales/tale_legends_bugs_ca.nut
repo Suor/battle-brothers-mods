@@ -1,12 +1,12 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // matrix: legends19, legends20
-// mods: mod_camps_and_artifacts@dev stdlib@dev
+// mods: mod_camps_and_artifacts@dev mod_fixes@dev stdlib@dev
 //       legends19: mod_legends==19.4.23
 //       legends20: mod_legends==20.0.0
 // include: lib/helpers.nut
 
 // BUGS.md KB4, KB7, KB16, KB17 on the real Legends 19.4.23 and 20.0.0 (Legends brings
-// its own mod_hooks, so no hackflow shim).
+// its own mod_hooks, so no hackflow shim). Without mod_fixes a barbarian's AI may hang a battle.
 
 test("Legends and C&A are loaded", function (t) {
     t.ok(::mods_getRegisteredMod("mod_legends") != null, "mod_legends");
