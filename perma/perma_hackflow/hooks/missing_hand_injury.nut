@@ -21,7 +21,7 @@
         if (!item) return;
 
         items.unequip(item);
-        if ("State" in ::Tactical && !::Tactical.State.isBattleEnded() && actor.isPlacedOnMap()) {
+        if (actor.isPlacedOnMap() && !::Tactical.State.isBattleEnded()) {
             item.drop(actor.getTile());
         }
         else if (items.hasEmptySlot(::Const.ItemSlot.Bag)) {

@@ -56,6 +56,12 @@ None.
   `e3b0526`).
 - Repro (regression): an attacker with Lunge misses a shield bearer → assert no error. PE-KB2 passes.
 
+### KB3. `the index 'isBattleEnded' does not exist` on entering a town — fixed after 2.0.4
+- Source: hackflow's own game, 2026-12-27. Bro Studio gave a recruit Missing Hand while the town made its recruits, a
+  battle had been fought since the game's start: `::Tactical.State` is null then, not absent.
+- The rest of the town's recruits weren't made, the recruit's weapon was lost and his left hand not blocked.
+- PE-KB3 failed before the fix, passes now.
+
 ## Not bugs / skipped
 
 ### Legacy bridge: MSU "Tried to read data beyond … Deserialization Emulator" — unclear, likely not ours (the bridge mod's), not reproduced

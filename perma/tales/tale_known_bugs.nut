@@ -37,6 +37,16 @@ test("PE-KB1: losing a hand in battle drops the crossbow on the tile, not into n
     t.probe("after the battle", ::PeT.whereIs(bow));
 });
 
+// A recruit made with the injury in a town: ::Tactical.State stays as null after the first battle.
+test("PE-KB3: losing a hand out of battle after one was fought puts the crossbow in the bag", function (t) {
+    yield t.battle({entities = ::Tales.thugs(1), player = @(t) ::Tales.killAll()});
+    local bro = t.roster()[0];
+    foreach (item in bro.getItems().getAllItems()) bro.getItems().unequip(item);
+    local bow = ::Tales.equip(bro, "scripts/items/weapons/light_crossbow");
+    ::PeT.loseHand(bro);
+    t.eq(::PeT.whereIs(bow), "bag");
+});
+
 // The second user report: "restore equipment" on, a 2H sword swapped for a 1H one mid-battle,
 // then the hand lost: vanilla tries to put the greatsword back into the hands at battle end.
 // The arming sword was in the bag when the battle started, so it goes back there.
