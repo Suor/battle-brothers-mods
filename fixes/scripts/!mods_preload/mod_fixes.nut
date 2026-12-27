@@ -62,6 +62,9 @@ mod.queue(">mod_msu", function () {
     // A refused repair in a shop doesn't throw in the page
     ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
 
+    // The wheel moves the lists of a temple, training hall and taxidermist by rows, not pages
+    ::Hooks.registerJS("ui/mods/fixes/list_scroll.js");
+
     // Bros listed in a building show their tooltip, as in the roster
     ::Hooks.registerLateJS("ui/mods/fixes/bro_lists.js");
 
