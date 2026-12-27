@@ -81,7 +81,8 @@ mod.hook("scripts/states/tactical_state", function (q) {
 
     q.setActionStateBySkillIndex = @(__original) function (index) {
         local e = this.Tactical.TurnSequenceBar.getActiveEntity(), itemIndex = -1;
-        if (e != null && !isInputLocked() && ::Autopilot.quickSwitch && "querySwitchableItems" in e) itemIndex = index - e.getSkills().queryActives().len();
+        if (e != null && !isInputLocked() && ::Autopilot.quickSwitch && "querySwitchableItems" in e)
+            itemIndex = index - e.getSkills().queryActives().len();
         if (itemIndex >= 0) {
             local items = e.querySwitchableItems();
             if(itemIndex < items.len()) swapToItem(e, items[itemIndex]);
