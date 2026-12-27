@@ -13,6 +13,8 @@ WorldCampfireScreenMainDialogModule.prototype.createSlot = function (_data, _i, 
 
     var self = this;
     var slot = _content.children("img").last();
+    // Locked slots and tools of Legends 20 aren't clickable
+    if (!$._data(slot[0], "events").click) return;
     slot.off("click");
     slot.click(function (event) {
         if (event.ctrlKey) {
