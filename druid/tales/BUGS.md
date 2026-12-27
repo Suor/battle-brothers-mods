@@ -56,6 +56,11 @@ now naming the bug; "passes" = regression test green. No bugs found by the tests
 ### KB3. `the index 'hackflows_druid' does not exist` in queue (load order) — fixed in 0.5.1
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/1061?tab=bugs&issue_id=1100338
 
+### KB4. `the index 'isBattleEnded' does not exist` on taking Beastform — fixed after 0.5.2
+- Source: found in the code 2026-12-27 after the same bug in Permanent Injuries (its KB3). After a battle fought since
+  the game's start `::Tactical.State` is null, not absent; the forbidden item was lost and the beast look not taken.
+- DR-KB4 failed before the fix, passes now.
+
 ## Not bugs / skipped
 
 - Feature requests: Legends unsupported, vague perk descriptions, a question about druids with the Necromancer origin

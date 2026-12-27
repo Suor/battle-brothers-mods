@@ -8,7 +8,7 @@ local def = ::Druid;
 def.relocateItem <- function (_actor, _item) {
     local items = _actor.getItems();
     items.unequip(_item);
-    if ("State" in ::Tactical && !::Tactical.State.isBattleEnded() && _actor.isPlacedOnMap()) {
+    if (_actor.isPlacedOnMap() && !::Tactical.State.isBattleEnded()) {
         _item.drop(_actor.getTile());
     } else if (_item.isAllowedInBag() && items.hasEmptySlot(::Const.ItemSlot.Bag)) {
         items.addToBag(_item);
