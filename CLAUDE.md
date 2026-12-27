@@ -20,7 +20,7 @@ make status         # Mods with unreleased commits or uncommitted changes
 make cl             # Their unreleased commits
 ```
 
-Settings are in `.env` here: `DATA_DIR`, `LOG_FILE`, `NEXUSMODS_KEY`; see `.env.sample`.
+Settings are in `.env` here, see `.env.sample`; the workshop's own ones are in `../.env.sample`.
 
 GitHub Actions make the release zip from a checkout of this repo alone, by the second part of
 `Makefile.common`.
