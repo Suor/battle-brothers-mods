@@ -145,6 +145,8 @@ if ("dofile" in gt) {
                     Saturation = 1.0
                     setBrightness = @(b) b
                     Visible = true
+                    HasBrush = false
+                    setBrush = @(b) b
                 }
             }
             function getSkills() {

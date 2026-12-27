@@ -42,6 +42,19 @@ local Config = se.Config <- {
         name = Str.cutprefix(name, "Ancient ");
         return name;
     }
+    // The emblem on a quirked enemy's plate, as a champion has a skull
+    Emblems = {
+        Big = "bull"
+        Fast = "snake"
+        Fearless = "heart"
+        Furious = "snarl"
+        Sly = "fox"
+        Stubborn = "hand"
+        Dreadful = "mask"
+        Cursed = "cracked"
+        Headshot = "headshot"
+        Quickshot = "arrows"
+    }
 }
 
 
@@ -839,6 +852,16 @@ Util.extend(se, {
         if ("ResurrectionValue" in e.m) e.m.ResurrectionValue *= quirk.XPMult; // More valuable
 
         quirk.apply(e);
+
+        // The quirk's plate, a champion's own goes first; orcs' is wider, fit to their socket
+        if (e.hasSprite("miniboss") && !e.getSprite("miniboss").HasBrush
+                && quirk.pp in Config.Emblems) {
+            local socket = e.hasSprite("socket") ? e.getSprite("socket") : null;
+            local orc = socket != null && socket.HasBrush
+                && socket.getBrush().Name == "bust_base_orcs";
+            e.getSprite("miniboss").setBrush("se_" + Config.Emblems[quirk.pp]
+                + (orc ? "_greenskins" : ""));
+        }
 
         // Update from base properties to current and e.m.*
         e.m.Skills.update();

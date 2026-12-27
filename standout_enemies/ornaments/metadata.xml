@@ -1,0 +1,22 @@
+<brush name="gfx/standout_enemies.png" version="17" b1="2" b5="0">
+  <sprite id="se_arrows" offsetY="35" width="140" height="248" img="se_arrows.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_arrows_greenskins" offsetY="35" width="174" height="214" img="se_arrows_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_bull" offsetY="35" width="140" height="248" img="se_bull.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_bull_greenskins" offsetY="35" width="174" height="214" img="se_bull_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_cracked" offsetY="35" width="140" height="248" img="se_cracked.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_cracked_greenskins" offsetY="35" width="174" height="214" img="se_cracked_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_fox" offsetY="35" width="140" height="248" img="se_fox.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_fox_greenskins" offsetY="35" width="174" height="214" img="se_fox_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_hand" offsetY="35" width="140" height="248" img="se_hand.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_hand_greenskins" offsetY="35" width="174" height="214" img="se_hand_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_headshot" offsetY="35" width="140" height="248" img="se_headshot.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_headshot_greenskins" offsetY="35" width="174" height="214" img="se_headshot_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_heart" offsetY="35" width="140" height="248" img="se_heart.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_heart_greenskins" offsetY="35" width="174" height="214" img="se_heart_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_mask" offsetY="35" width="140" height="248" img="se_mask.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_mask_greenskins" offsetY="35" width="174" height="214" img="se_mask_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_snake" offsetY="35" width="140" height="248" img="se_snake.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_snake_greenskins" offsetY="35" width="174" height="214" img="se_snake_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_snarl" offsetY="35" width="140" height="248" img="se_snarl.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_snarl_greenskins" offsetY="35" width="174" height="214" img="se_snarl_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+</brush>
