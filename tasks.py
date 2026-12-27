@@ -73,8 +73,9 @@ def install_all():
         run(*(["make", "-sC", dir] if own else [sys.executable, mod.ROOT / "bb.py", "-d", dir]),
             "install", stdin=subprocess.DEVNULL)
 
-    makefiles = sorted((mod.ROOT / "3rdparty").glob("*/Makefile"))
-    fixed = [m.parent for m in makefiles if re.search("MOD_NAME.*_FIXED", m.read_text())]
+    others = sorted(p.parent.parent for p in mod.ROOT.glob("3rdparty/*/scripts/!mods_preload"))
+    fixed = [d for d in others if (d / "Makefile").exists()
+             and re.search("MOD_NAME.*_FIXED", (d / "Makefile").read_text())]
     rows = subprocess.run([sys.executable, SCRIPTS / "originals.py", data, *fixed],
                           capture_output=True, text=True, check=True).stdout.splitlines()
     for dir, path in ((Path(p) for p in row.split("\t")) for row in rows):
@@ -90,9 +91,8 @@ def install_all():
         done.append(f"{dir.name} instead of {path.name}")
 
     siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console")]
-    for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings,
-                *(m.parent for m in makefiles)]:
-        if not any((dir / f).exists() for f in ("Makefile", "tasks.py")):
+    for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings, *others]:
+        if not dir.exists():
             continue
         mod.set_dir(dir)
         find = lambda: next(iter(installed("mod_" + mod.MOD_NAME) or installed(mod.MOD_NAME)), None)
