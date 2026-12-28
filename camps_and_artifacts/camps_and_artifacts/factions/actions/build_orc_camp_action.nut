@@ -1,5 +1,5 @@
-::mods_hookExactClass("factions/actions/build_orc_camp_action", function(cls) {
-    cls.onUpdate = function( _faction ) {
+::CampsAndArtifacts.mh.hook("scripts/factions/actions/build_orc_camp_action", function(q) {
+    q.onUpdate = @() function( _faction ) {
         local max = 1 + 12; // 1 + compensates weird logic there
 
         if (this.World.FactionManager.isGreenskinInvasion()
@@ -14,11 +14,10 @@
         this.m.Score = 2;
     }
 
-    local onExecute = cls.onExecute;
-    cls.onExecute = function (_faction) {
+    q.onExecute = @(__original) function (_faction) {
         // logInfo("build_orc_camp_action")
         // 20% chance to build our special camp
-        if (::Math.rand(1, 5) > 1) {onExecute(_faction); return}
+        if (::Math.rand(1, 5) > 1) {__original(_faction); return}
         // logInfo("build_orc_camp_action SPECIAL")
 
         local camp;

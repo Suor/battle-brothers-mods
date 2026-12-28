@@ -39,13 +39,13 @@ Should be highly compatible with other mods. Tested and works with:
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 20 or newer.
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks].
 
 To use built-in russian translation will also need to install [Rosetta][] and the translation of the game itself, i.e.data_014 and fonts. Once this is done the mod will switch to Russian automatically.
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/678
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [Rosetta]: https://www.nexusmods.com/battlebrothers/mods/802
 
 [camps-old]: https://www.nexusmods.com/battlebrothers/mods/195

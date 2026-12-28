@@ -1,5 +1,5 @@
-::mods_hookExactClass("factions/actions/build_undead_camp_action", function(cls) {
-    cls.onUpdate = function( _faction ) {
+::CampsAndArtifacts.mh.hook("scripts/factions/actions/build_undead_camp_action", function(q) {
+    q.onUpdate = @() function( _faction ) {
         local max = 1 + 11 + (this.Const.DLC.Desert ? 4 : 0); // 1 + compensates weird logic there
 
         if (this.World.FactionManager.isUndeadScourge()
@@ -12,11 +12,10 @@
         this.m.Score = 2;
     }
 
-    local onExecute = cls.onExecute;
-    cls.onExecute = function (_faction) {
+    q.onExecute = @(__original) function (_faction) {
         // logInfo("build_undead_camp_action")
         // 17% chance to build our special camp
-        if (::Math.rand(1, 6) > 1) {onExecute(_faction); return}
+        if (::Math.rand(1, 6) > 1) {__original(_faction); return}
         // logInfo("build_undead_camp_action SPECIAL")
 
         local camp;

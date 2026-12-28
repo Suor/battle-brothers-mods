@@ -43,8 +43,9 @@ mod.createRandomName <- function () {
 
 foreach (file in ::IO.enumerateFiles("camps_and_artifacts/config")) ::include(file);
 
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
-::mods_queue(mod.ID, "mod_msu(>=1.6.0), >mod_legends", function () {
+mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
+mod.mh.require("mod_msu >= 1.6.0");
+mod.mh.queue(">mod_msu", ">mod_legends", function () {
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
     mod.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods,
       "https://www.nexusmods.com/battlebrothers/mods/678");
@@ -54,19 +55,18 @@ foreach (file in ::IO.enumerateFiles("camps_and_artifacts/config")) ::include(fi
     );
     mod.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.GitHubTags);
 
-    mod.Mods.SatoBalance <- ::mods_getRegisteredMod("sato_balance_mod");
-    mod.Mods.Reforged <- ::mods_getRegisteredMod("mod_reforged");
+    mod.Mods.SatoBalance <- ::Hooks.hasMod("sato_balance_mod");
+    mod.Mods.Reforged <- ::Hooks.hasMod("mod_reforged");
 
     // Add Artifact type and hack the func to show Artifact, not "Famed Item, Artifact"
     ::Const.Items.addNewItemType("Artifact", "Artifact");
-    ::mods_hookExactClass("items/item", function (cls) {
-            local getDescription = cls.getDescription;
-            cls.getDescription = function () {
-                if (!(this.m.ItemType & ::Const.Items.ItemType.Artifact)) return getDescription();
+    mod.mh.hook("scripts/items/item", function (q) {
+            q.getDescription = @(__original) function () {
+                if (!(this.m.ItemType & ::Const.Items.ItemType.Artifact)) return __original();
 
                 local named = this.m.ItemType & ::Const.Items.ItemType.Named;
                 this.m.ItemType -= named;
-                local ret = getDescription();
+                local ret = __original();
                 this.m.ItemType += named;
                 return ret;
             }
@@ -77,9 +77,8 @@ foreach (file in ::IO.enumerateFiles("camps_and_artifacts/config")) ::include(fi
     ::include("camps_and_artifacts/entity/world/locations/orc_fortress_location");
     ::include("camps_and_artifacts/rosetta_ru");
 
-    ::mods_hookExactClass("entity/world/location", function(cls) {
-        local onSpawned = cls.onSpawned;
-        cls.onSpawned = function () {
+    mod.mh.hook("scripts/entity/world/location", function(q) {
+        q.onSpawned = @(__original) function () {
             logWarning("Spawned " + this.ClassName + " resources " + this.m.Resources);
             local nearestSettlement = 9000;
             local myTile = this.getTile();
@@ -101,15 +100,14 @@ foreach (file in ::IO.enumerateFiles("camps_and_artifacts/config")) ::include(fi
                     return // no more loot
                 }
             }
-            onSpawned()
+            __original()
         }
     })
 
     // Make it do auto time reset
-    ::mods_hookExactClass("skills/effects/chilled_effect", function (cls) {
-        local onRefresh = "onRefresh" in cls ? cls.onRefresh : cls.skill.onRefresh;
-        cls.onRefresh <- function () {
-            onRefresh();
+    mod.mh.hook("scripts/skills/effects/chilled_effect", function (q) {
+        q.onRefresh = @(__original) function () {
+            __original();
             this.resetTime();
         }
     })
