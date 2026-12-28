@@ -3,6 +3,9 @@
 // needs: ui
 
 local perks = "Screens.WorldCharacterScreen.mRightPanelModule.mPerksModule";
+// The game ignores a call to show the screen while it fades, by the page's own clock
+local isClosed = @(t) !::World.State.m.CharacterScreen.isVisible()
+    && !::World.State.m.CharacterScreen.isAnimating();
 
 // Perks of the bro's tree in a group, weapon or not, sharing no other group
 local function groupPerks(_t, _weapon, _n) {
@@ -37,7 +40,7 @@ test("each taken perk makes its group +100% likelier", function (t) {
 
     foreach (id in [weapon[0], weapon[1], other[0]]) bro.unlockPerk(id);
     ::World.State.m.CharacterScreen.hide();
-    yield t.frames(30);
+    yield t.until(isClosed, 600, "the screen is closed");
     ::World.State.showCharacterScreen();
     yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) { return p.ID == '" + other[0] + "' && p.Unlocked })");
     t.near(weightOf(t, weapon[2]), 3.0, 0.001, "two of its weapon group taken");
@@ -60,7 +63,7 @@ test("Professional is 3x likelier until any weapon perk is taken", function (t) 
 
     bro.unlockPerk(weapon[0]);
     ::World.State.m.CharacterScreen.hide();
-    yield t.frames(30);
+    yield t.until(isClosed, 600, "the screen is closed");
     ::World.State.showCharacterScreen();
     yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) {"
         + " return p.ID == '" + weapon[0] + "' && p.Unlocked })");
