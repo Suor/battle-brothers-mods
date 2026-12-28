@@ -26,3 +26,10 @@ local pairs = [
     }
 ]
 ::Rosetta.add(rosetta, pairs);
+::Rosetta.add(rosetta, {js = true}, [
+    // The button in the dialog before a battle, world_combat_dialog.js
+    {
+        en = "Prepare!"
+        ru = "Подготовиться!"
+    }
+]);
