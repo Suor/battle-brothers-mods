@@ -11,6 +11,12 @@ local Beastmaster = "background.companions_beastmaster";
 // a large city
 local City = "A large city surrounded by lush green meadows, orchards and fields. "
     + "Food stocks are usually filled to the brim.";
+// the first of each of AC's lists
+local Warport = "This massive citadel guards a warport and the surrounding trade routes. "
+    + "It is a seat of power for nobility and home to a large garrison.";
+local ForestKeep = "This mighty stone keep surrounded by forest acts as a base of operations "
+    + "in the area.";
+local LumberHamlet = "A village living off of lumber and everything the forest offers.";
 
 local function inTown(_description, _fn) {
     local town = ::Tales.townWith("building.marketplace"), was = town.m.Description;
@@ -57,16 +63,30 @@ test("a beastmaster is whole: talents, traits, HP", function (t) {
         "[talents, full HP, levels up]");
 });
 
-test("a large city drafts houndmasters, twice as likely, once", function (t) {
-    inTown(City, function (town) {
+test("a houndmaster hired in a warport or a forest keep is a beastmaster", function (t) {
+    foreach (place in [Warport, ForestKeep])
+        t.eq(hireIn(place).getBackground().getID(), Beastmaster, place);
+});
+
+// What a town with _drafts ends up with, updated twice
+local function draftsOf(_description, _drafts) {
+    return inTown(_description, function (town) {
         local was = town.m.DraftList;
-        town.m.DraftList = ["farmhand_background", "miller_background"];
+        town.m.DraftList = clone _drafts;
         town.updateRoster(true);
         town.updateRoster(true);
-        t.eq(town.m.DraftList, ["farmhand_background", "miller_background",
-            "houndmaster_background", "houndmaster_background"]);
+        local ret = town.m.DraftList;
         town.m.DraftList = was;
+        return ret;
     });
+}
+
+test("some towns draft houndmasters, large ones twice as likely, once", function (t) {
+    local Dogs = "houndmaster_background", Farm = "farmhand_background";
+    foreach (row in [[City, [Farm, Dogs, Dogs]], [Warport, [Farm, Dogs, Dogs]],
+            [ForestKeep, [Farm, Dogs]], [LumberHamlet, [Farm, Dogs]], ["A village.", [Farm]]])
+        t.eq(draftsOf(row[0], [Farm]), row[1], row[0]);
+    t.eq(draftsOf(City, [Dogs, Farm]), [Dogs, Farm], "drafted already");
 });
 
 test("companions add to the company's strength", function (t) {

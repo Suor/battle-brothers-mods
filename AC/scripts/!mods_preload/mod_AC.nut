@@ -530,14 +530,15 @@ mod.queue(function()
 	{
 		q.updateRoster = @(__original) function(_force = false)
 		{
-			if (!this.m.DraftList.find("houndmaster_background"))
+			if (this.m.DraftList.find("houndmaster_background") == null)
 			{
-				if (BeastmasterSettlementsLarge.find(this.m.Description))
+				if (BeastmasterSettlementsLarge.find(this.m.Description) != null)
 				{
 					this.m.DraftList.append("houndmaster_background");
 					this.m.DraftList.append("houndmaster_background");
 				}
-				else if (BeastmasterSettlementsMedium.find(this.m.Description) || HoundmasterSettlementsSmall.find(this.m.Description))
+				else if (BeastmasterSettlementsMedium.find(this.m.Description) != null
+					|| HoundmasterSettlementsSmall.find(this.m.Description) != null)
 				{
 					this.m.DraftList.append("houndmaster_background");
 				}
@@ -669,7 +670,10 @@ mod.queue(function()
 		q.setStartValuesEx = @(__original) function(_backgrounds, _addTraits = true)
 		{
 			__original(_backgrounds, _addTraits);
-			if (this.m.Background.m.ID == "background.houndmaster" && this.World.State.getCurrentTown() != null && (BeastmasterSettlementsLarge.find(this.World.State.getCurrentTown().m.Description) || BeastmasterSettlementsMedium.find(this.World.State.getCurrentTown().m.Description)))
+			local town = this.World.State.getCurrentTown();
+			if (this.m.Background.m.ID == "background.houndmaster" && town != null
+				&& (BeastmasterSettlementsLarge.find(town.m.Description) != null
+					|| BeastmasterSettlementsMedium.find(town.m.Description) != null))
 			{
 				this.m.Background = null;
 				this.m.Title = "";
