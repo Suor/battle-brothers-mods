@@ -1,12 +1,16 @@
 """Tasks for all my mods, the sibling repos too: ../tasks.py links here."""
+import fcntl
 import os
 import re
+import shlex
 import shutil
+import socket
 import subprocess
 import sys
 from pathlib import Path
 
 import base
+import config
 import mod
 from build import git, has_repo, installed, is_known, run
 
@@ -108,6 +112,58 @@ def install_all():
     parts = [(len(done), "installed"), (fresh, "up to date"),
              (busy, "NOT REPLACED, the game is running")]
     print("DONE: " + ", ".join(f"{n} mod{'s' * (n != 1)} {what}" for n, what in parts if n))
+
+
+PLAYED_ON = "suor-x1n", "x1n"  # the laptop I play on and its name in ssh
+HEALTH = Path("~/.cache/bbm-health").expanduser()
+
+
+def health():
+    """load my last campaign with all the mods as install would leave them, the game isn't touched
+
+    In both the engine and the original game. The mods are those I play with, ours are built anew.
+    """
+    HEALTH.mkdir(parents=True, exist_ok=True)
+    lock = open(HEALTH / "lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    data = HEALTH / "data"
+    _fetch_played(data)
+    shutil.rmtree(HEALTH / "replaced_mods", ignore_errors=True)
+    run(sys.executable, mod.ROOT / "bb.py", "-d", MODS, "install",
+        env=os.environ | {"DATA_DIR": str(data)}, stdin=subprocess.DEVNULL)
+    tale = [sys.executable, mod.ROOT / "bbtales/bbtales.py", "--data", data,
+            SCRIPTS / "tale_health.nut", "--env"]
+    runs = {name: subprocess.Popen([*tale, env], stdin=subprocess.DEVNULL, text=True,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            for name, env in (("engine", "ui"), ("original game", "game"))}
+    for name, p in runs.items():
+        print(RULE.format(name), p.communicate()[0], sep="\n", flush=True)
+    if bad := [name for name, p in runs.items() if p.returncode]:
+        sys.exit("BROKEN in the " + " and the ".join(bad))
+    print("HEALTHY")
+
+
+# My data dir and last campaign, the ones fetched before if the laptop I play on is offline
+def _fetch_played(to):
+    data, (host, name) = config.data_dir(), PLAYED_ON
+    saves = (data.parents[2] / f"compatdata/{config.APPID}/pfx/drive_c/users/steamuser"
+             / "Documents/Battle Brothers/savegames")
+    here = socket.gethostname() == host
+    find = f"cd {shlex.quote(str(saves))} && ls -t *.sav | grep -v '^MSU#' | head -1"
+    shell = ["sh", "-c"] if here else ["ssh", "-o", "ConnectTimeout=5", name]
+    p = subprocess.run([*shell, find], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    campaign = p.stdout.strip()
+    if not campaign:
+        if not (HEALTH / "campaign.sav").exists():
+            sys.exit(f"Can't get the campaign and the mods I play with: {p.stderr}")
+        print(f"WARNING: {name} is offline, its mods and campaign are those fetched before")
+        return
+    print(f"Campaign: {campaign}")
+    root = "" if here else f"{name}:"
+    # Files same here are linked, not sent: vanilla's archives are 1.6 GB
+    run("rsync", "-a", "--delete", "--include=/*.zip", "--include=/*.dat", "--include=/gfx/***",
+        "--exclude=*", *([] if here else [f"--link-dest={data}"]), f"{root}{data}/", f"{to}/")
+    run("rsync", "-a", f"{root}{saves / campaign}", HEALTH / "campaign.sav")
 
 
 # Has our commits on its main branch: a clone made for a PR is on a branch of its own
