@@ -61,11 +61,13 @@ test("artifacts keep their rolled stats across a real save (Reforged)", function
     t.eq(after, before, "stats after load");
 });
 
-// The artifact shield vs the named one of the same look, both under Reforged.
+// The artifact shield vs the named one of the same look (the crafted one
+// for a schrat's), both under Reforged.
 local ShieldPairs = [
     ["artifact_golden_round_shield", "named/named_golden_round_shield"],
     ["artifact_sipar_shield", "named/named_sipar_shield"],
     ["artifact_orc_heavy_shield", "named/named_orc_heavy_shield"],
+    ["artifact_schract_shield", "special/craftable_schrat_shield"],
 ];
 
 test("CA-KB6: artifact shields are at least as durable as named ones under Reforged", function (t) {

@@ -17,6 +17,10 @@ this.artifact_sipar_shield <- this.inherit("scripts/items/shields/artifact/artif
 		this.m.StaminaModifier = -18;
 		this.m.Condition = 60;
 		this.m.ConditionMax = 60;
+		if (::CampsAndArtifacts.Mods.Reforged) {
+			this.m.Condition = 300;
+			this.m.ConditionMax = 300;
+		}
 		this.randomizeValues();
 	}
 

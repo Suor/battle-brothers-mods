@@ -18,6 +18,8 @@ this.artifact_schract_shield <- this.inherit("scripts/items/shields/artifact/art
 		this.m.ConditionMax = 48;
 		if (::CampsAndArtifacts.Mods.Reforged) {
 			this.m.ReachIgnore = 3;
+			this.m.Condition = 180;
+			this.m.ConditionMax = 180;
 		}
 		this.randomizeValues();
 	}
