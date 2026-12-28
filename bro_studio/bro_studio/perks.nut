@@ -14,7 +14,7 @@ page.add(::BroStudio.SliderSetting("perksNth", "off", ["off" 5 4 3 2], null,
 page.add(::MSU.Class.SettingsDivider("perksDiv"));
 page.add(::MSU.Class.SettingsTitle("perksVeteranTitle", "Veterans"));
 
-page.add(::MSU.Class.RangeSetting("perksVeteran", 11, 1, 21, 1, "Veteran Level for Perks"));
+page.add(mod.veteranSetting("perksVeteran", 1, 21, "Veteran Level for Perks"));
 page.add(::MSU.Class.SettingsSpacer("perksVeteranSpacer", "35rem", "8rem"));
 
 page.add(::BroStudio.SliderSetting("perksVeteranNth", "off", ["off", 10, 5, 4, 3, 2, 1], null,

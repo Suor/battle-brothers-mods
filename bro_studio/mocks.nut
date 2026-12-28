@@ -83,6 +83,7 @@ local function makePage(name) {
         this.Name = _id;
         this.Value = vargv.len() > 0 ? vargv[0] : null;
     }
+    function addAfterChangeCallback(_callback) {}
     function setDescription(text) {this.Description = text}
     function lock(reason) {}
     function getValue() {return this.Value}

@@ -13,7 +13,7 @@ local mod = ::BroStudio <- {
 local mh = ::Hooks.register(mod.ID, mod.Version, mod.Name);
 mh.require("stdlib >= 2.7", "mod_msu >= 1.6.0");
 mh.conflictWith("mod_vap", "mod_ultrabros");
-mh.queue(">stdlib", ">mod_msu", ">mod_legends", function () {
+mh.queue(">stdlib", ">mod_msu", ">mod_legends", ">mod_vibe", function () {
     local Rand = ::std.Rand.using(::std.rng); // Use non Math rng generator to preserve seeds better
 
     mod.Mod <- ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
@@ -35,6 +35,14 @@ mh.queue(">stdlib", ">mod_msu", ">mod_legends", function () {
                 return elem;
             }
         }
+    }
+
+    // Overhauls move it, 11 comes from settings saved without them
+    mod.veteranSetting <- function (_id, _min, _max, _name) {
+        local last = ::Const.XP.MaxLevelWithPerkpoints;
+        local setting = ::MSU.Class.RangeSetting(_id, last, _min, _max, 1, _name);
+        setting.addAfterChangeCallback(function (_) { if (Value == 11) Value = last; });
+        return setting;
     }
 
     ::include("bro_studio/rosetta_ru");

@@ -35,3 +35,12 @@ test("BS-KB4 legends: an injured hired recruit fights and survives a load", func
     yield t.load("bs_lg");
     t.eq(t.roster().len(), 4, "roster after load");
 });
+
+test("veteran levels start after 12, the last one with a perk in Legends", function (t) {
+    local ids = ["perksVeteran" "attrsVeteran"];
+    t.eq(ids.map(@(id) ::BST.setting(id).getValue()), [12 12]);
+    // Saved by an older version
+    foreach (id in ids) ::BST.setting(id).set(11, false, false);
+    t.eq(ids.map(@(id) ::BST.setting(id).getValue()), [12 12]);
+    t.eq([11 12 13].map(::BroStudio.extraPerks), [0 0 0]);
+});
