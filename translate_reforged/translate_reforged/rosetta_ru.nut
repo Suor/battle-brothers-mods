@@ -11213,6 +11213,8 @@ local pairs = [
     // FILE: mod_reforged/ui/reforged_js_connection.nut
     // en = "ReforgedJSConnection"
     // en = "entity"
+    // FILE: scripts/!mods_preload/mod_reforged_assets/mod_reforged_assets_registration.nut
+    // en = "Reforged Mod Assets"
     // FILE: scripts/!mods_preload/mod_reforged.nut
     // en = "Reforged Mod"
     // en = "AI"
