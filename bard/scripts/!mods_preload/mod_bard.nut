@@ -29,7 +29,6 @@ local def = ::Bard <- {
     Origin = {
         ID = "scenario.bard"
         Relation = {Home = 30, Min = 35, Max = 65}
-        MendMult = 4.0
         FameMult = 1.5
         CostMults = {
             ["background.brawler"] = 0.7,

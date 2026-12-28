@@ -5,7 +5,7 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
     function create() {
         this.m.ID = ::Bard.Origin.ID;
         this.m.Name = "The Merry Band";
-        this.m.Description = "[p=c][img]gfx/ui/events/event_26.png[/img][/p][p]Four northerners, one horn and a tavern that will not have you back. There is coin to be made with a sword, and a song to be made of it.\n\n[color=#bcad8c]Songs:[/color] Your bard can sing in taverns. Take the coins or buy everyone a round and make friends. Sing there again with no new battle to sing of, and it may end in a brawl.\n[color=#bcad8c]Loud Fame:[/color] Relations change by half more, for better or worse, but bad ones mend much faster.\n[color=#bcad8c]Rowdy Lot:[/color] Brawlers and barbarians hire on for less, monks and witch hunters want more. Barbarians look for work in northern towns.[/p]";
+        this.m.Description = "[p=c][img]gfx/ui/events/event_26.png[/img][/p][p]Four northerners, one horn and a tavern that will not have you back. There is coin to be made with a sword, and a song to be made of it.\n\n[color=#bcad8c]Songs:[/color] Your bard can sing in taverns. Take the coins or buy everyone a round and make friends. Sing there again with no new battle to sing of, and it may end in a brawl.\n[color=#bcad8c]Loud Fame:[/color] Relations change by half more, for better or worse.\n[color=#bcad8c]Rowdy Lot:[/color] Brawlers and barbarians hire on for less, monks and witch hunters want more. Barbarians look for work in northern towns.[/p]";
         this.m.Difficulty = 2;
         this.m.Order = 61;
     }
@@ -97,11 +97,6 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
             ::Music.setTrackList(["music/barbarians_02.ogg"], ::Const.Music.CrossFadeTime);
             ::World.Events.fire("event.bard_scenario_intro");
         }, null);
-    }
-
-    // The negotiator sets it before us
-    function onInit() {
-        ::World.Assets.m.RelationDecayBadMult *= ::Bard.Origin.MendMult;
     }
 
     function onBattleWon(_loot) {

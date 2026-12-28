@@ -72,20 +72,20 @@ test("a bard with a horn and three northerners, one bruised", function (t) {
 test("starts in the north by a town of 30, others are 35 to 65", function (t) {
     local town = nearest(), all = relations();
     t.eq(town.m.IsBardNorthern, true);
-    // A new campaign lives through a day, bad relations have mended by 1
-    t.eq(relation(town.getFaction()), 31.0);
-    t.eq([all[0], all[1] >= 35, all.top() <= 65], [31.0, true, true]);
+    // A new campaign lives through a day, bad relations have mended a bit
+    t.eq(relation(town.getFaction()), 30.25);
+    t.eq([all[0], all[1] >= 35, all.top() <= 65], [30.25, true, true]);
     t.eq([all[1] < 50, all.top() > 50], [true, true], "some worse, some better");
 });
 
-test("bad relations mend 4 times faster, good ones fade as ever", function (t) {
+test("relations drift to the middle as ever", function (t) {
     local f = ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement)[0];
     f.setPlayerRelation(30.0);
     f.normalizeRelation();
     local bad = f.getPlayerRelation();
     f.setPlayerRelation(60.0);
     f.normalizeRelation();
-    t.eq([bad, f.getPlayerRelation()], [31.0, 59.75]);
+    t.eq([bad, f.getPlayerRelation()], [30.25, 59.75]);
 });
 
 test("loud fame: relations change by half more both ways", function (t) {
