@@ -96,7 +96,7 @@ found no bugs beyond the reported ones.
   Handgonne isn't Famed` passes): no Named/Artifact flag, no "Famed" in the tooltip. The report also had SSU, which
   doesn't boot on Legends 19.4.
 
-### KB16. Legends: artifact armor isn't layered, big camps use static vanilla spawn lists — an acknowledged limitation (hackflow considers dropping armor for Legends)
+### KB16. Legends: artifact armor isn't layered, big camps use static vanilla spawn lists — a limitation until full Legends support
 - Sources: Legends thread https://discord.com/channels/547043336465154049/1167322754991800390/1522381465512443979
   (hackflow 2026-07-02: "maybe I should just drop weapons and ammo only for Legends. Unless someone will implement and
   test layered armors"), .../1522579506345545788 ("aside from SSU and armor being not layered it works"),
@@ -110,8 +110,8 @@ found no bugs beyond the reported ones.
 - Suspected code: `camps_and_artifacts/scripts/items/armor/artifact/artifact_armor.nut` (vanilla `armor` base);
   static party definitions in `camps_and_artifacts/camps_and_artifacts/config/spawnlist_*.nut`.
 - Test, expected to fail: `legends_bugs_ca::CA-KB16 legends: artifact body armors are Legends
-  layered armor`: all 9 are vanilla `armor`. The garrison part isn't tested. What to do about the
-  armor is Q1 of `PLAN_legends.md`.
+  layered armor`: all 9 are vanilla `armor`. The garrison part isn't tested. The armor stays as it is until
+  full Legends support is done, see Q1 of `PLAN_legends.md`.
 - Its third part, armor attachments, is fixed after 3.6.2: each of the 8 vanilla ones the camps
   dropped threw `the index '-1' does not exist` when used on layered armor. Under Legends camps drop
   its own `legend_*_upgrade` instead; vanilla ones already in a stash stay unusable. Test:

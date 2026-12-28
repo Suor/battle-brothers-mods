@@ -28,7 +28,7 @@ test("CA-KB7 legends: a plain Handgonne isn't Famed", function (t) {
 
 // #16: artifact armor isn't Legends' layered armor; vanilla attachments from camp loot don't fit layered armor.
 test("CA-KB16 legends: artifact body armors are Legends layered armor",
-     {xfail = "a known limitation, how to lift it is an open question of PLAN_legends.md"},
+     {xfail = "stays so until full Legends support is done"},
      function (t) {
     local notLayered = [];
     foreach (s in ::CAT.artifactScripts("armor/")) {

@@ -6,7 +6,8 @@ this.artifact_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		APTooltip = ""
 		APID = ""
 		UseRandomName = true
-		Upgrades = []  // no layers, Legends' perks look through them
+		// Stays without layers until full Legends support is done, its perks look through them
+		Upgrades = []
 	},
 	function create()
 	{

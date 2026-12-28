@@ -49,7 +49,7 @@
 1. Done. Attachments swap under Legends. Check: CA-KB16 attachments test passes on Legends 19.4.23
    and 20.0.0 with the legend paths; vanilla and Reforged tales still pass.
 2. The crash and unloadable saves are fixed by an empty `Upgrades` in `artifact_armor` and
-   `artifact_helmet`, whatever Q1's answer. The rest: artifact armor/helmets under Legends, per Q1.
+   `artifact_helmet`, whatever Q1's answer. The rest waits for full Legends support, per Q1.
    Check: CA-KB18 passes on both Legends versions, including the save/load, and once in `--env
    game`; CA-KB16 armor test passes or is rewritten to match the chosen approach.
 3. Done, `tales/tale_saves_legends.nut`. Saves with already-dropped vanilla artifacts under Legends,
@@ -58,6 +58,7 @@
 
 ## Open questions
 
-- Q1. What artifact armor and helmets are to be under Legends: layered (Breaky's "hook named items":
-  base them on Legends' named layered items), left single-piece as now, or not dropped.
+- Q1. Answered on 2026-12-28: artifact armor and helmets stay single-piece until full Legends
+  support is done. An option for then: layered (Breaky's "hook named items": base them on Legends'
+  named layered items).
 - Q2. Answered: saves made unloadable by Fact 4 load with stage 2's fix, nothing to convert.
