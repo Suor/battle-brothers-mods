@@ -500,7 +500,7 @@ local function minstrels(_north) {
     town.m.IsBardNorthern = _north;
     town.m.DraftList = ["minstrel_background"];
     local ret = [];
-    for (local i = 0; i < 100 && ret.len() < 20; i++) {
+    for (local i = 0; i < 1000 && ret.len() < 20; i++) {
         roster.clear();
         town.updateRoster(true);
         local all = roster.getAll().filter(
