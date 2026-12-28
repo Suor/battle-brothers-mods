@@ -26,7 +26,7 @@ test("CA-KB7 legends: a plain Handgonne isn't Famed", function (t) {
     t.eq(text.find("Famed"), null, "CA-KB7: tooltip has no 'Famed'");
 });
 
-// #16: artifact armor isn't Legends' layered armor; vanilla attachments from camp loot don't fit layered armor.
+// #16: artifact armor stays without Legends' layers until full Legends support is done.
 test("CA-KB16 legends: artifact body armors are Legends layered armor",
      {xfail = "stays so until full Legends support is done"},
      function (t) {
