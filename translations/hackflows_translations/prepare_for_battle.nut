@@ -30,6 +30,6 @@ local pairs = [
     // The button in the dialog before a battle, world_combat_dialog.js
     {
         en = "Prepare!"
-        ru = "Подготовиться!"
+        ru = "Готовься!"
     }
 ]);

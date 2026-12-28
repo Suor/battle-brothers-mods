@@ -8,7 +8,7 @@ test("the button to prepare for battle is in Russian", function (t) {
     yield t.until(@() !::World.State.getMenuStack().hasBacksteps(), 300, "the world map idle");
     ::World.State.m.CombatDialog.show([], ["banner_01"], ["banner_02"], true, true, "", null, "Отступить!");
     yield t.untilJs("$('.world-combat-dialog .l-prepare-button').length > 0");
-    t.eq(t.js("$('.world-combat-dialog .l-prepare-button').text()"), "Подготовиться!");
+    t.eq(t.js("$('.world-combat-dialog .l-prepare-button').text()"), "Готовься!");
     if (t.env == "app") {
         yield t.frames(60);
         t.probe("shot", t.shot("prepare"));
