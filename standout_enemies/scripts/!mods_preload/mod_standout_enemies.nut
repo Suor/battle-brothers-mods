@@ -527,9 +527,9 @@ Strategy = se.Strategy <- {
 
             local quirks = [];
             switch (Rand.weighted([75, 33, 100], ["sly", "fast", "mixed"])) {
-                case "sly": quirks = array(num, Quirk.Sly);
-                case "fast": quirks = array(num, Quirk.Fast);
-                case "mixed": quirks = Rand.choices(num, [Quirk.Fast, Quirk.Sly, Quirk.Sly]);
+                case "sly": quirks = array(num, Quirk.Sly); break;
+                case "fast": quirks = array(num, Quirk.Fast); break;
+                case "mixed": quirks = Rand.choices(num, [Quirk.Fast, Quirk.Sly, Quirk.Sly]); break;
             }
             return stats.grow(plan, quirks, [1], ["goblin"]);
         }

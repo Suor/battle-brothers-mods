@@ -31,6 +31,11 @@ None.
 
 ## Fixed
 
+### KB6. Goblin parties always got a mix of Agile and Sly, never all of one — fixed after 1.4.1
+- Found by reading the code on 2026-12-28, no reports: the `switch` picking a party's quirks had no
+  `break`.
+- Test: `core::SE-KB6: goblins of a party are all Sly, all Agile or mixed`
+
 ### KB5. A wolf who lost its rider had no quirk of his, a demounted goblin had it but not in his name — fixed after 1.4.1
 - Asked by the author on 2026-12-28, no reports. The risen dead, a brother and other humans among
   them, had it right.

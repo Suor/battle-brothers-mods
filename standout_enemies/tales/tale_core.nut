@@ -94,3 +94,17 @@ test("SE-KB2: a status-resistant target resists the curse without an error", fun
     ])});
     t.eq(errors, [], "no errors applying the curse 20 times");
 });
+
+test("SE-KB6: goblins of a party are all Sly, all Agile or mixed", function (t) {
+    local se = ::StandoutEnemies, seen = {};
+    local troop = {Script = "scripts/entity/tactical/enemies/goblin_fighter", Variant = 0};
+    local party = {m = {Troops = array(100, troop)}, getName = @() "Goblins",
+        getFaction = @() 0};
+    local stats = se.partyStats(party);
+    for (local i = 0; i < 200; i++) {
+        local quirks = se.Strategy.Goblin.getPlan(stats, 0.4).goblin;
+        local sly = quirks.filter(@(_, q) q == se.Quirk.Sly).len();
+        seen[sly == quirks.len() ? "sly" : sly == 0 ? "fast" : "mixed"] <- true;
+    }
+    t.eq(seen, {sly = true, fast = true, mixed = true}, "parties met");
+});
