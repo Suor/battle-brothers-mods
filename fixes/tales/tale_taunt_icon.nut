@@ -15,7 +15,7 @@ local function catchIcons(t) {
     }
 }
 
-test("a taunt shows on the taunter, then on the taunted, once", function (t) {
+test("a taunt shows on the taunter, then falls on the taunted, once", function (t) {
     t.state.icons <- null;
     t.state.at <- null;
     t.state.want <- null;
@@ -38,7 +38,7 @@ test("a taunt shows on the taunter, then on the taunted, once", function (t) {
         catchIcons(t);
         t.state.at = ::Time.getVirtualTimeF();
         t.state.want = [["still", "perk_38_active", me.getTile().ID],
-            ["still", "perk_38_active", foe.getTile().ID]];
+            ["falling", "perk_38_active", foe.getTile().ID]];
         t.ok(me.getSkills().getSkillByID("actives.taunt").use(foe.getTile()), "taunted");
     }});
     local icons = t.state.icons.slice(0, 2);

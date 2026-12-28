@@ -1,5 +1,5 @@
-// The taunted shows the same icon as the taunter, right after him: vanilla's own one is gone
-// in a moment, while all look at the taunter.
+// The taunted shows his icon right after the taunter: at once with his it's gone while all look
+// at the taunter.
 local Delay = 400;
 
 ::HackFixes.mh.hook("scripts/skills/effects/taunted_effect", function (q) {
@@ -9,9 +9,9 @@ local Delay = 400;
     }
     q.onAdded = @(__original) function () {
         __original();
-        m.Overlay = "perk_38_active";
         local show = function (_actor) {
-            if (_actor.isAlive() && _actor.isPlacedOnMap()) spawnOverlay(_actor, _actor.getTile());
+            if (!_actor.isAlive() || !_actor.isPlacedOnMap()) return;
+            spawnIcon("perk_38_active", _actor.getTile());
         }
         local actor = getContainer().getActor().get();
         ::Time.scheduleEvent(::TimeUnit.Virtual, Delay, show.bindenv(this), actor);
