@@ -5,6 +5,7 @@ this.cursed_effect <- this.inherit("scripts/skills/skill", {
     m = {
         Count = 1
         TurnsLeft = 3
+        Look = {}  // sprites' colors before the curse
         BonusTable = [0, 10, 19, 27, 34, 40, 45, 50, 65, 70, 75, 79, 83, 86, 88, 90]
     }
     function create() {
@@ -126,7 +127,7 @@ this.cursed_effect <- this.inherit("scripts/skills/skill", {
     }
 
     function onRemoved() {
-        this.updateAppearance(0);
+        this.restoreAppearance();
     }
 
     function onTurnEnd() {
@@ -151,16 +152,30 @@ this.cursed_effect <- this.inherit("scripts/skills/skill", {
 
     function updateAppearance(count) {
         local actor = this.getContainer().getActor();
-        local color = count > 0 ? "#777777" : "#ffffff";
         local brightness = Math.maxf(0.3, 1.0 - 0.07 * count);
+        local skin = ["head" "face" "body" "arms_icon" "shield_icon"];
+        local hair = ["hair" "beard" "beard_top"];
 
-        // Make black or normal
-        foreach (sprite in ["head" "face" "body" "arms_icon" "shield_icon"]) {
-            Mod.color(actor, sprite, color, brightness);
+        foreach (name in ::std.Util.concat(skin, hair)) {
+            if (!actor.hasSprite(name)) continue;
+            local sprite = actor.getSprite(name);
+            this.m.Look[name] <- {Color = sprite.Color, Saturation = sprite.Saturation};
         }
-        foreach (sprite in ["hair" "beard" "beard_top"]) {
-            if (actor.hasSprite(sprite))
-                actor.getSprite(sprite).setBrightness(count > 0 ? 0.1 : 1.0);
+
+        // Make black
+        foreach (name in skin) Mod.color(actor, name, "#777777", brightness);
+        foreach (name in hair) {
+            if (actor.hasSprite(name)) actor.getSprite(name).setBrightness(0.1);
+        }
+    }
+
+    // setBrightness() scales the color a sprite has, so it can't undo itself
+    function restoreAppearance() {
+        local actor = this.getContainer().getActor();
+        foreach (name, look in this.m.Look) {
+            local sprite = actor.getSprite(name);
+            sprite.Color = look.Color;
+            sprite.Saturation = look.Saturation;
         }
     }
 });
