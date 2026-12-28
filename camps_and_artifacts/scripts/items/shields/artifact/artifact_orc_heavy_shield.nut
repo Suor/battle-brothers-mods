@@ -20,8 +20,6 @@ this.artifact_orc_heavy_shield <- this.inherit("scripts/items/shields/artifact/a
 		this.m.FatigueOnSkillUse = 5;
 		if (::CampsAndArtifacts.Mods.Reforged) {
 			this.m.ReachIgnore = 3;
-			this.m.Condition = 300;
-			this.m.ConditionMax = 300;
 		}
 		this.randomizeValues();
 	}

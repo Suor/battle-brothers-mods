@@ -113,3 +113,20 @@ mod.mh.queue(">mod_msu", ">mod_legends", function () {
         }
     })
 })
+
+// Reforged's shields are several times more durable. It's a hook after its own ones, so mods
+// undoing them see our vanilla values before it.
+mod.mh.queue(">mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    foreach (name, value in {golden_round = 300.0 / 50, orc_heavy = 300.0 / 72,
+            schract = 180.0 / 48, sipar = 300.0 / 60}) {
+        local mult = value;
+        mod.mh.hook("scripts/items/shields/artifact/artifact_" + name + "_shield", function (q) {
+            q.create = @(__original) function () {
+                __original();
+                local max = ::Math.round(this.m.ConditionMax * mult) * 1.0;
+                this.m.Condition = this.m.ConditionMax = max;
+            }
+        });
+    }
+});

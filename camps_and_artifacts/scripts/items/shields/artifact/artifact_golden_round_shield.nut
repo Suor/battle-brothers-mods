@@ -17,10 +17,6 @@ this.artifact_golden_round_shield <- this.inherit("scripts/items/shields/artifac
 		this.m.StaminaModifier = -18;
 		this.m.Condition = 50;
 		this.m.ConditionMax = 50;
-		if (::CampsAndArtifacts.Mods.Reforged) {
-			this.m.Condition = 300;
-			this.m.ConditionMax = 300;
-		}
 		this.randomizeValues();
 	}
 

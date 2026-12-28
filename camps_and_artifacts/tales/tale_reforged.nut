@@ -82,6 +82,22 @@ test("CA-KB6: artifact shields are at least as durable as named ones under Refor
     t.eq(got, want, "CA-KB6: artifact durability >= named");
 });
 
+test("artifact shields are 300 or 180 durable under Reforged, twice that at most", function (t) {
+    foreach (name, was in {golden_round = 300, orc_heavy = 300, schract = 180, sipar = 300}) {
+        local plain = 0, rolled = 0, odd = [];
+        for (local i = 0; i < 40; i++) {
+            local m = ::new("scripts/items/shields/artifact/artifact_" + name + "_shield").m;
+            local got = m.ConditionMax;
+            if (got == was) plain++;
+            else if (got >= was * 1.75 && got <= was * 2) rolled++;
+            else odd.push(got);
+            if (m.Condition != got) odd.push([m.Condition, got]);
+        }
+        t.eq(odd, [], name);
+        t.ok(plain > 0 && rolled > 0, name + " is rolled: " + plain + " plain, " + rolled);
+    }
+});
+
 // KB2: in the user logs only under Hardened (tale_hardened_bugs_ca.nut).
 test("CA-KB2: city-state camp actions update without errors, also after a load",
      {needs = ["worldgen"]},
