@@ -145,6 +145,12 @@ local pairs = [
         en = "Skilled <s:str>"
         ru = "Умелый <s>"
     }
+    // The effect's, goes before the wider one of names
+    {
+        mode = "pattern"
+        en = "Cursed (x<count:int>)"
+        ru = "Проклят (x<count>)"
+    }
     {
         mode = "pattern"
         en = "Cursed <s:str>"
@@ -156,17 +162,16 @@ local pairs = [
     //     ru = "<item.getName()> value=<item.m.Value>"
     // }
     // FILE: scripts/skills/cursed_effect.nut
-    // {
-    //     mode = "pattern"
-    //     en = " (x<this.m.Count>)"
-    //     ru = " (x<this.m.Count>)"
-    // }
+    {
+        en = "Cursed"
+        ru = "Проклят"
+    }
     {
         plural = "turns"
         en = "This character is cursed. His ability to attack and defend decreased. The effect will slowly wear off over <turns:int_tag> more turn(s)."
-        n1 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветриться в течение <turns> хода."
-        n2 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветриться в течение <turns> ходов."
-        n5 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветриться в течение <turns> ходов."
+        n1 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветрится в течение <turns> хода."
+        n2 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветрится в течение <turns> ходов."
+        n5 = "Этот персонаж проклят. Его способность атаковать и защищаться снижена. Эффект выветрится в течение <turns> ходов."
     }
     // TODO: move this to common pack
     {
