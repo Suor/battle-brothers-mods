@@ -93,3 +93,36 @@ test("a necromancer drops a tome, a webknecht's eggs a webknecht", function (t) 
     t.eq(got, {necromancer = [1, T.TomeReanimation], spider_eggs = [1, T.Spider],
         bandit_thug = [0, null]}, "[rolls, dropped]");
 });
+
+local Dead = ["zombie", "zombie_bodyguard", "zombie_yeoman", "zombie_knight"];
+local function zombies() {
+    return ::Tales.hostiles().filter(@(_, e) ::isKindOf(e, "zombie")).len();
+}
+
+test("enemy dead raise the men they kill, the zombie's descendants too", function (t) {
+    ::Tales.toughen();
+    local got = t.state.got <- {claimed = {}, risen = 0};
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([function (t) {
+        local used = {}, enemy = ::Tales.hostiles()[0].getFaction();
+        foreach (script in Dead) {
+            local dead = ::Tales.spawn("scripts/entity/tactical/enemies/" + script,
+                ::Tales.freeTile(used), enemy);
+            local tile = ::Tales.freeTile(used);
+            local victim = ::Tales.spawn("scripts/entity/tactical/enemies/bandit_thug",
+                tile, enemy);
+            victim.kill(dead, ::Tales.attack(dead));
+            local corpse = tile.Properties.get("Corpse");
+            // vanilla marks a corpse to rise as no more resurrectable, others would raise it twice
+            t.state.got.claimed[script] <- [corpse.Faction == enemy, corpse.IsResurrectable];
+        }
+        t.state.before <- zombies();
+        t.state.round <- ::Time.getRound();
+    }], @(t) t.roster()[0], function (t) {
+        // they rise in 2-3 rounds
+        if (::Time.getRound() < t.state.round + 4) return false;
+        t.state.got.risen = zombies() - t.state.before;
+        return true;
+    })});
+    foreach (script in Dead) t.eq(got.claimed[script], [true, false], script);
+    t.eq(got.risen, Dead.len(), "risen");
+});
