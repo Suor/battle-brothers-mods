@@ -610,8 +610,11 @@ test("a drum takes both hands, is ours only in a brother's", function (t) {
     t.eq([b.getSkills().hasSkill(Drum), b.getSkills().hasSkill("actives.drums_of_war")],
         [true, false]);
     local steps = [function (t) {
+        local chance = ::Bard.Barbarian.Chance;
+        ::Bard.Barbarian.Chance = 0;
         local foe = ::Tales.spawn("scripts/entity/tactical/humans/barbarian_drummer",
             ::Tales.freeNear(t.state.bard), ::Tales.hostiles()[0].getFaction());
+        ::Bard.Barbarian.Chance = chance;
         t.state.out.foe <- [foe.getSkills().hasSkill(Drum),
             foe.getSkills().hasSkill("actives.drums_of_war"),
             held(foe, "Mainhand").m.IsDroppedAsLoot];
@@ -643,9 +646,9 @@ test("markets of the north sell a drum rarely, others never do", function (t) {
 });
 }
 
-local Thrall = "scripts/entity/tactical/humans/barbarian_thrall";
+local Drummer = "scripts/entity/tactical/humans/barbarian_drummer";
 
-test("one of the thralls may come with a horn, the band has no second", function (t) {
+test("a drummer may come with a horn, the band has no second such", function (t) {
     local out = t.state.out <- {};
     local steps = [function (t) {
         local taken = [], faction = ::Tales.hostiles()[0].getFaction(), horns = 0;
@@ -655,20 +658,23 @@ test("one of the thralls may come with a horn, the band has no second", function
         for (local i = 0; i < 3; i++) {
             local tile = ::Tales.freeNear(t.state.bard, taken);
             taken.push(tile.ID);
-            band.push(::Tales.spawn(Thrall, tile, faction));
+            band.push(::Tales.spawn(Drummer, tile, faction));
         }
         ::Bard.Barbarian.Chance = chance;
         t.state.out.horns <- band.map(@(a) a.getSkills().hasSkill(Horn));
-        t.state.out.armed <- held(band[0], "Mainhand") != null;
+        t.state.out.drums <- band.map(@(a) a.getSkills().hasSkill("actives.drums_of_war"));
+        t.state.out.fights <- band[0].getSkills().getAllSkillsOfType(::Const.SkillType.Active)
+            .filter(@(_, s) s.isAttack()).len() > 0;
         t.state.out.name <- band[0].getName();
         t.state.out.cost <- band[0].getSkills().getSkillByID(Horn).getCost();
         foreach (a in band) a.killSilently();
     }];
     yield battle(t, steps);
-    t.eq(out, {horns = [true, false, false], armed = true, name = "Barbarian Bard", cost = 5});
+    t.eq(out, {horns = [true, false, false], drums = [false, true, true],
+        fights = true, name = "Barbarian Bard", cost = 5});
 });
 
-local function toughenThralls() {
+local function toughenBand() {
     foreach (a in ::Tales.hostiles()) {
         a.getBaseProperties().Hitpoints += 1000;
         a.getSkills().update();
@@ -695,12 +701,13 @@ local function watchBard(_uses) {
 test("a barbarian bard blows his horn and fights", function (t) {
     ::Tales.toughen(null, true);
     t.state.uses <- {horn = 0, attack = 0};
-    local chance = ::Bard.Barbarian.Chance, band = [];
-    for (local i = 0; i < 3; i++)
+    local chance = ::Bard.Barbarian.Chance;
+    local band = [::Tales.unit("BarbarianDrummer", "humans/barbarian_drummer", 0)];
+    for (local i = 0; i < 2; i++)
         band.push(::Tales.unit("BarbarianThrall", "humans/barbarian_thrall", 0));
     ::Bard.Barbarian.Chance = 100;
     yield t.battle({entities = band, maxFrames = 40000,
-        player = ::Tales.scripted([toughenThralls],
+        player = ::Tales.scripted([toughenBand],
             @() ::Tales.hostiles()[0], @(t) watchBard(t.state.uses) && ::Time.getRound() > 9)});
     ::Bard.Barbarian.Chance = chance;
     local uses = t.state.uses;

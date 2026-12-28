@@ -13,7 +13,7 @@ local def = ::Bard <- {
     Horn = {Range = 3, Fatigue = 15}
     HasDrum = false
     Drum = {FatigueRelief = 8}
-    Barbarian = {Chance = 10}
+    Barbarian = {Chance = 25}
     Music = {
         Resolve = 15
         HornCost = 5
