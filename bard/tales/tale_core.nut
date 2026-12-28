@@ -625,7 +625,10 @@ test("the drum has its pictures, says what it does", function (t) {
     local b = drummer(), item = held(b, "Mainhand"), skill = b.getSkills().getSkillByID(Drum);
     t.eq([item.getIcon(), item.getIconLarge()],
         ["tools/bard_drum_70x70.png", "tools/bard_drum.png"]);
-    t.eq(skill.m.IconDisabled, "bard/active_drum_sw.png");
+    t.eq(item.getValue(), 200, "price");
+    // The game has the picture in a brush only
+    t.eq([skill.m.Icon, skill.m.IconDisabled],
+        ["bard/active_drum.png", "bard/active_drum_sw.png"]);
     local texts = skill.getTooltip().filter(@(_, r) r.id >= 10).map(@(r) r.text);
     local good = ::std.Text.positive;
     t.eq(texts, ["Allies within 4 tiles lose " + good(8) + " Fatigue",

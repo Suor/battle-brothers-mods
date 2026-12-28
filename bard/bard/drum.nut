@@ -14,6 +14,8 @@ if (!::Const.DLC.Wildmen || ::Hooks.hasMod("mod_hardened")
         this.m.IsDoubleGrippable = false;
         this.m.IsDroppedAsLoot = true;
         this.m.Value = 200;
+        // The price is by the share of it left
+        this.m.Condition = this.m.ConditionMax = 1;
         this.m.StaminaModifier = -5;
         this.m.RegularDamage = this.m.RegularDamageMax = 0;
     }

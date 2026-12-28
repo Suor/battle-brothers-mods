@@ -5,7 +5,7 @@ this.bard_drum_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
         this.m.ID = "actives.bard_drum";
         this.m.Name = "Beat the Drum";
         this.m.Description = "Beat a steady rhythm that keeps nearby allies going.";
-        this.m.Icon = "skills/active_163.png";
+        this.m.Icon = "bard/active_drum.png";
         this.m.IconDisabled = "bard/active_drum_sw.png";
         this.m.Overlay = "active_163";
         this.m.SoundOnUse = ["sounds/enemies/dlc4/wardrums_01.wav",
