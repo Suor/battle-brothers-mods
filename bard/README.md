@@ -8,7 +8,7 @@ and take heart. He isn't another bannerman, his songs are short and he has to ke
 - blow a horn: a new off-hand item, leaves the other hand for a weapon. Heard within 3 tiles only,
   but can be played in the thick of a melee, and puts nobody to sleep
 - two perks of his own:
-    - Music (tier 4) - +15 Resolve instead of +10, a lute lulls nobody, a horn costs 5 AP, not 6
+    - Music (tier 4) - +15 Resolve instead of +10, a lute lulls only foes, a horn costs 5 AP, not 6
     - Rousing (tier 6) - a song to shake allies out of sleep, daze, horror, stagger and distraction,
       also gives them +30 Initiative for 2 turns. Won't help against a stun
 - bards of the northern towns come with a horn instead of a lute, dressed and armed as barbarians

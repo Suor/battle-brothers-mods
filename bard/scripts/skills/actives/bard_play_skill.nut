@@ -51,7 +51,7 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
     }
 
     function getFoeSleepChance() {
-        local chance = this.getSleepChance();
+        local chance = this.m.SleepChance;
         return chance > 0 && this.getContainer().hasSkill("trait.lucky")
             ? ::Bard.Play.LuckyFoeSleepChance : chance;
     }
@@ -64,7 +64,11 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
                 + " Fatigue and gain " + good("+" + this.getResolve()) + " Resolve for "
                 + p.Turns + " turns"});
         local ally = this.getSleepChance(), foe = this.getFoeSleepChance();
-        if (foe > ally)
+        if (ally == 0 && foe > 0)
+            ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
+                text = "Each enemy in range has a " + good(foe + "%")
+                    + " chance to fall asleep"});
+        else if (foe > ally)
             ret.push({id = 11, type = "text", icon = "ui/icons/special.png",
                 text = "Each ally in range has a " + bad(ally + "%")
                     + " chance to fall asleep, and each enemy a " + good(foe + "%") + " one"});

@@ -277,6 +277,8 @@ test("Play: a lucky bard lulls foes more often", function (t) {
         out.lucky <- chances();
         skills.add(::new("scripts/skills/perks/perk_bard_music"));
         out.music <- chances();
+        skills.removeByID("trait.lucky");
+        out.plainMusic <- chances();
         skills.removeByID("perk.bard_music");
         skill.m.SleepChance = 0;
         skill.getFoeSleepChance = @() 100;
@@ -285,7 +287,8 @@ test("Play: a lucky bard lulls foes more often", function (t) {
         out.foe <- thug.getID();
     });
     yield battle(t, steps);
-    t.eq([out.plain, out.lucky, out.music], [[5, 5], [5, 10], [0, 0]], "chances, ally and foe");
+    t.eq([out.plain, out.lucky, out.music, out.plainMusic],
+        [[5, 5], [5, 10], [0, 10], [0, 5]], "chances, ally and foe");
     t.eq(out.asleep, [out.foe], "foes go by their own chance");
 });
 
@@ -316,7 +319,7 @@ test("a horn is blown in the left hand, amid a melee, heard within 3 tiles, lull
     t.eq(out.heard, heard, "all but the one 4 tiles away hear");
 });
 
-test("Music: no lulling, more resolve", function (t) {
+test("Music: only foes are lulled, more resolve", function (t) {
     local out = t.state.out <- {}, steps = gather();
     steps.push(function (t) {
         local b = t.state.bard, out = t.state.out, ally = allies(b)[0];
@@ -324,8 +327,11 @@ test("Music: no lulling, more resolve", function (t) {
         local was = bravery(), skill = b.getSkills().getSkillByID(Play);
         b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
         skill.m.SleepChance = 100;
+        b.getSkills().removeByID("trait.lucky");
+        out.foe <- ::Tales.spawn(Thug, farFrom(b, 3),
+            ::Tales.hostiles()[0].getFaction()).getID();
         play(b);
-        out.asleep <- sleepers().len();
+        out.asleep <- sleepers();
         out.gain <- bravery() - was;
         // One without the perk plays along
         ally.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
@@ -333,7 +339,7 @@ test("Music: no lulling, more resolve", function (t) {
         out.ap <- skill.getActionPointCost();
     });
     yield battle(t, steps);
-    t.eq([out.asleep, out.gain, out.kept, out.ap], [0, 15, 15, 6]);
+    t.eq([out.asleep, out.gain, out.kept, out.ap], [[out.foe], 15, 15, 6]);
 });
 
 test("Music: the better song takes over a plain one", function (t) {

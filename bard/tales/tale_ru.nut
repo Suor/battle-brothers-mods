@@ -69,7 +69,7 @@ test("ru: the horn and Music", function (t) {
             + " и получают +10 к решимости на 2 хода"]);
     t.eq(texts(tips.onQueryUIPerkTooltipData(id, "perk.bard_music"), [1, 2]), ["Музыка",
         "Мастерство игры на лютне и роге.\n\nПесни дают +15 к решимости вместо +10."
-            + "\n\nИгра на лютне никого не усыпляет. Игра на роге стоит 5 ОД вместо 6."
+            + "\n\nЛютня больше не усыпляет союзников, только врагов. Игра на роге стоит 5 ОД вместо 6."
             + "\n\nПод барабан союзники восстанавливают 10 выносливости вместо 8."]);
 });
 
@@ -81,6 +81,11 @@ test("ru: a lucky bard's lute", function (t) {
         .onQuerySkillTooltipData(b.getID(), "actives.bard_play");
     t.eq(tip.filter(@(_, r) r.id == 11).map(@(r) plain(r.text)),
         ["Каждый союзник в этом радиусе засыпает с шансом 5%, а каждый враг с шансом 10%"]);
+    b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
+    tip = ::TooltipScreen.getTooltipEvents()
+        .onQuerySkillTooltipData(b.getID(), "actives.bard_play");
+    t.eq(tip.filter(@(_, r) r.id == 11).map(@(r) plain(r.text)),
+        ["Каждый враг в этом радиусе засыпает с шансом 10%"]);
 });
 
 test("ru: Rousing", function (t) {

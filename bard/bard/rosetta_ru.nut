@@ -33,27 +33,29 @@ local pairs = [
     {
         // Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
         //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
-        //     + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
+        //     + " puts only enemies to sleep, never allies. Playing the horn costs "
+        //     + good(::Bard.Music.HornCost)
         //     + " AP instead of 6."
         //     + (::Bard.HasDrum ? "\n\nBeating a drum relieves allies of " + good(::Bard.Music.DrumRelief)
         //         + " Fatigue instead of " + good(::Bard.Drum.FatigueRelief) + "." : "")
         mode = "pattern"
-        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep. Playing the horn costs <ap:int_tag> AP instead of 6."
+        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts only enemies to sleep, never allies. Playing the horn costs <ap:int_tag> AP instead of 6."
         ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
-           + "\n\nИгра на лютне никого не усыпляет."
+           + "\n\nЛютня больше не усыпляет союзников, только врагов."
            + " Игра на роге стоит <ap> ОД вместо 6."
     }
     {
         // Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
         //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
-        //     + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
+        //     + " puts only enemies to sleep, never allies. Playing the horn costs "
+        //     + good(::Bard.Music.HornCost)
         //     + " AP instead of 6."
         //     + (::Bard.HasDrum ? "\n\nBeating a drum relieves allies of " + good(::Bard.Music.DrumRelief)
         //         + " Fatigue instead of " + good(::Bard.Drum.FatigueRelief) + "." : "")
         mode = "pattern"
-        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep. Playing the horn costs <ap:int_tag> AP instead of 6.\n\nBeating a drum relieves allies of <relief:int_tag> Fatigue instead of <old:int_tag>."
+        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts only enemies to sleep, never allies. Playing the horn costs <ap:int_tag> AP instead of 6.\n\nBeating a drum relieves allies of <relief:int_tag> Fatigue instead of <old:int_tag>."
         ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
-           + "\n\nИгра на лютне никого не усыпляет."
+           + "\n\nЛютня больше не усыпляет союзников, только врагов."
            + " Игра на роге стоит <ap> ОД вместо 6."
            + "\n\nПод барабан союзники восстанавливают <relief> выносливости вместо <old>."
     }
@@ -152,6 +154,13 @@ local pairs = [
         mode = "pattern"
         en = "Each ally and enemy in range has a <chance:val_tag> chance to fall asleep"
         ru = "Каждый союзник и враг в этом радиусе засыпает с шансом <chance>"
+    }
+    {
+        // text = "Each enemy in range has a " + good(foe + "%")
+        //     + " chance to fall asleep"});
+        mode = "pattern"
+        en = "Each enemy in range has a <chance:val_tag> chance to fall asleep"
+        ru = "Каждый враг в этом радиусе засыпает с шансом <chance>"
     }
     {
         // text = "Each ally in range has a " + bad(ally + "%")
