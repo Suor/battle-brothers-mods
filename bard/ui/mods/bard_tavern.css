@@ -1,0 +1,11 @@
+.world-town-screen > .l-tavern-dialog-container .footer .l-bard-sing-button
+{
+    top: 0;
+    left: 3.0rem;
+    bottom: 0;
+    width: 17.5rem;
+    height: 4.3rem;
+    position: absolute;
+    margin: auto;
+    line-height: 3.0rem;
+}

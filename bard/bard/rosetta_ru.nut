@@ -220,5 +220,121 @@ local pairs = [
         n5 = "В ушах этого персонажа всё ещё звучит мелодия, и на душе у него веселее."
            + " Эффект спадёт через <turns> ходов."
     }
+    // FILE: bard/origin.nut
+    {
+        en = "Sing"
+        ru = "Спеть"
+    }
+    {
+        en = "Sing for the Patrons"
+        ru = "Спеть для посетителей"
+    }
+    {
+        en = "Your bard sings of the company's deeds. Pocket the coins thrown or buy everyone a round with them."
+        ru = "Бард споёт о подвигах отряда. Брошенные монеты можно забрать, а можно угостить на них всю таверну."
+    }
+    {
+        mode = "pattern"
+        en = "They have heard this one, <chance:str_tag> chance of a brawl. Win a battle to have a new song"
+        ru = "Эту песню тут уже слышали, шанс драки <chance>. Выиграйте бой, и будет новая"
+    }
+    // FILE: scripts/events/events/bard/bard_scenario_intro_event.nut
+    // en = "A"
+    {
+        en = "[img]gfx/ui/events/event_06.png[/img]It had been such a good night. %bard% blew the horn, the whole tavern of %townname% roared along, and %barbarian% had just beaten the miller at arm wrestling for the third time. Then %bard% made up a verse about the miller's wife.\n\nNobody recalls who threw the first mug. %brawler% swears it was not him, though he limps the worst of you all. What you do recall is the door, the snow behind it, and the innkeeper listing the broken benches.%SPEECH_ON%And don't come back till you've something better to sing about!%SPEECH_OFF%%wildman% spits out a tooth, not his own, and laughs. The purse is light, the heads are heavy, and word of tonight will be all over the north by noon. Well then. Folk pay for swords, and swords make for songs."
+        ru = "[img]gfx/ui/events/event_06.png[/img]А ведь какой был вечер! %bard% дул в рог, вся таверна ревела в такт, а %barbarian% в третий раз подряд переборол здешнего мельника на руках. А потом %bard% сочинил куплет о мельниковой жене.\n\nКто первым бросил кружку, никто не помнит. %brawler% клянётся, что не он, хотя хромает теперь сильнее всех. Зато вы хорошо помните дверь, снег за ней и трактирщика, который перечислял сломанные лавки.%SPEECH_ON%И не возвращайтесь в %townname%, пока не найдёте, о чём спеть получше!%SPEECH_OFF%%wildman% сплёвывает чужой зуб и хохочет. Кошель лёгкий, головы тяжёлые, а к полудню об этой ночи будет знать весь север. Ну что ж. За мечи платят, а где мечи, там и песни."
+    }
+    {
+        en = "Let's go and earn ourselves a better song."
+        ru = "Пойдём заработаем себе песню получше."
+    }
+    {
+        en = "The Merry Band"
+        ru = "Весёлая ватага"
+    }
+    // en = "bard"
+    // en = "barbarian"
+    // en = "brawler"
+    // en = "wildman"
+    // en = "townname"
+    // FILE: scripts/events/events/bard/bard_tavern_event.nut
+    {
+        en = "In the tavern..."
+        ru = "В таверне..."
+    }
+    // en = "Song"
+    {
+        en = "[img]gfx/ui/events/event_04.png[/img]{%bard% climbs onto a table and starts to sing of the company. There are more foes in it than you remember, and all of them are taller. By the last verse the patrons stamp along so hard that the mugs jump, and coins rain onto the boards. | The talk dies down as %bard% begins. The song has the company in it, and blood, and a goat for some reason. The goat is a success. Coins fly from every corner of the tavern. | %bard% sings, and even the innkeeper stops wiping the same mug. When it is over, the patrons bang on the tables and throw coins.}\n\nYou count %coins% crowns."
+        ru = "[img]gfx/ui/events/event_04.png[/img]{%bard% забирается на стол и заводит песню об отряде. Врагов в ней больше, чем вы помните, и все они выше ростом. К последнему куплету посетители топают так, что подпрыгивают кружки, и на доски дождём сыплются монеты. | %bard% начинает, и разговоры стихают. В песне есть ваш отряд, есть кровь и почему-то коза. Коза имеет успех. Монеты летят изо всех углов таверны. | %bard% поёт, и даже трактирщик перестаёт протирать одну и ту же кружку. Когда песня кончается, посетители стучат по столам и бросают монеты.}\n\nВы насчитали крон: %coins%."
+    }
+    {
+        en = "We'll take the coins."
+        ru = "Монеты нам пригодятся."
+    }
+    {
+        en = "A round for everyone!"
+        ru = "Всем по кружке!"
+    }
+    // en = "Round"
+    {
+        en = "[img]gfx/ui/events/event_26.png[/img]You sweep the coins off the table and into the innkeeper's hands. The tavern roars. Strangers hug your men, your men hug strangers, and somebody asks %bard% for one more."
+        ru = "[img]gfx/ui/events/event_26.png[/img]Вы сгребаете монеты со стола и высыпаете их трактирщику в ладони. Таверна ревёт. Незнакомцы обнимают ваших людей, ваши люди обнимают незнакомцев, и кто-то просит: %bard%, давай ещё одну!"
+    }
+    {
+        en = "To friends!"
+        ru = "За друзей!"
+    }
+    // en = "Brawl"
+    {
+        en = "[img]gfx/ui/events/event_06.png[/img]{%SPEECH_START%We've heard that one!%SPEECH_OFF%A mug hits the wall by %bard%'s head. %bard% answers with a verse about whoever threw it, and it is a good verse, which only makes things worse. | %bard% gets through a verse and a half before somebody finishes the line for him, with his own words and none of them kind. One of your men gets up to discuss it.} Then the benches fly.\n\nWhen it is over you are out in the street, and the innkeeper is counting the damage aloud."
+        ru = "[img]gfx/ui/events/event_06.png[/img]{%SPEECH_START%Да слышали мы это!%SPEECH_OFF%О стену разбивается кружка. %bard% отвечает куплетом о том, кто её бросил, и куплет выходит удачный, отчего всё становится только хуже. | %bard% успевает спеть полтора куплета, когда кто-то заканчивает строчку за него, своими словами и совсем не добрыми. Один из ваших людей встаёт, чтобы это обсудить.} А потом в ход идут лавки.\n\nКогда всё кончается, вы стоите на улице, а трактирщик вслух подсчитывает убытки."
+    }
+    {
+        en = "Next time we need a new song."
+        ru = "В следующий раз нужна новая песня."
+    }
+    {
+        mode = "pattern"
+        en = "Your relations to <name:str> improve"
+        ru = "<name>: отношения улучшаются"
+    }
+    {
+        mode = "pattern"
+        en = "Your relations to <name:str> suffer"
+        ru = "<name>: отношения ухудшаются"
+    }
+    {
+        en = "Bought everyone a round"
+        ru = "Угостили всю таверну"
+    }
+    {
+        en = "You started a brawl in the tavern"
+        ru = "Вы устроили драку в таверне"
+    }
+    {
+        en = "Had a good brawl"
+        ru = "Принял участие в славной драке"
+    }
+    {
+        mode = "pattern"
+        en = "<name:str> suffers light wounds"
+        ru = "<name> получает лёгкие ранения"
+    }
+    // en = "coins"
+    // FILE: scripts/scenarios/world/bard_scenario.nut
+    {
+        en = "[p=c][img]gfx/ui/events/event_26.png[/img][/p][p]Four northerners, one horn and a tavern that will not have you back. There is coin to be made with a sword, and a song to be made of it.\n\n[color=#bcad8c]Songs:[/color] Your bard can sing in taverns. Take the coins or buy everyone a round and make friends. Sing there again with no new battle to sing of, and it may end in a brawl.\n[color=#bcad8c]Loud Fame:[/color] Relations change by half more, for better or worse, but bad ones mend much faster.\n[color=#bcad8c]Rowdy Lot:[/color] Brawlers and barbarians hire on for less, monks and witch hunters want more. Barbarians look for work in northern towns.[/p]"
+        ru = "[p=c][img]gfx/ui/events/event_26.png[/img][/p][p]Четверо северян, один рог и таверна, куда вас больше не пустят. Мечом можно заработать на жизнь, а из этого выйдет хорошая песня.\n\n[color=#bcad8c]Песни:[/color] Ваш бард может петь в тавернах. Заберите монеты или угостите всех и заведите друзей. Если снова спеть там же, не выиграв нового боя, дело может кончиться дракой.\n[color=#bcad8c]Громкая слава:[/color] Отношения меняются в полтора раза сильнее и в лучшую, и в худшую сторону, но испорченные восстанавливаются намного быстрее.\n[color=#bcad8c]Разгульный набор:[/color] Дебоширы и варвары нанимаются дешевле, монахи и охотники на ведьм просят больше. В северных городах ищут работу варвары.[/p]"
+    }
+    // en = "minstrel"
+    {
+        en = "Had a merry night"
+        ru = "Весело провёл ночь"
+    }
+    // en = "Mainhand"
+    // en = "Offhand"
+    // en = "Settlement"
+    // en = "NobleHouse"
+    // en = "OrientalCityState"
 ]
 ::Rosetta.add(rosetta, pairs);

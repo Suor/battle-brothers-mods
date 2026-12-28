@@ -101,3 +101,19 @@ test("ru: Rousing", function (t) {
             + "\n\nОни получают +30 к инициативе на 2 хода."
             + "\n\nЗа раунд можно сыграть только одну песню."]);
 });
+
+test("ru: the Sing button tells of a brawl", function (t) {
+    local town = ::Tales.townWith("building.tavern");
+    local tavern = town.getBuilding("building.tavern");
+    local event = ::World.Events.getEvent("event.bard_tavern");
+    ::Tales.hire("minstrel_background");
+    event.setTavern(tavern);
+    event.countSong();
+    ::World.State.getTownScreen().getTavernDialogModule().setTavern(tavern);
+    local rows = ::TooltipScreen.getTooltipEvents()
+        .onQueryUIElementTooltipData(null, "bard.Sing", null);
+    t.eq(rows.map(@(r) plain(r.text)), ["Спеть для посетителей",
+        "Бард споёт о подвигах отряда. Брошенные монеты можно забрать, а можно угостить на них"
+            + " всю таверну.",
+        "Эту песню тут уже слышали, шанс драки 35%. Выиграйте бой, и будет новая"]);
+});

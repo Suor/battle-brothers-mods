@@ -22,6 +22,27 @@ local def = ::Bard <- {
             "effects.distracted", "effects.shellshocked", "effects.rf_worn_down",
             "effects.rf_grieving_malaise"]
     }
+    Origin = {
+        ID = "scenario.bard"
+        Relation = {Home = 30, Min = 35, Max = 65}
+        MendMult = 4.0
+        FameMult = 1.5
+        CostMults = {
+            ["background.brawler"] = 0.7,
+            ["background.barbarian"] = 0.7,
+            ["background.monk"] = 1.3,
+            ["background.witchhunter"] = 1.3
+        }
+        Songs = {
+            Coins = 20 // Per the town's size
+            CoinsPerLevel = 5
+            RoundRelation = 5.0
+            BrawlRelation = -5.0
+            Brawl = 35
+            BrawlMore = 20
+            BrawlMax = 95
+        }
+    }
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
@@ -33,6 +54,7 @@ mod.queue(">stdlib", ">mod_reforged", ">mod_hardened", ">mod_dynamic_perks",
     ::include("bard/rosetta_ru");
     ::include("bard/hooks");
     ::include("bard/perks");
+    ::include("bard/origin");
 
     if ("BgPerks" in getroottable()) {
         ::BgPerks.chances.minstrel["bard_music"] <- 10;
