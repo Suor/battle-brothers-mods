@@ -70,7 +70,7 @@ this.master_trait <- this.inherit("scripts/skills/traits/character_trait", {
             "trait.double_tongued"
         ])
         // Legends gives it -3 Melee Defense
-        if (::EliteFew.conf("excludeDubious") && ::mods_getRegisteredMod("mod_legends")) this.m.Excluded.push("trait.deathwish");
+        if (::EliteFew.conf("excludeDubious") && ::Hooks.hasMod("mod_legends")) this.m.Excluded.push("trait.deathwish");
     }
 
     function getTooltip()

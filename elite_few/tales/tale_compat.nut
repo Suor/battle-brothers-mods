@@ -1,12 +1,14 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// matrix: reforged, ultrabros
+// matrix: modern, reforged, ultrabros
 // mods: mod_elite_few@dev mod_msu stdlib@dev
+//       modern: !mod_hooks
 //       reforged: mod_reforged
 //       ultrabros: mod_ultrabros
 // include: lib/helpers.nut
 
 // Mods replacing what we wrap: Ultra Bros rolls talents anew in each new bro, Modular Vanilla of
-// Reforged has its own player_party.updateStrength. Ours goes over both.
+// Reforged has its own player_party.updateStrength. Ours goes over both, and works without
+// Adam's modhooks.
 
 test("a master has a talent more and stars rerolled", function (t) {
     local made = function (_mult) {

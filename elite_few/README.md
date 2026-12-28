@@ -68,10 +68,10 @@ Math fixes:
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 20 or newer and [MSU][] 1.9.0 or newer.
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks] and [MSU][] 1.9.0 or newer.
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/665
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [MSU]: https://www.nexusmods.com/battlebrothers/mods/479
 [old-mod]: https://www.nexusmods.com/battlebrothers/mods/253

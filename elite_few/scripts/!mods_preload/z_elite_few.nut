@@ -5,10 +5,10 @@
 };
 
 // Replaces the original TheEliteFew and should load after any talent modifying mods
-::mods_registerMod(::EliteFew.ID, ::EliteFew.Version, ::EliteFew.Name);
-::mods_queue(::EliteFew.ID,
-        "mod_hooks(>=20), mod_msu(>=1.9.0), !TheEliteFewCore,"
-            + " >mod_ultrabros, >mod_bro_studio, >mod_weightedTalents, >mod_legends",
+local mod = ::EliteFew.mh <- ::Hooks.register(::EliteFew.ID, ::EliteFew.Version, ::EliteFew.Name);
+mod.require("mod_msu >= 1.9.0");
+mod.conflictWith("TheEliteFewCore");
+mod.queue(">mod_msu", ">mod_ultrabros", ">mod_bro_studio", ">mod_weightedTalents", ">mod_legends",
         function() {
 
     ::EliteFew.Mod <- ::MSU.Class.Mod(::EliteFew.ID, ::EliteFew.Version, ::EliteFew.Name);
@@ -78,6 +78,13 @@
         return false;
     }
 
+    // Our own generator to not move Math.rand's seed
+    local seed = (::Time.getRealTimeF() * 1000).tointeger();
+    local function roll(_min, _max) {
+        seed = seed * 1103515245 + 12345;
+        return _min + (seed >>> 16 & 0x7FFF) % (_max - _min + 1);
+    }
+
     // Master rolling funcs
     local function isRangedBg(_background) {
         local c = _background.onChangeAttributes();
@@ -96,18 +103,18 @@
         if (multiplier == "all") return true;
         local rangedbg = isRangedBg(_background) ? 20 : 0;
         local chances = Math.max(30, 100 - 2 * _background.m.DailyCost - rangedbg);
-        local roll = rng.next(1,  chances);
+        local rolled = roll(1, chances);
         this.logInfo("ef: roll for " + backgroundID + " chances=" + chances
-            + " roll=" + roll + (roll <= multiplier ? " MASTER" : ""));
-        return roll <= multiplier;
+            + " roll=" + rolled + (rolled <= multiplier ? " MASTER" : ""));
+        return rolled <= multiplier;
     }
 
-    local isBackgroundUntalented = ::mods_getRegisteredMod("mod_legends")
+    local isBackgroundUntalented = ::Hooks.hasMod("mod_legends")
         ? @(b) b.isBackgroundType(Const.BackgroundType.Untalented)
         : @(b) b.isUntalented()
 
-    ::mods_hookNewObject("entity/tactical/player", function (o) {
-        o.fillTalentValues = wrap(o.fillTalentValues, function(call, _num=3, _force=false) {
+    local function wrapTalents(_original) {
+        return wrap(_original, function(call, _num=3, _force=false) {
             call.super();
 
             local background = this.getBackground();
@@ -122,7 +129,7 @@
             local options = left.filter(@(_, t) excluded.find(t) == null);
             if (options.len() == 0) options = left;
             if (options.len() > 0) {
-                local stat = options[rng.next(0, options.len() - 1)];
+                local stat = options[roll(0, options.len() - 1)];
                 talents[stat] = 1; // The particular value is rolled below
             }
 
@@ -130,16 +137,23 @@
             for (local stat = 0; stat < this.Const.Attributes.COUNT; stat++) {
                 if (talents[stat] == 0) continue;
 
-                local roll = rng.next(1, 100);
-                talents[stat] = roll <= 10 ? 1 : roll <= 60 ? 2 : 3;
+                local rolled = roll(1, 100);
+                talents[stat] = rolled <= 10 ? 1 : rolled <= 60 ? 2 : 3;
             }
         })
+    }
+    // Ultra Bros replaces it in each new bro by Adam's modhooks, over any class hook
+    if ("mods_hookNewObject" in getroottable()) {
+        ::mods_hookNewObject("entity/tactical/player", function (o) {
+            o.fillTalentValues = wrapTalents(o.fillTalentValues);
+        });
+    } else mod.hookTree("scripts/entity/tactical/player", function (q) {
+        q.fillTalentValues = @(__original) wrapTalents(__original);
     });
 
-    ::mods_hookExactClass("skills/backgrounds/character_background", function(o) {
-        local onUpdate = o.onUpdate;
-        o.onUpdate = function(_properties) {
-            onUpdate(_properties);
+    mod.hook("scripts/skills/backgrounds/character_background", function(q) {
+        q.onUpdate = @(__original) function(_properties) {
+            __original(_properties);
 
             // No easy access to DailyCost in traits, so we patch this
             local cont = this.getContainer(), actor = cont.getActor()
@@ -170,7 +184,7 @@
 
         // buildAttributes() happens after background is added, so it's convenient to both roll
         // for master trait and hack buildAttributes() themselves.
-        o.buildAttributes = wrap(o.buildAttributes, function (call, _tag=null, _attrs=null) {
+        q.buildAttributes = @(__original) wrap(__original, function (call, _tag=null, _attrs=null) {
             // NOTE: the Legends _attrs param also contains ranges.
             //       Low and high bounds are always the same there though, so ignoring them is ok.
             local master = rollMaster(this);
@@ -198,9 +212,8 @@
     });
 
     // Adjust player party strength (affects enemy scaling), to not make our life too easy
-    // A class hook: mod_hooks runs a new object hook twice on the player party loaded with a save
-    ::mods_hookExactClass("entity/world/player_party", function (o) {
-        o.updateStrength = wrap(o.updateStrength, function(call, ...) {
+    mod.hook("scripts/entity/world/player_party", function (q) {
+        q.updateStrength = @(__original) wrap(__original, function(call, ...) {
             call.super();
             if (!::EliteFew.conf("adjustStrength")) return;
 
