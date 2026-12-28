@@ -74,7 +74,7 @@ test("SE-KB1: a brother's look comes back after the curse", function (t) {
     t.eq(::SET.look(bro, Sprites), before, "sprites as before the curse");
 });
 
-// BUGS.md KB2: checkResist() refers to an undeclared `actor`, so a resisted curse throws.
+// BUGS.md KB2
 test("SE-KB2: a status-resistant target resists the curse without an error", function (t) {
     ::Tales.toughen();
     local bro = t.state.bro <- t.roster()[0], errors = t.state.errors <- [];

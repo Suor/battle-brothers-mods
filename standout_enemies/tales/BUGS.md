@@ -46,15 +46,10 @@ now naming the bug; "passes" = regression test green. Test ids `SE-KB<n>` are en
   look just isn't saved anywhere.
 - Fix direction: remember `Color`/`Saturation` of each sprite in `onAdded`, restore them in `onRemoved`.
 
-### KB2. A status-resistant target throws `the index 'actor' does not exist` — medium, reproduced (not user-reported, from code)
-- Cause: `checkResist()` (`cursed_effect.nut:116-125`) uses `actor` without declaring it, so a successful resist
-  throws. Hits Ijirok-potion bros and anything else with `IsResistantToAnyStatuses` (vanilla undead have it too).
-- Repro: target with `IsResistantToAnyStatuses = true` (vanilla `ijirok_potion_effect`), apply `cursed_effect` 20 times → assert no script error.
-- Test: `core::SE-KB2: a status-resistant target resists the curse without an error`; fails packed and with
-  `--isolate`. Observed: 20 curses on a bro with `IsResistantToAnyStatuses` → 8–12 errors
-  `the index 'actor' does not exist` (every resisted roll, 50%).
-
 ## Fixed
+
+### KB2. A status-resistant target throws `the index 'actor' does not exist` — fixed after 1.4.1
+- Test: `core::SE-KB2: a status-resistant target resists the curse without an error`
 
 ### KB3. Infinite loading entering an undead location without the DLC weapon `khopesh` — fixed in 0.81
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=125400768

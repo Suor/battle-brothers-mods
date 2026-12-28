@@ -114,7 +114,7 @@ this.cursed_effect <- this.inherit("scripts/skills/skill", {
     }
 
     function checkResist() {
-        local props = this.getContainer().getActor().getCurrentProperties();
+        local actor = this.getContainer().getActor(), props = actor.getCurrentProperties();
         local success = props.IsResistantToAnyStatuses && Rand.chance(0.5);
         if (success) {
             if (!actor.isHiddenToPlayer()) {
