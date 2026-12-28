@@ -91,7 +91,9 @@ def install_all():
             continue
         files = [f for d in mod.SOURCES for f in [dir / d, *(dir / d).rglob("*")] if f.is_file()]
         built = path.stat().st_mtime if path else 0
-        current = not copies and all(f.stat().st_mtime <= built for f in files)
+        # A file synced from the other laptop keeps its old mtime, its ctime is when it came
+        current = not copies and all(max(f.stat().st_mtime, f.stat().st_ctime) <= built
+                                     for f in files)
         if current and not os.environ.get("FORCE"):
             fresh += 1
             continue
