@@ -125,7 +125,7 @@ this.artifact_weapon <- this.inherit("scripts/items/weapons/weapon", {
 		_out.writeU16(this.m.RegularDamage);
 		_out.writeU16(this.m.RegularDamageMax);
 		_out.writeF32(this.m.ArmorDamageMult);
-		_out.writeU8(this.m.ChanceToHitHead);
+		_out.writeU8(this.m.ChanceToHitHead & 0xFF);  // MSU's emulator takes no negatives
 		_out.writeU16(this.m.ShieldDamage);
 		_out.writeU16(this.m.AdditionalAccuracy);
 		_out.writeF32(this.m.DirectDamageAdd);
@@ -153,7 +153,7 @@ this.artifact_weapon <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.onDeserialize(_in);
 		this.updateVariant();
 
-		// If this chance is negative then it overflows when saving to U8, fix it.
+		// A negative chance is saved to U8 modulo 256, bring it back.
 		// The issue happens with Reforged, which has -25% base chance. Reforged writes it second
 		// time as I8, but that will break savegames unlike a fix here.
 		if (this.m.ChanceToHitHead > 150) this.m.ChanceToHitHead -= 256;

@@ -31,6 +31,17 @@ test("CA-KB1: every artifact goes through MSU's serialization emulator", functio
     t.eq(bad, [], "CA-KB1: artifacts MSU can't serialize");
 });
 
+// Reforged clones an item through that emulator to list its skills
+test("CA-KB1: every artifact has its tooltip under Reforged", function (t) {
+    local bad = [];
+    foreach (s in ::CAT.artifactScripts()) {
+        local item = ::new(s);
+        ::World.Assets.getStash().add(item);
+        try { item.getTooltip(); } catch (e) { bad.push(s + ": " + e); }
+    }
+    t.eq(bad, [], "CA-KB1: artifacts without a tooltip");
+});
+
 test("artifacts keep their rolled stats across a real save (Reforged)", function (t) {
     local stash = ::World.Assets.getStash();
     stash.resize(stash.getCapacity() + 100);
