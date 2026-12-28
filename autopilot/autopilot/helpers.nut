@@ -104,3 +104,10 @@ local function getSkillBehaviors() {
         }
     }
 }
+
+// Held to be played, not to fight with
+::Autopilot.isInstrument <- function (_item) {
+    if (_item == null) return false;
+    local id = _item.getID();
+    return id == "weapon.lute" || id == "weapon.barbarian_drum";
+}

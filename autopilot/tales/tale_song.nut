@@ -92,6 +92,22 @@ if (!Hardened) test("blows a horn too", function (t) {
     t.eq(songs(t, "actives.bard_horn"), [1, 2, 3], "rounds blown");
 });
 
+foreach (tired in [true, false]) {
+    local tired = tired;
+    if (!Hardened) test("beats a drum for " + (tired ? "the tired" : "nobody when all are fresh"),
+            function (t) {
+        yield lute(t, 2, 2, 2, function (t) {
+            foreach (name in ["Bertel", "Wendel"]) {
+                local a = ::Tales.byName(name);
+                a.getBaseProperties().FatigueRecoveryRate = 0;
+                a.getSkills().update();
+                a.setFatigue(tired ? 60 : 0);
+            }
+        }, null, "scripts/items/weapons/barbarians/drum_item");
+        t.eq(songs(t, "actives.bard_drum").len() > 0, tired);
+    });
+}
+
 if (!Hardened) test("rouses the shaken rather than plays, plays to others", function (t) {
     ::Tales.byName("Torkel").getSkills().add(
         ::new("scripts/skills/perks/perk_bard_rousing"));
@@ -291,19 +307,22 @@ test("doesn't play over another's fresh song", function (t) {
     t.eq(songs(t), [], "rounds played");
 });
 
-test("plays from behind the line", {needs = ["map"]}, function (t) {
-    ::Tales.toughen(null, true);
-    local bro = ::Tales.byName("Torkel");
-    ::Tales.equip(bro, "scripts/items/weapons/lute");
-    ::APT.clearBag(bro);
-    t.state.restore <- ::Tales.tolerateRfAI();
-    yield ::APT.behindLine(t, "Torkel");
-    t.state.restore();
-    t.probe("turn ends", t.state.ends);
-    t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
-    t.ok(::APT.autoUses("Torkel").filter(@(_, u) u.what == Song).len() > 0, "plays");
-    t.eq(t.state.ends.filter(@(_, e) e[1] > 0), [], "turn ends within a free foe's reach");
-});
+foreach (tool in Hardened ? ["lute"] : ["lute", "barbarians/drum_item"]) {
+    local tool = tool, song = tool == "lute" ? Song : "actives.bard_drum";
+    test("plays from behind the line: " + tool, {needs = ["map"]}, function (t) {
+        ::Tales.toughen(null, true);
+        local bro = ::Tales.byName("Torkel");
+        ::Tales.equip(bro, "scripts/items/weapons/" + tool);
+        ::APT.clearBag(bro);
+        t.state.restore <- ::Tales.tolerateRfAI();
+        yield ::APT.behindLine(t, "Torkel");
+        t.state.restore();
+        t.probe("turn ends", t.state.ends);
+        t.probe("Torkel's picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
+        t.ok(::APT.autoUses("Torkel").filter(@(_, u) u.what == song).len() > 0, "plays");
+        t.eq(t.state.ends.filter(@(_, e) e[1] > 0), [], "turn ends within a free foe's reach");
+    });
+}
 
 test("steps closer for more allies to hear", function (t) {
     yield lute(t, Radius + 1, 1, 3, null, Radius - 1);

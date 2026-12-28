@@ -14,7 +14,8 @@ local function wounded(_bro) {
 // Stops at the first fit one, so it's all the bros only when all are wounded.
 local function holdsLine(_bro) {
     local main = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
-    return _bro.isArmedWithMeleeWeapon() && _bro.getIdealRange() == 1 && main.getID() != "weapon.lute";
+    return _bro.isArmedWithMeleeWeapon() && _bro.getIdealRange() == 1
+        && !::Autopilot.isInstrument(main);
 }
 local function engaged(_bro) {
     return _bro.getTile().hasZoneOfControlOtherThan(_bro.getAlliedFactions());
@@ -107,9 +108,9 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             }
             // A minstrel is kept for his lute's party buff, not for charging in, with it or the weapon he drew instead
             local items = m.Actor.getItems(), main = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-            local minstrel = main != null && main.getID() == "weapon.lute";
+            local minstrel = ::Autopilot.isInstrument(main);
             foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
-                if (item.getID() == "weapon.lute" && "_apPutAway" in item.m) minstrel = true;
+                if (::Autopilot.isInstrument(item) && "_apPutAway" in item.m) minstrel = true;
             if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
             local mode = m.Actor.m._autopilot, ID = ::Const.AI.Behavior.ID;

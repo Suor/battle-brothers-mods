@@ -86,7 +86,6 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
 });
 
 // A minstrel plays his lute for the party buff: a melee weapon only while a foe holds him in his zone of control
-local function isLute(_item) { return _item != null && _item.getID() == "weapon.lute"; }
 mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
     // Vanilla takes the best scored one
     q.getWeaponScore = @(__original) function (_weapon) {
@@ -105,11 +104,11 @@ mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
         }
         local items = _entity.getItems();
         local held = _entity.getTile().hasZoneOfControlOtherThan(_entity.getAlliedFactions());
-        if (isLute(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;
+        if (::Autopilot.isInstrument(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;
         if (held || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || _entity.getCurrentProperties().IsStunned
             || _entity.getActionPoints() < ::Const.Tactical.Settings.SwitchItemAPCost) return score;
         foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
-            if (isLute(item) && "_apPutAway" in item.m) {
+            if (::Autopilot.isInstrument(item) && "_apPutAway" in item.m) {
                 this.m.WeaponToEquip = item;
                 return ::Const.AI.Behavior.Score.SwitchToMelee * this.getProperties().BehaviorMult[this.m.ID];
             }
@@ -117,8 +116,8 @@ mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
     }
     q.onExecute = @(__original) function (_entity) {
         local main = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand), next = this.m.WeaponToEquip;
-        if (isLute(main) && next != null && !isLute(next)) main.m._apPutAway <- true;
-        if (isLute(next) && "_apPutAway" in next.m) delete next.m._apPutAway;
+        if (::Autopilot.isInstrument(main) && next != null && !::Autopilot.isInstrument(next)) main.m._apPutAway <- true;
+        if (::Autopilot.isInstrument(next) && "_apPutAway" in next.m) delete next.m._apPutAway;
         return __original(_entity);
     }
 });
