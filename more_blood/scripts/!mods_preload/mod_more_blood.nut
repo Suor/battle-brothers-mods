@@ -1,15 +1,15 @@
 local mod = ::EventsFix <- {
     ID = "mod_more_blood"
     Name = "More Blood"
-    Version = 0.5
+    Version = "0.5.0"
 }
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
-::mods_queue(mod.ID, "mod_hooks(>=20)", function () {
-    ::mods_hookExactClass("entity/tactical/actor", function (cls) {
-        // cls.m.BloodSaturation *= 2;
-        cls.m.DecapitateBloodAmount *= 2;
-        cls.m.DeathBloodAmount *= 2;
-        cls.m.BloodPoolScale *= 1.5;
+local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
+mh.queue(function () {
+    mh.hook("scripts/entity/tactical/actor", function (q) {
+        // q.m.BloodSaturation *= 2;
+        q.m.DecapitateBloodAmount *= 2;
+        q.m.DeathBloodAmount *= 2;
+        q.m.BloodPoolScale *= 1.5;
     })
 
     local bloodEffects = [
