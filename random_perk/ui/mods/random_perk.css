@@ -54,7 +54,7 @@
 
 .character-screen .ui-control.popup-dialog.random-perk-popup
 {
-    width: 82.0rem;
+    width: 79.4rem;
     min-height: 44.0rem;
 
     background-image: url("coui://gfx/ui/skin/popup_background_600x300.png");
@@ -66,7 +66,7 @@
 {
     width: 100%;
     min-height: 32.0rem;
-    padding: 0.5rem 1.5rem 1.0rem;
+    padding: 0.5rem 0.2rem 1.0rem;
     text-align: center;
 }
 

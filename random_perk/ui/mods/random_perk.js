@@ -527,7 +527,7 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
     var width = Math.min(24, ($(window).width() / rem - 6) / _chosen.length - 2.2), parchment = width + 1.5 + 'rem';
     cards.children().css({width: width + 'rem', 'background-size': parchment + ' 100%'});
     cards.find('.top-ornament').css({width: parchment, 'background-size': parchment + ' 1.3rem'});
-    dialog.find('.popup-dialog:first').css('width', Math.max(3, _chosen.length) * (width + 2.2) + 3.4 + 'rem');
+    dialog.find('.popup-dialog:first').css('width', Math.max(3, _chosen.length) * (width + 2.2) + 0.8 + 'rem');
     var height = Math.max.apply(null, cards.children().map(function () { return $(this).outerHeight() }).get());
     cards.children().css('min-height', height);
     dialog.find('.popup-dialog:first').centerPopupDialogWithinParent();

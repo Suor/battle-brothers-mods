@@ -1,6 +1,7 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_random_perk@dev mod_reforged
 // needs: ui
+// allow-padding: .random-perk-popup its title and Cancel are centered between frame and cards
 
 local perks = "Screens.WorldCharacterScreen.mRightPanelModule.mPerksModule";
 // The game ignores a call to show the screen while it fades, by the page's own clock
