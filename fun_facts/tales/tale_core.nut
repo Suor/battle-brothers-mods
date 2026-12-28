@@ -327,6 +327,31 @@ test("effects added in battle are counted", function (t) {
     t.eq(::FFT.rosterHints(bro).filter(@(_, h) h.find("Was ") == 0).len(), 1, "effects line in the tooltip");
 });
 
+test("each effect noted is counted once, whatever class it is of", function (t) {
+    ::FFT.reset();
+    ::Tales.toughen(null, true);
+    local bro = t.state.bro <- t.roster()[0], added = t.state.added <- {};
+    yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([
+        function (t) {
+            foreach (id in ["charmed", "sleeping", "net", "web", "rooted", "chilled", "dazed", "distracted",
+                    "disarmed", "horrified", "stunned", "swallowed_whole", "acid", "bleeding",
+                    "goblin_poison", "spider_poison", "whipped"]) {
+                local skill = ::new("scripts/skills/effects/" + id + "_effect");
+                // apart from the container, where effects drive others out
+                skill.setContainer(t.state.bro.getSkills());
+                try { skill.onAdded(); } catch (e) {}
+            }
+            t.state.added.log <- clone t.state.bro.m.FunFacts.m.TmpCombat.Added;
+        },
+        @(t) ::Tales.killAll(t.roster()[1])
+    ])});
+    local want = {};
+    foreach (id in ["charmed", "sleeping", "net", "web", "rooted", "chilled", "dazed", "distracted", "disarmed",
+        "horrified", "stunned", "swallowed_whole", "acid", "bleeding", "goblin_poison", "spider_poison",
+        "whipped"]) want[id] <- 1;
+    t.eq(added.log, want, "effects added");
+});
+
 test("reserve bros slack, drunk ones noted", function (t) {
     ::FFT.reset();
     ::Tales.toughen(null, true);
