@@ -79,6 +79,17 @@ test("noble and city-state camps: built, capped, kept by a load", function (t) {
     t.eq(campCounts(), before, "camps after load");
 });
 
+test("a camp is kept apart from towns, and forgotten once destroyed", function (t) {
+    if (t.env == "code") t.skip("no bandit camps in the world");
+    local noble = ::World.FactionManager.getFactionsOfType(::Const.FactionType.NobleHouse)[0];
+    local towns = noble.getSettlements().len(), known = noble.ca_getCamps().len();
+    local camp = ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).getSettlements()[0];
+    noble.ca_addCamp(camp);
+    t.eq([noble.getSettlements().len(), noble.ca_getCamps().len()], [towns, known + 1], "towns, camps");
+    noble.removeSettlement(camp);
+    t.eq([noble.getSettlements().len(), noble.ca_getCamps().len()], [towns, known], "after it's gone");
+});
+
 test("chilled effect: a refresh restarts its time", function (t) {
     local bro = t.roster()[0];
     local skills = bro.getSkills();
