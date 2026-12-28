@@ -133,11 +133,17 @@ def health():
         env=os.environ | {"DATA_DIR": str(data)}, stdin=subprocess.DEVNULL)
     tale = [sys.executable, mod.ROOT / "bbtales/bbtales.py", "--data", data,
             SCRIPTS / "tale_health.nut", "--env"]
-    runs = {name: subprocess.Popen([*tale, env], stdin=subprocess.DEVNULL, text=True,
+    print("Loading the campaign, the original game may take a couple of minutes")
+    runs = {name: subprocess.Popen([*tale, env], stdin=subprocess.DEVNULL,
+                                   env=os.environ | {"PYTHONUNBUFFERED": "1"},
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             for name, env in (("engine", "ui"), ("original game", "game"))}
     for name, p in runs.items():
-        print(RULE.format(name), p.communicate()[0], sep="\n", flush=True)
+        print(RULE.format(name), flush=True)
+        while chunk := p.stdout.read1():
+            sys.stdout.buffer.write(chunk)
+            sys.stdout.flush()
+        p.wait()
     if bad := [name for name, p in runs.items() if p.returncode]:
         sys.exit("BROKEN in the " + " and the ".join(bad))
     print("HEALTHY")
