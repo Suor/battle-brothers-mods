@@ -1,4 +1,4 @@
-local mod = ::EventsFix <- {
+local mod = {
     ID = "mod_more_blood"
     Name = "More Blood"
     Version = "0.5.0"
