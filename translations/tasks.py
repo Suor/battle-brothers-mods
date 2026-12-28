@@ -1,7 +1,6 @@
 import base
 import mod
 
-STORE = "../bbtales/mods/"
 # A translation, then the mods it covers, from 3rdparty/
 TRANSLATIONS = [
     ("champion_beasts.nut", "champion_beasts"),
@@ -18,11 +17,10 @@ TRANSLATIONS = [
     ("blazing_deserts_plus.nut", "blazing_deserts_plus"),
     ("turn_it_in.nut", "turn_it_in"),
     ("modular_vanilla.nut", "mod_modular_vanilla"),
-    ("modular_vanilla.nut", STORE + "mod_modular_vanilla-0.9.4.zip"),
-    ("msu.nut", STORE + "mod_msu-1.9.0.zip"),
-    ("nested_tooltips.nut", STORE + "mod_nested_tooltips-0.5.7.zip"),
-    ("dynamic_perks.nut", STORE + "mod_dynamic_perks-0.5.1.zip"),
-    ("upd.nut", STORE + "mod_unified_perk_descriptions-0.1.2.zip"),
+    ("msu.nut", "msu-1.9.0"),
+    ("nested_tooltips.nut", "nested-tooltips"),
+    ("dynamic_perks.nut", "Dynamic-Perks-Framework"),
+    ("upd.nut", "upd"),
 ]
 
 
