@@ -66,6 +66,29 @@ test("labels of MSU's settings screen are Russian", function (t) {
         null);
 });
 
+test("dialogs of MSU's settings are Russian", function (t) {
+    local page = ::Rosetta.msu.ModSettings.addPage("tale", "Сказ");
+    page.addArraySetting("tale_array", ["а"], "Список");
+    page.addColorPickerSetting("tale_color", "1,2,3,1.0", "Цвет");
+    ::MSU.SettingsScreen.show(::MSU.SettingsFlags.World);
+    yield t.untilJs("Screens.ModSettingsScreen.mOrderedPanels.length > 0");
+    // Text of the dialog the setting of this class opens, by its own way
+    t.js("window.taleDialog = function (mod, cls, open) { var s = Screens.ModSettingsScreen;"
+        + "var panel = s.getPanel(mod), found; s.switchToPanel(panel);"
+        + "panel.pages.forEach(function (page) { if (found) return; s.switchToPage(panel, page);"
+        + "  found = s.mActiveSettings.filter(function (x) { return x instanceof cls; })[0]; });"
+        + "found[open](); var dialog = $('.msu-settings-screen .popup-dialog');"
+        + "var ret = [dialog.find('.title').first().text()].concat("
+        + "  dialog.find('.label').map(function () { return $(this).text(); }).get()"
+        + "  .filter(function (x) { return /[A-Za-z]{3}|[А-я]{4}/.test(x); }));"
+        + "s.destroyPopupDialog(); return ret; }, 0");
+    t.eq(t.js("taleDialog('mod_rosetta', ArraySetting, 'createPopup')"),
+        ["Изменить список", "Удалить", "Отмена", "Добавить"]);
+    t.eq(t.js("taleDialog('mod_rosetta', ColorPickerSetting, 'createColorPickerPopup')[0]"),
+        "Выбор цвета");
+    t.eq(t.js("taleDialog('mod_msu', KeybindSetting, 'createPopup')[0]"), "Сменить клавишу");
+});
+
 test("labels of the overview of perks are Russian", function (t) {
     t.eq(t.js("(function () { var s = new DynamicPerksOverviewScreen(); s.createDIV($('<div/>'));"
         + "return s.mContainer.text().match(/[A-Za-z][A-Za-z ]+/g); })()"), null);

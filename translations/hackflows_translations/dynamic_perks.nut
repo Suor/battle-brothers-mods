@@ -96,6 +96,18 @@ local pairs = [
     // en = "looseperksgroup"
 ]
 ::Rosetta.add(rosetta, pairs);
-
-if (::Hooks.hasMod("mod_dynamic_perks") && ::Rosetta.active == "ru")
-    ::Hooks.registerLateJS("ui/mods/hackflows_translations/dynamic_perks.js");
+::Rosetta.add(rosetta, {js = true}, [
+    // dpf_perk_overview_screen.js
+    {
+        en = "Dynamic Perks"
+        ru = "Обзор навыков"
+    }
+    {
+        en = "Filter by name"
+        ru = "Поиск по названию"
+    }
+    {
+        en = "Leave"
+        ru = "Уйти"
+    }
+]);

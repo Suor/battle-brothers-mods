@@ -821,6 +821,83 @@ local pairs = [
     // en = "show"
 ]
 ::Rosetta.add(rosetta, pairs);
+::Rosetta.add(rosetta, {js = true}, [
+    // The main menu, main_menu_module.js and main_menu_screen.js
+    {
+        en = "Mod Options"
+        ru = "Настройки модов"
+    }
+    {
+        en = "Previous"
+        ru = "Назад"
+    }
+    {
+        en = "Start"
+        ru = "Начать"
+    }
+    // The settings screen, mod_settings/
+    {
+        en = "Mod Settings"
+        ru = "Настройки модов"
+    }
+    {
+        en = "Select a Mod From the List"
+        ru = "Выберите мод из списка"
+    }
+    {
+        en = "Change Keybind"
+        ru = "Сменить клавишу"
+    }
+    {
+        en = "Change Array"
+        ru = "Изменить список"
+    }
+    {
+        en = "Color Picker"
+        ru = "Выбор цвета"
+    }
+    {
+        en = "Cancel"
+        ru = "Отмена"
+    }
+    {
+        en = "Reset"
+        ru = "Сбросить"
+    }
+    {
+        en = "Apply"
+        ru = "Применить"
+    }
+    {
+        en = "Save"
+        ru = "Сохранить"
+    }
+    {
+        en = "Add"
+        ru = "Добавить"
+    }
+    {
+        en = "Delete"
+        ru = "Удалить"
+    }
+    // The popup, popup.js and msu_connection.js
+    {
+        en = "Info Popup"
+        ru = "Сообщения модов"
+    }
+    {
+        en = "Quit Game"
+        ru = "Выйти из игры"
+    }
+    {
+        en = "Click to show patch notes"
+        ru = "Показать список изменений"
+    }
+    {
+        en = "Click to hide patch notes"
+        ru = "Скрыть список изменений"
+    }
+]);
 
 // The late ones come after the main menu is made
 if (::Hooks.hasMod("mod_msu") && ::Rosetta.active == "ru")
