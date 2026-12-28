@@ -4,9 +4,9 @@ var RandomPerk = {
     Favored: {
         'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2,
         'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9,
-        'perk.nimble': 3, 'perk.battle_forged': 3, 'perk.brawny': 3,
-        'perk.rf_poise': 3, 'perk.rf_skirmisher': 3, 'perk.rf_bulwark': 3,
-        'perk.hackflows.stabilized': 3,
+        'perk.nimble': 5, 'perk.battle_forged': 5, 'perk.brawny': 5,
+        'perk.rf_poise': 5, 'perk.rf_skirmisher': 5, 'perk.rf_bulwark': 5,
+        'perk.hackflows.stabilized': 5,
         // Few bros have these
         'pg.special.rf_rising_star': 2, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
         'pg.special.rf_marksmanship': 2, 'pg.special.rf_back_to_basics': 2, 'pg.special.rf_fencer': 2,
@@ -22,10 +22,6 @@ var RandomPerk = {
     ],
     FavoredSpecial: {
         'perk.colossus': 2, 'perk.rf_survival_instinct': 2, 'perk.rf_weapon_master': 2, 'perk.dodge': 3,
-        // Armor perks: 3 for everyone, 5 in total here
-        'perk.nimble': 5 / 3, 'perk.battle_forged': 5 / 3, 'perk.brawny': 5 / 3,
-        'perk.rf_poise': 5 / 3, 'perk.rf_skirmisher': 5 / 3, 'perk.rf_bulwark': 5 / 3,
-        'perk.hackflows.stabilized': 5 / 3,
     },
     // With a mod present, its multipliers replace Favored: for all bros and by the weapon at hand
     FavoredWith: {

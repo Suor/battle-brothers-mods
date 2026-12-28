@@ -136,7 +136,7 @@ test("some perks are favored, more so for the player character", function (t) {
     if (t.js("typeof DynamicPerks != 'undefined'")) return t.skip("a fixed perk tree");
     local ids = ["perk.nine_lives", "perk.underdog", "perk.colossus", "perk.dodge", "perk.nimble", "perk.battle_forged"];
     local sg = ::Hooks.hasMod("mod_stupid_game");
-    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 5, 1, 3, 3] : [3, 3, 1, 1, 3, 3]);
+    t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 5, 1, 5, 5] : [3, 3, 1, 1, 5, 5]);
 
     ::World.State.m.CharacterScreen.hide();
     t.roster()[0].getFlags().set("IsPlayerCharacter", true);
@@ -274,7 +274,7 @@ test("vanilla stand-in groups: +100%", function (t) {
         "perk.rally_the_troops", "perk.pathfinder"];
     local weights = ids.map(@(id) weightOf(t, id));
     // Nimble is at odds with Brawny
-    foreach (i, w in [3, 2, 6, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
+    foreach (i, w in [5, 2, 10, 2, 2, 1, 1]) t.near(weights[i], w, 0.001, ids[i]);
 });
 
 test("settings turn off special weights and favored groups", function (t) {
@@ -289,7 +289,7 @@ test("settings turn off special weights and favored groups", function (t) {
     settings.getSetting("groups").set(false);
     t.eq(weightOf(t, "perk.nimble"), 1);
     settings.getSetting("special").set(true);
-    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, ::Hooks.hasMod("mod_stupid_game") ? 99 : 9, 3]);
+    t.eq([weightOf(t, "perk.nine_lives"), potential(), weightOf(t, "perk.nimble")], [::Hooks.hasMod("mod_stupid_game") ? 7 : 3, ::Hooks.hasMod("mod_stupid_game") ? 99 : 9, 5]);
     settings.getSetting("groups").set(true);
 });
 
@@ -468,7 +468,7 @@ test("perks at odds with the taken ones are rarer, a group's bonus is capped", f
         "opposites are of Special Weights");
     settings.getSetting("special").set(true);
 
-    t.eq(weight("hackflows.stabilized", ""), 3000, "as other armor perks");
+    t.eq(weight("hackflows.stabilized", ""), 5000, "as other armor perks");
     // Rare in Reforged, an ordinary perk in vanilla
     t.eq(["rf_rising_star@special.rf_rising_star", "gifted@special.rf_gifted", "gifted"]
         .map(@(id) weight(id, "")), [2000, 2000, 1000], "rare perks");
