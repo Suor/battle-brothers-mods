@@ -24,6 +24,19 @@ mod.hook("scripts/items/weapons/lute", function (q) {
     }
 });
 
+// The weapon's one lists damage
+::Bard.getInstrumentTooltip <- function (_item, _hands) {
+    return [
+        {id = 1, type = "title", text = _item.getName()}
+        {id = 2, type = "description", text = _item.getDescription()}
+        {id = 3, type = "image", image = _item.getIconLarge(), isLarge = true}
+        {id = 66, type = "text", text = _item.getValueString()}
+        {id = 64, type = "text", text = _hands}
+        {id = 8, type = "text", icon = "ui/icons/fatigue.png",
+            text = "Maximum Fatigue " + ::std.Text.negative(_item.m.StaminaModifier)}
+    ];
+}
+
 ::Bard.dressNorthern <- function (_bro) {
     local items = _bro.getItems();
     local gear = ["tools/bard_horn"];

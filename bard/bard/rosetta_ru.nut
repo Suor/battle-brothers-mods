@@ -35,11 +35,27 @@ local pairs = [
         //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
         //     + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
         //     + " AP instead of 6."
+        //     + (::Bard.HasDrum ? "\n\nBeating a drum relieves allies of " + good(::Bard.Music.DrumRelief)
+        //         + " Fatigue instead of " + good(::Bard.Drum.FatigueRelief) + "." : "")
         mode = "pattern"
         en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep. Playing the horn costs <ap:int_tag> AP instead of 6."
         ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
            + "\n\nИгра на лютне никого не усыпляет."
            + " Игра на роге стоит <ap> ОД вместо 6."
+    }
+    {
+        // Tooltip = "Master the lute and the horn.\n\nThe songs give " + good("+" + ::Bard.Music.Resolve)
+        //     + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
+        //     + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
+        //     + " AP instead of 6."
+        //     + (::Bard.HasDrum ? "\n\nBeating a drum relieves allies of " + good(::Bard.Music.DrumRelief)
+        //         + " Fatigue instead of " + good(::Bard.Drum.FatigueRelief) + "." : "")
+        mode = "pattern"
+        en = "Master the lute and the horn.\n\nThe songs give <resolve:int_tag> Resolve instead of <was:int_tag>.\n\nPlaying the lute puts nobody to sleep. Playing the horn costs <ap:int_tag> AP instead of 6.\n\nBeating a drum relieves allies of <relief:int_tag> Fatigue instead of <old:int_tag>."
+        ru = "Мастерство игры на лютне и роге.\n\nПесни дают <resolve> к решимости вместо <was>."
+           + "\n\nИгра на лютне никого не усыпляет."
+           + " Игра на роге стоит <ap> ОД вместо 6."
+           + "\n\nПод барабан союзники восстанавливают <relief> выносливости вместо <old>."
     }
     {
         en = "Rousing"
@@ -88,7 +104,7 @@ local pairs = [
         ru = "Берётся в левую руку"
     }
     {
-        // text = "Maximum Fatigue " + ::std.Text.negative(this.m.StaminaModifier)}
+        // text = "Maximum Fatigue " + ::std.Text.negative(_item.m.StaminaModifier)}
         mode = "pattern"
         en = "Maximum Fatigue <stamina:int_tag>"
         ru = "Выносливость <stamina>"
@@ -336,5 +352,38 @@ local pairs = [
     // en = "Settlement"
     // en = "NobleHouse"
     // en = "OrientalCityState"
+    // FILE: bard/drum.nut
+    {
+        // this.m.Description = "Hides stretched over a hollow log. Its beat keeps weary men going,"
+        //     + " and takes both hands to make.";
+        en = "Hides stretched over a hollow log. Its beat keeps weary men going, and takes both hands to make."
+        ru = "Шкура, натянутая на полое бревно. Его бой не даёт усталым бойцам свалиться с ног,"
+           + " но занимает обе руки."
+    }
+    {
+        en = "Two-Handed"
+        ru = "Двуручное"
+    }
+    // FILE: scripts/skills/actives/bard_drum_skill.nut
+    {
+        en = "Beat the Drum"
+        ru = "Бить в барабан"
+    }
+    {
+        en = "Beat a steady rhythm that keeps nearby allies going."
+        ru = "Отбивать мерный ритм, который восстановит силы ближайших союзников."
+    }
+    {
+        // text = "Allies within " + this.m.Radius + " tiles lose "
+        //     + ::std.Text.positive(this.getRelief()) + " Fatigue"});
+        mode = "pattern"
+        en = "Allies within <range:int> tiles lose <fatigue:int_tag> Fatigue"
+        ru = "Союзники в радиусе <range> клеток восстанавливают <fatigue> выносливости"
+    }
+    // FILE: scripts/skills/effects/bard_drum_effect.nut
+    {
+        en = "Drumbeat"
+        ru = "Бой барабана"
+    }
 ]
 ::Rosetta.add(rosetta, pairs);

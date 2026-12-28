@@ -69,7 +69,8 @@ test("ru: the horn and Music", function (t) {
             + " и получают +10 к решимости на 2 хода"]);
     t.eq(texts(tips.onQueryUIPerkTooltipData(id, "perk.bard_music"), [1, 2]), ["Музыка",
         "Мастерство игры на лютне и роге.\n\nПесни дают +15 к решимости вместо +10."
-            + "\n\nИгра на лютне никого не усыпляет. Игра на роге стоит 5 ОД вместо 6."]);
+            + "\n\nИгра на лютне никого не усыпляет. Игра на роге стоит 5 ОД вместо 6."
+            + "\n\nПод барабан союзники восстанавливают 10 выносливости вместо 8."]);
 });
 
 test("ru: a lucky bard's lute", function (t) {
@@ -116,4 +117,20 @@ test("ru: the Sing button tells of a brawl", function (t) {
         "Бард споёт о подвигах отряда. Брошенные монеты можно забрать, а можно угостить на них"
             + " всю таверну.",
         "Эту песню тут уже слышали, шанс драки 35%. Выиграйте бой, и будет новая"]);
+});
+
+test("ru: the drum", function (t) {
+    local b = ::Tales.hireTough("minstrel_background");
+    ::Tales.equip(b, "scripts/items/weapons/barbarians/drum_item");
+    local tips = ::TooltipScreen.getTooltipEvents(), id = b.getID();
+    local texts = @(_rows) _rows.filter(@(_, r) "text" in r).map(@(r) plain(r.text));
+    local item = b.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+    t.eq(texts(tips.onQueryUIItemTooltipData(id, item.getInstanceID(), "entity")).slice(1, 2),
+        ["Шкура, натянутая на полое бревно. Его бой не даёт усталым бойцам свалиться с ног,"
+            + " но занимает обе руки."]);
+    local rows = tips.onQuerySkillTooltipData(id, "actives.bard_drum")
+        .filter(@(_, r) r.id <= 1 || r.id >= 10);
+    t.eq(texts(rows), ["Бить в барабан",
+        "Союзники в радиусе 4 клеток восстанавливают 8 выносливости",
+        "Можно использовать раз в раунд"]);
 });

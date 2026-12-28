@@ -17,6 +17,8 @@ addPerk({
         + " Resolve instead of " + good("+" + ::Bard.Play.Resolve) + ".\n\nPlaying the lute"
         + " puts nobody to sleep. Playing the horn costs " + good(::Bard.Music.HornCost)
         + " AP instead of 6."
+        + (::Bard.HasDrum ? "\n\nBeating a drum relieves allies of " + good(::Bard.Music.DrumRelief)
+            + " Fatigue instead of " + good(::Bard.Drum.FatigueRelief) + "." : "")
     Icon = "bard/perk_music.png"
     IconDisabled = "bard/perk_music_sw.png"
     Row = 3

@@ -19,17 +19,8 @@ this.bard_horn <- this.inherit("scripts/items/weapons/weapon", {
         this.m.IsDroppedAsLoot = true;
     }
 
-    // The weapon's one lists damage
     function getTooltip() {
-        return [
-            {id = 1, type = "title", text = this.getName()}
-            {id = 2, type = "description", text = this.getDescription()}
-            {id = 3, type = "image", image = this.getIconLarge(), isLarge = true}
-            {id = 66, type = "text", text = this.getValueString()}
-            {id = 64, type = "text", text = "Worn in Offhand"}
-            {id = 8, type = "text", icon = "ui/icons/fatigue.png",
-                text = "Maximum Fatigue " + ::std.Text.negative(this.m.StaminaModifier)}
-        ];
+        return ::Bard.getInstrumentTooltip(this, "Worn in Offhand");
     }
 
     function onEquip() {

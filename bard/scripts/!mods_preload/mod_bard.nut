@@ -11,9 +11,12 @@ local def = ::Bard <- {
         LuckyFoeSleepChance = 10
     }
     Horn = {Range = 3, Fatigue = 15}
+    HasDrum = false
+    Drum = {FatigueRelief = 8}
     Music = {
         Resolve = 15
         HornCost = 5
+        DrumRelief = 10
     }
     Rousing = {
         Initiative = 30
@@ -53,6 +56,7 @@ mod.queue(">stdlib", ">mod_reforged", ">mod_hardened", ">mod_dynamic_perks",
           ">mod_background_perks", function () {
     ::include("bard/rosetta_ru");
     ::include("bard/hooks");
+    ::include("bard/drum");
     ::include("bard/perks");
     ::include("bard/origin");
 

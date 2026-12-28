@@ -530,8 +530,8 @@ test("towns of tundra and snow are the north", function (t) {
         [true, true, false]);
 });
 
-// How many of 60 restocks of a market had a horn
-local function hornsSold(_north) {
+// How many of 60 restocks of a market had the item
+local function restocksWith(_id, _north) {
     local town = ::World.EntityManager.getSettlements().filter(
         @(_, s) s.hasBuilding("building.marketplace"))[0];
     town.m.IsBardNorthern = _north;
@@ -539,14 +539,103 @@ local function hornsSold(_north) {
     for (local i = 0; i < 60; i++) {
         town.updateShop(true);
         if (stash.getItems().filter(
-            @(_, item) item != null && item.getID() == "tool.bard_horn").len() > 0) ret++;
+            @(_, item) item != null && item.getID() == _id).len() > 0) ret++;
     }
     return ret;
 }
 
 test("markets of the north sell a horn at times, others never do", function (t) {
-    local north = hornsSold(true);
+    local north = restocksWith("tool.bard_horn", true);
     t.probe("restocks with a horn", north);
     t.ok(north > 0 && north < 60, "at times in the north: " + north);
-    t.eq(hornsSold(false), 0, "elsewhere");
+    t.eq(restocksWith("tool.bard_horn", false), 0, "elsewhere");
 });
+
+// Hardened has a drum of its own
+if (!::Tales.factor("hardened")) {
+local Drum = "actives.bard_drum", DrumItem = "scripts/items/weapons/barbarians/drum_item";
+local drummer = function () {
+    local b = bard();
+    ::Tales.equip(b, DrumItem);
+    return b;
+};
+
+test("a drum: allies within 4 tiles rest more, once a round, no resolve, nobody lulled",
+        function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, others = allies(b), out = t.state.out;
+        local brave = @() others.map(@(a) a.getCurrentProperties().getBravery());
+        local tired = @() others.map(@(a) a.getFatigue());
+        foreach (a in others) a.setFatigue(30);
+        b.setFatigue(0);
+        local was = brave();
+        out.used <- play(b, Drum);
+        out.bard <- b.getFatigue();
+        out.tired <- tired();
+        out.brave <- brave()[0] - was[0];
+        out.again <- play(b, Drum);
+        others[0].getSkills().add(::new("scripts/skills/effects/bard_drum_effect"));
+        out.second <- tired();
+        out.asleep <- sleepers().len();
+        out.chance <- b.getSkills().getSkillByID(Drum).getSleepChance();
+        out.range <- b.getSkills().getSkillByID(Drum).m.Radius;
+    });
+    yield battle(t, steps, @() true, drummer);
+    t.eq([out.used, out.bard, out.again], [true, 20, false]);
+    t.eq(out.tired, out.tired.map(@(_) 22));
+    t.eq(out.second, out.tired, "another drum the same turn");
+    t.eq([out.brave, out.asleep, out.chance, out.range], [0, 0, 0, 4]);
+});
+
+test("a drum: with Music allies rest by 10", function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, a = allies(b)[0];
+        b.getSkills().add(::new("scripts/skills/perks/perk_bard_music"));
+        a.setFatigue(30);
+        play(b, Drum);
+        t.state.out.tired <- a.getFatigue();
+    });
+    yield battle(t, steps, @() true, drummer);
+    t.eq(out.tired, 20);
+});
+
+test("a drum takes both hands, is ours only in a brother's", function (t) {
+    local b = drummer(), out = t.state.out <- {};
+    ::Tales.equip(b, "scripts/items/tools/bard_horn");
+    t.eq(held(b, "Mainhand"), null, "a horn takes a hand of the drum's");
+    ::Tales.equip(b, DrumItem);
+    t.eq([held(b, "Offhand"), held(b, "Mainhand").getID()], [null, "weapon.barbarian_drum"]);
+    t.eq([b.getSkills().hasSkill(Drum), b.getSkills().hasSkill("actives.drums_of_war")],
+        [true, false]);
+    local steps = [function (t) {
+        local foe = ::Tales.spawn("scripts/entity/tactical/humans/barbarian_drummer",
+            ::Tales.freeNear(t.state.bard), ::Tales.hostiles()[0].getFaction());
+        t.state.out.foe <- [foe.getSkills().hasSkill(Drum),
+            foe.getSkills().hasSkill("actives.drums_of_war"),
+            held(foe, "Mainhand").m.IsDroppedAsLoot];
+        foe.killSilently();
+    }];
+    yield battle(t, steps);
+    t.eq(out.foe, [false, true, true]);
+});
+
+test("the drum has its pictures, says what it does", function (t) {
+    local b = drummer(), item = held(b, "Mainhand"), skill = b.getSkills().getSkillByID(Drum);
+    t.eq([item.getIcon(), item.getIconLarge()],
+        ["tools/bard_drum_70x70.png", "tools/bard_drum.png"]);
+    t.eq(skill.m.IconDisabled, "bard/active_drum_sw.png");
+    local texts = skill.getTooltip().filter(@(_, r) r.id >= 10).map(@(r) r.text);
+    local good = ::std.Text.positive;
+    t.eq(texts, ["Allies within 4 tiles lose " + good(8) + " Fatigue",
+        "Can be used once a round"]);
+});
+
+test("markets of the north sell a drum rarely, others never do", function (t) {
+    local north = restocksWith("weapon.barbarian_drum", true);
+    t.probe("restocks with a drum", north);
+    t.ok(north > 0 && north < 20, "rarely in the north: " + north);
+    t.eq(restocksWith("weapon.barbarian_drum", false), 0, "elsewhere");
+});
+}
