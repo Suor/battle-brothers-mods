@@ -364,6 +364,11 @@ local pairs = [
         en = "Two-Handed"
         ru = "Двуручное"
     }
+    // FILE: bard/barbarians.nut
+    {
+        en = "Barbarian Bard"
+        ru = "Варвар-бард"
+    }
     // FILE: scripts/skills/actives/bard_drum_skill.nut
     {
         en = "Beat the Drum"

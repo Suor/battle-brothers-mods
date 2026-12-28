@@ -639,3 +639,68 @@ test("markets of the north sell a drum rarely, others never do", function (t) {
     t.eq(restocksWith("weapon.barbarian_drum", false), 0, "elsewhere");
 });
 }
+
+local Thrall = "scripts/entity/tactical/humans/barbarian_thrall";
+
+test("one of the thralls may come with a horn, the band has no second", function (t) {
+    local out = t.state.out <- {};
+    local steps = [function (t) {
+        local taken = [], faction = ::Tales.hostiles()[0].getFaction(), horns = 0;
+        local chance = ::Bard.Barbarian.Chance;
+        ::Bard.Barbarian.Chance = 100;
+        local band = [];
+        for (local i = 0; i < 3; i++) {
+            local tile = ::Tales.freeNear(t.state.bard, taken);
+            taken.push(tile.ID);
+            band.push(::Tales.spawn(Thrall, tile, faction));
+        }
+        ::Bard.Barbarian.Chance = chance;
+        t.state.out.horns <- band.map(@(a) a.getSkills().hasSkill(Horn));
+        t.state.out.armed <- held(band[0], "Mainhand") != null;
+        t.state.out.name <- band[0].getName();
+        t.state.out.cost <- band[0].getSkills().getSkillByID(Horn).getCost();
+        foreach (a in band) a.killSilently();
+    }];
+    yield battle(t, steps);
+    t.eq(out, {horns = [true, false, false], armed = true, name = "Barbarian Bard", cost = 5});
+});
+
+local function toughenThralls() {
+    foreach (a in ::Tales.hostiles()) {
+        a.getBaseProperties().Hitpoints += 1000;
+        a.getSkills().update();
+        a.setHitpoints(a.getHitpointsMax());
+    }
+}
+// Counts what their bard does, called anew for the skills of a weapon he draws later
+local function watchBard(_uses) {
+    foreach (a in ::Tales.hostiles()) {
+        if (!a.getSkills().hasSkill(Horn)) continue;
+        foreach (s in a.getSkills().getAllSkillsOfType(::Const.SkillType.Active)) {
+            if (s.getID() != Horn && !s.isAttack() || "_watched" in s.m) continue;
+            local kind = s.getID() == Horn ? "horn" : "attack", use = s.use;
+            s.m._watched <- true;
+            s.use <- function (_tile, _forFree = false) {
+                _uses[kind]++;
+                return use.call(this, _tile, _forFree);
+            };
+        }
+    }
+    return true;
+}
+
+test("a barbarian bard blows his horn and fights", function (t) {
+    ::Tales.toughen(null, true);
+    t.state.uses <- {horn = 0, attack = 0};
+    local chance = ::Bard.Barbarian.Chance, band = [];
+    for (local i = 0; i < 3; i++)
+        band.push(::Tales.unit("BarbarianThrall", "humans/barbarian_thrall", 0));
+    ::Bard.Barbarian.Chance = 100;
+    yield t.battle({entities = band, maxFrames = 40000,
+        player = ::Tales.scripted([toughenThralls],
+            @() ::Tales.hostiles()[0], @(t) watchBard(t.state.uses) && ::Time.getRound() > 9)});
+    ::Bard.Barbarian.Chance = chance;
+    local uses = t.state.uses;
+    t.probe("uses", uses);
+    t.eq([uses.horn > 0, uses.attack > 1], [true, true]);
+});
