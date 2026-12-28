@@ -6,8 +6,7 @@ local mod = ::HackflowsTranslations <- {
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
 mh.require("mod_rosetta >= 0.7.0");
-// Their code comes before what we add to it
-mh.queue([">blazing_deserts_plus", ">mod_compact_combat_log"], function() {
+mh.queue(function() {
     ::include("hackflows_translations/champion_beasts");
     ::include("hackflows_translations/settlement_prices_tooltip");
     ::include("hackflows_translations/background_bonuses");
@@ -18,10 +17,14 @@ mh.queue([">blazing_deserts_plus", ">mod_compact_combat_log"], function() {
     ::include("hackflows_translations/resist_fx_resilient");
     ::include("hackflows_translations/crock_pot");
     ::include("hackflows_translations/pandoras_hobby");
-    ::include("hackflows_translations/blazing_deserts_plus");
     ::include("hackflows_translations/modular_vanilla");
-    ::include("hackflows_translations/compact_combat_log");
 });
+// Their code comes before what we add to it. Not in the bucket above: they may wait for Reforged,
+// and it for its translation, which waits for us.
+mh.queue("<mod_compact_combat_log", function() {
+    ::include("hackflows_translations/blazing_deserts_plus");
+    ::include("hackflows_translations/compact_combat_log");
+}, ::Hooks.QueueBucket.Late);
 // Reforged composes its texts of theirs as it loads
 mh.queue(">mod_msu", "<mod_reforged", function() {
     ::include("hackflows_translations/msu");

@@ -1,0 +1,13 @@
+// mode: campaign seed=bbtest-battle fresh=1
+// mods: mod_translate_reforged@dev mod_hackflows_translations@dev mod_rosetta@dev stdlib@dev
+//       mod_reforged[default]==0.10.0 mod_hooks
+//       mod_compact_combat_log@../../../3rdparty/mod_compact_combat_log
+//       blazing_deserts_plus@../../../3rdparty/blazing_deserts_plus
+// langs: ru
+
+// Compact Combat Log comes after Reforged, and our translation of Reforged before it
+
+test("all the translations are loaded, that of Reforged wins", function (t) {
+    t.eq(["Resolve", "General", "Honor"].map(@(s) ::Rosetta._(s)), ["решимость", "Общие", "Долг"]);
+    t.eq(::Rosetta._("Arena Masters"), "Мастера боёв");
+});
