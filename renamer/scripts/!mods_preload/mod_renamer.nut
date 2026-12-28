@@ -1,7 +1,7 @@
 local mod = ::Renamer <- {
     ID = "mod_renamer"
     Name = "Bro Renamer"
-    Version = 0.2
+    Version = "0.2.0"
 }
 // Export this for people to tweak for their needs and mods adding backgrounds
 mod.Aliases <- {
@@ -24,8 +24,8 @@ mod.Aliases <- {
     "Народный Герой": "Герой"
 }
 
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
-::mods_queue(mod.ID, "mod_hooks(>=20)", function() {
+local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
+mh.queue(function() {
     local romanLookup = [[1000 "M"], [900 "CM"], [500 "D"], [400 "CD"], [100 "C"], [90 "XC"],
                          [50 "L"], [40 "XL"], [10 "X"], [9 "IX"], [5 "V"], [4 "IV"], [1 "I"]];
     local romanStr = {I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000}, romanChar = {};
@@ -65,10 +65,9 @@ mod.Aliases <- {
         return roman ? fromRoman(roman) : 1; // If absent then he is the first
     }
 
-    ::mods_hookExactClass("entity/tactical/player", function (cls) {
-        local onHired = cls.onHired;
-        cls.onHired = function () {
-            onHired();
+    mh.hook("scripts/entity/tactical/player", function (q) {
+        q.onHired = @(__original) function () {
+            __original();
             local bgID = this.getBackground().getID()
             local bgName = this.getBackground().getNameOnly();
             local bgAlias = bgName in mod.Aliases ? mod.Aliases[bgName] : bgName;

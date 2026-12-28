@@ -8,8 +8,8 @@ Safe to add and remove midgame.
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 20 or newer.
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks].
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/...
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
