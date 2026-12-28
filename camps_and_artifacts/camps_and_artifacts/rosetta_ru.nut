@@ -887,7 +887,7 @@ local pairs = [
         ru = ", наполненные льдом."
     }
     {
-        en = "Freezes target on hit"
+        en = "Chills target on hit"
         ru = "Замораживает цель при попадании"
     }
     {
@@ -1860,11 +1860,11 @@ local pairs = [
         ru = "Эффект Ледяных Боеприпасов"
     }
     {
-        en = "A successful hit will freeze the target."
+        en = "A successful hit will chill the target."
         ru = "Успешное попадание заморозит цель."
     }
     {
-        en = "Will freeze a target on hit"
+        en = "Will chill a target on hit"
         ru = "Замораживает цель при попадании"
     }
     {

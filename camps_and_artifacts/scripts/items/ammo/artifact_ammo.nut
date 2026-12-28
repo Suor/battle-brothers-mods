@@ -9,7 +9,7 @@ local effects = ::CampsAndArtifacts.AmmoEffects <- {
         Script = "scripts/skills/special/campart_ice_ammo"
         NamePrefix = "Freezing "
         DescSuffix = ", imbued with ice."
-        Tooltip = "Freezes target on hit"
+        Tooltip = "Chills target on hit"
     }
     poison = {
         Script = "scripts/skills/special/campart_poison_ammo"

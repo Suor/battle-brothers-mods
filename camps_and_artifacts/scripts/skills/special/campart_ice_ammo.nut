@@ -4,7 +4,7 @@ this.campart_ice_ammo <- ::inherit("scripts/skills/skill", {
     {
         this.m.ID = "special.campart_ice_ammo";
         this.m.Name = "Freezing Ammo Effect";
-        this.m.Description = "A successful hit will freeze the target.";
+        this.m.Description = "A successful hit will chill the target.";
         this.m.Icon = "";
         this.m.Type = this.Const.SkillType.Special;
         this.m.Order = ::Const.SkillOrder.VeryLast;
@@ -21,7 +21,7 @@ this.campart_ice_ammo <- ::inherit("scripts/skills/skill", {
                 id = 10,
                 type = "text",
                 icon = "ui/icons/special.png",
-                text = "Will freeze a target on hit"
+                text = "Will chill a target on hit"
             });
         }
     }
