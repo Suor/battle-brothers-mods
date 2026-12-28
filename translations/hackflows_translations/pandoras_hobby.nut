@@ -3571,6 +3571,10 @@ local pairs = [
         ru = "Воплощённый идеал"
     }
     {
+        en = "Unique/legendary enemies will drop incomplete potions"
+        ru = "С уникальных и легендарных врагов выпадают незавершённые зелья"
+    }
+    {
         en = "Unlocks all anatomist potion crafting recipes"
         ru = "Открывает все рецепты зелий анатомов"
     }
