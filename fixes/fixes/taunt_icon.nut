@@ -1,5 +1,16 @@
-// A taunted one shows it over his head, longer and bigger than the taunter does.
-// It's instead of vanilla's, gone upwards in half a second, while all look at the taunter.
+// Taunt's icon falls on the taunted as effects' do, but bigger, twice as slow and after the taunter
+// has shown his: vanilla's is gone in a moment, while all look at the taunter.
+local Delay = 400;
+
+local function showTaunted(_actor) {
+    if (!_actor.isAlive() || !_actor.isPlacedOnMap()) return;
+    local tile = _actor.getTile(), s = ::Const.Tactical.Settings;
+    if (!tile.IsVisibleForPlayer) return;
+    ::Tactical.spawnIconEffect("perk_38_active", tile, s.SkillIconOffsetX, s.SkillIconOffsetY,
+        s.SkillIconScale * 2, s.SkillIconFadeInDuration, s.SkillIconStayDuration * 2,
+        s.SkillIconFadeOutDuration, ::createVec(0, s.SkillIconMovement.Y / 2));
+}
+
 ::HackFixes.mh.hook("scripts/skills/effects/taunted_effect", function (q) {
     q.create = @(__original) function () {
         __original();
@@ -7,10 +18,7 @@
     }
     q.onAdded = @(__original) function () {
         __original();
-        local actor = getContainer().getActor();
-        if (!actor.isPlacedOnMap() || !actor.getTile().IsVisibleForPlayer) return;
-        local s = ::Const.Tactical.Settings, aboveBars = s.SkillOverlayOffsetY + 60;
-        ::Tactical.spawnSpriteEffect("perk_38", ::createColor("#ffffff"), actor.getTile(),
-            s.SkillOverlayOffsetX, aboveBars, 1.5, 1.2, 1500, 100, s.SkillOverlayFadeDuration);
+        local actor = getContainer().getActor().get();
+        ::Time.scheduleEvent(::TimeUnit.Virtual, Delay, showTaunted, actor);
     }
 })
