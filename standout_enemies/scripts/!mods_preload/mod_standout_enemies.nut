@@ -842,7 +842,7 @@ Util.extend(se, {
         this.logInfo("se: Apply " + quirk.pp + " to " + e.getName());
 
         // Save to transfer to corpse and reapply on resurrection,
-        // also used to transfer to surviving goblin of goblin wolfrider
+        // also used to transfer to the surviving goblin or wolf of a goblin wolfrider
         e.m.se_Quirk <- quirk;
 
         e.m.XP *= quirk.XPMult;
@@ -1068,15 +1068,20 @@ mh.queue(">mod_msu", ">black_pyramid_beasts", function() {
         }
     })
 
-    // Make a demounted goblin inherit a quirk
-    mh.hook("scripts/entity/tactical/enemies/goblin_wolfrider", function(q) {
-        q.spawnGoblin = @(__original) function (_info) {
-            __original(_info);
+    // Make a demounted goblin or a wolf without its rider inherit a quirk
+    local function wrapSpawn(spawn) {
+        return function (_info) {
+            spawn(_info);
             if ("se_Quirk" in this.m) {
-                local goblin = _info.Tile.getEntity();
-                se.applyQuirk(goblin, this.m.se_Quirk);
+                local left = _info.Tile.getEntity();
+                se.applyQuirk(left, this.m.se_Quirk);
+                se.quirkName(left, this.m.se_Quirk);
             }
         }
+    }
+    mh.hook("scripts/entity/tactical/enemies/goblin_wolfrider", function(q) {
+        q.spawnGoblin = @(__original) wrapSpawn(__original);
+        q.spawnWolf = @(__original) wrapSpawn(__original);
     })
 })
 

@@ -202,7 +202,7 @@ if ("dofile" in gt) {
                         TacticalEntityManager.setupEntity = q.setupEntity(original);
                     }
                 }
-                function hook(path, func) {func({spawnGoblin = null})}
+                function hook(path, func) {func({spawnGoblin = null, spawnWolf = null})}
             }
         }
     }

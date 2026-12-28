@@ -27,26 +27,24 @@ now naming the bug; "passes" = regression test green. Test ids `SE-KB<n>` are en
 
 ## Open
 
-### KB1. Hair and beard stay dark after Cursed wears off; head and body lose their tint — medium, reproduced (no reply)
-- Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=152498468 (2025-04-13)
-- Repro: bro hit by a Cursed enemy (`cursed_skill`), end the battle → assert sprites `hair`, `beard`, `head`, `body` have their pre-curse brightness/color; also after save/load.
-- Test: `core::SE-KB1: a brother's look comes back after the curse` — `./bbtales.py -k SE-KB1 ../mods/standout_enemies/tales/tale_core.nut`;
-  fails packed and with `--isolate`.
-- Observed (sprite `[R, G, B, Saturation]` before the curse vs after the battle removed it):
-  ```
-  expected {beard = [237, 235, 242, 1], beard_top = [255, 255, 255, 1], body = [240, 247, 252, 0.9811], hair = [237, 235, 242, 1], head = [240, 247, 252, 0.9811]}
-  got      {beard = [23, 23, 24, 1],    beard_top = [25, 25, 25, 1],    body = [255, 255, 255, 1],       hair = [23, 23, 24, 1],    head = [255, 255, 255, 1]}
-  ```
-- Cause: `updateAppearance` (`cursed_effect.nut:152-165`) calls `setBrightness(0.1)` then
-  `setBrightness(1.0)` on hair/beard. The native scales the sprite's current color and keeps
-  nothing else (the engine reimplements the original's `0x5048c0` that way), so 1.0 doesn't
-  undo 0.1. Head/body/face go through `Mod.color(..., "#ffffff", 1.0)`, which resets them to plain
-  white and saturation 1, dropping the color the background rolled (`character_background.nut:349-353`).
-  `onRemoved` does run after the battle (the suspicion that `IsRemovedAfterBattle` skips it was wrong); the original
-  look just isn't saved anywhere.
-- Fix direction: remember `Color`/`Saturation` of each sprite in `onAdded`, restore them in `onRemoved`.
+None.
 
 ## Fixed
+
+### KB5. A wolf who lost its rider had no quirk of his, a demounted goblin had it but not in his name — fixed after 1.4.1
+- Asked by the author on 2026-12-28, no reports. The risen dead, a brother and other humans among
+  them, had it right.
+- Tests: `corpses::a wolf who lost its rider keeps the quirk, once`, `corpses::a goblin who lost his
+  wolf keeps the quirk, once`, `corpses::Agile left of wolfriders are as strong as made Agile once`,
+  `corpses::Agile risen, also twice, are as strong as made Agile once`
+
+### KB1. Hair and beard stay dark after Cursed wears off, head and body lose their tint — fixed after 1.4.1
+- Source: Nexus post
+  https://www.nexusmods.com/battlebrothers/mods/331?tab=posts&jump_to_comment=152498468 (2025-04-13)
+- Test: `core::SE-KB1: a brother's look comes back after the curse`; it failed in the original game
+  too.
+- Cause: `setBrightness()` scales the sprite's current color, so 1.0 doesn't undo 0.1, and head and
+  body were reset to plain white. Brothers whose look was spoilt before the fix keep it.
 
 ### KB2. A status-resistant target throws `the index 'actor' does not exist` — fixed after 1.4.1
 - Test: `core::SE-KB2: a status-resistant target resists the curse without an error`
