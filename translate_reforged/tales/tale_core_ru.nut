@@ -68,3 +68,9 @@ test("headers of attribute ranges and unknown foes are Russian", function (t) {
     local other = "Slain by unknown attackers of the north";
     t.eq(::Rosetta._(other), other);
 });
+
+test("a line of Whirling Death in the battle log doesn't take other ones", function (t) {
+    local bro = "[color=#1e468f]Бруно[/color] ";
+    t.eq([bro + "has Whirling Death" bro + "has Foo"].map(::Rosetta._),
+        [bro + "под эффектом 'Вихрь смерти'" bro + "has Foo"]);
+});

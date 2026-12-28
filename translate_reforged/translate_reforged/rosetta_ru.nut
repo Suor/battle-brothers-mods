@@ -15925,8 +15925,8 @@ local pairs = [
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has " + this.m.Name);
         mode = "pattern"
-        en = "<who:str_tag> has <n:str>"
-        ru = "<who> под эффектом '<n:t?>'"
+        en = "<who:str_tag> has Whirling Death"
+        ru = "<who> под эффектом 'Вихрь смерти'"
     }
     // FILE: scripts/skills/racial/rf_draugr_racial.nut
     {
