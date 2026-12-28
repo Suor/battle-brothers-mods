@@ -274,13 +274,19 @@ local pairs = [
         ru = ". <n> из них валялся пьяным или с похмелья."
     }
         // en = "Effects"
+    // Two pairs: "time<_:str>" has no whole word to be found by, so it is tried on every string
     {
         // .map(@(n) format("%s %d %s", n, effects[n], effects[n] == 1 ? "time" : "times"));
         plural = "n"
-        en = "<effect:str> <n:int> time<_:str>"
+        en = "<effect:str> <n:int> times"
         n1 = "<effect:t> <n> раз"
         n2 = "<effect:t> <n> раза"
         n5 = "<effect:t> <n> раз"
+    }
+    {
+        mode = "pattern"
+        en = "<effect:str> <n:int> time"
+        ru = "<effect:t> <n> раз"
     }
     {
         // local text = "Was " + Str.join(", ", desc);
