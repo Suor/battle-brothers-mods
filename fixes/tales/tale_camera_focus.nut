@@ -91,3 +91,51 @@ test("a blow at the top of the screen is not left under the round counter", func
     t.eq([st.rawin("away") && st.away, st.rawin("shown") && st.shown], [true, true],
         "[the two under the round counter, then shown below it]");
 });
+
+test("an enemy below high rocks acts with the camera always following", function (t) {
+    if (t.env == "code") return t.skip("a real camera");
+    ::Tales.toughen();
+    t.expectErrors("height_8.png"); // the game has no picture for a tooltip of rocks this high
+    local settings = ::Settings.getGameplaySettings();
+    settings.AlwaysFocusCamera = true;
+    t.state.endTurns <- ::Tales.scripted([]);
+    yield t.battle({entities = ::Tales.thugs(1), maxFrames = 6000, player = function (t) {
+        local st = t.state, endTurns = st.endTurns;
+        local foes = ::Tales.inBattle() ? ::Tales.hostiles() : [];
+        if (foes.len() == 0) return endTurns();
+        local thug = foes[0], bro = t.roster()[0], camera = ::Tactical.getCamera();
+        if (!("ready" in st)) {
+            st.ready <- true;
+            local size = ::Tactical.getMapSize(), low = null;
+            for (local y = 5; low == null; y++) {
+                local tile = ::Tactical.getTileSquare(size.X / 2, y);
+                if (tile.IsEmpty && tile.getNextTile(::Const.Direction.N).IsEmpty) low = tile;
+            }
+            // the two in a valley, impassable rocks up the screen
+            for (local x = 0; x < size.X; x++)
+                for (local y = 0; y < size.Y; y++)
+                    ::Tactical.getTileSquare(x, y).Level = y < low.SquareCoords.Y + 3 ? 0 : 8;
+            ::Tactical.getNavigator().teleport(thug, low, null, null, false);
+            local near = low.getNextTile(::Const.Direction.N);
+            ::Tactical.getNavigator().teleport(bro, near, null, null, false);
+            low.addVisibilityForFaction(::Const.Faction.Player);
+            thug.setDiscovered(true);
+        }
+        if (::Tactical.TurnSequenceBar.getActiveEntity() == thug) {
+            if (!("away" in st)) {
+                camera.setPos(::createVec(thug.getPos().X, thug.getPos().Y + 1200));
+                st.away <- !camera.isInsideScreen(thug.getPos(), 0);
+                st.frames <- 0;
+            }
+            // a hung turn never ends, one of a lone thug is over long before
+            if (thug.getActionPoints() < thug.getActionPointsMax() && !("shown" in st))
+                st.shown <- camera.isInsideScreen(thug.getPos(), 0);
+            if ("shown" in st || ++st.frames == 1500) ::Tales.killAll();
+        }
+        endTurns();
+    }});
+    settings.AlwaysFocusCamera = false;
+    local st = t.state;
+    t.eq([st.rawin("away") && st.away, st.rawin("shown") && st.shown], [true, true],
+        "[camera away, the thug acted in view]");
+});

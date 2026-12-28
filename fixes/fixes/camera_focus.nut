@@ -32,11 +32,14 @@ local function tileToShow(_points) {
     local y = clampInto(pos.Y, _points.map(@(p) p.Y), ::Math.maxf(0, half.Y - Margin - Hud) * zoom,
         ::Math.maxf(0, half.Y - Margin) * zoom);
 
-    // a tile's Pos is (120 X + 80, 40 X + 80 Y + 40) in axial coords
-    local size = ::Tactical.getMapSize();
+    // high ground is drawn up to several tiles higher: look for the nearest in the whole column
+    local size = ::Tactical.getMapSize(), best = null;
     local tx = ::Math.max(0, ::Math.min(size.X - 1, ::Math.round((x - 80) / 120.0)));
-    local ty = ::Math.round((y - 40 - 40 * tx) / 80.0) + tx / 2;
-    return ::Tactical.getTileSquare(tx, ::Math.max(0, ::Math.min(size.Y - 1, ty)));
+    for (local ty = 0; ty < size.Y; ty++) {
+        local tile = ::Tactical.getTileSquare(tx, ty);
+        if (best == null || ::Math.abs(tile.Pos.Y - y) < ::Math.abs(best.Pos.Y - y)) best = tile;
+    }
+    return best;
 }
 
 // under Swifter, which scales the delay and calls the original
@@ -71,7 +74,9 @@ mod.queue("<mod_swifter", function () {
                 && !actor.isHiddenToPlayer() && director.isIdle() && !director.isDelayed()
                 && !::Tactical.getCamera().isMoving()) {
                 local tile = tileToShow([actor.getPos()]);
-                if (tile != null) ::Tactical.getCamera().moveToTile(tile);
+                // the nearest may still not show the actor, moving there each frame hangs the turn
+                if (tile != null && !::Tactical.getCamera().isCenteredOnTile(tile))
+                    ::Tactical.getCamera().moveToTile(tile);
             }
 
             AlwaysFocus = true;
