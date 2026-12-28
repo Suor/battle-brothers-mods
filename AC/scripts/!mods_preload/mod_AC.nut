@@ -1,47 +1,42 @@
-::mods_registerMod("mod_AC", 2.2, "Accessory Companions (fixed by hackflow)");
-if ("Hooks" in getroottable())
-	::Hooks.getMod("mod_AC").conflictWith("mod_legends [use the Legends version of Accessory Companions from the Legends Discord]");
-::mods_queue("mod_AC", null, function()
+local mod = ::Hooks.register("mod_AC", "2.2.0", "Accessory Companions (fixed by hackflow)");
+mod.conflictWith("mod_legends [use the Legends version of Accessory Companions from the Legends Discord]");
+mod.queue(function()
 {
 	///// extends maximum tooltip height in order to fit companion details and makes sure long tooltips don't go outside of the window
-	if (!::mods_getRegisteredMod("mod_nested_tooltips")) {
-		::mods_registerCSS("companions_tooltip.css");
-		::mods_registerJS("companions_tooltip.js");
+	if (!::Hooks.hasMod("mod_nested_tooltips")) {
+		::Hooks.registerCSS("ui/mods/companions_tooltip.css");
+		::Hooks.registerLateJS("ui/mods/companions_tooltip.js");
 	}
 
 
 	///// show companions unleashed or leveled up in a battle on its results screen
-	::mods_registerJS("companions_results.js");
-	::mods_hookExactClass("states/tactical_state", function(o)
+	::Hooks.registerLateJS("ui/mods/companions_results.js");
+	mod.hook("scripts/states/tactical_state", function(q)
 	{
-		local onInit = o.onInit;
-		o.onInit = function()
+		q.onInit = @(__original) function()
 		{
 			::Const.Companions.Results.reset();
-			onInit();
+			__original();
 		}
-		local onFinish = o.onFinish;
-		o.onFinish = function()
+		q.onFinish = @(__original) function()
 		{
 			::Const.Companions.Results.clear();
-			onFinish();
+			__original();
 		}
 	});
-	::mods_hookExactClass("ui/screens/tactical/tactical_combat_result_screen", function(o)
+	mod.hook("scripts/ui/screens/tactical/tactical_combat_result_screen", function(q)
 	{
-		local onQueryStatistics = o.onQueryStatistics;
-		o.onQueryStatistics = function()
+		q.onQueryStatistics = @(__original) function()
 		{
-			local ret = onQueryStatistics();
+			local ret = __original();
 			if (ret != null)
 				ret.extend(::Const.Companions.Results.toUIData());
 			return ret;
 		}
 	});
-	::mods_hookExactClass("ui/screens/tooltip/tooltip_events", function(o)
+	mod.hook("scripts/ui/screens/tooltip/tooltip_events", function(q)
 	{
-		local query = o.general_queryUIElementTooltipData;
-		o.general_queryUIElementTooltipData = function(_entityId, _elementId, _elementOwner)
+		q.general_queryUIElementTooltipData = @(__original) function(_entityId, _elementId, _elementOwner)
 		{
 			if (typeof _elementId == "string" && _elementId.find("ac.results.") == 0)
 			{
@@ -49,16 +44,15 @@ if ("Hooks" in getroottable())
 				return ::Const.Companions.Results.getTooltip(_elementId.slice(11, at),
 					_elementId.slice(at + 1));
 			}
-			return query(_entityId, _elementId, _elementOwner);
+			return __original(_entityId, _elementId, _elementOwner);
 		}
 	});
 
 
 	///// make companions heal their wounds at the same time as brothers heal theirs
-	::mods_hookNewObject("states/world/asset_manager", function(o)
+	mod.hook("scripts/states/world/asset_manager", function(q)
 	{
-		local update = o.update;
-		o.update = function(_worldState)
+		q.update = @(__original) function(_worldState)
 		{
 			if (this.World.getTime().Hours != this.m.LastHourUpdated && this.m.IsConsumingAssets)
 			{
@@ -88,15 +82,15 @@ if ("Hooks" in getroottable())
 				}
 			}
 
-			update(_worldState);
+			__original(_worldState);
 		}
 	});
 
 
 	///// hide the Beastmaster background within the Houndmaster background
-	::mods_hookNewObject("skills/backgrounds/houndmaster_background", function(o)
+	mod.hookTree("scripts/skills/backgrounds/houndmaster_background", function(q)
 	{
-		o.applyBeastmasterModification <- function()
+		q.applyBeastmasterModification <- function()
 		{
 			this.m.ID = "background.companions_beastmaster";
 			this.m.Name = "Beastmaster";
@@ -139,10 +133,9 @@ if ("Hooks" in getroottable())
 			this.m.Level = this.Math.rand(1, 3);
 		}
 
-		local getTooltip = o.getTooltip;
-		o.getTooltip = function()
+		q.getTooltip = @(__original) function()
 		{
-			local tooltip = getTooltip();
+			local tooltip = __original();
 			if (tooltip.len() >= 3)
 			{
 				if (tooltip[0].text == this.getName() && tooltip[1].text == this.getDescription() && tooltip[2].id == 14)
@@ -168,8 +161,7 @@ if ("Hooks" in getroottable())
 			return tooltip;
 		}
 
-		local onBuildDescription = o.onBuildDescription;
-		o.onBuildDescription = function()
+		q.onBuildDescription = @(__original) function()
 		{
 			if (this.m.ID == "background.companions_beastmaster")
 			{
@@ -177,12 +169,11 @@ if ("Hooks" in getroottable())
 			}
 			else
 			{
-				return onBuildDescription();
+				return __original();
 			}
 		}
 
-		local onChangeAttributes = o.onChangeAttributes;
-		o.onChangeAttributes = function()
+		q.onChangeAttributes = @(__original) function()
 		{
 			if (this.m.ID == "background.companions_beastmaster")
 			{
@@ -200,12 +191,11 @@ if ("Hooks" in getroottable())
 			}
 			else
 			{
-				return onChangeAttributes();
+				return __original();
 			}
 		}
 
-		local onAddEquipment = o.onAddEquipment;
-		o.onAddEquipment = function()
+		q.onAddEquipment = @(__original) function()
 		{
 			if (this.m.ID == "background.companions_beastmaster")
 			{
@@ -435,11 +425,11 @@ if ("Hooks" in getroottable())
 			}
 			else
 			{
-				onAddEquipment();
+				__original();
 			}
 		}
 
-		o.serializeRawDescription <- function()
+		q.serializeRawDescription <- function()
 		{
 			if (this.m.ID == "background.companions_beastmaster")
 			{
@@ -451,7 +441,7 @@ if ("Hooks" in getroottable())
 			return this.m.RawDescription;
 		}
 
-		o.deserializeRawDescription <- function(_rd)
+		q.deserializeRawDescription <- function(_rd)
 		{
 			local nameMod = "\nmod_AC=Beastmaster";
 			local findMod = _rd.find(nameMod);
@@ -467,7 +457,7 @@ if ("Hooks" in getroottable())
 			}
 		}
 
-		o.onSerialize <- function(_out)
+		q.onSerialize = @() function(_out)
 		{
 			this.skill.onSerialize(_out);
 			_out.writeString(this.m.Description);
@@ -477,7 +467,7 @@ if ("Hooks" in getroottable())
 			_out.writeF32(this.m.DailyCostMult);
 		}
 
-		o.onDeserialize <- function(_in )
+		q.onDeserialize = @() function(_in )
 		{
 			this.skill.onDeserialize(_in);
 			this.m.Description = _in.readString();
@@ -536,11 +526,9 @@ if ("Hooks" in getroottable())
 
 
 	///// add drafts to select settlements, part of the process to separate Beastmaster and Houndmaster drafting locations
-	::mods_hookBaseClass("entity/world/settlement", function(o)
+	mod.hook("scripts/entity/world/settlement", function(q)
 	{
-		while(!("updateRoster" in o)) o = o[o.SuperName];
-		local updateRoster = o.updateRoster;
-		o.updateRoster = function(_force = false)
+		q.updateRoster = @(__original) function(_force = false)
 		{
 			if (!this.m.DraftList.find("houndmaster_background"))
 			{
@@ -555,19 +543,17 @@ if ("Hooks" in getroottable())
 				}
 			}
 
-			updateRoster(_force);
+			__original(_force);
 		}
 	});
 
 
 	///// give players the ability to tame beasts
-	::mods_hookBaseClass("entity/tactical/human", function(o)
+	mod.hookTree("scripts/entity/tactical/human", function(q)
 	{
-		while(!("onInit" in o)) o = o[o.SuperName];
-		local onInit = o.onInit;
-		o.onInit = function()
+		q.onInit = @(__original) function()
 		{
-			onInit();
+			__original();
 			if (this.m.IsControlledByPlayer && !this.getSkills().hasSkill("actives.companions_tame"))
 				this.m.Skills.add(this.new("scripts/companions/player/companions_tame"));
 		}
@@ -575,13 +561,11 @@ if ("Hooks" in getroottable())
 
 
 	///// necromancers have a chance to drop the Tome of Reanimation when killed, webknecht eggs have a chance to drop a webknecht companion when killed
-	::mods_hookBaseClass("entity/tactical/actor", function(o)
+	mod.hookTree("scripts/entity/tactical/actor", function(q)
 	{
-		while(!("onDeath" in o)) o = o[o.SuperName];
-		local onDeath = o.onDeath;
-		o.onDeath = function(_killer, _skill, _tile, _fatalityType)
+		q.onDeath = @(__original) function(_killer, _skill, _tile, _fatalityType)
 		{
-			onDeath(_killer, _skill, _tile, _fatalityType);
+			__original(_killer, _skill, _tile, _fatalityType);
 			if ((this.m.Type == this.Const.EntityType.Necromancer || this.m.Type == this.Const.EntityType.SpiderEggs) && (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals))
 			{
 				if (this.Math.rand(1, 1000) <= this.Const.Companions.TameChance.Default)
@@ -656,41 +640,35 @@ if ("Hooks" in getroottable())
 
 
 	///// give companions experience when the player kills something, turn a newly drafted Houndmaster into a Beastmaster if drafted settlement is of "Beastmaster-type"
-	::mods_hookNewObject("entity/tactical/player", function(o)
+	mod.hookTree("scripts/entity/tactical/player", function(q)
 	{
-		if (!("mod_AC" in o))
+		q.onActorKilled = @(__original) function(_actor, _tile, _skill)
 		{
-			o.mod_AC <- true;
-			local onActorKilled = o.onActorKilled;
-			o.onActorKilled = function(_actor, _tile, _skill)
+			__original(_actor, _tile, _skill);
+			local XPkiller = this.Math.floor(_actor.getXPValue() * this.Const.XP.XPForKillerPct);
+			local XPgroup = _actor.getXPValue() * (1.0 - this.Const.XP.XPForKillerPct);
+			local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
+			foreach(bro in brothers)
 			{
-				onActorKilled(_actor, _tile, _skill);
-				local XPkiller = this.Math.floor(_actor.getXPValue() * this.Const.XP.XPForKillerPct);
-				local XPgroup = _actor.getXPValue() * (1.0 - this.Const.XP.XPForKillerPct);
-				local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
-				foreach(bro in brothers)
+				local cAcc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
+				if (cAcc != null && "setType" in cAcc)
 				{
-					local cAcc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-					if (cAcc != null && "setType" in cAcc)
-					{
-						if (cAcc.getType() != null)
-							cAcc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-					}
+					if (cAcc.getType() != null)
+						cAcc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
 				}
+			}
 
-				local kAcc = this.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-				if (kAcc != null && "setType" in kAcc)
-				{
-					if (kAcc.getType() != null)
-						kAcc.addXP(XPkiller);
-				}
+			local kAcc = this.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
+			if (kAcc != null && "setType" in kAcc)
+			{
+				if (kAcc.getType() != null)
+					kAcc.addXP(XPkiller);
 			}
 		}
 
-		local setStartValuesEx = o.setStartValuesEx;
-		o.setStartValuesEx = function(_backgrounds, _addTraits = true)
+		q.setStartValuesEx = @(__original) function(_backgrounds, _addTraits = true)
 		{
-			setStartValuesEx(_backgrounds, _addTraits);
+			__original(_backgrounds, _addTraits);
 			if (this.m.Background.m.ID == "background.houndmaster" && this.World.State.getCurrentTown() != null && (BeastmasterSettlementsLarge.find(this.World.State.getCurrentTown().m.Description) || BeastmasterSettlementsMedium.find(this.World.State.getCurrentTown().m.Description)))
 			{
 				this.m.Background = null;
@@ -779,147 +757,80 @@ if ("Hooks" in getroottable())
 
 
 	///// make reanimated zombies grant the company experience when they kill something
-	::mods_hookBaseClass("entity/tactical/enemies/zombie", function(o)
+	mod.hook("scripts/entity/tactical/enemies/zombie", function(q)
 	{
-		if (!("mod_AC" in o))
+		q.onActorKilled = @(__original) function(_actor, _tile, _skill)
 		{
-			o.mod_AC <- true;
-			if ("onActorKilled" in o)
+			if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
 			{
-				local onActorKilled = o.onActorKilled;
-				o.onActorKilled <- function(_actor, _tile, _skill)
+				local XPgroup = _actor.getXPValue();
+				local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
+				foreach( bro in brothers )
 				{
-					if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
-					{
-						local XPgroup = _actor.getXPValue();
-						local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
-						foreach( bro in brothers )
-						{
-							bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
+					bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
 
-							local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-							if (acc != null && "setType" in acc)
-							{
-								if (acc.getType() != null)
-									acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-							}
-						}
+					local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
+					if (acc != null && "setType" in acc)
+					{
+						if (acc.getType() != null)
+							acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
 					}
-					onActorKilled(_actor, _tile, _skill);
 				}
 			}
-			else
-			{
-				o.onActorKilled <- function(_actor, _tile, _skill)
-				{
-					if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
-					{
-						local XPgroup = _actor.getXPValue();
-						local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
-						foreach( bro in brothers )
-						{
-							bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-
-							local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-							if (acc != null && "setType" in acc)
-							{
-								if (acc.getType() != null)
-									acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-							}
-						}
-					}
-					this.actor.onActorKilled(_actor, _tile, _skill);
-				}
-			}
+			__original(_actor, _tile, _skill);
 		}
 	});
 
 
 	///// make reanimated skeletons grant the company experience when they kill something
-	::mods_hookBaseClass("entity/tactical/skeleton", function(o)
+	mod.hook("scripts/entity/tactical/skeleton", function(q)
 	{
-		if (!("mod_AC" in o))
+		q.onActorKilled = @(__original) function(_actor, _tile, _skill)
 		{
-			o.mod_AC <- true;
-			if ("onActorKilled" in o)
+			if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
 			{
-				local onActorKilled = o.onActorKilled;
-				o.onActorKilled <- function(_actor, _tile, _skill)
+				local XPgroup = _actor.getXPValue();
+				local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
+				foreach( bro in brothers )
 				{
-					if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
-					{
-						local XPgroup = _actor.getXPValue();
-						local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
-						foreach( bro in brothers )
-						{
-							bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
+					bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
 
-							local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-							if (acc != null && "setType" in acc)
-							{
-								if (acc.getType() != null)
-									acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-							}
-						}
+					local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
+					if (acc != null && "setType" in acc)
+					{
+						if (acc.getType() != null)
+							acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
 					}
-					onActorKilled(_actor, _tile, _skill);
 				}
 			}
-			else
-			{
-				o.onActorKilled <- function(_actor, _tile, _skill)
-				{
-					if (this.getFaction() == this.Const.Faction.Player || this.getFaction() == this.Const.Faction.PlayerAnimals)
-					{
-						local XPgroup = _actor.getXPValue();
-						local brothers = this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player);
-						foreach( bro in brothers )
-						{
-							bro.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-
-							local acc = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-							if (acc != null && "setType" in acc)
-							{
-								if (acc.getType() != null)
-									acc.addXP(this.Math.max(1, this.Math.floor(XPgroup / brothers.len())));
-							}
-						}
-					}
-					this.actor.onActorKilled(_actor, _tile, _skill);
-				}
-			}
+			__original(_actor, _tile, _skill);
 		}
 	});
 
 
 	///// equipped companions add to player party strength
-	::mods_hookNewObject("entity/world/player_party", function(o)
+	mod.hookTree("scripts/entity/world/player_party", function(q)
 	{
-		if (!("mod_AC" in o))
+		q.updateStrength = @(__original) function()
 		{
-			o.mod_AC <- true;
-			local updateStrength = o.updateStrength;
-			o.updateStrength = function()
+			__original();
+			local company = this.World.getPlayerRoster().getAll();
+			if (company.len() > this.World.Assets.getBrothersScaleMax())
 			{
-				updateStrength();
-				local company = this.World.getPlayerRoster().getAll();
-				if (company.len() > this.World.Assets.getBrothersScaleMax())
+				company.sort(this.onLevelCompare);
+			}
+
+			foreach( i, bro in company )
+			{
+				if (i >= this.World.Assets.getBrothersScaleMax())
 				{
-					company.sort(this.onLevelCompare);
+					break;
 				}
 
-				foreach( i, bro in company )
+				local companion = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
+				if (companion != null && "setType" in companion)
 				{
-					if (i >= this.World.Assets.getBrothersScaleMax())
-					{
-						break;
-					}
-
-					local companion = bro.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory);
-					if (companion != null && "setType" in companion)
-					{
-						this.m.Strength += this.Math.round(companion.m.Level * (this.Const.Companions.Library[companion.getType()].PartyStrength / 8.25));
-					}
+					this.m.Strength += this.Math.round(companion.m.Level * (this.Const.Companions.Library[companion.getType()].PartyStrength / 8.25));
 				}
 			}
 		}
@@ -927,9 +838,9 @@ if ("Hooks" in getroottable())
 
 
 	///// wardogs and warhounds retain their name, variant, level, XP, attributes and quirks after an armor upgrade
-	::mods_hookNewObject("items/misc/wardog_armor_upgrade_item", function(o)
+	mod.hook("scripts/items/misc/wardog_armor_upgrade_item", function(q)
 	{
-		o.onUse = function(_actor, _item = null)
+		q.onUse = @() function(_actor, _item = null)
 		{
 			local dog = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory) : _item;
 			if (dog == null || !("setType" in dog))
@@ -971,9 +882,9 @@ if ("Hooks" in getroottable())
 
 
 	///// wardogs and warhounds retain their name, variant, level, XP, attributes and quirks after an armor upgrade
-	::mods_hookNewObject("items/misc/wardog_heavy_armor_upgrade_item", function(o)
+	mod.hook("scripts/items/misc/wardog_heavy_armor_upgrade_item", function(q)
 	{
-		o.onUse = function(_actor, _item = null)
+		q.onUse = @() function(_actor, _item = null)
 		{
 			local dog = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Accessory) : _item;
 			if (dog == null || !("setType" in dog))
@@ -1014,6 +925,11 @@ if ("Hooks" in getroottable())
 	});
 
 
+});
+
+// It replaces what collars do, so goes under the hooks of others
+mod.queue(function()
+{
 	///// all the good stuff
 	local mod_AC_foundation = function(o)
 	{
@@ -1922,7 +1838,12 @@ if ("Hooks" in getroottable())
 
 	local ownScripts = ["scripts/entity/tactical/wardog", "scripts/entity/tactical/warhound",
 		"scripts/entity/tactical/warwolf", "scripts/entity/tactical/direwolf_pet"];
-	::mods_hookBaseClass("items/accessory/accessory", function(o)
+	local memberOf = function(o, _name)
+	{
+		while (!(_name in o)) o = o[o.SuperName];
+		return o[_name];
+	}
+	local hookCollar = function(o)
 	{
 		if (!("Script" in o.m) || !("setEntity" in o))
 			return;
@@ -1932,13 +1853,13 @@ if ("Hooks" in getroottable())
 			mod_AC_foreign(o);
 
 		// The class's save format stays: ours goes into the item's flags
-		local onSerialize = ::mods_getMember(o, "onSerialize");
+		local onSerialize = memberOf(o, "onSerialize");
 		o.onSerialize <- function(_out)
 		{
 			this.getFlags().set("AC", this.serializeCompanionName());
 			onSerialize(_out);
 		}
-		local onDeserialize = ::mods_getMember(o, "onDeserialize");
+		local onDeserialize = memberOf(o, "onDeserialize");
 		o.onDeserialize <- function(_in)
 		{
 			local fresh = this.m.Name;
@@ -1956,8 +1877,19 @@ if ("Hooks" in getroottable())
 			this.m.Name = name;
 			this.updateCompanion();
 		}
-	});
+	}
+	foreach (path in ::IO.enumerateFiles("scripts/items/accessory"))
+		mod.rawHook(path, function(p)
+		{
+			if (p.SuperName == "accessory")
+				hookCollar(p);
+			else if (p.SuperName == "wardog_item" || p.SuperName == "warhound_item")
+				mod_AC_foundation(p);
+		});
+}, ::Hooks.QueueBucket.First);
 
+mod.queue(function()
+{
 	///// a recipe eating companions passes a name, half the levels and an earned quirk on to the one it makes
 	local companionsIn = function(_stash)
 	{
@@ -2000,14 +1932,13 @@ if ("Hooks" in getroottable())
 		if (earned.len() != 0)
 			_made.getQuirks().push(earned[::Math.rand(0, earned.len() - 1)]);
 	}
-	::mods_hookExactClass("crafting/blueprint", function(o)
+	mod.hook("scripts/crafting/blueprint", function(q)
 	{
-		local craft = o.craft;
-		o.craft = function()
+		q.craft = @(__original) function()
 		{
 			local stash = ::World.Assets.getStash();
 			local before = companionsIn(stash);
-			craft();
+			__original();
 			local after = companionsIn(stash), eaten = [];
 			foreach (c in before)
 				if (after.find(c) == null)
@@ -2019,11 +1950,10 @@ if ("Hooks" in getroottable())
 		}
 
 		// The recipe shows the name its companion will get from the one it eats
-		local getName = o.getName;
-		o.getName = function()
+		q.getName = @(__original) function()
 		{
 			if (!("setType" in this.m.PreviewCraftable) || this.m.PreviewCraftable.getType() == null)
-				return getName();
+				return __original();
 			if ("PH_pickVariants" in this.blueprint)
 				this.PH_pickVariants();
 			local stash = ::World.Assets.getStash();
@@ -2036,16 +1966,13 @@ if ("Hooks" in getroottable())
 					return the == null ? name : name.slice(0, the);
 				}
 			}
-			return getName();
+			return __original();
 		}
 	});
-
-	::mods_hookBaseClass("items/accessory/wardog_item", mod_AC_foundation);
-	::mods_hookBaseClass("items/accessory/warhound_item", mod_AC_foundation);
 });
 
 // Reforged's tooltips link a skill as Skill+<ClassName>, Nested Tooltips knows only the ones in scripts/skills
-::mods_queue("mod_AC", ">mod_nested_tooltips", function () {
+mod.queue(">mod_nested_tooltips", function () {
 	if (!("MSU" in getroottable()) || !("NestedTooltips" in ::MSU)) return;
 	local skills = ::MSU.NestedTooltips.SkillObjectsByFilename;
 	foreach (dir in ["scripts/companions/onequip", "scripts/companions/quirks", "scripts/companions/skills", "scripts/companions/player"])

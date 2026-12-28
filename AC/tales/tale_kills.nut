@@ -58,7 +58,8 @@ test("our risen dead share the experience of their kills", function (t) {
     local got = t.state.got <- {};
     yield t.battle({entities = ::Tales.thugs(1), player = ::Tales.scripted([function (t) {
         local used = {};
-        foreach (script in ["zombie_yeoman", "zombie_knight", "skeleton_light", "skeleton_heavy"])
+        foreach (script in ["zombie", "zombie_yeoman", "zombie_knight", "skeleton_light",
+                "skeleton_heavy"])
             t.state.got[script] <- deadKill(t, script, used);
     }, @() ::Tales.killAll()])});
     foreach (script, row in got) t.eq(row[0], row[1], script);

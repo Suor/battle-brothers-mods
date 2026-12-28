@@ -68,7 +68,7 @@ Russian localization included — need to install [Rosetta][] and its dependenci
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into the `data` dir. Requires [modhooks][] of version 20 or newer.
+Download a zip from [NexusMods][] and put it into the `data` dir. Requires [Modern Hooks][modhooks].
 
 To use the built-in Russian translation also install [Rosetta][] and the Russian translation
 of the game itself (data_014 and fonts). Once that is done the mod switches to Russian
@@ -76,7 +76,7 @@ automatically.
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/1054
 [original]: https://www.nexusmods.com/battlebrothers/mods/314
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [Rosetta]: https://www.nexusmods.com/battlebrothers/mods/802
 
 [autopilot]: https://www.nexusmods.com/battlebrothers/mods/675

@@ -8,7 +8,7 @@ gt.Const.Companions.TameChance <- {
 	Default = 30.0
 	Beastmaster = 45.0 // not used anymore
 };
-if (::mods_getRegisteredMod("mod_stupid_game")) {
+if (::Hooks.hasMod("mod_stupid_game")) {
 	gt.Const.Companions.TameChance.Default *= 5;
 	gt.Const.Companions.TameChance.Beastmaster *= 5;
 }
