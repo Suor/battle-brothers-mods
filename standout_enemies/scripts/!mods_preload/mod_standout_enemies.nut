@@ -1,17 +1,14 @@
 local mod = {
     ID = "mod_standout_enemies"
     Name = "Standout Enemies"
-    Version = "Hooks" in getroottable() ? "1.4.1": 1.41
+    Version = "1.4.1"
     Updates = {
         nexus = "https://www.nexusmods.com/battlebrothers/mods/331"
         github = "https://github.com/Suor/battle-brothers-mods/tree/master/standout_enemies"
         tagPrefix = "standout-enemies-"
     }
 }
-// TODO: move to Modern Hooks, beware of hooks' slightly different semantics:
-//   descendant hooks may run nested in a parent's method or skip a grandchild class,
-//   the goblin wolfrider demount has lost or doubled the quirk this way many times.
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
+local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
 
 local gt = this.getroottable();
 
@@ -1013,8 +1010,8 @@ Util.extend(Mod, {
 
 
 // ">black_pyramid_beasts": it replaces tactical_entity_manager.setupEntity wholesale, we wrap on top.
-::mods_queue("mod_standout_enemies", "stdlib, mod_hooks(>=20), >mod_msu, >black_pyramid_beasts",
-             function() {
+mh.require("stdlib");
+mh.queue(">mod_msu", ">black_pyramid_beasts", function() {
     if ("MSU" in getroottable()) {
         local msu = ::MSU.Class.Mod(mod.ID, mod.Version, mod.Name);
         local msd = ::MSU.System.Registry.ModSourceDomain, upd = mod.Updates;
@@ -1028,9 +1025,8 @@ Util.extend(Mod, {
     this.logInfo("se: loading");
     ::include("scripts/standout_enemies_rosetta_ru");
 
-    ::mods_hookClass("entity/tactical/tactical_entity_manager", function(cls) {
-        local setupEntity = cls.setupEntity;
-        cls.setupEntity = function(e, t) {
+    local function wrapSetup(setupEntity) {
+        return function(e, t) {
             setupEntity(e, t);
 
             // Arena doesn't have party, simply skip
@@ -1039,13 +1035,21 @@ Util.extend(Mod, {
             // this.logInfo("se: setupEntity " + e.getName() + " party " + t.Party.getName());
             se.setupEntity(se.getPlan(t.Party), e, t);
         }
+    }
+    // Black Pyramid and others replace it in each new object by Adam's modhooks, over class hooks
+    if ("mods_hookNewObject" in getroottable()) {
+        ::mods_hookNewObject("entity/tactical/tactical_entity_manager", function (o) {
+            o.setupEntity = wrapSetup(o.setupEntity);
+        });
+    } else mh.hookTree("scripts/entity/tactical/tactical_entity_manager", function (q) {
+        q.setupEntity = @(__original) wrapSetup(__original);
     });
 
-    ::mods_hookBaseClass("entity/tactical/actor", function(cls) {
+    // A tree hook runs once per actor however deep its class is, one on actor may run nested
+    mh.hookTree("scripts/entity/tactical/actor", function(q) {
         // Save quirk to corpse and reapply on resurrection
-        local onDeath = "onDeath" in cls ? cls.onDeath : cls.actor.onDeath;
-        cls.onDeath <- function (_killer, _skill, _tile, _fatalityType) {
-            onDeath(_killer, _skill, _tile, _fatalityType);
+        q.onDeath = @(__original) function (_killer, _skill, _tile, _fatalityType) {
+            __original(_killer, _skill, _tile, _fatalityType);
             if (_tile && "se_Quirk" in this.m) {
                 logInfo("se: Died " + this.getName() + " quirk = " + this.m.se_Quirk.pp);
                 local corpse = _tile.Properties.get("Corpse");
@@ -1054,9 +1058,8 @@ Util.extend(Mod, {
             }
         }
 
-        local onResurrected = "onResurrected" in cls ? cls.onResurrected : cls.actor.onResurrected;
-        cls.onResurrected <- function (_info) {
-            onResurrected(_info);
+        q.onResurrected = @(__original) function (_info) {
+            __original(_info);
             if ("se_Quirk" in _info) {
                 logInfo("se: resurrect " + this.getName() + " quirk = " + _info.se_Quirk.pp);
                 se.applyQuirk(this, _info.se_Quirk);
@@ -1066,10 +1069,9 @@ Util.extend(Mod, {
     })
 
     // Make a demounted goblin inherit a quirk
-    ::mods_hookExactClass("entity/tactical/enemies/goblin_wolfrider", function(cls) {
-        local spawnGoblin = cls.spawnGoblin;
-        cls.spawnGoblin = function (_info) {
-            spawnGoblin(_info);
+    mh.hook("scripts/entity/tactical/enemies/goblin_wolfrider", function(q) {
+        q.spawnGoblin = @(__original) function (_info) {
+            __original(_info);
             if ("se_Quirk" in this.m) {
                 local goblin = _info.Tile.getEntity();
                 se.applyQuirk(goblin, this.m.se_Quirk);

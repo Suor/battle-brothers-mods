@@ -189,18 +189,22 @@ if ("dofile" in gt) {
     }
 
     // Mod hooks fake
-    ::mods_registerMod <- function (x, y, z=null) {}
-    ::mods_queue <- function (x, y, func) {
-        func()
-    }
-    ::mods_hookClass <- function (x, func) {
-        func(TacticalEntityManager);
-    }
-    ::mods_hookBaseClass <- function (x, func) {
-        func({onDeath = null, actor = {onResurrected = null}})
-    }
-    ::mods_hookExactClass <- function (x, func) {
-        func({spawnGoblin = null})
+    ::Hooks <- {
+        function register(id, version, name) {
+            return {
+                function require(...) {}
+                function queue(...) {vargv.top()()}
+                function hookTree(path, func) {
+                    local q = {onDeath = null, onResurrected = null, setupEntity = null};
+                    func(q);
+                    if (q.setupEntity) {
+                        local original = TacticalEntityManager.setupEntity;
+                        TacticalEntityManager.setupEntity = q.setupEntity(original);
+                    }
+                }
+                function hook(path, func) {func({spawnGoblin = null})}
+            }
+        }
     }
 
     // Load mod script to check for syntax at least

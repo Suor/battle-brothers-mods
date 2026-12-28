@@ -1,10 +1,14 @@
 // mode: campaign seed=bbtest-battle fresh=1
-// mods: mod_standout_enemies@dev mod_black_pyramid mod_msu stdlib@dev
+// matrix: modern, pyramid
+// mods: mod_standout_enemies@dev mod_msu stdlib@dev
+//       modern: !mod_hooks
+//       pyramid: mod_black_pyramid
 // include: lib/helpers.nut
 
 // Black Pyramid's black_pyramid_beasts replaces tactical_entity_manager.setupEntity wholesale: quirks need us on top.
+// Without Adam's modhooks we hook the class.
 
-test("with Black Pyramid bandits of a party still get quirks", function (t) {
+test("bandits of a party get quirks", function (t) {
     ::Tales.toughen();
     local cfg = ::StandoutEnemies.Config, days = cfg.ScaleDays;
     cfg.ScaleDays = 1;  // scale = Days / ScaleDays: past every strategy's MinScale
