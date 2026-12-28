@@ -686,6 +686,16 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Fixed: `ai_engage_melee` with a dead generator drops it and waits, or scores 0 if he can't.
   The error is still logged once. Test: `tale_engage_own_tile.nut`.
 
+### KB46. A melee bro draws a crossbow with no one to shoot and puts it away the same turn — fixed (2026-12-28)
+- Found 2026-12-28 by us, no reports: a pike in hand, a crossbow in the bag; 8 AP gone, 4 with Quick
+  Hands, for several turns in a row.
+- Cause: vanilla's `ai_switchto_ranged` looks for a target in range unless the agent has
+  `Order.EngageRanged`, an order taken for an ID: 11, the ID of `ai_attack_bow`, which we add to the
+  melee agent. `ai_switchto_melee` asks by the right ID, finds no target and switches back.
+- Fix: `ai_attack_bow` is hidden from that check (`mod_autopilot_new.nut`). Not for a bro with
+  nothing to fight with in hand, say out of javelins: he draws at any distance, as before.
+- Test: `tale_ammo.nut`, KB46.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`

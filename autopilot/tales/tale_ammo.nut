@@ -74,7 +74,8 @@ test("melee in hand, unloaded crossbow and bolts in the bag, powder in the Ammo 
     ::APT.clearBag(torkel);
     torkel.getItems().addToBag(unloadedCrossbow());
     ::APT.bag(torkel, "scripts/items/ammo/quiver_of_bolts");
-    local p = alone(t, "Torkel");
+    // Away from the others: he doesn't shoot at a foe with allies around
+    local p = alone(t, "Torkel", 4);
     yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
     t.probe("picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
     t.eq([chose("Torkel", "ai_switchto_ranged"), chose("Torkel", "autopilot_swap_quiver")], [true, true], "drawn, bolts in");
@@ -123,6 +124,25 @@ test("unloaded crossbow in hand, no bolts anywhere, handgonne and powder in the 
     t.probe("picks", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what, b.scores]));
     t.eq([chose("Torkel", "ai_switchto_ranged"), did("Torkel", "actives.fire_handgonne")], [true, true],
          "handgonne drawn and fired");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
+local function pikeAndCrossbow() {
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/pike");
+    ammoSlot(torkel, "scripts/items/ammo/quiver_of_bolts", 10);
+    ::APT.clearBag(torkel);
+    ::APT.bag(torkel, "scripts/items/weapons/crossbow");
+    return torkel;
+}
+
+test("KB46: pike in hand, crossbow in the bag, no foe in its range: not drawn yet", function (t) {
+    pikeAndCrossbow();
+    local p = alone(t, "Torkel", 7);
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    local picks = ::APT.autoBehaviors("Torkel");
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.eq(picks[0].what, "ai_engage_melee", "his first AI action");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 

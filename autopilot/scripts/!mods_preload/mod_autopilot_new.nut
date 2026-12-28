@@ -152,15 +152,23 @@ mod.queue(">mod_reforged", function () {
             // What shoots from the Ammo slot is left to vanilla for enemies
             local dead = ours ? !::Autopilot.hasAmmoFor(_entity, hand)
                 : ::Autopilot.isThrownOut(hand);
+            // Vanilla skips its check for a target in range when it finds Order.EngageRanged among
+            // behavior IDs, which is AttackBow's. Only a weapon in hand is worth waiting with.
+            local ID = ::Const.AI.Behavior.ID, bow = null;
+            if (ours && hand != null && !dead && getAgent().getBehavior(ID.EngageRanged) == null)
+                bow = getAgent().getBehavior(ID.AttackBow);
             if (dead) hands[0] = null;
+            if (bow != null) bow.m.ID = -1;
             local score;
             try {
                 score = __original(_entity);
             } catch (e) {
                 if (dead) hands[0] = hand;
+                if (bow != null) bow.m.ID = ID.AttackBow;
                 throw e;
             }
             if (dead) hands[0] = hand;
+            if (bow != null) bow.m.ID = ID.AttackBow;
             if (ours && m.WeaponToEquip != null
                 && !(::Autopilot.hasAmmoFor(_entity, m.WeaponToEquip)
                     && ::Autopilot.canEquip(_entity, m.WeaponToEquip))) {
