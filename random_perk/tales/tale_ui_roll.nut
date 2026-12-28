@@ -3,6 +3,9 @@
 // needs: ui
 
 local perks = "Screens.WorldCharacterScreen.mRightPanelModule.mPerksModule";
+// The game ignores a call to show the screen while it fades, by the page's own clock
+local isClosed = @(t) !::World.State.m.CharacterScreen.isVisible()
+    && !::World.State.m.CharacterScreen.isAnimating();
 
 test("the hotkey rolls three perks, a picked one gets unlocked", function (t) {
     local bro = t.roster()[0];
@@ -140,7 +143,7 @@ test("some perks are favored, more so for the player character", function (t) {
 
     ::World.State.m.CharacterScreen.hide();
     t.roster()[0].getFlags().set("IsPlayerCharacter", true);
-    yield t.frames(30);
+    yield t.until(isClosed, 600, "the screen is closed");
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mDataSource.getSelectedBrother().random_perk.Special");
     t.eq(ids.map(@(id) weightOf(t, id)), sg ? [7, 7, 10, 3, 5, 5] : [3, 3, 2, 3, 5, 5]);
@@ -181,7 +184,7 @@ test("banner perks together are in 3/4 of the offers for a bro with a banner, Su
             if (item != null) items.unequip(item);
         }
         if (banner) items.equip(::new("scripts/items/tools/player_banner"));
-        yield t.frames(30);
+        yield t.until(isClosed, 600, "the screen is closed");
         ::World.State.showCharacterScreen();
         yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
         result.push(weights(t));
@@ -207,7 +210,7 @@ test("the weapon at hand favors its perks, and more with Stupid Game", function 
             if (item != null) items.unequip(item);
         }
         foreach (path in gear) items.equip(::new("scripts/items/" + path));
-        yield t.frames(30);
+        yield t.until(isClosed, 600, "the screen is closed");
         ::World.State.showCharacterScreen();
         yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
         weights.push(tests.map(@(id) weightOf(t, id)));
@@ -230,7 +233,7 @@ test("a two-handed weapon is at odds with shields, duelists and Crippling Strike
         }
         if (gear.len() > 0) items.equip(::new("scripts/items/weapons/" + gear[0]));
         if (gear.len() > 1) items.equip(::new("scripts/items/shields/" + gear[1]));
-        yield t.frames(30);
+        yield t.until(isClosed, 600, "the screen is closed");
         ::World.State.showCharacterScreen();
         yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
         result.push(ids.map(@(id) t.js(perks + ".getRandomPerkWeight({ID: '" + id
@@ -256,7 +259,7 @@ test("a ranged perk doubles Quick Hands, Bags and Belts and Footwork", function 
 
     ::World.State.m.CharacterScreen.hide();
     t.roster()[0].unlockPerk("perk.mastery.bow");
-    yield t.frames(30);
+    yield t.until(isClosed, 600, "the screen is closed");
     ::World.State.showCharacterScreen();
     yield t.untilJs("[].concat.apply([], " + perks + ".mPerkTree).some(function (p) { return p.ID == 'perk.mastery.bow' && p.Unlocked })");
     local after = ids.map(@(id) weightOf(t, id));
@@ -313,7 +316,7 @@ test("a ranged bro gets melee perks half as often, a melee bro ranged ones", fun
         t.eq(t.js(perks + ".mDataSource.getSelectedBrother().random_perk.Style"), c[2], c[2]);
         t.eq(perksJs.map(@(p) t.js(perks + ".getRandomPerkWeight(" + p + ")")), c[3], c[2]);
         ::World.State.m.CharacterScreen.hide();
-        yield t.frames(30);
+        yield t.until(isClosed, 600, "the screen is closed");
     }
     ::RandomPerk.Mod.ModSettings.getSetting("groups").set(true);
 });
@@ -331,7 +334,7 @@ test("throwing weapons at hand or in the bag favor their perks x3, a weapon in t
             foreach (item in items.getAllItemsAtSlot(slot)) slot == ::Const.ItemSlot.Bag ? items.removeFromBag(item) : items.unequip(item);
         if (gear.len() > 0 && gear[0] != null) items.equip(::new("scripts/items/weapons/" + gear[0]));
         if (gear.len() > 1) items.addToBag(::new("scripts/items/weapons/" + gear[1]));
-        yield t.frames(30);
+        yield t.until(isClosed, 600, "the screen is closed");
         ::World.State.showCharacterScreen();
         yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
         result.push(weightsOf(t, ids));
@@ -344,7 +347,7 @@ test("throwing weapons at hand or in the bag favor their perks x3, a weapon in t
     bro.unlockPerk("perk.bags_and_belts");
     local hybrid = ::Hooks.hasMod("mod_reforged") && bro.getPerkTree().hasPerk("perk.rf_hybridization");
     if (hybrid) bro.unlockPerk("perk.rf_hybridization");
-    yield t.frames(30);
+    yield t.until(isClosed, 600, "the screen is closed");
     ::World.State.showCharacterScreen();
     yield t.untilJs(perks + ".mPerkTree && " + perks + ".mDataSource.getSelectedBrother()");
     // Hybridization is of the throwing group itself
