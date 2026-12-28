@@ -1,4 +1,4 @@
-::mods_hookExactClass("states/tactical_state", function (o) {
+::FunFacts.mh.hook("scripts/states/tactical_state", function (q) {
     // local gatherBrothers = o.gatherBrothers;
     // // _isVictory
     // o.gatherBrothers = function( ... )
@@ -9,15 +9,14 @@
     //     return ret;
     // }
 
-    local onBattleEnded = o.onBattleEnded;
-    o.onBattleEnded = function() {
+    q.onBattleEnded = @(__original) function() {
         local playerRoster = this.World.getPlayerRoster().getAll();
         foreach (bro in playerRoster) {
             if (!this.m.StrategicProperties.IsUsingSetPlayers && bro.getPlaceInFormation() > 17) {
                 bro.m.FunFacts.onCombatSkipped(bro);
             }
         }
-        onBattleEnded();
+        __original();
         ::FunFacts.incrBattleId();
     }
 })

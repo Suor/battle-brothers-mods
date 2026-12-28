@@ -37,18 +37,16 @@
 }
 
 local function makeHook(_kind) {
-    return function (o) {
+    return function (q) {
         if (_kind == "Food") {
             // The shop charges before the stash starts the food's freshness, which can cost it a day of value
-            local onAddedToStash = ::mods_getMember(o, "onAddedToStash");
-            o.onAddedToStash <- function (_stashID) {
+            q.onAddedToStash = @(__original) function (_stashID) {
                 this.m.FunFactsPaid <- this.getBuyPrice();
-                onAddedToStash(_stashID);
+                __original(_stashID);
             }
         }
-        local setBought = ::mods_getMember(o, "setBought");
-        o.setBought <- function (_f) {
-            setBought(_f);
+        q.setBought = @(__original) function (_f) {
+            __original(_f);
             if (_f && this.m.Amount > 0
                 && ("State" in this.World) && this.World.State != null
                 && this.World.State.getCurrentTown() != null)
@@ -62,7 +60,7 @@ local function makeHook(_kind) {
 
 // food_item is the base for all food (smoked_ham, dried_fish, ...). None of
 // the children override setBought, so adding it here covers them all.
-::mods_hookExactClass("items/supplies/food_item",        makeHook("Food"));
-::mods_hookExactClass("items/supplies/ammo_item",        makeHook("Ammo"));
-::mods_hookExactClass("items/supplies/armor_parts_item", makeHook("Parts"));
-::mods_hookExactClass("items/supplies/medicine_item",    makeHook("Herbs"));
+::FunFacts.mh.hook("scripts/items/supplies/food_item",        makeHook("Food"));
+::FunFacts.mh.hook("scripts/items/supplies/ammo_item",        makeHook("Ammo"));
+::FunFacts.mh.hook("scripts/items/supplies/armor_parts_item", makeHook("Parts"));
+::FunFacts.mh.hook("scripts/items/supplies/medicine_item",    makeHook("Herbs"));

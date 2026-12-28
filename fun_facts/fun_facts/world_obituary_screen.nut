@@ -1,10 +1,9 @@
-::mods_hookNewObject("ui/screens/world/world_obituary_screen", function (o)
+::FunFacts.mh.hook("scripts/ui/screens/world/world_obituary_screen", function (q)
 {
-	local convertFallenToUIData = o.convertFallenToUIData;
-	o.convertFallenToUIData = function(...)
+	q.convertFallenToUIData = @(__original) function(...)
 	{
 		vargv.insert(0, this);
-		local ret = convertFallenToUIData.acall(vargv);
+		local ret = __original.acall(vargv);
 		ret.Fallen = clone ret.Fallen;
 		foreach (idx, fallen in ret.Fallen)
 		{

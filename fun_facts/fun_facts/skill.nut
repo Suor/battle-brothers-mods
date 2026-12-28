@@ -1,13 +1,12 @@
-::mods_hookBaseClass("skills/skill", function (cls) {
+::FunFacts.mh.hookTree("scripts/skills/skill", function (q) {
     local function getFunFacts(skill) {
         local actor = skill.getContainer().getActor();
          return "FunFacts" in actor.m ? actor.m.FunFacts : null;
     }
 
-    local onAdded = ::mods_getMember(cls, "onAdded");
-    cls.onAdded <- function () {
+    q.onAdded = @(__original) function () {
         local ff = getFunFacts(this);
         if (ff) ff.onSkillAdded(this);
-        return onAdded();
+        return __original();
     }
 })

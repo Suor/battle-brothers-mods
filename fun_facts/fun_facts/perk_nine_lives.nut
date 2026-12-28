@@ -1,37 +1,33 @@
-::mods_hookExactClass("skills/perks/perk_nine_lives", function (o) {
+::FunFacts.mh.hook("scripts/skills/perks/perk_nine_lives", function (q) {
     local function getFunFacts(skill) {
         local actor = skill.getContainer().getActor();
          return "FunFacts" in actor.m ? actor.m.FunFacts : null;
     }
 
-    local setSpent = o.setSpent;
-    o.setSpent = function (_f) {
+    q.setSpent = @(__original) function (_f) {
         local wasSpent = this.m.IsSpent;
-        setSpent(_f);
+        __original(_f);
         if (!wasSpent && this.m.IsSpent) {
             local ff = getFunFacts(this);
             if (ff) ff.onNineLivesUse();
         }
     }
 
-    local onDeath = "onDeath" in o ? o.onDeath : null;
-    o.onDeath <- function (_fatalityType) {
+    q.onDeath = @(__original) function (_fatalityType) {
         // Might be triggered out of combat, say by an event
         if ("ff_Died" in this.m && getFunFacts(this)) this.m.ff_Died = true;
-        if (onDeath) onDeath(_fatalityType);
+        __original(_fatalityType);
     }
 
-    local onCombatStarted = o.onCombatStarted;
-    o.onCombatStarted = function () {
+    q.onCombatStarted = @(__original) function () {
         if (getFunFacts(this)) this.m.ff_Died <- false;
-        return onCombatStarted()
+        return __original()
     }
 
-    local onCombatFinished = o.onCombatFinished;
-    o.onCombatFinished = function () {
+    q.onCombatFinished = @(__original) function () {
         local ff = getFunFacts(this);
         if (this.m.IsSpent && ff && !this.m.ff_Died) if (ff) ff.onNineLivesSave();
 
-        return onCombatFinished()
+        return __original()
     }
 });

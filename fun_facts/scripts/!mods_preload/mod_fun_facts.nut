@@ -49,10 +49,11 @@ mod.isInjury <- function (_skill) {
     return _skill.isType(T.TemporaryInjury | T.PermanentInjury);
 }
 
-// TODO: finish moving to Modern Hooks, beware of hooks' slightly different semantics
-::mods_registerMod(mod.ID, mod.Version, mod.Name);
+mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
+mod.mh.require("stdlib >= 2.7", "mod_msu >= 1.6.0");
 // Pandora's Hobby replaces town_temple_dialog_module.onTreatInjury wholesale, we wrap it on top
-::mods_queue(mod.ID, "mod_hooks(>=20), stdlib(>=2.7), mod_msu(>=1.6.0), >mod_reforged, >mod_legends, >mod_pandoras_hobby, >mod_career_stats", function() {
+mod.mh.queue(">stdlib", ">mod_msu", ">mod_reforged", ">mod_legends", ">mod_pandoras_hobby",
+             ">mod_career_stats", function() {
     // Modern Hooks runs this even with a requirement missing, its popup reports that
     if (!("std" in getroottable())) return;
     mod.Debug <- ::std.Debug.with({prefix = "ff: "})
@@ -101,6 +102,6 @@ mod.isInjury <- function (_skill) {
     });
 
     foreach (file in ::IO.enumerateFiles("fun_facts")) ::include(file);
-    ::mods_registerJS("fun_facts/world_obituary_screen.js");
-    ::mods_registerCSS("fun_facts.css");
+    ::Hooks.registerLateJS("ui/mods/fun_facts/world_obituary_screen.js");
+    ::Hooks.registerCSS("ui/mods/fun_facts.css");
 });

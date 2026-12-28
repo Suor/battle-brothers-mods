@@ -1,19 +1,17 @@
 local Debug = ::std.Debug, Util = std.Util;
 
-::mods_hookNewObject("statistics/statistics_manager", function (o) {
-    local addFallen = o.addFallen;
+::FunFacts.mh.hook("scripts/statistics/statistics_manager", function (q) {
     // _fallen
-    o.addFallen = function( ... ) {
+    q.addFallen = @(__original) function( ... ) {
         vargv.insert(0, this);
-        local ret = addFallen.acall(vargv);
+        local ret = __original.acall(vargv);
         // because legends handles this function differently I instead rely on the fact
         // that this.m.Fallen[0] is the latest dead character
         ::FunFacts.LastFallen = this.m.Fallen[0];
         return ret;
     }
 
-    local onSerialize = o.onSerialize;
-    o.onSerialize = function( _out ) {
+    q.onSerialize = @(__original) function( _out ) {
         foreach (i, fallen in this.m.Fallen) {
             if ("FunFacts" in fallen) {
                 ::std.Flags.pack(this.m.Flags, "FallenFunFacts." + i, fallen.FunFacts.pack());
@@ -22,12 +20,11 @@ local Debug = ::std.Debug, Util = std.Util;
             }
         }
         ::FunFacts.Buys.pack(this.m.Flags);
-        onSerialize(_out);
+        __original(_out);
     }
 
-    local onDeserialize = o.onDeserialize;
-    o.onDeserialize = function( _in ) {
-        onDeserialize(_in);
+    q.onDeserialize = @(__original) function( _in ) {
+        __original(_in);
 
         foreach (i, fallen in this.m.Fallen) {
             local packed = this.m.Flags.get("FallenFunFacts." + i), ffState;
@@ -48,7 +45,7 @@ local Debug = ::std.Debug, Util = std.Util;
         ::FunFacts.Buys.unpack(this.m.Flags);
     }
 
-    o.FunFacts_getTooltipForFallen <- function( _idx ) {
+    q.FunFacts_getTooltipForFallen <- function( _idx ) {
         local tooltip = [
             {
                 id = 1,

@@ -30,7 +30,7 @@ Safe to add or remove midgame. Plays nice with:
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][], [stdlib][] and [MSU][].
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks], [stdlib][] and [MSU][].
 
 To use built-in russian translation will also need to install [Rosetta][] and the translation of the game itself, i.e.data_014 and fonts. Once this is done the mod will switch to Russian automatically.
 
@@ -47,7 +47,7 @@ To use built-in russian translation will also need to install [Rosetta][] and th
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/764
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [stdlib]: https://www.nexusmods.com/battlebrothers/mods/676
 [msu]: https://www.nexusmods.com/battlebrothers/mods/479
 [Rosetta]: https://www.nexusmods.com/battlebrothers/mods/802

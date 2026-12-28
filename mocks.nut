@@ -48,6 +48,7 @@ local mod = {
     function getMod(_id) {return mod}
     function hasMod(_id) {return true}
     function registerJS(_filename) {}
+    function registerLateJS(_filename) {}
     function registerCSS(_filename) {}
 }
 

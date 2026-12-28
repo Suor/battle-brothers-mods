@@ -1,4 +1,4 @@
-::mods_hookExactClass("skills/special/stats_collector", function (o) {
+::FunFacts.mh.hook("scripts/skills/special/stats_collector", function (q) {
 // 	local onTargetHit = o.onTargetHit;
 // 	o.onTargetHit = function(...) {
 // 		vargv.insert(0, this);
@@ -10,9 +10,8 @@
 
 // 		return ret;
 // 	}
-    local onNewDay = o.skill.onNewDay;
-    o.skill.onNewDay = function () {
-        onNewDay();
+    q.onNewDay = @(__original) function () {
+        __original();
         ::FunFacts.s2ff(this).onNewDay();
     }
 });

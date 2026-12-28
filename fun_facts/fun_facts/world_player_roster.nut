@@ -22,9 +22,24 @@ local function addLeft(_bro) {
 	::World.Statistics.addFallen(fallen);
 }
 
+// The engine's roster is an instance and can't be patched. Adam's modhooks gives a table like this
+// one, Modern Hooks alone gives the roster itself.
+local function patchable(_roster) {
+	if (typeof _roster != "instance") return _roster;
+	local wrapper = {};
+	foreach (name, _ in _roster.getclass()) {
+		local member = _roster[name];
+		wrapper[name] <- typeof member != "function" ? member : function (...) {
+			vargv.insert(0, _roster);
+			return member.acall(vargv);
+		}
+	}
+	return wrapper;
+}
+
 local getPlayerRoster = ::World.getPlayerRoster;
 ::World.getPlayerRoster = function() {
-	local playerRoster = getPlayerRoster();
+	local playerRoster = patchable(getPlayerRoster());
 
 	local remove = playerRoster.remove;
 	playerRoster.remove = function(_player) {

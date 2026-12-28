@@ -1,51 +1,45 @@
-::mods_hookExactClass("entity/tactical/player", function (o) {
+::FunFacts.mh.hook("scripts/entity/tactical/player", function (q) {
     this.logInfo("ff: Hook entity/tactical/player");
-    o.m.FunFacts <- null;
+    q.m.FunFacts <- null;
 
-    local create = o.create;
-    o.create = function( ... ) {
+    q.create = @(__original) function( ... ) {
         vargv.insert(0, this);
-        local ret = create.acall(vargv);
+        local ret = __original.acall(vargv);
         this.m.FunFacts = ::new("scripts/mods/fun_facts/fun_facts");
         this.m.FunFacts.setPlayer(this);
         return ret;
     }
 
-    local setName = o.setName;
-    o.setName = function(_value) {
-        setName(_value);
+    q.setName = @(__original) function(_value) {
+        __original(_value);
         this.m.FunFacts.setName(this.getName());
     }
 
-    local setTitle = o.setTitle;
-    o.setTitle = function(_value) {
-        setTitle(_value);
+    q.setTitle = @(__original) function(_value) {
+        __original(_value);
         this.m.FunFacts.setName(this.getName());
     }
 
-    local onBeforeCombatResult = o.onBeforeCombatResult;
-    o.onBeforeCombatResult = function( ... ) {
+    q.onBeforeCombatResult = @(__original) function( ... ) {
         vargv.insert(0, this);
-        local ret = onBeforeCombatResult.acall(vargv);
+        local ret = __original.acall(vargv);
         // A struck-down survivor's battle was recorded in onDeath, he may still be left to die
         if (::Tactical.getSurvivorRoster().getAll().find(this) == null)
             this.m.FunFacts.onCombatEnd(this);
         return ret;
     }
 
-    local getRosterTooltip = o.getRosterTooltip;
-    o.getRosterTooltip = function( ... ) {
+    q.getRosterTooltip = @(__original) function( ... ) {
         vargv.insert(0, this);
-        local ret = getRosterTooltip.acall(vargv);
+        local ret = __original.acall(vargv);
         this.m.FunFacts.extendTooltip(ret, 6);
         return ret;
     }
 
-    local onDeath = o.onDeath;
     // _killer, _skill, _tile, _fatalityType
-    o.onDeath = function ( ... ) {
+    q.onDeath = @(__original) function ( ... ) {
         vargv.insert(0, this);
-        local ret = onDeath.acall(vargv);
+        local ret = __original.acall(vargv);
         if (!this.isGuest()) {
             // this.m.FunFacts.clearRanks();
             this.m.FunFacts.onCombatEnd(this);
@@ -60,21 +54,19 @@
         return ret;
     }
 
-    local onCombatStart = o.onCombatStart;
-    o.onCombatStart = function () {
+    q.onCombatStart = @(__original) function () {
         // TODO: move to FunFacts
         this.m.ff_fled <- 0;
         this.m.ff_returned <- 0;
         this.m.FunFacts.onCombatStart(this);
-        return onCombatStart();
+        return __original();
     }
 
-    local checkMorale = o.checkMorale;
-    o.checkMorale = function(...) {
+    q.checkMorale = @(__original) function(...) {
         local oldMoraleState = this.m.MoraleState;
 
         vargv.insert(0, this);
-        local ret = checkMorale.acall(vargv);
+        local ret = __original.acall(vargv);
 
         local fleeing = this.Const.MoraleState.Fleeing;
         if (oldMoraleState != fleeing && this.m.MoraleState == fleeing) {
@@ -86,23 +78,20 @@
         return ret;
     }
 
-    local onHired = o.onHired;
-    o.onHired = function () {
-        onHired();
+    q.onHired = @(__original) function () {
+        __original();
         local hiringCost = ::FunFacts.Hiring
             ? ::Math.ceil(this.getHiringCost() * ::World.Assets.m.HiringCostMult) : 0;
         this.m.FunFacts.onHired(hiringCost);
     }
 
-    local onSerialize = o.onSerialize;
-    o.onSerialize = function(_out) {
+    q.onSerialize = @(__original) function(_out) {
         ::std.Flags.pack(this.getFlags(), "FunFacts", this.m.FunFacts.pack());
-        return onSerialize(_out);
+        return __original(_out);
     }
 
-    local onDeserialize = o.onDeserialize;
-    o.onDeserialize = function (_in) {
-        onDeserialize(_in);
+    q.onDeserialize = @(__original) function (_in) {
+        __original(_in);
         this.m.FunFacts.setName(this.getName());
 
         local ffState = ::std.Flags.unpack(this.getFlags(), "FunFacts");
