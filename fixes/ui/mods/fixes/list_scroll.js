@@ -1,6 +1,7 @@
-// The step vanilla has cut to 1.77 for other lists of 60px rows, at 8.85 a notch skips a page
+// A notch scrolls 60 times the step in pixels, by those above 5 it skips a page or the whole list.
+// 1.77 is what vanilla has cut its other lists to.
 var FixesCreateList = $.fn.createList;
-$.fn.createList = function (_scrollDelta) {
-    if (_scrollDelta === 8.85) arguments[0] = 1.77;
-    return FixesCreateList.apply(this, arguments);
+$.fn.createList = function (_scrollDelta, _classes, _withoutFrame) {
+    var delta = _scrollDelta <= 5 ? _scrollDelta : 1.77;
+    return FixesCreateList.call(this, delta, _classes, _withoutFrame);
 };
