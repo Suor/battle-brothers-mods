@@ -104,14 +104,7 @@ this.citystate_tower_location <- this.inherit("scripts/entity/world/location", {
 			treasure.extend(treasure);
 			treasure.extend(treasure);
 			treasure.extend(treasure);
-			treasure.push("armor_upgrades/metal_plating_upgrade");
-			treasure.push("armor_upgrades/metal_pauldrons_upgrade");
-			treasure.push("armor_upgrades/mail_patch_upgrade");
-			treasure.push("armor_upgrades/leather_shoulderguards_upgrade");
-			treasure.push("armor_upgrades/leather_neckguard_upgrade");
-			treasure.push("armor_upgrades/joint_cover_upgrade");
-			treasure.push("armor_upgrades/heraldic_plates_upgrade");
-			treasure.push("armor_upgrades/double_mail_upgrade");
+			treasure.extend(::CampsAndArtifacts.getArmorUpgrades());
 		}
 
 		this.dropFood(this.Math.rand(2, 4), [

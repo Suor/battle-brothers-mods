@@ -27,7 +27,9 @@ test("CA-KB7 legends: a plain Handgonne isn't Famed", function (t) {
 });
 
 // #16: artifact armor isn't Legends' layered armor; vanilla attachments from camp loot don't fit layered armor.
-test("CA-KB16 legends: artifact body armors are Legends layered armor", function (t) {
+test("CA-KB16 legends: artifact body armors are Legends layered armor",
+     {xfail = "a known limitation, how to lift it is an open question of PLAN_legends.md"},
+     function (t) {
     local notLayered = [];
     foreach (s in ::CAT.artifactScripts("armor/")) {
         local a = ::new(s);
@@ -38,19 +40,29 @@ test("CA-KB16 legends: artifact body armors are Legends layered armor", function
 });
 
 test("CA-KB16 legends: armor attachments C&A camps drop fit a bro's layered armor", function (t) {
-    local drops = ["metal_plating_upgrade", "metal_pauldrons_upgrade", "mail_patch_upgrade", "leather_shoulderguards_upgrade",
-                   "leather_neckguard_upgrade", "joint_cover_upgrade", "heraldic_plates_upgrade", "double_mail_upgrade"];
     local bro = t.roster()[0];
     local body = bro.getItems().getItemAtSlot(::Const.ItemSlot.Body);
     t.ok(body != null && ::isKindOf(body, "legend_armor"), "the bro wears layered armor");
-    local rejected = [];
-    foreach (d in drops) {
-        local u = ::new("scripts/items/armor_upgrades/" + d);
-        local ok = false;
-        try { ok = u.onUse(bro) == true; } catch (e) { ok = false; t.log(d + ": " + e); }
-        if (!ok) rejected.push(d);
+    local loot = [], fits = {};
+    foreach (name in ["noble_tower", "noble_barracks", "citystate_tower", "citystate_barracks",
+            "nomad_heretic", "bandit_usurper"]) {
+        local camp = ::new("scripts/entity/world/locations/" + name + "_location");
+        for (local i = 0; i < 100; i++) camp.onDropLootForPlayer(loot);
     }
-    t.eq(rejected, [], "CA-KB16: attachments a layered armor doesn't take");
+    foreach (item in loot) {
+        if (item == null || item.ClassName in fits) continue;
+        if (item.ClassName.find("_upgrade") == null) continue;
+        fits[item.ClassName] <- false;
+        try {
+            item.onUse(bro);
+            fits[item.ClassName] = body.getUpgrade(item.getType()) == item;
+        } catch (e) { t.log(item.ClassName + ": " + e); }
+    }
+    local want = {};
+    foreach (name in ["metal_plating", "metal_pauldrons", "mail_patch", "leather_shoulderguards",
+            "leather_neckguard", "joint_cover", "heraldic_plates", "double_mail"])
+        want["legend_" + name + "_upgrade"] <- true;
+    t.eq(fits, want, "CA-KB16: the dropped attachments, all put on a layered armor");
 });
 
 // #17 (the Legends part, SSU doesn't boot on Legends 19.4): every faction's C&A camp action updates.

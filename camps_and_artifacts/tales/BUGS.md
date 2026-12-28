@@ -31,34 +31,6 @@ found no bugs beyond the reported ones.
 
 ## Open
 
-### KB1. Artifact weapon with negative head-hit chance breaks MSU serialization — open, reproduced (Hackflow said MSU tightened checks broke his fix; LordMidas said he would handle it on the Reforged side — not verified)
-- Source: `discord_help_hidden.jsonl` msg 1455202594757546034 (Reforged #general, 2025-12-29); logs
-  `service/data/logs/Reforged/1454778333266182238/log.html`, `.../1455064633231802541/`, `.../1455202594757546034/`
-  (32 occurrences overall)
-- Setup: Reforged (+ Hardened), C&A 3.5.2, MSU 1.7+, mod_persistent_characters or anything using MSU SerDe emulator
-- Symptoms: `The value of the variable '-25' is not acceptable` at `writeU8 -> msu/systems/serialization/serde_emulator.nut : 121`
-  `<- onSerialize -> scripts/items/weapons/artifact/artifact_weapon.nut : 127`; crash when a Fallen Hero is hit by Bone Breaker.
-- Suspected code: `camps_and_artifacts/scripts/items/weapons/artifact/artifact_weapon.nut:127`
-  (`_out.writeU8(this.m.ChanceToHitHead)`); the 3.5.1 fix only remaps on deserialize (same file, ~line 160).
-- Repro: Reforged on; create any artifact weapon whose base `ChanceToHitHead` is negative under Reforged (fencing
-  sword / southern swords, -25), serialize it through `::MSU.Class.SerDeEmulator` (or the game's own writer) → assert
-  no error, and that a save/load round-trip keeps `ChanceToHitHead == -25`.
-- Tests (fail, medium): `reforged::CA-KB1: an artifact fencing sword (-25% head) goes through MSU's serialization
-  emulator`, `reforged::CA-KB1: every artifact goes through MSU's serialization emulator` —
-  `./bbtales.py -k CA-KB1 ../mods/camps_and_artifacts/tales/tale_reforged.nut` (Reforged 0.9.3: same failures);
-  without Reforged, -25 set by hand: `known_bugs::CA-KB1: an artifact with a negative head chance goes through MSU's
-  serialization emulator` (also in the code env, where Reforged 0.9 doesn't boot). Observed, the users' error word for word:
-  ```
-  ASSERT CA-KB1: onSerialize throws in writeU8: expected null, got "The value of the variable '-25' is not acceptable"
-  ASSERT CA-KB1: artifacts MSU can't serialize: expected [], got ["scripts/items/weapons/artifact/artifact_fencing_sword: The value of the variable '-25' is not acceptable"]
-  ```
-  Only the fencing sword: under Reforged its `ChanceToHitHead` is -25 (`artifact_fencing_sword.nut`, the Reforged
-  branch of `create`), and `randomizeValues` never raises a negative one.
-- Cause, verified: MSU's emulator rejects values outside 0..255. The 3.5.1 remap 231 → -25 on deserialize covers the
-  game's own writer: a real save/load keeps -25 (`reforged::artifacts keep their rolled stats across a real save` passes).
-- Expected: any writer works; e.g. write `ChanceToHitHead + 256` when negative (still U8, the existing deserialize
-  remap reads it back) or clamp at 0 for the emulator.
-
 ### KB2. `the index 'ca_getCamps' does not exist` spam from build_citystate_camp_action — open/unclear (not reproduced; older Crock Pot is a confirmed trigger)
 - Source: Discord Reforged thread https://discord.com/channels/1006908336991645757/1180373120415178854/1414419759893708982
   (2025-09-08, "southern village contract doesn't appear at all"),
@@ -115,21 +87,6 @@ found no bugs beyond the reported ones.
 - Repro: reveal a noble camp (`setDiscovered(true)`), move the party far away, call `getTooltip()` on the location → assert it lists troops as for other discovered lairs.
 - Not tested: world-map UI.
 
-### KB6. Artifact shields keep vanilla durability under Reforged — open, reproduced (author acknowledged "will need to be updated")
-- Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/678?tab=posts&jump_to_comment=144655593 (2024-10-01)
-- Suspected code: `camps_and_artifacts/scripts/items/shields/artifact/*.nut` (hard-coded base stats).
-- Repro: Reforged on; compare `getConditionMax()` of each artifact shield with its base Reforged shield — assert it is not lower.
-- Test (fails, medium, balance): `reforged::CA-KB6: artifact shields are at least as durable as named ones under
-  Reforged`. Observed (condition max before the random roll, which can at most double it):
-  ```
-  artifact_golden_round_shield 50 vs named/named_golden_round_shield 300
-  artifact_sipar_shield 60 vs named/named_sipar_shield 300
-  artifact_orc_heavy_shield 72 vs named/named_orc_heavy_shield 300
-  ```
-- Cause, verified: Reforged raises the base shields 3–6× (`3rdparty/reforged/mod_reforged/hooks/items/shields/`), and
-  the named ones inherit that; the Reforged branch of each artifact shield only sets `ReachIgnore`. The schrat shield
-  has no named counterpart and isn't compared.
-
 ### KB7. Plain Handgonne shows as "Famed" with C&A installed (Legends, SSU) — unclear, no reply, not reproduced
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1341341539431092378 (2025-02-18)
 - Suspected code: not located (C&A adds `ItemType.Artifact` and hooks `items/item.getDescription`, `camps_and_artifacts/scripts/!mods_preload/mod_camps_and_artifacts.nut:61-72`).
@@ -139,19 +96,7 @@ found no bugs beyond the reported ones.
   Handgonne isn't Famed` passes): no Named/Artifact flag, no "Famed" in the tooltip. The report also had SSU, which
   doesn't boot on Legends 19.4.
 
-### KB8. Ice arrows tooltip says "freeze", effect is Chilled — unclear (cosmetic), reproduced
-- Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1273624779231989894 (2024-08-15)
-- Repro: tooltip of the imbued freezing ammo vs the applied effect id (`effects.chilled`).
-- Test (fails, low): `known_bugs::CA-KB8: freezing arrows chill, and their tooltips say so`. Observed:
-  `PROBE tooltips = ["Freezing Arrows", "Freezes target on hit", "Will freeze a target on hit"]`; a hit adds
-  `effects.chilled` (asserted, passes).
-  ```
-  ASSERT CA-KB8: tooltips promise freezing: expected [null, null], got [1, 6]
-  ```
-- Cause: `scripts/items/ammo/artifact_ammo.nut` (`effects.ice.Tooltip`) and
-  `scripts/skills/special/campart_ice_ammo.nut` (`onQueryTooltip`, `m.Description`).
-
-### KB16. Legends: artifact armor isn't layered, camp-dropped armor attachments don't fit layered armor, big camps use static vanilla spawn lists — open, reproduced (acknowledged limitation; hackflow considers dropping armor for Legends)
+### KB16. Legends: artifact armor isn't layered, big camps use static vanilla spawn lists — an acknowledged limitation (hackflow considers dropping armor for Legends)
 - Sources: Legends thread https://discord.com/channels/547043336465154049/1167322754991800390/1522381465512443979
   (hackflow 2026-07-02: "maybe I should just drop weapons and ammo only for Legends. Unless someone will implement and
   test layered armors"), .../1522579506345545788 ("aside from SSU and armor being not layered it works"),
@@ -160,21 +105,17 @@ found no bugs beyond the reported ones.
   vanilla enemies and never any legends elite enemies"). Same static-party remark for Reforged in 2024
   (https://discord.com/channels/1006908336991645757/1180373120415178854/1194987482018754590).
 - Setup: Legends 19.x.
-- Symptoms: artifact armors behave as single-piece vanilla armor; attachments from camp loot can't be attached; camp
-  garrisons never contain faction-rework units.
+- Symptoms: artifact armors behave as single-piece vanilla armor; camp garrisons never contain
+  faction-rework units.
 - Suspected code: `camps_and_artifacts/scripts/items/armor/artifact/artifact_armor.nut` (vanilla `armor` base);
   static party definitions in `camps_and_artifacts/camps_and_artifacts/config/spawnlist_*.nut`.
-- Repro: with a Legends stub/real Legends, roll 50 artifact armors and the camp loot tables; assert each armor is
-  wearable with Legends' layer system (or that no armor is rolled when Legends is present, if that's the chosen fix);
-  spawn a noble castle and assert its party uses the faction's current spawn list.
-- Tests, two fail on Legends 19.4.23: `legends_bugs_ca::CA-KB16 legends: artifact body armors are Legends layered
-  armor`: all 9 artifact body armors are vanilla `armor`, none a `legend_armor` (a starting Legends bro wears
-  `legend_armor_gambeson`). `legends_bugs_ca::CA-KB16 legends: armor attachments C&A camps drop fit a bro's layered
-  armor`: each of the 8 vanilla `armor_upgrades/*` the C&A locations put in their loot (e.g.
-  `bandit_usurper_location.nut:81-88`) throws `the index '-1' does not exist` in its `onUse` on a bro in Legends armor:
-  Legends' `legend_armor.setUpgrade` (`scripts/items/legend_armor/legend_armor.nut:444`) indexes
-  `m.Blocked[_upgrade.getType()]`, and a vanilla upgrade's type is -1. So camp-dropped attachments are unusable (a
-  script error in the real game) under Legends. The garrison part (camps using static vanilla spawn lists) isn't tested.
+- Test, expected to fail: `legends_bugs_ca::CA-KB16 legends: artifact body armors are Legends
+  layered armor`: all 9 are vanilla `armor`. The garrison part isn't tested. What to do about the
+  armor is Q1 of `PLAN_legends.md`.
+- Its third part, armor attachments, is fixed after 3.6.2: each of the 8 vanilla ones the camps
+  dropped threw `the index '-1' does not exist` when used on layered armor. Under Legends camps drop
+  its own `legend_*_upgrade` instead; vanilla ones already in a stash stay unusable. Test:
+  `legends_bugs_ca::CA-KB16 legends: armor attachments C&A camps drop fit a bro's layered armor`.
 
 ### KB17. SSU ≥ 8.0 (Legends) incompatible, "maybe because of the Dryad faction" — unclear (no log, no details), not feasible to test
 - Source: https://discord.com/channels/547043336465154049/1167322754991800390/1522597775790047373 (silverwolf63,
@@ -187,24 +128,46 @@ found no bugs beyond the reported ones.
 - SSU 8.5.2 doesn't boot on Legends 19.4.23 (`~/projects/bbm/bbtales/mods/VERSIONS.md`). With Legends alone
   `legends_bugs_ca::CA-KB17 legends: every faction updates without errors, also after a load` passes.
 
-### KB18. Legends: a cultist bro in artifact armor or helmet makes the save unloadable — open, reproduced (found 2026-12-15)
+## Fixed
+
+### KB18. Legends: a cultist bro in artifact armor or helmet makes the save unloadable — fixed after 3.6.2
 - Source: Breaky on the Legends Discord, 2026-12-15 ("has a high chance of bricking your game"); a 2024-02-04
   report (lost save after clearing late camps) and the 2024-03-23 Nexus log with `'Upgrades' does not exist` in
   `perk_legend_specialist_cult_hood.nut` may be this.
-- Cause: Legends' cultist perks read `item.m.Upgrades` of the worn head/body item in `onAfterUpdate`, assuming layered
-  armor: `perk_legend_specialist_cult_hood` / `_cult_armor` (19.4), `perk_legend_dedication` / `perk_legend_penance` (20).
-  An artifact item has no `Upgrades`; the error leaves `skill_container.m.IsUpdating` true, so the bro's skills stop
-  updating; on load it throws out of `skill_container.onDeserialize` and `loadCampaign` fails.
-- Symptoms: the game: "Class/Structure with key ... is not registered", "the save is probably corrupt".
-- Test: `legends_bugs_ca::CA-KB18 legends: a cultist bro takes artifact armor and helmet without errors` fails on
-  Legends 19.4.23 and 20.0.0: equipping `artifact_wolf_helmet` and `artifact_black_leather_armor` on a bro with the
-  cultist head/body perks throws `the index 'Upgrades' does not exist` and leaves his skill container `IsUpdating`, so a
-  trait added after it never lands. Loading the save then throws from `skill_container.onDeserialize`: in code out of
-  `loadCampaign`, in engine the load never ends, in the game (`--env game`) a critical error "the save is probably corrupt".
-- Not tested: a bro without these perks in the same items; Legends' `perk_legend_small_target` (with Fashionable)
-  calls `getUpgrade()` of the worn items too.
+- Cause: Legends' cultist perks read `item.m.Upgrades` of the worn head/body item in
+  `onAfterUpdate`: `perk_legend_specialist_cult_hood` / `_cult_armor` (19.4),
+  `perk_legend_dedication` / `perk_legend_penance` (20). An artifact had none; the error left
+  `skill_container.m.IsUpdating` true, and on load rose out of `loadCampaign`.
+- Fix: artifact armor and helmets have an empty `Upgrades`. A save spoilt before the fix loads too.
+- Tests: `legends_bugs_ca::CA-KB18 legends: a cultist bro takes artifact armor and helmet without
+  errors` (Legends 19.4.23, 20.0.0), `saves_legends::CA-KB18: the save loads` (saved under 3.6.2,
+  Legends 20.0.10).
 
-## Fixed
+### KB1. An artifact fencing sword has no tooltip under Reforged, breaks MSU serialization — fixed after 3.6.2
+- Source: `discord_help_hidden.jsonl` msg 1455202594757546034 (Reforged #general, 2025-12-29); logs
+  `service/data/logs/Reforged/1454778333266182238/log.html`, `.../1455064633231802541/`,
+  `.../1455202594757546034/`
+- Symptoms: `The value of the variable '-25' is not acceptable` at `writeU8 ->
+  msu/systems/serialization/serde_emulator.nut` `<- onSerialize -> artifact_weapon.nut`, called by
+  Reforged's `getSkills` (`mod_reforged/config/items.nut`), which clones an item for its every
+  tooltip, or by mod_persistent_characters.
+- Cause: MSU's emulator takes only 0..255, Reforged's fencing sword has `ChanceToHitHead` of -25.
+  The game's own writer takes it, so saves were right since 3.5.1. Reforged 0.10.0 works around it
+  for `named_weapon` only.
+- Tests: `reforged::CA-KB1: ...` (three, the tooltip among them), `known_bugs::CA-KB1: ...`.
+
+### KB6. Artifact shields kept vanilla durability under Reforged — fixed after 3.6.2
+- Source: Nexus post
+  https://www.nexusmods.com/battlebrothers/mods/678?tab=posts&jump_to_comment=144655593 (2024-10-01)
+- Before the roll they are 300 now, as the named ones, schrat's is 180, as much above the crafted
+  one as in vanilla. Shields already in a save keep theirs.
+- Test: `reforged::CA-KB6: artifact shields are at least as durable as named ones under Reforged`.
+
+### KB8. Ice arrows' tooltips said "freeze", the effect is Chilled — fixed after 3.6.2
+- Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1273624779231989894
+  (2024-08-15)
+- The Russian text stays: the game's own name of Chilled is «Замёрз».
+- Test: `known_bugs::CA-KB8: freezing arrows chill, and their tooltips say so`.
 
 ### KB3. Battle maps sometimes generate as the arena floor → crash/infinite loading entering a C&A location — fixed in C&A 3.6.1 (vanilla root, V2 in `../../VANILLA_BUGS.md`)
 - Source: https://discord.com/channels/1006908336991645757/1180373120415178854/1253396125524955156 (2024-06-20, log

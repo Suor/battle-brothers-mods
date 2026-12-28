@@ -57,6 +57,7 @@ mod.mh.queue(">mod_msu", ">mod_legends", function () {
 
     mod.Mods.SatoBalance <- ::Hooks.hasMod("sato_balance_mod");
     mod.Mods.Reforged <- ::Hooks.hasMod("mod_reforged");
+    mod.Mods.Legends <- ::Hooks.hasMod("mod_legends");
 
     // Add Artifact type and hack the func to show Artifact, not "Famed Item, Artifact"
     ::Const.Items.addNewItemType("Artifact", "Artifact");

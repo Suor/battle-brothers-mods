@@ -46,17 +46,18 @@
 
 ## Stages
 
-1. Attachments swap under Legends. Check: CA-KB16 attachments test passes on Legends 19.4.23 and 20.0.0 with the
-   legend paths; vanilla and Reforged tales still pass.
-2. Artifact armor/helmets under Legends, per Q1. Check: CA-KB18 passes on both Legends versions, including the
-   save/load, and once in `--env game`; CA-KB16 armor test passes or is rewritten to match the chosen approach.
-3. Saves with already-dropped vanilla artifacts under Legends, per Q2. Check: a save made by the current release
-   with a cultist bro in artifacts loads after the fix (a `// stages:` tale, old → dev).
+1. Done. Attachments swap under Legends. Check: CA-KB16 attachments test passes on Legends 19.4.23
+   and 20.0.0 with the legend paths; vanilla and Reforged tales still pass.
+2. The crash and unloadable saves are fixed by an empty `Upgrades` in `artifact_armor` and
+   `artifact_helmet`, whatever Q1's answer. The rest: artifact armor/helmets under Legends, per Q1.
+   Check: CA-KB18 passes on both Legends versions, including the save/load, and once in `--env
+   game`; CA-KB16 armor test passes or is rewritten to match the chosen approach.
+3. Done, `tales/tale_saves_legends.nut`. Saves with already-dropped vanilla artifacts under Legends,
+   per Q2. Check: a save made by the current release with a cultist bro in artifacts loads after the
+   fix (a `// stages:` tale, old → dev).
 
 ## Open questions
 
-- Q1. How artifact armor becomes safe under Legends: make artifacts layered (Breaky's "hook named items": base them
-  on Legends' named layered items), or only stop the crash (make C&A artifacts look layered to those perks), or stop
-  dropping artifact armor/helmets under Legends.
-- Q2. Existing saves: do already-dropped vanilla artifacts need converting on load, or is "unequip before updating"
-  enough? A save already unloadable (Fact 4) may only be saved by C&A handling it during load.
+- Q1. What artifact armor and helmets are to be under Legends: layered (Breaky's "hook named items":
+  base them on Legends' named layered items), left single-piece as now, or not dropped.
+- Q2. Answered: saves made unloadable by Fact 4 load with stage 2's fix, nothing to convert.

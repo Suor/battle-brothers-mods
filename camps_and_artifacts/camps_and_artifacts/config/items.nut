@@ -73,3 +73,18 @@
     "ammo/artifact_imbued_bolts"
     // "ammo/artifact_imbued_shrapnel"
 ]
+
+// Armor attachments camps drop. Legends' layered armor takes only its own versions of them.
+::CampsAndArtifacts.getArmorUpgrades <- function () {
+    local prefix = this.Mods.Legends ? "legend_armor/armor_upgrades/legend_" : "armor_upgrades/";
+    return [
+        "metal_plating"
+        "metal_pauldrons"
+        "mail_patch"
+        "leather_shoulderguards"
+        "leather_neckguard"
+        "joint_cover"
+        "heraldic_plates"
+        "double_mail"
+    ].map(@(name) prefix + name + "_upgrade");
+}
