@@ -271,7 +271,7 @@ RandomPerk.loadPerkTreesWithBrotherData = CharacterScreenPerksModule.prototype.l
 CharacterScreenPerksModule.prototype.loadPerkTreesWithBrotherData = function (_brother) {
     this.stopRandomPerkRoll();
     RandomPerk.loadPerkTreesWithBrotherData.call(this, _brother);
-    if (this.mRandomPerkButton) this.enableRandomPerkButton(this.getRandomPerkCandidates().length > 0);
+    if (this.mRandomPerkButton) this.enableRandomPerkButton(this.canRollRandomPerk());
     // A pending offer stays lit until picked
     (this.getRandomPerkOffer() || []).forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
 };
@@ -285,11 +285,19 @@ CharacterScreenPerksModule.prototype.getRandomPerkOffer = function () {
     if (offer[0] != RandomPerk.offerKey(this.mDataSource, brother, candidates)) return null;
     var ids = offer[1].split(',');
     var kept = candidates.filter(function (c) { return ids.indexOf(c.Perk.ID) >= 0 });
-    return kept.length == Math.min(RandomPerk.choices(), candidates.length) ? kept : null;
+    return kept.length == Math.min(RandomPerk.choices(brother), candidates.length) ? kept : null;
 };
 
 RandomPerk.offerKey = function (_dataSource, _brother, _candidates) {
     return _dataSource.getBrotherPerkPointsSpent(_brother) + ':' + _candidates.length;
+};
+
+CharacterScreenPerksModule.prototype.isRandomPerkCandidate = function (_perk) {
+    return this.isPerkUnlockable(_perk);
+};
+
+CharacterScreenPerksModule.prototype.canRollRandomPerk = function () {
+    return this.getRandomPerkCandidates().length > 0;
 };
 
 CharacterScreenPerksModule.prototype.getRandomPerkCandidates = function () {
@@ -299,7 +307,7 @@ CharacterScreenPerksModule.prototype.getRandomPerkCandidates = function () {
         var len = this.mPerkTree[row].length;
         for (var i = 0; i < len; ++i) {
             var perk = this.mPerkTree[row][i];
-            if (!perk.Container || perk.Unlocked || !this.isPerkUnlockable(perk)) continue;
+            if (!perk.Container || perk.Unlocked || !this.isRandomPerkCandidate(perk)) continue;
             // Rows are centered, so a column is an offset from the middle, in cells
             result.push({Perk: perk, Row: row, Col: i - (len - 1) / 2});
         }
@@ -317,7 +325,7 @@ CharacterScreenPerksModule.prototype.rollRandomPerk = function (_noCards) {
 
     var brother = this.mDataSource.getSelectedBrother();
     var key = RandomPerk.offerKey(this.mDataSource, brother, candidates);
-    var count = Math.min(RandomPerk.choices(), candidates.length);
+    var count = Math.min(RandomPerk.choices(brother), candidates.length);
     var state = RandomPerk.state(brother);
 
     var self = this;
@@ -468,43 +476,53 @@ CharacterScreenPerksModule.prototype.stopRandomPerkRoll = function () {
     this.mRandomPerkRoll = null;
 };
 
+CharacterScreenPerksModule.prototype.takeRandomPerkCard = function (_card) {
+    if (_card.Perk) this.mDataSource.unlockPerk(null, _card.Perk.ID);
+};
+
+// TODO: translate it once Rosetta supports strings in JS
+RandomPerk.Title = 'Choose a Perk';
+
+// A card may have no perk, for the mods adding to them
 CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _instant) {
     var self = this;
+    var withPerks = _chosen.filter(function (c) { return c.Perk });
     var close = function (_dialog) {
         $(document).off('keyup', onKey);
         RandomPerk.dimTaken(self.mPerkTree, false);
         _dialog.destroyPopupDialog();
         self.mDataSource.notifyBackendPopupDialogIsVisible(false);
-        if (self.mRandomPerkButton) self.enableRandomPerkButton(self.getRandomPerkCandidates().length > 0);
+        if (self.mRandomPerkButton) self.enableRandomPerkButton(self.canRollRandomPerk());
     };
-    var pick = function (_perk) {
-        var brother = self.mDataSource.getSelectedBrother();
-        var state = RandomPerk.state(brother);
-        var others = _chosen.filter(function (c) { return c.Perk !== _perk });
-        state.Rejected = others.map(function (c) { return c.Perk.ID }).join(',') + ';' + state.Rejected.split(';')[0];
-        state.Offer = '';
-        RandomPerk.save(self.mDataSource, brother);
-        _chosen.forEach(function (c) { RandomPerk.light(c.Perk, false) });
+    var pick = function (_card) {
+        if (_card.Perk) {
+            var brother = self.mDataSource.getSelectedBrother();
+            var state = RandomPerk.state(brother);
+            var others = withPerks.filter(function (c) { return c !== _card });
+            state.Rejected = others.map(function (c) { return c.Perk.ID }).join(',') + ';' + state.Rejected.split(';')[0];
+            state.Offer = '';
+            RandomPerk.save(self.mDataSource, brother);
+        }
+        withPerks.forEach(function (c) { RandomPerk.light(c.Perk, false) });
         close(dialog);
-        self.mDataSource.unlockPerk(null, _perk.ID);
+        self.takeRandomPerkCard(_card);
     };
     // Digits on the main row or the numpad
     var onKey = function (_event) {
         var i = _event.keyCode - (_event.keyCode >= 97 ? 97 : 49);
-        if (i >= 0 && i < _chosen.length) pick(_chosen[i].Perk);
+        if (i >= 0 && i < _chosen.length) pick(_chosen[i]);
     };
 
-    _chosen.forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
+    withPerks.forEach(function (c) { RandomPerk.light(c.Perk, true, true) });
     RandomPerk.dimTaken(this.mPerkTree, true);
     this.mDataSource.notifyBackendPopupDialogIsVisible(true);
-    // TODO: translate the title once Rosetta supports strings in JS
-    var dialog = $('.character-screen').createPopupDialog('Choose a Perk', null, null, 'random-perk-popup');
+    var dialog = $('.character-screen').createPopupDialog(RandomPerk.Title, null, null, 'random-perk-popup');
 
     var cards = $('<div class="random-perk-cards"/>');
     _chosen.forEach(function (c, i) {
-        var card = RandomPerk.createCard(c.Perk);
+        var card = RandomPerk.createCard(c);
         if (!_instant) card.css('opacity', 0).velocity({opacity: 1}, {duration: 300, delay: 150 + i * 150});
-        card.click(function () { pick(c.Perk) });
+        card.click(function () { pick(c) });
         cards.append(card);
     });
     dialog.addPopupDialogContent(cards);
@@ -525,16 +543,17 @@ CharacterScreenPerksModule.prototype.showRandomPerkCards = function (_chosen, _i
     $(document).on('keyup', onKey);
 };
 
-RandomPerk.choices = function () {
+RandomPerk.choices = function (_brother) {
     return MSU.getSettingValue(RandomPerk.ID, 'choices');
 };
 
-RandomPerk.createCard = function (_perk) {
-    var card = $('<div class="random-perk-card"/>');
+RandomPerk.createCard = function (_card) {
+    var card = $('<div class="random-perk-card"/>'), perk = _card.Perk;
     card.append($('<div class="top-ornament"/>'));
-    card.append($('<img class="icon"/>').attr('src', Path.GFX + _perk.Icon));
-    card.append($('<div class="name title-font-normal font-bold font-color-ink"/>').html(_perk.Name));
-    var parsed = XBBCODE.process({text: _perk.Tooltip || '', removeMisalignedTags: false, addInLineBreaks: true});
+    if (!perk) return card;
+    card.append($('<img class="icon"/>').attr('src', Path.GFX + perk.Icon));
+    card.append($('<div class="name title-font-normal font-bold font-color-ink"/>').html(perk.Name));
+    var parsed = XBBCODE.process({text: perk.Tooltip || '', removeMisalignedTags: false, addInLineBreaks: true});
     card.append($('<div class="description description-font-small font-color-ink"/>').html(parsed.html));
     return card;
 };
