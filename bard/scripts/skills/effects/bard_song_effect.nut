@@ -48,7 +48,8 @@ this.bard_song_effect <- this.inherit("scripts/skills/skill", {
         this.m.RestedRound = round;
         local actor = this.getContainer().getActor();
         actor.setFatigue(::Math.max(0, actor.getFatigue() - ::Bard.Play.FatigueRelief));
-        this.spawnIcon(this.m.Overlay, actor.getTile());
+        // The game shows a new effect itself
+        if (!this.m.IsNew) this.spawnIcon(this.m.Overlay, actor.getTile());
     }
 
     function onUpdate(_properties) {

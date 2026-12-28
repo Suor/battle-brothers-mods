@@ -163,6 +163,26 @@ test("Play: the song fades after the ally's second turn", function (t) {
     t.eq([rounds[0], rounds[1], rounds[3]], [n, n, 0], "allies with the song by round");
 });
 
+// Icons over a tile fall one after another, an extra one is seen on its own later
+test("a song shows one icon over an ally, new or renewed", function (t) {
+    local icons = t.state.icons <- [], counts = t.state.counts <- {};
+    yield battle(t, function (t) {
+        ::Tactical.spawnIconEffect = function (_brush, ...) { t.state.icons.push(_brush); }
+        local ally = allies(t.state.bard)[0], skills = ally.getSkills();
+        foreach (name in ["bard_song", "bard_roused"]) {
+            local add = @() skills.add(::new("scripts/skills/effects/" + name + "_effect"));
+            t.state.icons.clear();
+            add();
+            t.state.counts[name] <- [t.state.icons.len()];
+            // As if a round has passed
+            if (name == "bard_song") skills.getSkillByID(Song).m.RestedRound = -1;
+            add();
+            t.state.counts[name].push(t.state.icons.len());
+        }
+    });
+    t.eq(counts, {bard_song = [1, 2], bard_roused = [1, 2]}, "icons after the 1st and the 2nd");
+});
+
 test("Play: is heard", function (t) {
     local heard = t.state.heard <- [];
     yield battle(t, function (t) {

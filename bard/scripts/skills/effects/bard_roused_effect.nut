@@ -31,7 +31,9 @@ this.bard_roused_effect <- this.inherit("scripts/skills/skill", {
 
     function onRefresh() {
         this.m.TurnsLeft = ::Bard.Rousing.Turns;
-        this.spawnIcon(this.m.Overlay, this.getContainer().getActor().getTile());
+        // The game shows a new effect itself
+        if (!this.m.IsNew)
+            this.spawnIcon(this.m.Overlay, this.getContainer().getActor().getTile());
     }
 
     function onUpdate(_properties) {
