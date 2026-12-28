@@ -7,8 +7,8 @@ It feels almost never worth fighting beasts without this bonus.
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] of version 19 or newer.
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks].
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/660
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
