@@ -529,3 +529,24 @@ test("towns of tundra and snow are the north", function (t) {
     t.eq(types.map(@(s) ::new("scripts/entity/world/settlements/" + s).m.IsBardNorthern),
         [true, true, false]);
 });
+
+// How many of 60 restocks of a market had a horn
+local function hornsSold(_north) {
+    local town = ::World.EntityManager.getSettlements().filter(
+        @(_, s) s.hasBuilding("building.marketplace"))[0];
+    town.m.IsBardNorthern = _north;
+    local stash = town.getBuilding("building.marketplace").getStash(), ret = 0;
+    for (local i = 0; i < 60; i++) {
+        town.updateShop(true);
+        if (stash.getItems().filter(
+            @(_, item) item != null && item.getID() == "tool.bard_horn").len() > 0) ret++;
+    }
+    return ret;
+}
+
+test("markets of the north sell a horn at times, others never do", function (t) {
+    local north = hornsSold(true);
+    t.probe("restocks with a horn", north);
+    t.ok(north > 0 && north < 60, "at times in the north: " + north);
+    t.eq(hornsSold(false), 0, "elsewhere");
+});

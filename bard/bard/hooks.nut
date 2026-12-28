@@ -54,6 +54,13 @@ mod.hook("scripts/entity/world/settlement", function (q) {
             if (bro.getBackground().getID() == "background.minstrel"
                 && !bro.getSkills().hasSkill("actives.bard_horn")) ::Bard.dressNorthern(bro);
     }
+
+    q.onUpdateShopList = @(__original) function (_id, _list) {
+        local ret = __original(_id, _list);
+        if (this.m.IsBardNorthern && _id == "building.marketplace")
+            _list.push({R = 75, P = 1.0, S = "tools/bard_horn"});
+        return ret;
+    }
 });
 foreach (size in ["small", "medium", "large"])
     foreach (land in ["tundra", "snow"])
