@@ -16148,3 +16148,14 @@ local pairs = [
     // en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
 ]
 ::Rosetta.add(rosetta, pairs);
+::Rosetta.add(rosetta, {js = true}, [
+    // Titles in the character screen and the hire dialog
+    {
+        en = "Perks"
+        ru = "Навыки"
+    }
+    {
+        en = "Perk Groups"
+        ru = "Группы навыков"
+    }
+]);
