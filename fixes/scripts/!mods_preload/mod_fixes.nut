@@ -65,6 +65,9 @@ mod.queue(">mod_msu", function () {
     // The wheel moves lists and texts by rows, not pages
     ::Hooks.registerJS("ui/mods/fixes/list_scroll.js");
 
+    // A tooltip hides as its list scrolls, comes back as the mouse moves
+    ::Hooks.registerLateJS("ui/mods/fixes/scroll_tooltip.js");
+
     // Bros listed in a building show their tooltip, as in the roster
     ::Hooks.registerLateJS("ui/mods/fixes/bro_lists.js");
 
