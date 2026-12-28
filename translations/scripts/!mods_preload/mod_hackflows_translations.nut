@@ -1,7 +1,7 @@
 local mod = ::HackflowsTranslations <- {
     ID = "mod_hackflows_translations"
     Name = "Hackflow's Translations"
-    Version = "0.5.0"
+    Version = "0.6.0"
     // FIX: add nexus, github urls and set up MSU update thing (only if MSU is present, not require it)
 }
 local mh = mod.mh <- ::Hooks.register(mod.ID, mod.Version, mod.Name);
