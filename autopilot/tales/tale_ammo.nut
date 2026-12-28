@@ -146,6 +146,20 @@ test("KB46: pike in hand, crossbow in the bag, no foe in its range: not drawn ye
     t.eq(p.st.stuck, [], "no stuck turn");
 });
 
+test("KB47: pike in hand, crossbow in the bag, Quick Hands: drawn, reloaded and shot in a turn",
+     function (t) {
+    local torkel = pikeAndCrossbow();
+    torkel.getSkills().add(::new("scripts/skills/perks/perk_quick_hands"));
+    ::APT.noWalk(torkel);
+    local p = alone(t, "Torkel", 4);
+    yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
+    local picks = ::APT.autoBehaviors("Torkel");
+    t.probe("picks", picks.map(@(b) [b.round, b.what, b.scores]));
+    t.eq(picks.slice(0, 3).map(@(b) [b.round, b.what]),
+         [[1, "ai_switchto_ranged"], [1, "ai_reload"], [1, "ai_attack_bow"]], "his first AI actions");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
+
 test("empty javelins in hand, a full bundle in the bag: drawn and thrown", function (t) {
     local torkel = ::Tales.byName("Torkel");
     ::Tales.equip(torkel, "scripts/items/weapons/javelin").setAmmo(0);

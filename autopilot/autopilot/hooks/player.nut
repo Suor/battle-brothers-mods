@@ -174,8 +174,11 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             attack.m.PossibleSkills = skills;
         }
 
-        // The melee agent draws a sling or bow from the bag (ai_switchto_ranged) but can't shoot it
-        if (mode.agent == "military_melee") agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_bow"));
+        // The melee agent draws a ranged weapon from the bag (ai_switchto_ranged) but can't use it
+        if (mode.agent == "military_melee") {
+            agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_bow"));
+            agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_reload"));
+        }
         // Military agents don't have this
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_disengage"));
         agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_keep_safe"));

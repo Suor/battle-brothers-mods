@@ -696,6 +696,12 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   nothing to fight with in hand, say out of javelins: he draws at any distance, as before.
 - Test: `tale_ammo.nut`, KB46.
 
+### KB47. A melee bro doesn't reload a crossbow he drew — fixed (2026-12-28)
+- Found 2026-12-28 by us, no reports. The game unloads crossbows in the bag as a battle starts, his
+  agent had no `ai_reload`: only the end of turn auto reload did it, with that off he never shot.
+- Fix: the melee agent gets `ai_reload`; with Quick Hands he draws, reloads and shoots in a turn.
+- Test: `tale_ammo.nut`, KB47.
+
 ### A1. Number key past the skills on a non-player ally: `querySwitchableItems` does not exist — low, fixed (2026-11-17)
 - Test: `known_bugs::A1: number key past the skills on a non-player ally: no error` —
   `./bbtales.py -k A1 ../mods/autopilot/tales/tale_known_bugs.nut`
