@@ -2949,12 +2949,7 @@ local pairs = [
     }
     // en = "assassin"
     // FILE: scripts/events/events/special/arena_event.nut
-    {
-        // _event.m.Title = "In " + World.Arena.getCurrentArena().getName() + "...";
-        mode = "pattern"
-        en = "In <arena:str>..."
-        ru = "<arena:t>..."
-    }
+    // en = "In <World.Arena.getCurrentArena().getName()>..."
     // en = "[img]gfx/ui/events/event_155.png[/img]Dozens of men mingle about the arena's entrance. Some stand stoically, not wishing to give any hint of their capabilities. Others, however, boast and brag with aplomb, either sincerely confident in their martial skills or hoping their bravado masks any holes in their game.\n\n"
     {
         mode = "pattern"
@@ -3369,6 +3364,13 @@ mh.hook("scripts/ui/screens/world/world_town_screen/town_arena_dialog_module", f
             foreach (condition in fight.Conditions) condition.Text = _(condition.Text);
         }
         return ret;
+    }
+});
+// A pair for "In <arena:str>..." would be tried on any other string too
+mh.hook("scripts/events/events/special/arena_event", function (q) {
+    q.getUITitle = @(__original) function () {
+        if (m.Title.find("In ") != 0) return __original();
+        return _(m.Title.slice(3, -3)) + "...";
     }
 });
 ::Hooks.registerLateJS("ui/mods/hackflows_translations/blazing_deserts_plus.js");

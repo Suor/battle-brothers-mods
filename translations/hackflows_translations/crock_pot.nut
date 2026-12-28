@@ -953,12 +953,7 @@ local pairs = [
     // FILE: scripts/factions/actions/beasts/cp_build_webknecht_camp_action.nut
     // en = "Spiders"
     // FILE: scripts/factions/cp_southern_settlement_faction.nut
-    {
-        // character.setTitle("of " + this.m.Name);
-        mode = "pattern"
-        en = "of <town:str>"
-        ru = "из <town>"
-    }
+    // en = "of <this.m.Name>"
     // FILE: scripts/items/accessory/cp_bird.nut
     // en = "TODO"
     // en = "TODO."
@@ -1575,3 +1570,14 @@ local pairs = [
     }
 ]
 ::Rosetta.add(rosetta, pairs);
+
+if (!::Hooks.hasMod("mod_crock_pot") || ::Rosetta.active != "ru") return;
+
+// A pair for "of <town:str>" would translate any other title too
+::HackflowsTranslations.mh.hook("scripts/factions/cp_southern_settlement_faction", function (q) {
+    q.onUpdateRoster = @(__original) function () {
+        __original();
+        foreach (vizier in this.getRoster().getAll())
+            if (vizier.m.Title == "of " + this.m.Name) vizier.setTitle("из " + this.m.Name);
+    }
+});

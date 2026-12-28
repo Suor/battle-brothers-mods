@@ -69,6 +69,9 @@ test("the arena's event is in Russian", function (t) {
         foreach (list in event.getUIList()) strs.extend(list.items.map(@(i) i.text));
     }
     t.eq(untranslated(strs), []);
+
+    event.m.Title = "In The Great Arena...";
+    t.eq([event.getUITitle() ::Rosetta._("In Хасан...")], ["Великая арена..." "In Хасан..."]);
 });
 
 test("the arena's bonuses are in Russian", function (t) {

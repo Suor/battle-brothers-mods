@@ -27,3 +27,13 @@ test("a group of enemies is translated", function (t) {
     local thugs = "Несколько " + ::Const.Strings.EntityNamePlural[::Const.EntityType.BanditThug];
     t.eq(composition(troops("BanditThug", 3)), [thugs], "a vanilla group as is");
 });
+
+test("a vizier with no title is named by the village, only there", function (t) {
+    local f = ::World.FactionManager.getFactions().filter(
+        @(_, f) f != null && f.ClassName == "cp_southern_settlement_faction")[0];
+    f.onUpdateRoster();
+    local vizier = f.getRoster().getAll()[0];
+    vizier.setTitle("of " + f.getName()); // as in a campaign started before
+    f.onUpdateRoster();
+    t.eq([vizier.getTitle() ::Rosetta._("of Heroes")], ["из " + f.getName() "of Heroes"]);
+});
