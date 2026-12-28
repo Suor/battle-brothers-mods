@@ -114,14 +114,14 @@ def install_all():
     print("DONE: " + ", ".join(f"{n} mod{'s' * (n != 1)} {what}" for n, what in parts if n))
 
 
-PLAYED_ON = "suor-x1n", "x1n"  # the laptop I play on and its name in ssh
 HEALTH = Path("~/.cache/bbm-health").expanduser()
 
 
 def health():
     """load my last campaign with all the mods as install would leave them, the game isn't touched
 
-    In both the engine and the original game. The mods are those I play with, ours are built anew.
+    In both the engine and the original game. The mods are those of the data dir, ours built anew.
+    HEALTH_FROM=<host> in .env takes the mods and the campaign from there by ssh.
     """
     HEALTH.mkdir(parents=True, exist_ok=True)
     lock = open(HEALTH / "lock", "w")
@@ -143,27 +143,34 @@ def health():
     print("HEALTHY")
 
 
-# My data dir and last campaign, the ones fetched before if the laptop I play on is offline
+# The data dir and the last campaign, those fetched before if HEALTH_FROM is offline
 def _fetch_played(to):
-    data, (host, name) = config.data_dir(), PLAYED_ON
+    data, host = config.data_dir(), config.value("HEALTH_FROM")
+    if host and _is_here(host):
+        host = None
     saves = (data.parents[2] / f"compatdata/{config.APPID}/pfx/drive_c/users/steamuser"
              / "Documents/Battle Brothers/savegames")
-    here = socket.gethostname() == host
     find = f"cd {shlex.quote(str(saves))} && ls -t *.sav | grep -v '^MSU#' | head -1"
-    shell = ["sh", "-c"] if here else ["ssh", "-o", "ConnectTimeout=5", name]
+    shell = ["ssh", "-o", "ConnectTimeout=5", host] if host else ["sh", "-c"]
     p = subprocess.run([*shell, find], stdin=subprocess.DEVNULL, capture_output=True, text=True)
-    campaign = p.stdout.strip()
+    campaign = p.stdout.rstrip("\n")
     if not campaign:
-        if not (HEALTH / "campaign.sav").exists():
-            sys.exit(f"Can't get the campaign and the mods I play with: {p.stderr}")
-        print(f"WARNING: {name} is offline, its mods and campaign are those fetched before")
+        if not host or not (HEALTH / "campaign.sav").exists():
+            sys.exit(f"No campaign in {saves}{f' on {host}' if host else ''} {p.stderr}")
+        print(f"WARNING: {host} is offline, its mods and campaign are those fetched before")
         return
     print(f"Campaign: {campaign}")
-    root = "" if here else f"{name}:"
-    # Files same here are linked, not sent: vanilla's archives are 1.6 GB
+    root = f"{host}:" if host else ""
+    # Files same here are linked, not copied: vanilla's archives are 1.6 GB
     run("rsync", "-a", "--delete", "--include=/*.zip", "--include=/*.dat", "--include=/gfx/***",
-        "--exclude=*", *([] if here else [f"--link-dest={data}"]), f"{root}{data}/", f"{to}/")
+        "--exclude=*", f"--link-dest={data}", f"{root}{data}/", f"{to}/")
     run("rsync", "-a", f"{root}{saves / campaign}", HEALTH / "campaign.sav")
+
+
+# .env may be shared with that host
+def _is_here(host):
+    p = subprocess.run(["ssh", "-G", host], capture_output=True, text=True)
+    return f"hostname {socket.gethostname()}\n" in p.stdout
 
 
 # Has our commits on its main branch: a clone made for a PR is on a branch of its own
