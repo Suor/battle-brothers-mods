@@ -4,8 +4,9 @@
     Version = "2.1.0"
 };
 
-::mods_registerMod(::VAP.ID, ::VAP.Version, ::VAP.Name);
-::mods_queue(::VAP.ID, "mod_hooks(>=17), mod_msu(>=1.2.6)", function() {
+local mod = ::VAP.mh <- ::Hooks.register(::VAP.ID, ::VAP.Version, ::VAP.Name);
+mod.require("mod_msu >= 1.2.6");
+mod.queue(">mod_msu", function() {
     ::VAP.Mod <- ::MSU.Class.Mod(::VAP.ID, ::VAP.Version, ::VAP.Name);
 
     // pages
@@ -44,7 +45,7 @@
     local perksNth = add(::MSU.Class.RangeSetting("PerksNth", 2, 1, 10, 1, "Every Nth Level",
         "Starting from but not including 11"));
 
-    if (::mods_getRegisteredMod("mod_ultrabros")) {
+    if (::Hooks.hasMod("mod_ultrabros")) {
         foreach(setting in [perksMode, perksPreset, perksNth])
             setting.lock("This is overtaken by Ultra Bros");
     }
@@ -73,16 +74,9 @@
     }
 
   // Older code or The Meat of it
-  local patchPlayer = function(obj) {
-    // Prevent from patching twice.
-    // Not sure how this happens, but it does sometimes for new hires, who get levels later.
-    if("addExtraPerks" in obj) return;
-
-    // this.logInfo("vap: patching a player object " + obj.getName());
-
+  mod.hook("scripts/entity/tactical/player", function(q) {
     // Give rolls of 2 on veteran levels to attrs with talents sometimes
-    local getAttributeLevelUpValues = obj.getAttributeLevelUpValues;
-    obj.getAttributeLevelUpValues = function() {
+    q.getAttributeLevelUpValues = @(__original) function() {
       // only do this once, also filled in already for non-veteran levels
       if(m.Attributes[0].len() == 0) {
           // this.logInfo("vap: extra attrs values " + obj.getName());
@@ -97,27 +91,25 @@
             this.m.Attributes[i].insert(0, 1 + extra(m.Talents[i], bonus));
           }
       }
-      return getAttributeLevelUpValues()
+      return __original()
     }
 
     // Add an extra perk point for each odd level
-    local updateLevel = obj.updateLevel;
-    obj.updateLevel = function() {
+    q.updateLevel = @(__original) function() {
       // this.logInfo("vap: update level for " + this.getName());
       local level = m.Level;
-      updateLevel();
+      __original();
       this.addExtraPerks(level);
     }
 
     // Perks are added manually there, breaking the abstraction
-    local onHired = obj.onHired;
-    obj.onHired = function() {
+    q.onHired = @(__original) function() {
       // this.logInfo("vap: hired " + this.getName());
-      onHired();
+      __original();
       this.addExtraPerks(1);
     }
 
-    obj.addExtraPerks <- function(level) {
+    q.addExtraPerks <- function(level) {
       if (level >= m.Level) return;
 
       // this.logInfo("vap: Leveling up " + this.getName() + " from " + level + " to " + m.Level);
@@ -128,19 +120,15 @@
         if (givePerk(level)) m.PerkPoints++;
       }
     }
-  }
-
-  ::mods_hookNewObject("entity/tactical/player", patchPlayer);
+  });
 
   // Need to hook this too since perks are added there too,
   // breaking updateLevel() abstraction
-  ::mods_hookBaseClass("scenarios/world/starting_scenario", function(cls) {
+  mod.hookTree("scripts/scenarios/world/starting_scenario", function(q) {
     // this.logInfo("vap: hook starting_scenario");
 
-    local onSpawnAssets = "onSpawnAssets" in cls
-        ? cls.onSpawnAssets : cls.starting_scenario.onSpawnAssets;
-    cls.onSpawnAssets <- function () {
-      onSpawnAssets();
+    q.onSpawnAssets = @(__original) function () {
+      __original();
       local roster = World.getPlayerRoster().getAll();
       foreach (bro in roster) bro.addExtraPerks(1);
     }

@@ -43,21 +43,16 @@ if ("dofile" in gt) {
     }
 
     // Mod hooks fake
-    ::mods_registerMod <- function (x, y, x) {}
-    ::mods_getRegisteredMod <- function (name) {return true}
-    ::mods_queue <- function (x, y, func) {
-        func()
-    }
-    ::mods_hookClass <- function (x, func) {
-        func(TacticalEntityManager);
-    }
-    ::mods_hookBaseClass <- function (x, func) {
-        func({
-            function onSpawnAssets() {}
-        })
-    }
-    ::mods_hookNewObject <- function (x, func) {
-        // func({});
+    ::Hooks <- {
+        function hasMod(name) {return true}
+        function register(id, version, name) {
+            return {
+                function require(...) {}
+                function queue(order, func) {func()}
+                function hook(path, func) {}
+                function hookTree(path, func) {func({onSpawnAssets = null})}
+            }
+        }
     }
 
     // Load mod script to check for syntax at least

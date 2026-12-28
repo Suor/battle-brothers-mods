@@ -12,10 +12,10 @@ The attributes idea was taken from [Slight veteran level buff][slightvb] mod. Co
 
 ## Install
 
-Download a zip from [NexusMods][] and put it into `data` dir. Requires [modhooks][] and [MSU][].
+Download a zip from [NexusMods][] and put it into `data` dir. Requires [Modern Hooks][modhooks] and [MSU][].
 
 
 [NexusMods]: https://www.nexusmods.com/battlebrothers/mods/331
-[modhooks]: https://www.nexusmods.com/battlebrothers/mods/42
+[modhooks]: https://www.nexusmods.com/battlebrothers/mods/685
 [MSU]: https://www.nexusmods.com/battlebrothers/mods/479
 [slightvb]: https://www.nexusmods.com/battlebrothers/mods/112
