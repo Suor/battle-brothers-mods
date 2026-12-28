@@ -6,6 +6,7 @@ this.artifact_armor <- this.inherit("scripts/items/armor/armor", {
 		APTooltip = ""
 		APID = ""
 		UseRandomName = true
+		Upgrades = []  // no layers, Legends' perks look through them
 	},
 	function create()
 	{

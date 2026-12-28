@@ -104,7 +104,6 @@ test("CA-KB18 legends: a cultist bro takes artifact armor and helmet without err
     local control = cultBro(t, "Control");
     t.eq(stuck(control), {updating = false, strongAdded = true}, "a cultist bro in Legends armor updates");
 
-    t.expectErrors("Upgrades");
     local bro = cultBro(t, "Cultist");
     local errs = [];
     foreach (s in ["scripts/items/helmets/artifact/artifact_wolf_helmet", "scripts/items/armor/artifact/artifact_black_leather_armor"]) {
