@@ -284,6 +284,7 @@ local pairs = [
         n5 = "<effect:t> <n> раз"
     }
     {
+        // .map(@(n) format("%s %d %s", n, effects[n], effects[n] == 1 ? "time" : "times"));
         mode = "pattern"
         en = "<effect:str> <n:int> time"
         ru = "<effect:t> <n> раз"
