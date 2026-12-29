@@ -42,6 +42,19 @@ test("titles of Reforged's names are Russian", function (t) {
     t.eq(::Const.Strings.BanditLeaderNames.find("Разбойный барон"), null);
 });
 
+// MSU leaves a zero without a color
+test("a bro's attributes are Russian at zero too", function (t) {
+    local bro = t.roster()[0];
+    bro.getItems().clear();
+    local own = bro.getBaseProperties(), now = bro.getCurrentProperties();
+    own.MeleeDefense = now.MeleeDefense = 0;
+    now.OffensiveReachIgnore = now.DefensiveReachIgnore = 0;
+    local rows = @(_id) texts(::TooltipEvents.getBaseAttributesTooltip(bro.getID(), _id, null))
+        .map(::Rosetta._);
+    t.eq(rows("character-stats.MeleeDefense"), ["Базовое значение: 0", "Модификатор: 0"]);
+    t.eq(rows("Concept.Reach").filter(@(_, s) s.find("Игнорируется при ") != null).len(), 2);
+});
+
 // Reforged puts them into HTML, which patterns don't have
 test("headers of attribute ranges and unknown foes are Russian", function (t) {
     local div = @(_s) "<div class='attributePredictionHeader'>" + _s + "</div>";

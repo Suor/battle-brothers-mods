@@ -10323,6 +10323,12 @@ local pairs = [
         ru = "<o>Игнорируется при атаке<c>: <v>"
         skip_unmatched = true
     }
+    {
+        mode = "pattern"
+        en = "<o:tag>Ignore when attacking<c:tag>: 0"
+        ru = "<o>Игнорируется при атаке<c>: 0"
+        skip_unmatched = true  // a zero has no color
+    }
     // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when attacking|Concept.ReachIgnoreOffensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)>"
     {
         // text = ::Reforged.Mod.Tooltips.parseString("[Ignore when defending|Concept.ReachIgnoreDefensive]: ") + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)
@@ -10330,6 +10336,12 @@ local pairs = [
         en = "<o:tag>Ignore when defending<c:tag>: <v:val_tag>"
         ru = "<o>Игнорируется при защите<c>: <v>"
         skip_unmatched = true
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Ignore when defending<c:tag>: 0"
+        ru = "<o>Игнорируется при защите<c>: 0"
+        skip_unmatched = true  // a zero has no color
     }
     // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when defending|Concept.ReachIgnoreDefensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)>"
     {
@@ -10339,10 +10351,20 @@ local pairs = [
         ru = "Базовое значение: <v>"
     }
     {
+        en = "Base: 0"
+        ru = "Базовое значение: 0"
+        skip_unmatched = true  // a zero has no color
+    }
+    {
         // text = "Modifier: " + ::MSU.Text.colorizeValue(currentValue - baseValue, {AddSign = true})
         mode = "pattern"
         en = "Modifier: <v:val_tag>"
         ru = "Модификатор: <v>"
+    }
+    {
+        en = "Modifier: 0"
+        ru = "Модификатор: 0"
+        skip_unmatched = true  // a zero has no color
     }
     // FILE: mod_reforged/inherit_helper.nut
     // en = "throw"
