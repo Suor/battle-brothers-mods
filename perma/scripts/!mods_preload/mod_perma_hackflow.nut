@@ -59,6 +59,16 @@ mod.queue(">mod_reforged", ">mod_hardened", ">mod_legends", function () {
         }
     })
 
+    // A cross in place of a shield in the slot of the lost hand
+    ::Hooks.registerJS("ui/mods/perma/no_hand.js");
+    mod.hook("scripts/ui/global/data_helper", function (q) {
+        q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
+            local result = __original(_entity, _activeEntity);
+            result.perma_noHand <- _entity.getSkills().hasSkill("injury.missing_hand");
+            return result;
+        }
+    })
+
     mod.hook("scripts/skills/special/double_grip", function (q) {
         q.getName = @(__original) function () {
             local actor = !isNull(getContainer()) ? getContainer().getActor() : null;
