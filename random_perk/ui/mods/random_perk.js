@@ -9,6 +9,7 @@ var RandomPerk = {
         // Few bros have these
         'pg.special.rf_rising_star': 2, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
         'pg.special.rf_marksmanship': 2, 'pg.special.rf_back_to_basics': 2, 'pg.special.rf_fencer': 2,
+        'pg.special.rf_student': 2,
     },
     // Perks by the start of an id, together in about this share of the offers;
     // with Wielded only for a bro holding that
