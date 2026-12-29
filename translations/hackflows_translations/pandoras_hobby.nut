@@ -1044,10 +1044,31 @@ local pairs = [
         ru = "Донесения посредника"
     }
     // FILE: mod_pandoras_hobby/hooks/items/item.nut
-    {  // noqa: unmatched (captures and punctuation alone are never extracted)
+    // A pair for each role: with a capture there the pattern would have no word of its own
+    {  // noqa: unmatched
         mode = "pattern"
-        en = "<name:str> (<archetype:word>):"
-        ru = "<name:t> (<archetype:t>):"
+        en = "<name:str> (Agent):"
+        ru = "<name:t> (Посредник):"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<name:str> (Officer):"
+        ru = "<name:t> (Офицер):"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<name:str> (Healer):"
+        ru = "<name:t> (Лекарь):"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<name:str> (Steward):"
+        ru = "<name:t> (Обозный):"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<name:str> (Ranger):"
+        ru = "<name:t> (Следопыт):"
     }
     // FILE: mod_pandoras_hobby/hooks/items/misc/anatomist/anatomist_potion_item.nut
     // en = "misc."

@@ -20,3 +20,17 @@ test("a prefix is not translated by itself", function (t) {
     t.eq(["Lindwurm", "Schrat", "Lindwurm blood"].map(@(s) ::Rosetta.translate(s)),
          ["Lindwurm", "Schrat", "Lindwurm blood"]);
 });
+
+test("trainings unlocking a recipe are translated along with their roles", function (t) {
+    local got = [], want = [], roles = ::PandorasHobby.Follower.ArchetypeStrings;
+    foreach (tr in ::World.Retinue.m.PH_Trainers) {
+        local name = tr.getName(), role = roles[tr.getArchetype()];
+        got.push(::Rosetta.translate(name + " (" + role + "):"));
+        want.push(::Rosetta.translate(name) + " (" + ::Rosetta.translate(role) + "):");
+    }
+    t.eq(got, want);
+    t.eq(roles.map(@(r) ::Rosetta.translate("Advanced Potions (" + r + "):")), [
+        "Сложные зелья (Посредник):", "Сложные зелья (Офицер):", "Сложные зелья (Лекарь):",
+        "Сложные зелья (Обозный):", "Сложные зелья (Следопыт):"
+    ]);
+});
