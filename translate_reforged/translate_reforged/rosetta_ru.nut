@@ -10,298 +10,246 @@ if ("checkVersion" in ::Rosetta) { if (!::Rosetta.checkVersion(rosetta)) return 
 else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
 
 local pairs = [
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "[<name:str>|Skill+<id:str>] (<ap:str_tag>, <f:str_tag>)"
         ru = "[<name:t>|Skill+<id>] (<ap>, <f>)"
-        skip_unmatched = true
     }
     // Forms of words
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "From all Sides (x<n:int>)"
         ru = "Со всех сторон (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Feral Rage (x<n:int>)"
         ru = "Дикая ярость (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Rush of Battle (x<n:int>)"
         ru = "В пылу сражения (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Vengeful Spite (x<n:int>)"
         ru = "Злобный мститель (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Decisive (x<n:int>)"
         ru = "Полон решимости (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Unstoppable (x<n:int>)"
         ru = "Неудержимый (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Entrenched (x<n:int>)"
         ru = "Закрепиться (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Tempo (x<n:int>)"
         ru = "Темп (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Battle Fervor (x<n:int>)"
         ru = "Боевой пыл (x<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "more"
         ru = "больше"
         fs = "+"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "больше"
         fs = "+"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "less"
         ru = "меньше"
         fs = "-"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "меньше"
         fs = "-"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         // Patterns have no HTML tags, so their "<" goes into captures
         en = "<o:str>Base Attribute Ranges for this Background:<rows:str>"
         ru = "<o>Базовые диапазоны характеристик для этой предыстории:<rows>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Unknown garrison"
         ru = "Неизвестный гарнизон"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Уменьшает решимость любого противника в ближнем бою на <v:val_tag> during [morale checks|Concept.Morale]"
         ru = "Уменьшает [решимость|Concept.Bravery] любого противника, [вовлечённого|Concept.ZoneOfControl] в ближний бой, на <v> при [проверках боевого духа|Concept.Morale]"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Alp"
         ru = "Альп"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Ghost"
         ru = "Призрак"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Lindwurm"
         ru = "Линдвурм"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Schrat"
         ru = "Леший"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Serpent"
         ru = "Аспид"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Spider"
         ru = "Сетеплёт"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Unhold"
         ru = "Тролль"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Vampire"
         ru = "Некрокультист"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Armored Unhold"
         ru = "Тролль в броне"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Greatsword"
         ru = "Двуручный меч"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Polearm/Axe/Hammer, Two-Handed"
         ru = "Древковое оружие/топор/молот, двуручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<text:str>\n[color=#bcad8c]Brave Hunters:[/color] All recruits have access to the Fortified Mind perk.<end:line>"
         ru = "<text>\n[color=#bcad8c]Храбрые охотники:[/color] Все новобранцы получают навык 'Сила воли'.<end>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<text:str>\n[color=#bcad8c]Militia:[/color] All recruits have access to the Militia perk group.<end:line>"
         ru = "<text>\n[color=#bcad8c]Ополчение:[/color] Все новобранцы получают группу навыков 'Ополченец'.<end>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<text:str>\n[color=#bcad8c]Adrenaline:[/color] All recruits have access to the Adrenaline perk.<end:line>"
         ru = "<text>\n[color=#bcad8c]Адреналин:[/color] Все новобранцы получают навык 'Адреналин'.<end>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<text:str>\n[color=#bcad8c]Pathfinders:[/color] All recruits have access to the Pathfinder perk.<end:line>"
         ru = "<text>\n[color=#bcad8c]Следопыты:[/color] Все новобранцы получают навык 'Следопыт'.<end>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Talent"
         ru = "Талант"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Full Belly (<who:str>)"
         ru = "Полный живот (<who:t?>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "[u][size=15]<title:str>[/size][/u]"
         ru = "[u][size=15]<title:t>[/size][/u]"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Southern Sword"
         ru = "Южный меч"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Двойной хват (<w:str>)"
         ru = "Двойной хват (<w:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Overlay: Labels next to opponents."
         ru = "На поле: Метки рядом с противниками."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Overlay: Labels next to opponents.<c:tag>"
         ru = "<o>На поле: Метки рядом с противниками.<c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Overlay + Tooltip: Labels next to opponents and a list in the tile tooltip during movement preview."
         ru = "На поле и в подсказке: Метки рядом с противниками и список в подсказке клетки при предпросмотре перемещения."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Overlay + Tooltip: Labels next to opponents and a list in the tile tooltip during movement preview.<c:tag>"
         ru = "<o>На поле и в подсказке: Метки рядом с противниками и список в подсказке клетки при предпросмотре перемещения.<c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Tooltip: A list in the tile tooltip during movement preview."
         ru = "В подсказке: Список в подсказке клетки при предпросмотре перемещения."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Tooltip: A list in the tile tooltip during movement preview.<c:tag>"
         ru = "<o>В подсказке: Список в подсказке клетки при предпросмотре перемещения.<c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Off: No hit chances are shown."
         ru = "Выключено: Шансы попадания не показываются."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Off: No hit chances are shown.<c:tag>"
         ru = "<o>Выключено: Шансы попадания не показываются.<c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Costs <v:str> [Action Point(s)|Concept.ActionPoints] and builds <v2:str> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
         ru = "Потребляет <v> [ОД|Concept.ActionPoints] и <v2> [выносливости|Concept.Fatigue] дополнительно к обычным затратам на передвижение в целевую клетку"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Costs <v:str> [Action Points|Concept.ActionPoints] and builds <v2:str> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
         ru = "Потребляет <v> [ОД|Concept.ActionPoints] и <v2> [выносливости|Concept.Fatigue] дополнительно к обычным затратам на передвижение в целевую клетку"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Reach (<n:int>)"
         ru = "Досягаемость (<n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Reach (Irrelevant)"
         ru = "Досягаемость (не важна)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Survival Instinct(x<n:int> misses)"
         ru = "Инстинкт выживания (промахов: <n>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Survival Instinct(x<h:int> hits)"
         ru = "Инстинкт выживания (попаданий: <h>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Survival Instinct(x<h:int> hits, x<m:int> misses)"
         ru = "Инстинкт выживания (попаданий: <h>, промахов: <m>)"
-        skip_unmatched = true
     }
     {
         en = "higher"
@@ -311,10 +259,9 @@ local pairs = [
         en = "lower"
         ru = "ниже"
     }
-    {
+    {  // noqa: unmatched
         en = "one and a half days"
         ru = "полтора дня"
-        skip_unmatched = true
     }
     {
         en = "cutting"
@@ -324,282 +271,237 @@ local pairs = [
         fins = "режущей"
         fcap = "Режущие"
     }
-    {
+    {  // noqa: unmatched
         en = "Cutting"
         fadj = "режущая"
         fpl = "режущие"
         fgen = "режущих"
         fins = "режущей"
         fcap = "Режущие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Режущий урон"
         fadj = "режущая"
         fpl = "режущие"
         fgen = "режущих"
         fins = "режущей"
         fcap = "Режущие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "piercing"
         fadj = "колющая"
         fpl = "колющие"
         fgen = "колющих"
         fins = "колющей"
         fcap = "Колющие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Piercing"
         fadj = "колющая"
         fpl = "колющие"
         fgen = "колющих"
         fins = "колющей"
         fcap = "Колющие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Колющий урон"
         fadj = "колющая"
         fpl = "колющие"
         fgen = "колющих"
         fins = "колющей"
         fcap = "Колющие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "blunt"
         fadj = "дробящая"
         fpl = "дробящие"
         fgen = "дробящих"
         fins = "дробящей"
         fcap = "Дробящие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Blunt"
         fadj = "дробящая"
         fpl = "дробящие"
         fgen = "дробящих"
         fins = "дробящей"
         fcap = "Дробящие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Дробящий урон"
         fadj = "дробящая"
         fpl = "дробящие"
         fgen = "дробящих"
         fins = "дробящей"
         fcap = "Дробящие"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "burning"
         fadj = "огненная"
         fpl = "огненные"
         fgen = "огненных"
         fins = "огненной"
         fcap = "Огненные"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Burning"
         fadj = "огненная"
         fpl = "огненные"
         fgen = "огненных"
         fins = "огненной"
         fcap = "Огненные"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Урон огнём"
         fadj = "огненная"
         fpl = "огненные"
         fgen = "огненных"
         fins = "огненной"
         fcap = "Огненные"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "axe"
         fins = "топором"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Топор"
         fins = "топором"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "bow"
         fins = "луком"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Лук"
         fins = "луком"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "cleaver"
         fins = "тесаком"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Тесак"
         fins = "тесаком"
-        skip_unmatched = true
     }
     {
         en = "Crossbow"
         fins = "арбалетом"
     }
-    {
+    {  // noqa: unmatched
         en = "crossbow"
         fins = "арбалетом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Арбалет"
         fins = "арбалетом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "dagger"
         fins = "кинжалом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Кинжал"
         fins = "кинжалом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Firearm"
         fins = "пищалью"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "firearm"
         fins = "пищалью"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Пищаль"
         fins = "пищалью"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "flail"
         fins = "кистенем"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Кистень"
         fins = "кистенем"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "hammer"
         fins = "молотом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Молот"
         fins = "молотом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "mace"
         fins = "булавой"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Булава"
         fins = "булавой"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "polearm"
         fins = "древковым оружием"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Древковое оружие"
         fins = "древковым оружием"
-        skip_unmatched = true
     }
     {
         en = "sling"
         fins = "пращой"
     }
-    {
+    {  // noqa: unmatched
         en = "Праща"
         fins = "пращой"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "spear"
         fins = "копьём"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Копьё"
         fins = "копьём"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "sword"
         fins = "мечом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Меч"
         fins = "мечом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Staff"
         fins = "посохом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "staff"
         fins = "посохом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Посох"
         fins = "посохом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "throwing"
         fins = "метательным оружием"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Метательное оружие"
         fins = "метательным оружием"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Musical"
         fins = "музыкальным инструментом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "musical"
         fins = "музыкальным инструментом"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Музыкальный инструмент"
         fins = "музыкальным инструментом"
-        skip_unmatched = true
     }
     // en = "s"
     // en = "entityId:<_owner.getID()>"
@@ -1376,27 +1278,24 @@ local pairs = [
     // en = "left"
     // en = "center"
     // en = "at the tile he is about to move to"
-    {
+    {  // noqa: unmatched
         // case this.__SubjectMode.Skill: where = "at his current tile using " + snapshot.SkillName; break;
         mode = "pattern"
         en = "Predicted chances for <who:str> at his current tile using <skill:str>."
         ru = "Прогноз шансов: <who>, на своей клетке, умение '<skill:t?>'."
-        skip_unmatched = true
     }
     // en = "at his current tile using <snapshot.SkillName>"
     // en = "at his current tile"
-    {
+    {  // noqa: unmatched
         // { id = 2, type = "description", text = format("Predicted chances for %s %s.", subjectName, where) }
         mode = "pattern"
         en = "Predicted chances for <who:str> at the tile he is about to move to."
         ru = "Прогноз шансов: <who>, после перехода на выбранную клетку."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Predicted chances for <who:str> at his current tile."
         ru = "Прогноз шансов: <who>, на своей клетке."
-        skip_unmatched = true
     }
     // en = "Predicted chances for <subjectName> <where>."
     // en = "an attack"
@@ -1406,36 +1305,31 @@ local pairs = [
         en = "<v:val_tag> to hit with <skill:tag>"
         ru = "<v> шанс попасть умением <skill>"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> to hit with an attack"
         ru = "<v> шанс попасть атакой"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("%s to be hit by %s%s", ::MSU.Text.colorNegative(entry.ToBeHit + "%"), skillLink(entry.ToBeHitSkill, enemy), this.getNextTurnSuffix(enemy)))
         mode = "pattern"
         en = "<v:val_tag> to be hit by <skill:tag>"
         ru = "<v> шанс попасть под <skill>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> to be hit by an attack"
         ru = "<v> шанс попасть под атаку"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> to be hit by <skill:tag> (next turn)"
         ru = "<v> шанс попасть под <skill> (в следующий ход)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> to be hit by an attack (next turn)"
         ru = "<v> шанс попасть под атаку (в следующий ход)"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(entry.ToBeHit + %)> to be hit by <skillLink(entry.ToBeHitSkill, enemy)><this.getNextTurnSuffix(enemy)>"
     {
@@ -1444,11 +1338,10 @@ local pairs = [
         en = "[Attacks on movement|Concept.ZoneOfControl] when <who:str> leaves his tile: <v:val_tag> to hit with <skill:tag>"
         ru = "[Атака при перемещении|Concept.ZoneOfControl], если <who> покинет свою клетку: <v> шанс попасть умением <skill>"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "[Attacks on movement|Concept.ZoneOfControl] when <who:str> leaves his tile: <v:val_tag> to hit with an attack"
         ru = "[Атака при перемещении|Concept.ZoneOfControl], если <who> покинет свою клетку: <v> шанс попасть атакой"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("Attacks on arrival at the previewed tile: %s to hit with %s", ::MSU.Text.colorNegative(entry.ArriveAttack.Hitchance + "%"), skillLink(entry.ArriveAttack.Skill, enemy)))
@@ -1456,11 +1349,10 @@ local pairs = [
         en = "Attacks on arrival at the previewed tile: <v:val_tag> to hit with <skill:tag>"
         ru = "Атака по прибытии на выбранную клетку: <v> шанс попасть умением <skill>"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Attacks on arrival at the previewed tile: <v:val_tag> to hit with an attack"
         ru = "Атака по прибытии на выбранную клетку: <v> шанс попасть атакой"
-        skip_unmatched = true
     }
     // en = " (next turn)"
     // FILE: mod_reforged/hooks/ambitions/ambition.nut
@@ -7085,66 +6977,56 @@ local pairs = [
     }
     // en = " in <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
     // en = " of <::Reforged.NestedTooltips.getNestedFactionName(faction)>"
-    {
+    {  // noqa: unmatched
         // return ::Reforged.Mod.Tooltips.parseString(format("Offered by %s%s%s", characterString, factionString, homeString));
         mode = "pattern"
         en = "Offered by <c:tag>"
         ru = "Заказчик: <c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by <c:tag> in <h:tag>"
         ru = "Заказчик: <c>, <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by <c:tag> somewhere"
         ru = "Заказчик: <c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by <c:tag> of <f:tag>"
         ru = "Заказчик: <c>, <f>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by <c:tag> of <f:tag> in <h:tag>"
         ru = "Заказчик: <c>, <f>, <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by <c:tag> of <f:tag> somewhere"
         ru = "Заказчик: <c>, <f>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by someone"
         ru = "Заказчик: неизвестный"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by someone of <f:tag>"
         ru = "Заказчик: неизвестный, <f>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by someone of <f:tag> in <h:tag>"
         ru = "Заказчик: неизвестный, <f>, <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Offered by someone of <f:tag> somewhere"
         ru = "Заказчик: неизвестный, <f>"
-        skip_unmatched = true
     }
     // en = "Offered by <characterString><factionString><homeString>"
     {
@@ -7171,15 +7053,14 @@ local pairs = [
         en = "around the "
         ru = "неподалёку от "
     }
-    {
+    {  // noqa: unmatched
         // ret += ::Const.Strings.TerrainShort[destRegion.Type] + " region of " + destRegion.Name;
         mode = "pattern"
         en = "Around the <t:str> region of <r:str>"
         ru = "Поблизости: край '<r>' <t:t?>"
-        skip_unmatched = true
     }
     // en = "<::Const.Strings.TerrainShort[destRegion.Type]> region of <destRegion.Name>"
-    {
+    {  // noqa: unmatched
         // ret += format("%s about %s %s of ",
         //     destRegion != null ? "" : ::Reforged.NestedTooltips.getNestedWorldEntityName(d),
         //     ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d)) * ::World.getTime().SecondsPerDay),
@@ -7187,70 +7068,60 @@ local pairs = [
         mode = "pattern"
         en = "Around the <t:str> region of <r:str> about <d:str> <dir:word> of here"
         ru = "Поблизости: край '<r>' <t:t?>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around the <t:str> region of <r:str> about <d:str> <dir:word> of <h:tag>"
         ru = "Поблизости: край '<r>' <t:t?>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
     // en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "
-    {
+    {  // noqa: unmatched
         // ret += format("%s about %s %s of ",
         //     destRegion != null ? "" : ::Reforged.NestedTooltips.getNestedWorldEntityName(d),
         //     ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d)) * ::World.getTime().SecondsPerDay),
         //     ::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]);
         en = "Around here"
         ru = "Неподалёку отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "around there"
         ru = "неподалёку оттуда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around <a:tag>"
         ru = "Поблизости: <a>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of here"
         ru = "<a>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of there"
         ru = "<a>, примерно <d:t> пути к <dir:t?> оттуда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of <h:tag>"
         ru = "<a>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str> then <b:str>"
         ru = "<a:t>, затем <b:t>"
-        skip_unmatched = true
     }
     // en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(d)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "
     {
         en = "there"
         ru = "там"
     }
-    {
+    {  // noqa: unmatched
         // ret += ::Const.Strings.TerrainShort[originRegion.Type] + " region of " + originRegion.Name;
         mode = "pattern"
         en = "Around Around the <t:str> region of <r:str>"
         ru = "Поблизости: край '<r>' <t:t?>"
-        skip_unmatched = true
     }
     // en = "<::Const.Strings.TerrainShort[originRegion.Type]> region of <originRegion.Name>"
     {
@@ -7258,54 +7129,46 @@ local pairs = [
         en = "here"
         ru = "отсюда"
     }
-    {
+    {  // noqa: unmatched
         // ret += format(" about %s %s of ", ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile()) * ::World.getTime().SecondsPerDay), ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]);
         mode = "pattern"
         en = "Around here about <d:str> <dir:word> of <h:tag>"
         ru = "Неподалёку отсюда, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around <a:tag> about <d:str> <dir:word> of here"
         ru = "Поблизости: <a>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around <a:tag> about <d:str> <dir:word> of <h:tag>"
         ru = "Поблизости: <a>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of here about <d2:str> <dir2:word> of <h:tag>"
         ru = "<a>, примерно <d:t> пути к <dir:t?> отсюда, примерно <d2:t> пути к <dir2:t?> от <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of <b:tag> about <d2:str> <dir2:word> of here"
         ru = "<a>, примерно <d:t> пути к <dir:t?> от <b>, примерно <d2:t> пути к <dir2:t?> отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:tag> about <d:str> <dir:word> of <b:tag> about <d2:str> <dir2:word> of <h:tag>"
         ru = "<a>, примерно <d:t> пути к <dir:t?> от <b>, примерно <d2:t> пути к <dir2:t?> от <h>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around Around the <t:str> region of <r:str> about <d:str> <dir:word> of here"
         ru = "Поблизости: край '<r>' <t:t?>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Around Around the <t:str> region of <r:str> about <d:str> <dir:word> of <h:tag>"
         ru = "Поблизости: край '<r>' <t:t?>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
     // en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]> of "
     {
@@ -7328,29 +7191,26 @@ local pairs = [
         n2 = "<a> кроны авансом"
         n5 = "<a> крон авансом"
     }
-    {
+    {  // noqa: unmatched
         plural = "a"
         en = "<a:int> crowns in advance and <c:int> on completion"
         n1 = "<a> крона авансом и <c> по завершении"
         n2 = "<a> кроны авансом и <c> по завершении"
         n5 = "<a> крон авансом и <c> по завершении"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         plural = "a"
         en = "<a:int> crowns in advance and <h:int> per head"
         n1 = "<a> крона авансом и <h> за голову"
         n2 = "<a> кроны авансом и <h> за голову"
         n5 = "<a> крон авансом и <h> за голову"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         plural = "a"
         en = "<a:int> crowns in advance, <c:int> on completion and <h:int> per head"
         n1 = "<a> крона авансом, <c> по завершении и <h> за голову"
         n2 = "<a> кроны авансом, <c> по завершении и <h> за голову"
         n5 = "<a> крон авансом, <c> по завершении и <h> за голову"
-        skip_unmatched = true
     }
     {
         // strs.push(completion + " crowns on completion");
@@ -7360,13 +7220,12 @@ local pairs = [
         n2 = "<c> кроны по завершении"
         n5 = "<c> крон по завершении"
     }
-    {
+    {  // noqa: unmatched
         plural = "c"
         en = "<c:int> crowns on completion and <h:int> per head"
         n1 = "<c> крона по завершении и <h> за голову"
         n2 = "<c> кроны по завершении и <h> за голову"
         n5 = "<c> крон по завершении и <h> за голову"
-        skip_unmatched = true
     }
     {
         // strs.push(perCount + " crowns per head");
@@ -7424,7 +7283,7 @@ local pairs = [
     // FILE: mod_reforged/hooks/contracts/contracts/deliver_item_contract.nut
     // en = "To <__original()>"
     // FILE: mod_reforged/hooks/contracts/contracts/discover_location_contract.nut
-    {
+    {  // noqa: unmatched
         // format("%s %s %s of %s around the region of %s",
         //  this.m.Location.getName(),
         //  ::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len() - 1, distance / 30.0 * (::Const.Strings.Distance.len() - 1))], // same equation as in the vanilla contract
@@ -7435,10 +7294,9 @@ local pairs = [
         mode = "pattern"
         en = "<loc:str> <dir:word> of here around the region of <r:str>"
         ru = "<loc> к <dir:t?> отсюда, край '<r>'"
-        skip_unmatched = true
     }
     // en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of here around the region of <this.m.Flags.get(Region)>"
-    {
+    {  // noqa: unmatched
         // format("%s %s %s of %s around the region of %s",
         //  this.m.Location.getName(),
         //  ::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len() - 1, distance / 30.0 * (::Const.Strings.Distance.len() - 1))], // same equation as in the vanilla contract
@@ -7449,7 +7307,6 @@ local pairs = [
         mode = "pattern"
         en = "<loc:str> <dir:word> of <h:tag> around the region of <r:str>"
         ru = "<loc> к <dir:t?> от <h>, край '<r>'"
-        skip_unmatched = true
     }
     // en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())> around the region of <this.m.Flags.get(Region)>"
     // FILE: mod_reforged/hooks/contracts/contracts/privateering_contract.nut
@@ -7460,7 +7317,7 @@ local pairs = [
         ru = "Против <link>"
     }
     // FILE: mod_reforged/hooks/contracts/contracts/raid_caravan_contract.nut
-    {
+    {  // noqa: unmatched
         // format("Of %s that is going from %s about %s %s of %s to %s about %s %s from there",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart),
@@ -7474,10 +7331,9 @@ local pairs = [
         mode = "pattern"
         en = "Of <f:tag> that is going from <a:tag> about <d:str> <dir:word> of here to <b:tag> about <d2:str> <dir2:word> from there"
         ru = "Караван (<f>) идёт из <a>, примерно <d:t> пути к <dir:t?> отсюда, в <b>, примерно <d2:t> пути к <dir2:t?> оттуда"
-        skip_unmatched = true
     }
     // en = "Of <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> that is going from <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), interceptStart.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(interceptStart.getTile())]> of here to <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptDest)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(interceptStart.getTile(), interceptDest.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]> from there"
-    {
+    {  // noqa: unmatched
         // format("Of %s that is going from %s about %s %s of %s to %s about %s %s from there",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart),
@@ -7491,11 +7347,10 @@ local pairs = [
         mode = "pattern"
         en = "Of <f:tag> that is going from <a:tag> about <d:str> <dir:word> of <h:tag> to <b:tag> about <d2:str> <dir2:word> from there"
         ru = "Караван (<f>) идёт из <a>, примерно <d:t> пути к <dir:t?> от <h>, в <b>, примерно <d2:t> пути к <dir2:t?> оттуда"
-        skip_unmatched = true
     }
     // en = "Of <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> that is going from <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), interceptStart.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(interceptStart.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())> to <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptDest)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(interceptStart.getTile(), interceptDest.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]> from there"
     // FILE: mod_reforged/hooks/contracts/contracts/raze_attached_location_contract.nut
-    {
+    {  // noqa: unmatched
         // format("%s near %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement),
@@ -7506,10 +7361,9 @@ local pairs = [
         mode = "pattern"
         en = "<a:tag> near <s:tag> about <d:str> <dir:word> of here"
         ru = "<a>, рядом с <s>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
     // en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination)> near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.m.Settlement.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Destination.getTile())]> of here"
-    {
+    {  // noqa: unmatched
         // format("%s near %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement),
@@ -7520,11 +7374,10 @@ local pairs = [
         mode = "pattern"
         en = "<a:tag> near <s:tag> about <d:str> <dir:word> of <h:tag>"
         ru = "<a>, рядом с <s>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
     // en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination)> near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.m.Settlement.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Destination.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
     // FILE: mod_reforged/hooks/contracts/contracts/restore_location_contract.nut
-    {
+    {  // noqa: unmatched
         // format("Ruined [%s|WorldEntity+%i] %s",
         //  this.m.Location.getRealName(),
         //  this.m.Location.getID(),
@@ -7533,10 +7386,9 @@ local pairs = [
         mode = "pattern"
         en = "Ruined <a:tag> nearby"
         ru = "Неподалёку: разрушено, <a>"
-        skip_unmatched = true
     }
     // en = "Ruined [<this.m.Location.getRealName()>|WorldEntity+<this.m.Location.getID()>] nearby"
-    {
+    {  // noqa: unmatched
         // format("Ruined [%s|WorldEntity+%i] %s",
         //  this.m.Location.getRealName(),
         //  this.m.Location.getID(),
@@ -7545,7 +7397,6 @@ local pairs = [
         mode = "pattern"
         en = "Ruined <a:tag> near <h:tag>"
         ru = "Разрушено: <a>, рядом с <h>"
-        skip_unmatched = true
     }
     // en = "Ruined [<this.m.Location.getRealName()>|WorldEntity+<this.m.Location.getID()>] near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
     // FILE: mod_reforged/hooks/contracts/contracts/return_item_contract.nut
@@ -7569,7 +7420,7 @@ local pairs = [
         ru = "Выследить воров неподалёку от поселения <link>"
     }
     // FILE: mod_reforged/hooks/contracts/contracts/siege_fortification_contract.nut
-    {
+    {  // noqa: unmatched
         // format("Against %s at %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("RivalHouseID"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin()),
@@ -7580,10 +7431,9 @@ local pairs = [
         mode = "pattern"
         en = "Against <f:tag> at <a:tag> about <d:str> <dir:word> of here"
         ru = "Против: <f>. Место: <a>, примерно <d:t> пути к <dir:t?> отсюда"
-        skip_unmatched = true
     }
     // en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(RivalHouseID)))> at <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin())> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.getOrigin().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.getOrigin().getTile())]> of here"
-    {
+    {  // noqa: unmatched
         // format("Against %s at %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("RivalHouseID"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin()),
@@ -7594,7 +7444,6 @@ local pairs = [
         mode = "pattern"
         en = "Against <f:tag> at <a:tag> about <d:str> <dir:word> of <h:tag>"
         ru = "Против: <f>. Место: <a>, примерно <d:t> пути к <dir:t?> от <h>"
-        skip_unmatched = true
     }
     // en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(RivalHouseID)))> at <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin())> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.getOrigin().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.getOrigin().getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
     // FILE: mod_reforged/hooks/crafting/blueprints/acid_flask_blueprint.nut
@@ -7659,77 +7508,68 @@ local pairs = [
         ru = "Гарнизон: <v>%"
     }
     // en = "Garrison: <::Math.floor(garrisonScore).tointeger()>%%"
-    {
+    {  // noqa: unmatched
         // Name = format("<span style=\"color:%s\">Unknown garrison</span>", ::Const.UI.Color.NegativeValue),
         mode = "pattern"
         en = "<o:str>span style=\"color:<h:str>Unknown garrison<c:str>"
         ru = "<o>span style=\"color:<h>Неизвестный гарнизон<c>"
-        skip_unmatched = true
     }
     // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\">Unknown garrison</span>"
     // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\"><_s></span>"
-    {
+    {  // noqa: unmatched
         // return singular != null
         //  ? colorNeg("An unknown") + " " + singular
         //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
         en = "<o:str>span style=\"color:<h:str>An unknown unit<c:str> of <who:str>"
         ru = "<o>span style=\"color:<h>Неизвестный боец<c>: <who:t?>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>An unknown unit<c:tag> of <who:str>"
         ru = "<o>Неизвестный боец<c>: <who:t?>"
-        skip_unmatched = true
     }
     // en = "<colorNeg(An unknown)> <singular>"
-    {
+    {  // noqa: unmatched
         // return singular != null
         //  ? colorNeg("An unknown") + " " + singular
         //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
         en = "<o:str>span style=\"color:<h:str>An unknown<c:str> <who:str>"
         ru = "<o>span style=\"color:<h>Неизвестный противник<c>: <who:t?>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>An unknown<c:tag> <who:str>"
         ru = "<o>Неизвестный противник<c>: <who:t?>"
-        skip_unmatched = true
     }
     // en = "<colorNeg(An unknown unit)> of <_faction.RF_getScoutingName()>"
-    {
+    {  // noqa: unmatched
         // return singular != null
         //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
         //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
         en = "<o:str>span style=\"color:<h:str> unknown units<c:str> of <who:str>"
         ru = "<o>span style=\"color:<h> неизвестных бойцов<c>: <who:t?>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag><n:str> unknown units<c:tag> of <who:str>"
         ru = "<o><n:t?> неизвестных бойцов<c>: <who:t?>"
-        skip_unmatched = true
     }
     // en = "<colorNeg(num +  unknown)> <_faction.RF_getScoutingName()>"
-    {
+    {  // noqa: unmatched
         // return singular != null
         //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
         //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
         mode = "pattern"
         en = "<o:str>span style=\"color:<h:str> unknown<c:str> <who:str>"
         ru = "<o>span style=\"color:<h> неизвестных<c>: <who:t?>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag><n:str> unknown<c:tag> <who:str>"
         ru = "<o><n:t?> неизвестных<c>: <who:t?>"
-        skip_unmatched = true
     }
     // en = "<colorNeg(num +  unknown units)> of <_faction.RF_getScoutingName()>"
     // FILE: mod_reforged/hooks/entity/world/locations/legendary/black_monolith_location.nut
@@ -7761,20 +7601,18 @@ local pairs = [
         en = "Is likely partially resolved by now"
         ru = "Скорее всего ситуация 'частично решена' к настоящему моменту"
     }
-    {
+    {  // noqa: unmatched
         // str = format("Is expected to %s " + ::Reforged.Text.getDaysRemainingText(d), stackedSituations.len() == 1 || (contracts.len() == 0 && i == 0) ? "last" : "be partially resolved in");
         mode = "pattern"
         en = "Is expected to last <d:str>"
         ru = "Ожидается, что продлится ещё <d:t>"
-        skip_unmatched = true
     }
     // en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), last)>"
-    {
+    {  // noqa: unmatched
         // str = format("Is expected to %s " + ::Reforged.Text.getDaysRemainingText(d), stackedSituations.len() == 1 || (contracts.len() == 0 && i == 0) ? "last" : "be partially resolved in");
         mode = "pattern"
         en = "Is expected to be partially resolved in <d:str>"
         ru = "Ожидается частичное завершение: через <d:t>"
-        skip_unmatched = true
     }
     // en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), be partially resolved in)>"
     // FILE: mod_reforged/hooks/entity/world/settlements/buildings/tavern_building.nut
@@ -7815,18 +7653,16 @@ local pairs = [
     }
     // FILE: mod_reforged/hooks/events/events/dlc2/location/witchhut_destroyed_event.nut
     // en = "115.png[/img]{"
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n<b:str>"
         ru = "<a:t?>Перед уходом вы замечаете в углу под тканью старое зеркало. Ведьма долго смотрит на него, а потом велит вам его забрать. Почему – она не объясняет.\n\n<b:t?>"
-        skip_unmatched = true
     }
     // en = "115.png[/img]{Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n"
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "You gain  <item:str>"
         ru = "Вы получаете <item:t>"
-        skip_unmatched = true
     }
     {
         // text = "You gain " + ::Const.Strings.getArticle(item.getName()) + item.getName()
@@ -7834,11 +7670,10 @@ local pairs = [
         en = "You gain <item:str>"
         ru = "Вы получаете <item:t>"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while."
         ru = "<a:t?>\n\nОбыскав хижину напоследок, вы находите в углу под старой тканью зеркало. Рама простая, работа добротная, а стекло чище любого, что вы видели за долгое время."
-        skip_unmatched = true
     }
     // en = "\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while."
     // FILE: mod_reforged/hooks/events/special/choose_ambition_event.nut
@@ -8049,12 +7884,11 @@ local pairs = [
         ru = "Досягаемость"
     }
     // FILE: mod_reforged/hooks/items/weapons/weapon.nut
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("Has a [reach|Concept.Reach] of ") + this.m.Reach
         mode = "pattern"
         en = "Has a <o:tag>reach<c:tag> of <v:int>"
         ru = "<o>Досягаемость<c>: <v>"
-        skip_unmatched = true
     }
     // en = "<::Reforged.Mod.Tooltips.parseString(Has a [reach|Concept.Reach] of ) + this.m.Reach>"
     {
@@ -8951,18 +8785,16 @@ local pairs = [
         en = "Throw a boulder of your sand and stone at a target, splitting yourself into smaller living bits!"
         ru = "Бросить в цель глыбу из своего песка и камня, разделив себя на более мелкие живые части!"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Will spawn  <who:str> adjacent to the target"
         ru = "Порождает рядом с целью: <who:t?>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // text = format("Will spawn %s%s adjacent to the target", ::Const.Strings.getArticle(::Const.Strings.EntityName[entityType]), ::Const.Strings.EntityName[entityType])
         mode = "pattern"
         en = "Will spawn <who:str> adjacent to the target"
         ru = "Порождает рядом с целью: <who:t?>"
-        skip_unmatched = true
     }
     // en = "Will spawn <::Const.Strings.getArticle(::Const.Strings.EntityName[entityType])><::Const.Strings.EntityName[entityType]> adjacent to the target"
     {
@@ -9142,11 +8974,10 @@ local pairs = [
     }
     // FILE: mod_reforged/hooks/skills/backgrounds/character_background.nut
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><min + max/2></span> <span class='attributePredictionRange'>[<min> - <max>]</span></span>"
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:str>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <n:int> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].<c:str>"
         ru = "<o>Прогноз [базовых|Concept.BaseAttribute] [характеристик|Concept.CharacterAttribute] персонажа на [уровне|Concept.Level] <n> с учётом черт и [увечий|Concept.InjuryPermanent].<c>"
-        skip_unmatched = true
     }
     // en = "<div class='attributePredictionHeader'>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <::Const.XP.MaxLevelWithPerkpoints> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>"
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><baseValue></span> <span class='attributePredictionRange'>[<minValue> - <maxValue>]</span></span>"
@@ -9351,12 +9182,11 @@ local pairs = [
         en = "This character has cursed a victim to suffer all the pain inflicted upon this character - a strong deterrent against those who would have hostile intentions."
         ru = "Этот персонаж проклял жертву, дабы она испытала всю боль, причинённую ему, - сильный оберег фактор против враждебных намерений."
     }
-    {
+    {  // noqa: unmatched
         // text = "Victim: " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(victim)),
         mode = "pattern"
         en = "Victim: <o:tag><n:str><c:tag>"
         ru = "Жертва: <o><n><c>"
-        skip_unmatched = true
     }
     // en = "Victim: <::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(victim))>"
     {
@@ -9379,11 +9209,10 @@ local pairs = [
         ru = "<w:fs><v> к [навыку ближнего боя|Concept.MeleeSkill]"
     }
     // MSU leaves a zero plain. Not `:str`, it is slow in rules with no word to be found by
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Melee Skill|Concept.MeleeSkill]"
         ru = "<w:fs>0% к [навыку ближнего боя|Concept.MeleeSkill]"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Skill|Concept.RangeSkill]")
@@ -9391,11 +9220,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Ranged Skill|Concept.RangeSkill]"
         ru = "<w:fs><v> к [навыку дальнего боя|Concept.RangeSkill]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Ranged Skill|Concept.RangeSkill]"
         ru = "<w:fs>0% к [навыку дальнего боя|Concept.RangeSkill]"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Defense|Concept.MeleeDefense]")
@@ -9403,11 +9231,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Melee Defense|Concept.MeleeDefense]"
         ru = "<w:fs><v> к [защите в ближнем бою|Concept.MeleeDefense]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Melee Defense|Concept.MeleeDefense]"
         ru = "<w:fs>0% к [защите в ближнем бою|Concept.MeleeDefense]"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Defense|Concept.RangeDefense]")
@@ -9415,11 +9242,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Ranged Defense|Concept.RangeDefense]"
         ru = "<w:fs><v> к [защите в дальнем бою|Concept.RangeDefense]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Ranged Defense|Concept.RangeDefense]"
         ru = "<w:fs>0% к [защите в дальнем бою|Concept.RangeDefense]"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Resolve|Concept.Bravery]")
@@ -9427,11 +9253,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Resolve|Concept.Bravery]"
         ru = "<w:fs><v> к [решимости|Concept.Bravery]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Resolve|Concept.Bravery]"
         ru = "<w:fs>0% к [решимости|Concept.Bravery]"
-        skip_unmatched = true
     }
     // FILE: mod_reforged/hooks/skills/effects/net_effect.nut
     {
@@ -9446,11 +9271,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Initiative|Concept.Initiative]"
         ru = "<w:fs><v> к [инициативе|Concept.Initiative]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Initiative|Concept.Initiative]"
         ru = "<w:fs>0% к [инициативе|Concept.Initiative]"
-        skip_unmatched = true
     }
     // FILE: mod_reforged/hooks/skills/effects/nine_lives_effect.nut
     {
@@ -9473,12 +9297,11 @@ local pairs = [
         en = "This character has mysteriously taken direct control of a wiederganger."
         ru = "Этот персонаж таинственным образом получил прямой контроль над восставшим мертвецом."
     }
-    {
+    {  // noqa: unmatched
         // text = "Possessing " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(this.m.Possessed)),
         mode = "pattern"
         en = "Possessing <o:tag><n:str><c:tag>"
         ru = "Управляет: <o><n><c>"
-        skip_unmatched = true
     }
     // en = "Possessing <::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(this.m.Possessed))>"
     {
@@ -9622,24 +9445,22 @@ local pairs = [
         en = "Damage to armor from attacks is reduced by <v:val_tag>"
         ru = "Урон по броне от атак противников уменьшается на <v>"
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorNegative("This character\'s body and head armor are too heavy to gain any benefit from " + this.m.Name)
         mode = "pattern"
         en = "<o:tag>This character's body and head armor are too heavy to gain any benefit from <perk:str><c:tag>"
         ru = "<o>Доспех и шлем этого персонажа слишком тяжелы, чтобы получить пользу от навыка '<perk:t?>'<c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any benefit from  + this.m.Name)>"
     {
         en = "Ignore 1 [Reach Disadvantage|Concept.ReachAdvantage] when attacking a target with lower [Initiative|Concept.Initiative] than yours"
         ru = "Игнорирует единицу [недостатка досягаемости|Concept.ReachAdvantage] при атаке цели с более низкой [инициативой|Concept.Initiative], чем у персонажа."
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorPositive("Effective Hitpoints: ") + currHPString + " / " + maxHPString
         mode = "pattern"
         en = "<o:tag>Effective Hitpoints: <c:tag><v:int> / <v2:int>"
         ru = "<o>Эффективные ОЗ: <c><v> / <v2>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorPositive(Effective Hitpoints: ) + currHPString> / <maxHPString>"
     {
@@ -9764,18 +9585,16 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Injury Threshold|Concept.InjuryThreshold]"
         ru = "<w:fs><v> к [порогу нанесения травмы|Concept.InjuryThreshold]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Injury Threshold|Concept.InjuryThreshold]"
         ru = "<w:fs>0% к [порогу нанесения травмы|Concept.InjuryThreshold]"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // text = "Moving costs " + ::MSU.Text.colorizeValue(this.m.MovementAPCostModifier, {AddSign = true, InvertColor = true}) + ::Reforged.Mod.Tooltips.parseString(" [Action Points|Concept.ActionPoints] per tile")
         mode = "pattern"
         en = "Moving costs <v:val_tag> <o:tag>Action Points<c:tag> per tile"
         ru = "Перемещение затрачивает <v> <o>ОД<c> за клетку"
-        skip_unmatched = true
     }
     // en = "Moving costs <::MSU.Text.colorizeValue(this.m.MovementAPCostModifier, {AddSign=true, InvertColor=true}) + ::Reforged.Mod.Tooltips.parseString( [Action Points|Concept.ActionPoints] per tile)>"
     // FILE: mod_reforged/hooks/skills/racial/ghost_racial.nut
@@ -10143,25 +9962,23 @@ local pairs = [
         en = "Cancel"
         ru = "Отмена"
     }
-    {
+    {  // noqa: unmatched
         // local text = numOther + " other enemy type" + (numOther == 1 ? "" : "s");
         plural = "n"
         en = "<n:int> other enemy type<_:str>"
         n1 = "Ещё <n> вид врагов"
         n2 = "Ещё <n> вида врагов"
         n5 = "Ещё <n> видов врагов"
-        skip_unmatched = true
     }
     // en = "<numOther> other enemy type"
     // en = "<numOther> other enemy types"
-    {
+    {  // noqa: unmatched
         // lastRow.Name += " and " + text;
         plural = "n"
         en = "<a:str> and <n:int> other enemy type<_:str>"
         n1 = "<a:t?> и ещё <n> вид врагов"
         n2 = "<a:t?> и ещё <n> вида врагов"
         n5 = "<a:t?> и ещё <n> видов врагов"
-        skip_unmatched = true
     }
     // en = " and <text>"
     // FILE: mod_reforged/hooks/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar.nut
@@ -10194,32 +10011,29 @@ local pairs = [
         en = "gain perk points every level"
         ru = "получают очки навыков каждые уровень"
     }
-    {
+    {  // noqa: unmatched
         // local veteranPerksText = ::Reforged.Config.VeteranPerksLevelStep == 0 ? "no longer gain perk points" : format("gain perk points every %s", ::Reforged.Config.VeteranPerksLevelStep == 1 ? "level" : ::Reforged.Config.VeteranPerksLevelStep + " levels");
         plural = "k"
         en = "A character's level measures [experience|Concept.Experience] in battle. Characters rise in levels as they gain experience and are able to increase their [attributes|Concept.CharacterAttribute] and gain [perks|Concept.Perk] that make them better at the mercenary profession.\n\nBeyond the <n:int>th level, characters are veterans and gain perk points every <k:int> levels. They can still improve their attributes but the attribute gain per level is small."
         n1 = "Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле <n>-го уровня персонажи становятся ветеранами и получают очко навыков каждые <k> уровень. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше."
         n2 = "Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле <n>-го уровня персонажи становятся ветеранами и получают очко навыков каждые <k> уровня. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше."
         n5 = "Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле <n>-го уровня персонажи становятся ветеранами и получают очко навыков каждые <k> уровней. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше."
-        skip_unmatched = true
     }
     // en = "gain perk points every <::Reforged.Config.VeteranPerksLevelStep> levels"
     {
         en = "Level"
         ru = "Уровень"
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("A character\'s level measures [experience|Concept.Experience] in battle. Characters rise in levels as they gain experience and are able to increase their [attributes|Concept.CharacterAttribute] and gain [perks|Concept.Perk] that make them better at the mercenary profession.\n\nBeyond the " + ::Const.XP.MaxLevelWithPerkpoints + "th level, characters are veterans and " + veteranPerksText + ". They can still improve their attributes but the attribute gain per level is small.")
         mode = "pattern"
         en = "A character's level measures [experience|Concept.Experience] in battle. Characters rise in levels as they gain experience and are able to increase their [attributes|Concept.CharacterAttribute] and gain [perks|Concept.Perk] that make them better at the mercenary profession.\n\nBeyond the <n:int>th level, characters are veterans and gain perk points every level. They can still improve their attributes but the attribute gain per level is small."
         ru = "Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле <n>-го уровня персонажи становятся ветеранами и получают очко навыков каждый уровень. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "A character's level measures [experience|Concept.Experience] in battle. Characters rise in levels as they gain experience and are able to increase their [attributes|Concept.CharacterAttribute] and gain [perks|Concept.Perk] that make them better at the mercenary profession.\n\nBeyond the <n:int>th level, characters are veterans and no longer gain perk points. They can still improve their attributes but the attribute gain per level is small."
         ru = "Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле <n>-го уровня персонажи становятся ветеранами и больше не получают очков навыков. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше."
-        skip_unmatched = true
     }
     // en = "A character's level measures [experience|Concept.Experience] in battle. Characters rise in levels as they gain experience and are able to increase their [attributes|Concept.CharacterAttribute] and gain [perks|Concept.Perk] that make them better at the mercenary profession.\n\nBeyond the <::Const.XP.MaxLevelWithPerkpoints>th level, characters are veterans and <veteranPerksText>. They can still improve their attributes but the attribute gain per level is small."
     {
@@ -10248,24 +10062,21 @@ local pairs = [
         en = "<v:val_tag> with <skill:tag>"
         ru = "<v> умением <skill>"
     }
-    {
+    {  // noqa: unmatched
         // text += format("%s with %s%s", ::MSU.Text.colorNegative(entry.ToBeHit + "%"), ::Reforged.NestedTooltips.getNestedSkillName(entry.ToBeHitSkill.get(), "entityId:" + enemy.getID()), overlay.getNextTurnSuffix(enemy));
         mode = "pattern"
         en = "<v:val_tag> with <skill:tag> (next turn)"
         ru = "<v> умением <skill> (в следующий ход)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> with <skill:tag>, <v2:val_tag> with <skill2:tag>"
         ru = "<v> умением <skill>, <v2> умением <skill2>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<v:val_tag> with <skill:tag>, <v2:val_tag> with <skill2:tag> (next turn)"
         ru = "<v> умением <skill>, <v2> умением <skill2> (в следующий ход)"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(entry.ToBeHit + %)> with <::Reforged.NestedTooltips.getNestedSkillName(entry.ToBeHitSkill.get(), entityId: + enemy.getID())><overlay.getNextTurnSuffix(enemy)>"
     {
@@ -10280,12 +10091,11 @@ local pairs = [
         en = "Opponents with a hit chance of <v:val_tag> or less"
         ru = "Противники с шансом попасть <v> или меньше"
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorNegative(_attack.Hitchance + "%") + " chance to hit with " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(_attack.Skill.get(), "entityId:" + _actor.getID()))
         mode = "pattern"
         en = "<v:val_tag> chance to hit with <o:tag><n:str><c:tag>"
         ru = "<v> шанс попасть умением <o><n><c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(_attack.Hitchance + %)> chance to hit with <::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(_attack.Skill.get(), entityId: + _actor.getID()))>"
     {
@@ -10316,32 +10126,28 @@ local pairs = [
         en = "Item Weight: <v:val_tag>"
         ru = "Вес предмета: <v>"
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("[Ignore when attacking|Concept.ReachIgnoreOffensive]: ") + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)
         mode = "pattern"
         en = "<o:tag>Ignore when attacking<c:tag>: <v:val_tag>"
         ru = "<o>Игнорируется при атаке<c>: <v>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched (a zero has no color)
         mode = "pattern"
         en = "<o:tag>Ignore when attacking<c:tag>: 0"
         ru = "<o>Игнорируется при атаке<c>: 0"
-        skip_unmatched = true  // a zero has no color
     }
     // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when attacking|Concept.ReachIgnoreOffensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)>"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("[Ignore when defending|Concept.ReachIgnoreDefensive]: ") + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)
         mode = "pattern"
         en = "<o:tag>Ignore when defending<c:tag>: <v:val_tag>"
         ru = "<o>Игнорируется при защите<c>: <v>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched (a zero has no color)
         mode = "pattern"
         en = "<o:tag>Ignore when defending<c:tag>: 0"
         ru = "<o>Игнорируется при защите<c>: 0"
-        skip_unmatched = true  // a zero has no color
     }
     // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when defending|Concept.ReachIgnoreDefensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)>"
     {
@@ -10350,10 +10156,9 @@ local pairs = [
         en = "Base: <v:val_tag>"
         ru = "Базовое значение: <v>"
     }
-    {
+    {  // noqa: unmatched (a zero has no color)
         en = "Base: 0"
         ru = "Базовое значение: 0"
-        skip_unmatched = true  // a zero has no color
     }
     {
         // text = "Modifier: " + ::MSU.Text.colorizeValue(currentValue - baseValue, {AddSign = true})
@@ -10361,10 +10166,9 @@ local pairs = [
         en = "Modifier: <v:val_tag>"
         ru = "Модификатор: <v>"
     }
-    {
+    {  // noqa: unmatched (a zero has no color)
         en = "Modifier: 0"
         ru = "Модификатор: 0"
-        skip_unmatched = true  // a zero has no color
     }
     // FILE: mod_reforged/inherit_helper.nut
     // en = "throw"
@@ -11216,12 +11020,11 @@ local pairs = [
         en = "Dismiss contract"
         ru = "Расторгнуть контракт"
     }
-    {
+    {  // noqa: unmatched
         // text = format("Wait Round (%s)", ::MSU.System.Keybinds.KeybindsByMod["mod_reforged"]["Tactical_WaitRound"].getKeyCombinations())
         mode = "pattern"
         en = "Wait Round (<k:str>)"
         ru = "Ожидание раунда (<k>)"
-        skip_unmatched = true
     }
     // en = "Wait Round (<::MSU.System.Keybinds.KeybindsByMod[>mod_reforged<][>Tactical_WaitRound<].getKeyCombinations()>)"
     {
@@ -11281,12 +11084,11 @@ local pairs = [
         en = "Guard's Repel"
         ru = "Защитный барьер"
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorNegative("This skill is only available to " + entityNamePlural + " using a " + weapon.getName())
         mode = "pattern"
         en = "<o:tag>This skill is only available to <who:str> using a <w:str><c:tag>"
         ru = "<o>Это умение доступно, только если <who:t?> использует <w:t?><c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(This skill is only available to  + entityNamePlural +  using a  + weapon.getName())>"
     // FILE: scripts/entity/tactical/objects/rf_barrows.nut
@@ -12340,11 +12142,10 @@ local pairs = [
         en = "Potion of Serenity"
         ru = "Зелье безмятежности"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "A thin, shimmering distillate refined from the spectral residue of  <who:str>. The fluid is deceptively light, almost weightless in the hand, and carries a sharp stinging scent. Clinical trials indicate that the brew stabilizes the subject's humors, aligning their temperament toward a constant state of positivity. This ensures the drinker is not only more resilient against terror or grief, but also more likely to ascend into a state of inspired confidence. Subjects report a persistent, phantom ringing in their ears for a few days after ingestion that subsides with time but never really goes away."
         ru = "Тонкий, мерцающий дистиллят, очищенный из спектрального остатка, который оставляет <who:t?>. Жидкость обманчиво легка, почти невесома в руке, и обладает резким жгучим запахом. Испытания показывают, что этот отвар гармонизирует гуморы испытуемого, придавая его характеру постоянное позитивное состояние. Это не только делает выпившего более устойчивым к ужасу или горю, но и повышает вероятность перехода в состояние вдохновенной уверенности. Испытуемые сообщают о постоянном призрачном звоне в ушах в течение нескольких дней после приёма, который со временем стихает, но никогда полностью не исчезает."
-        skip_unmatched = true
     }
     {
         // this.m.Description = "A thin, shimmering distillate refined from the spectral residue of " + entityName + ". The fluid is deceptively light, almost weightless in the hand, and carries a sharp stinging scent. Clinical trials indicate that the brew stabilizes the subject\'s humors, aligning their temperament toward a constant state of positivity. This ensures the drinker is not only more resilient against terror or grief, but also more likely to ascend into a state of inspired confidence. Subjects report a persistent, phantom ringing in their ears for a few days after ingestion that subsides with time but never really goes away.";
@@ -13206,18 +13007,16 @@ local pairs = [
         en = "Encourage an ally to raise their current [Morale|Concept.Morale]. Cannot be used on [fleeing|Concept.Morale] or [$ $|Skill+stunned_effect] allies."
         ru = "Ободрить союзника, повышая его текущий [боевой дух|Concept.Morale]. Нельзя использовать на [бегущих|Concept.Morale] или [оглушенных|Skill+stunned_effect] союзниках."
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("Trigger a positive [Morale Check|Concept.Morale] for the target with a bonus of %s%s of your [Resolve|Concept.Bravery]", ::MSU.Text.colorizePct(this.m.EncourageBonusFraction), actualResolveBonus))
         mode = "pattern"
         en = "Trigger a positive [Morale Check|Concept.Morale] for the target with a bonus of <v:val_tag> of your [Resolve|Concept.Bravery]"
         ru = "Устраивает цели положительную [проверку боевого духа|Concept.Morale] с бонусом в <v> от [решимости|Concept.Bravery] персонажа"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Trigger a positive [Morale Check|Concept.Morale] for the target with a bonus of <v:val_tag> (<b:val_tag>) of your [Resolve|Concept.Bravery]"
         ru = "Устраивает цели положительную [проверку боевого духа|Concept.Morale] с бонусом в <v> (<b>) от [решимости|Concept.Bravery] персонажа"
-        skip_unmatched = true
     }
     // en = "Trigger a positive [Morale Check|Concept.Morale] for the target with a bonus of <::MSU.Text.colorizePct(this.m.EncourageBonusFraction)><actualResolveBonus> of your [Resolve|Concept.Bravery]"
     {
@@ -13536,40 +13335,35 @@ local pairs = [
         en = " an attack"
         ru = " атака"
     }
-    {
+    {  // noqa: unmatched
         // local damageTypeString = this.m.RequiredDamageType == null ? " an attack" : " a " + ::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower() + " attack";
         mode = "pattern"
         en = "<o:tag>Requires a <d:str> attack<c:tag>"
         ru = "<o>Требуется <d:fadj> атака<c>"
-        skip_unmatched = true
     }
     // en = " a <::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower()> attack"
-    {
+    {  // noqa: unmatched
         // local weaponTypeString = this.m.RequiredWeaponType == null ? "" : format(" from a %s%s", this.m.RequireOffhandFree ? "double-gripped or two-handed" : "", " " + ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower());
         mode = "pattern"
         en = "<o:tag>Requires a <d:str> attack from a double-gripped or two-handed <w:str><c:tag>"
         ru = "<o>Требуется <d:fadj> атака <w:fins> в двойном хвате или двуручным<c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Requires an attack from a double-gripped or two-handed <w:str><c:tag>"
         ru = "<o>Требуется атака <w:fins> в двойном хвате или двуручным<c>"
-        skip_unmatched = true
     }
     // en = " from a double-gripped or two-handed <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"
-    {
+    {  // noqa: unmatched
         // local weaponTypeString = this.m.RequiredWeaponType == null ? "" : format(" from a %s%s", this.m.RequireOffhandFree ? "double-gripped or two-handed" : "", " " + ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower());
         mode = "pattern"
         en = "<o:tag>Requires a <d:str> attack from a  <w:str><c:tag>"
         ru = "<o>Требуется <d:fadj> атака <w:fins><c>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Requires an attack from a  <w:str><c:tag>"
         ru = "<o>Требуется атака <w:fins><c>"
-        skip_unmatched = true
     }
     // en = " from a  <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"
     // en = "<::MSU.Text.colorNegative(RequiresdamageTypeStringweaponTypeString)>"
@@ -13932,13 +13726,12 @@ local pairs = [
         en = "[$ $|Skill+bash] and [$ $|Skill+knock_out]"
         ru = "[Удар|Skill+bash] и [Оглушение|Skill+knock_out]"
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorNegative("Removes") + " all skills from the currently equipped sword and adds the " + ::Reforged.Mod.Tooltips.parseString(skillsString) + " skills"
         mode = "pattern"
         // The links are translated by now, along with "and" between them
         en = "<o:tag>Removes<c:tag> all skills from the currently equipped sword and adds the <a1:tag><a:str><a2:tag> и <b1:tag><b:str><b2:tag> skills"
         ru = "<o>Убирает<c> все умения меча в руках и добавляет умения <a1><a><a2> и <b1><b><b2>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(Removes)> all skills from the currently equipped sword and adds the <::Reforged.Mod.Tooltips.parseString(skillsString)> skills"
     {
@@ -14248,18 +14041,16 @@ local pairs = [
     }
     // en = "chance equal to <::MSU.Text.colorizePct(this.m.MeleeSkillToHeadshotChancePct)> of [Melee Skill|Concept.MeleeSkill]"
     // en = "<::MSU.Text.colorizeValue(this.getHeadshotChanceAdd(), {AddSign=true, AddPercent=true})> chance"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("The next melee attack has a " + chanceStr + " to hit the head and deals " + ::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult) + " damage on a such a hit")
         mode = "pattern"
         en = "The next melee attack has a <v:val_tag> chance to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
         ru = "У следующей атаки ближнего боя <v> к шансу попасть в голову, такое попадание наносит на <v2> <w:t?> урона"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
         ru = "У следующей атаки ближнего боя шанс попасть в голову равен <p> от [навыка ближнего боя|Concept.MeleeSkill], такое попадание наносит на <v2> <w:t?> урона"
-        skip_unmatched = true
     }
     // en = "The next melee attack has a <chanceStr> to hit the head and deals <::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult)> damage on a such a hit"
     {
@@ -14677,12 +14468,11 @@ local pairs = [
         en = "Will expire upon using any skill or starting a new [turn|Concept.Turn]"
         ru = "Действие эффекта заканчивается после использования любого умения или в начале нового [хода|Concept.Turn]"
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative(format("Disabled due to %s", ::Reforged.NestedTooltips.getNestedSkillName(this, "entityId:" + this.getContainer().getActor().getID()))))
         mode = "pattern"
         en = "<o:tag>Disabled due to <skill:tag><c:tag>"
         ru = "<o>Отключено эффектом <skill><c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(Disabled due to ::Reforged.NestedTooltips.getNestedSkillName(this, entityId: + this.getContainer().getActor().getID()))>"
     // FILE: scripts/skills/effects/rf_inspired_by_champion_effect.nut
@@ -14757,14 +14547,13 @@ local pairs = [
         en = "<v:val_tag> <w:word> damage inflicted"
         ru = "Наносит на <v> <w:t?> урона"
     }
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString("Will expire in " + this.m.TurnsLeft + " [turns|Concept.Turn]")
         plural = "n"
         en = "Will expire in <n:int> [turns|Concept.Turn]"
         n1 = "Пропадёт через <n> [ход|Concept.Turn]"
         n2 = "Пропадёт через <n> [хода|Concept.Turn]"
         n5 = "Пропадёт через <n> [ходов|Concept.Turn]"
-        skip_unmatched = true
     }
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " resists being numbed thanks to " + warmth.getName());
@@ -14820,11 +14609,10 @@ local pairs = [
         en = "<v:val_tag> <w:word> [Maximum Fatigue|Concept.Fatigue]"
         ru = "<w:fs><v> к [выносливости|Concept.Fatigue]"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "0% <w:word> [Maximum Fatigue|Concept.Fatigue]"
         ru = "<w:fs>0% к [выносливости|Concept.Fatigue]"
-        skip_unmatched = true
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("These effects only apply during battle. Will expire %s", daysRemaining == 0 ? "soon" : "in " + daysRemaining + " days"))
@@ -15028,17 +14816,15 @@ local pairs = [
         ru = "Этого персонажа сопровождает облако незримого ужаса, подтачивающего рассудок любого, осмелившегося приблизится."
     }
     // en = " with <::MSU.Text.colorizeValue(this.m.Difficulty, {AddSign=true})> [Resolve|Concept.Bravery]"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("Characters ending their [turn|Concept.Turn] adjacent to you receive a mental [morale check|Concept.Morale]%s", difficultyText))
         mode = "pattern"
         en = "Characters ending their [turn|Concept.Turn] adjacent to you receive a mental [morale check|Concept.Morale] with <v:val_tag> [Resolve|Concept.Bravery]"
         ru = "Закончившие [ход|Concept.Turn] рядом с персонажем проходят ментальную [проверку боевого духа|Concept.Morale] с <v> к [решимости|Concept.Bravery]"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Characters ending their [turn|Concept.Turn] adjacent to you receive a mental [morale check|Concept.Morale]"
         ru = "Закончившие [ход|Concept.Turn] рядом с персонажем проходят ментальную [проверку боевого духа|Concept.Morale]"
-        skip_unmatched = true
     }
     // en = "Characters ending their [turn|Concept.Turn] adjacent to you receive a mental [morale check|Concept.Morale]<difficultyText>"
     // FILE: scripts/skills/effects/rf_warmth_potion_effect.nut
@@ -15201,20 +14987,18 @@ local pairs = [
         en = "The good old one-two!"
         ru = "Старый добрый 'раз-два'!"
     }
-    {
+    {  // noqa: unmatched
         // local minimumString = this.m.ActionPointCostMin == 0 ? "" : " to a minimum of " + this.m.ActionPointCostMin;
         mode = "pattern"
         en = "Skills cost <v:val_tag> [Action Point(s)|Concept.ActionPoints] to a minimum of <m:int>"
         ru = "Умения затрачивают <v> [ОД|Concept.ActionPoints], но не меньше <m>"
-        skip_unmatched = true
     }
     // en = " to a minimum of <this.m.ActionPointCostMin>"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("Skills cost %s [Action Point(s)|Concept.ActionPoints]%s", ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor = true, AddSign = true}), minimumString))
         mode = "pattern"
         en = "Skills cost <v:val_tag> [Action Point(s)|Concept.ActionPoints]"
         ru = "Умения затрачивают <v> [ОД|Concept.ActionPoints]"
-        skip_unmatched = true
     }
     // en = "Skills cost <::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor=true, AddSign=true})> [Action Point(s)|Concept.ActionPoints]<minimumString>"
     {
@@ -15525,12 +15309,11 @@ local pairs = [
         en = "This character is quick to understand the fighting style of opponents, getting better at fighting them as the combat draws on."
         ru = "Этот персонаж способен быстро понять стиль боя своего противника, и чем дольше длится бой, тем лучше он сражается."
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorPositive("+" + this.getBonus(opponentID)) + " against " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(opponent)),
         mode = "pattern"
         en = "<v:val_tag> against <o:tag><n:str><c:tag>"
         ru = "<v> против <o><n><c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorPositive(+ + this.getBonus(opponentID))> against <::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedEntityName(opponent))>"
     {
@@ -15547,20 +15330,18 @@ local pairs = [
         en = "attacking"
         ru = "при атаке"
     }
-    {
+    {  // noqa: unmatched
         // local damageTypeString = requiredDamageType == null ? "attacking" : "attacking with a " + ::Const.Damage.getDamageTypeName(requiredDamageType).tolower() + " attack";
         mode = "pattern"
         en = "<v:val_tag> [Reach|Concept.Reach] when defending or attacking with a <d:str> attack"
         ru = "<v> к [досягаемости|Concept.Reach] при защите или <d:fins> атаке"
-        skip_unmatched = true
     }
     // en = "attacking with a <::Const.Damage.getDamageTypeName(requiredDamageType).tolower()> attack"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(reachModifier, {AddSign = true}) + " [Reach|Concept.Reach] when defending or " + damageTypeString)
         mode = "pattern"
         en = "<v:val_tag> [Reach|Concept.Reach] when defending or attacking"
         ru = "<v> к [досягаемости|Concept.Reach] при защите или атаке"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorizeValue(reachModifier, {AddSign=true})> [Reach|Concept.Reach] when defending or <damageTypeString>"
     {
@@ -15574,12 +15355,11 @@ local pairs = [
         en = "This character moves lithely, turning incoming attacks into somewhat glancing hits."
         ru = "Этот персонаж двигается столь ловко, что обращает сыпящиеся удары в лёгкие касания."
     }
-    {
+    {  // noqa: unmatched
         // text = ::MSU.Text.colorNegative("This character\'s body and head armor are too heavy to gain any damage reduction from " + this.m.Name)
         mode = "pattern"
         en = "<o:tag>This character's body and head armor are too heavy to gain any damage reduction from <perk:str><c:tag>"
         ru = "<o>Доспех и шлем этого персонажа слишком тяжелы, чтобы навык '<perk:t?>' снижал урон<c>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any damage reduction from  + this.m.Name)>"
     // FILE: scripts/skills/perks/perk_rf_promised_potential.nut
@@ -15587,12 +15367,11 @@ local pairs = [
         en = "Realized potential"
         ru = "Реализовал потенциал"
     }
-    {
+    {  // noqa: unmatched
         // actor.getBackground().m.Description += " Once a dreg of society, with your help, " + actor.getNameOnly() + " has grown into a full-fledged mercenary.";
         mode = "pattern"
         en = "<pre:str> Once a dreg of society, with your help, <n:str> has grown into a full-fledged mercenary."
         ru = "<pre:t?> Когда-то <n> был отбросом общества, но с вашей помощью стал настоящим наёмником."
-        skip_unmatched = true
     }
     // en = " Once a dreg of society, with your help, <actor.getNameOnly()> has grown into a full-fledged mercenary."
     // FILE: scripts/skills/perks/perk_rf_rebuke.nut
@@ -15640,14 +15419,13 @@ local pairs = [
         ru = "Ужасающие убийства придают персонажу новые силы!"
     }
     // en = " from a <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType)>"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("The next %i%s attack(s) during your [turn|Concept.Turn]%s will recover %s [Action Points|Concept.ActionPoints] if they cause a fatality", this.m.UsesRemaining, attackString, weaponString, ::MSU.Text.colorPositive(this.m.RestoredActionPoints)))
         plural = "n"
         en = "The next <n:int> <d:str> attack(s) during your [turn|Concept.Turn] from a <w:str> will recover <v:val_tag> [Action Points|Concept.ActionPoints] if they cause a fatality"
         n1 = "Следующая <n> <d:fadj> атака <w:fins> в этот [ход|Concept.Turn] восстановит <v> [ОД|Concept.ActionPoints], если станут [смертельным ударом|Concept.Fatality]"
         n2 = "Следующие <n> <d:fpl> атаки <w:fins> в этот [ход|Concept.Turn] восстановят <v> [ОД|Concept.ActionPoints], если станут [смертельным ударом|Concept.Fatality]"
         n5 = "Следующие <n> <d:fgen> атак <w:fins> в этот [ход|Concept.Turn] восстановят <v> [ОД|Concept.ActionPoints], если станут [смертельным ударом|Concept.Fatality]"
-        skip_unmatched = true
     }
     // en = "The next <this.m.UsesRemaining><attackString> attack(s) during your [turn|Concept.Turn]<weaponString> will recover <::MSU.Text.colorPositive(this.m.RestoredActionPoints)> [Action Points|Concept.ActionPoints] if they cause a fatality"
     // FILE: scripts/skills/perks/perk_rf_second_wind.nut
@@ -15721,28 +15499,25 @@ local pairs = [
         en = "This character's senses are heightened when faced with mortal danger."
         ru = "Инстинкты этого персонажа обостряются, когда он сталкивается лицом к лицу со смертельной опасностью."
     }
-    {
+    {  // noqa: unmatched
         // name += "(x" + this.m.HitStacks + " hits, x" + this.m.MissStacks + " misses)";
         mode = "pattern"
         en = "<n:str> (x<h:int> hits, x<m:int> misses)"
         ru = "<n:t?> (попаданий: <h>, промахов: <m>)"
-        skip_unmatched = true
     }
     // en = "(x<this.m.HitStacks> hits, x<this.m.MissStacks> misses)"
-    {
+    {  // noqa: unmatched
         // name += "(x" + this.m.HitStacks + " hits)";
         mode = "pattern"
         en = "<n:str> (x<h:int> hits)"
         ru = "<n:t?> (попаданий: <h>)"
-        skip_unmatched = true
     }
     // en = "(x<this.m.HitStacks> hits)"
-    {
+    {  // noqa: unmatched
         // name += "(x" + this.m.MissStacks + " misses)";
         mode = "pattern"
         en = "<n:str> (x<m:int> misses)"
         ru = "<n:t?> (промахов: <m>)"
-        skip_unmatched = true
     }
     // en = "(x<this.m.MissStacks> misses)"
     // FILE: scripts/skills/perks/perk_rf_sweeping_strikes.nut
@@ -15767,7 +15542,7 @@ local pairs = [
         ru = "Атаки"
     }
     // en = " attacks"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("%s%s%s cost %s [Action Point(s)|Concept.ActionPoints] to a minimum of %i",
         //            damageTypeString,
         //            weaponTypeString,
@@ -15777,13 +15552,11 @@ local pairs = [
         mode = "pattern"
         en = " <d:str> <w:word> attacks cost <v:val_tag> [Action Point(s)|Concept.ActionPoints] to a minimum of <m:int>"
         ru = "<d:fcap> атаки <w:fins> затрачивают <v> [ОД|Concept.ActionPoints], но не меньше <m>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Attacks cost <v:val_tag> [Action Point(s)|Concept.ActionPoints] to a minimum of <m:int>"
         ru = "Атаки затрачивают <v> [ОД|Concept.ActionPoints], но не меньше <m>"
-        skip_unmatched = true
     }
     // en = "<damageTypeString><weaponTypeString><attacksString> cost <::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor=true, AddSign=true})> [Action Point(s)|Concept.ActionPoints] to a minimum of <this.m.ActionPointCostMin>"
     {
@@ -15820,18 +15593,16 @@ local pairs = [
         ru = "<v> к [ОД|Concept.ActionPoints]"
     }
     // en = "<::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType)> attacks"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(startString + " build up " + ::MSU.Text.colorizeMultWithText(this.m.FatBonusThisTurn, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
         mode = "pattern"
         en = "Attacks build up <v:val_tag> <m:word> [Fatigue|Concept.Fatigue]"
         ru = "Атаки затрачивают на <v> <m:t?> [выносливости|Concept.Fatigue]"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<w:str> attacks build up <v:val_tag> <m:word> [Fatigue|Concept.Fatigue]"
         ru = "Атаки <w:fins> затрачивают на <v> <m:t?> [выносливости|Concept.Fatigue]"
-        skip_unmatched = true
     }
     // en = "<startString> build up <::MSU.Text.colorizeMultWithText(this.m.FatBonusThisTurn, {InvertColor=true})> [Fatigue|Concept.Fatigue]"
     {
@@ -16096,36 +15867,32 @@ local pairs = [
         en = "Long range melee weapons are harder to use in a crowded environment. When using such weapons, any melee attack with a base range of 2 or more tiles may have its hitchance reduced."
         ru = "Оружие ближнего боя с дальностью атаки в 2 клетки сложнее использовать в тесном строю. При использовании такого оружия шанс попадания может быть снижен."
     }
-    {
+    {  // noqa: unmatched
         // local numIgnoreString = this.m.NumEnemiesToIgnore == 0 ? "" : " excluding " + this.m.NumEnemiesToIgnore + " enemies";
         mode = "pattern"
         en = "<v:val_tag> chance to hit per adjacent enemy with lower [Reach|Concept.Reach] than you excluding <n:int> enemies"
         ru = "<v> к шансу попасть за каждого врага рядом с [досягаемостью|Concept.Reach] меньше, чем у персонажа, не считая <n>"
-        skip_unmatched = true
     }
     // en = " excluding <this.m.NumEnemiesToIgnore> enemies"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("%s chance to hit per adjacent enemy with lower [Reach|Concept.Reach] than you%s", ::MSU.Text.colorizeValue(this.m.MeleeSkillModifierPerEnemy, {AddSign = true, AddPercent = true}), numIgnoreString))
         mode = "pattern"
         en = "<v:val_tag> chance to hit per adjacent enemy with lower [Reach|Concept.Reach] than you"
         ru = "<v> к шансу попасть за каждого врага рядом с [досягаемостью|Concept.Reach] меньше, чем у персонажа"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorizeValue(this.m.MeleeSkillModifierPerEnemy, {AddSign=true, AddPercent=true})> chance to hit per adjacent enemy with lower [Reach|Concept.Reach] than you<numIgnoreString>"
-    {
+    {  // noqa: unmatched
         // local numIgnoreString = this.m.NumAlliesToIgnore == 0 ? "" : " excluding " + this.m.NumAlliesToIgnore + " allies";
         mode = "pattern"
         en = "<v:val_tag> chance to hit per adjacent ally excluding <n:int> allies"
         ru = "<v> к шансу попасть за каждого союзника рядом, не считая <n>"
-        skip_unmatched = true
     }
     // en = " excluding <this.m.NumAlliesToIgnore> allies"
-    {
+    {  // noqa: unmatched
         // text = ::Reforged.Mod.Tooltips.parseString(format("%s chance to hit per adjacent ally%s", ::MSU.Text.colorizeValue(this.m.MeleeSkillModifierPerAlly, {AddSign = true, AddPercent = true}), numIgnoreString))
         mode = "pattern"
         en = "<v:val_tag> chance to hit per adjacent ally"
         ru = "<v> к шансу попасть за каждого союзника рядом"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorizeValue(this.m.MeleeSkillModifierPerAlly, {AddSign=true, AddPercent=true})> chance to hit per adjacent ally<numIgnoreString>"
     {
@@ -16162,12 +15929,11 @@ local pairs = [
         ru = "Слишком большой, чтобы быть [пойманным в сеть|Skill+net_effect]"
     }
     // FILE: scripts/skills/special/rf_undead_injury_receiver.nut
-    {
+    {  // noqa: unmatched
         // entry.text = ::Reforged.Mod.Tooltips.parseString(format("%s [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]", ::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text = ["higher", "lower"]})))
         mode = "pattern"
         en = "<v:val_tag> <w:word> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
         ru = "[Порог|Concept.InjuryThreshold] для получения [травм|Concept.InjuryTemporary] на <v> <w:t?>"
-        skip_unmatched = true
     }
     // en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
 ]

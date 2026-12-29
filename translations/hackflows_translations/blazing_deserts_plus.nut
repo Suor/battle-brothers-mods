@@ -2000,661 +2000,551 @@ local pairs = [
     }
     // en = "<names[Math.rand(0, names.len()-1)]> of <titles[Math.rand(0, titles.len()-1)]>"
     // Fights are named from two lists. Cities and viziers have no `fg`: they go in brackets.
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Blade Dancer of <where:str>"
         ru = "Танцующий с клинком <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Blade Dancer of <town:str>"
         ru = "Танцующий с клинком (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Desert Devil of <where:str>"
         ru = "Пустынный дьявол <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Desert Devil of <town:str>"
         ru = "Пустынный дьявол (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Sword Devil of <where:str>"
         ru = "Дьявол клинка <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Sword Devil of <town:str>"
         ru = "Дьявол клинка (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Sword Saint of <where:str>"
         ru = "Святой меча <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Sword Saint of <town:str>"
         ru = "Святой меча (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Direwolves of <where:str>"
         ru = "Лютоволки <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Direwolves of <town:str>"
         ru = "Лютоволки (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Hounds of <where:str>"
         ru = "Псы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Hounds of <town:str>"
         ru = "Псы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Bloodhounds of <where:str>"
         ru = "Ищейки <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Bloodhounds of <town:str>"
         ru = "Ищейки (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Pack Hunters of <where:str>"
         ru = "Стайные охотники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Pack Hunters of <town:str>"
         ru = "Стайные охотники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wardogs of <where:str>"
         ru = "Боевые псы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wardogs of <town:str>"
         ru = "Боевые псы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Canines of <where:str>"
         ru = "Псовые <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Canines of <town:str>"
         ru = "Псовые (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wolf Pack of <where:str>"
         ru = "Волчья стая <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wolf Pack of <town:str>"
         ru = "Волчья стая (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Pit Fighters of <where:str>"
         ru = "Бойцы ям <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Pit Fighters of <town:str>"
         ru = "Бойцы ям (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Gladiators of <where:str>"
         ru = "Гладиаторы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Gladiators of <town:str>"
         ru = "Гладиаторы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Champions of <where:str>"
         ru = "Чемпионы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Champions of <town:str>"
         ru = "Чемпионы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Fighters of <where:str>"
         ru = "Бойцы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Fighters of <town:str>"
         ru = "Бойцы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Arena Masters of <where:str>"
         ru = "Мастера боёв <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Arena Masters of <town:str>"
         ru = "Мастера боёв (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Men of <where:str>"
         ru = "Люди <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Men of <town:str>"
         ru = "Люди (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Hyenas of <where:str>"
         ru = "Гиены <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Hyenas of <town:str>"
         ru = "Гиены (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Blood Pack of <where:str>"
         ru = "Кровавая стая <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Blood Pack of <town:str>"
         ru = "Кровавая стая (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Mongrels of <where:str>"
         ru = "Дворняги <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Mongrels of <town:str>"
         ru = "Дворняги (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Carrion Eaters of <where:str>"
         ru = "Падальщики <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Carrion Eaters of <town:str>"
         ru = "Падальщики (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Indebted of <where:str>"
         ru = "Непрощённые <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Indebted of <town:str>"
         ru = "Непрощённые (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Slaves of <where:str>"
         ru = "Рабы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Slaves of <town:str>"
         ru = "Рабы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Laborers of <where:str>"
         ru = "Работяги <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Laborers of <town:str>"
         ru = "Работяги (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "War Criminals of <where:str>"
         ru = "Военные преступники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "War Criminals of <town:str>"
         ru = "Военные преступники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Deserters of <where:str>"
         ru = "Дезертиры <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Deserters of <town:str>"
         ru = "Дезертиры (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Lindwurms of <where:str>"
         ru = "Линдвурмы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Lindwurms of <town:str>"
         ru = "Линдвурмы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Great Serpents of <where:str>"
         ru = "Великие змеи <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Great Serpents of <town:str>"
         ru = "Великие змеи (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Giant Serpents of <where:str>"
         ru = "Исполинские змеи <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Giant Serpents of <town:str>"
         ru = "Исполинские змеи (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Dragons of <where:str>"
         ru = "Драконы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Dragons of <town:str>"
         ru = "Драконы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Demi-Dragons of <where:str>"
         ru = "Полудраконы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Demi-Dragons of <town:str>"
         ru = "Полудраконы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Northwurms of <where:str>"
         ru = "Северные вурмы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Northwurms of <town:str>"
         ru = "Северные вурмы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Nachzehrers of <where:str>"
         ru = "Нахцереры <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Nachzehrers of <town:str>"
         ru = "Нахцереры (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Ghouls of <where:str>"
         ru = "Упыри <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Ghouls of <town:str>"
         ru = "Упыри (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Devourers of <where:str>"
         ru = "Пожиратели <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Devourers of <town:str>"
         ru = "Пожиратели (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Gore Eaters of <where:str>"
         ru = "Кровоеды <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Gore Eaters of <town:str>"
         ru = "Кровоеды (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Nomads of <where:str>"
         ru = "Кочевники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Nomads of <town:str>"
         ru = "Кочевники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Scourge of <where:str>"
         ru = "Гроза <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Scourge of <town:str>"
         ru = "Гроза (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Tyrants of <where:str>"
         ru = "Тираны <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Tyrants of <town:str>"
         ru = "Тираны (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Serpents of <where:str>"
         ru = "Аспиды <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Serpents of <town:str>"
         ru = "Аспиды (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Scorpions of <where:str>"
         ru = "Скорпионы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Scorpions of <town:str>"
         ru = "Скорпионы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wanderers of <where:str>"
         ru = "Странники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Wanderers of <town:str>"
         ru = "Странники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Bandits of <where:str>"
         ru = "Разбойники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Bandits of <town:str>"
         ru = "Разбойники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Outlaws of <where:str>"
         ru = "Беззаконники <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Outlaws of <town:str>"
         ru = "Беззаконники (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Unholds of <where:str>"
         ru = "Тролли <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Unholds of <town:str>"
         ru = "Тролли (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Giants of <where:str>"
         ru = "Великаны <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Giants of <town:str>"
         ru = "Великаны (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Trolls of <where:str>"
         ru = "Тролли-людоеды <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Trolls of <town:str>"
         ru = "Тролли-людоеды (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Snakes of <where:str>"
         ru = "Змеи <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Snakes of <town:str>"
         ru = "Змеи (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Constrictors of <where:str>"
         ru = "Удавы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Constrictors of <town:str>"
         ru = "Удавы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Webknechts of <where:str>"
         ru = "Сетеплёты <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Webknechts of <town:str>"
         ru = "Сетеплёты (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Spiders of <where:str>"
         ru = "Пауки <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Spiders of <town:str>"
         ru = "Пауки (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Arachnids of <where:str>"
         ru = "Паукообразные <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Arachnids of <town:str>"
         ru = "Паукообразные (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Beholders of <where:str>"
         ru = "Многоглазы <where:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Beholders of <town:str>"
         ru = "Многоглазы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched (extracted with the " of " it is glued by)
         en = "the Arena"
         fg = "Арены"
-        skip_unmatched = true  // extracted with the " of " it is glued by
     }
-    {
+    {  // noqa: unmatched (extracted with the " of " it is glued by)
         en = "the Ring"
         fg = "Круга"
-        skip_unmatched = true  // extracted with the " of " it is glued by
     }
-    {
+    {  // noqa: unmatched (extracted with the " of " it is glued by)
         en = "the Coliseum"
         fg = "Колизея"
-        skip_unmatched = true  // extracted with the " of " it is glued by
     }
-    {
+    {  // noqa: unmatched (extracted with the " of " it is glued by)
         en = "Bloodsport"
         fg = "Кровавых забав"
-        skip_unmatched = true  // extracted with the " of " it is glued by
     }
     // FILE: scripts/arena/compositions/direwolves_arena_composition.nut
     {
@@ -2951,24 +2841,21 @@ local pairs = [
     // FILE: scripts/events/events/special/arena_event.nut
     // en = "In <World.Arena.getCurrentArena().getName()>..."
     // en = "[img]gfx/ui/events/event_155.png[/img]Dozens of men mingle about the arena's entrance. Some stand stoically, not wishing to give any hint of their capabilities. Others, however, boast and brag with aplomb, either sincerely confident in their martial skills or hoping their bravado masks any holes in their game.\n\n"
-    {
+    {  // noqa: unmatched (glued from three strings)
         mode = "pattern"
         en = "[img]gfx/ui/events/event_155.png[/img]Dozens of men mingle about the arena's entrance. Some stand stoically, not wishing to give any hint of their capabilities. Others, however, boast and brag with aplomb, either sincerely confident in their martial skills or hoping their bravado masks any holes in their game.\n\nA grizzled man, the master of the arena, holds up a scroll and taps it with a hook for a hand.\n\n%SPEECH_ON%You'll be facing the <who:str>. Either you leave the arena alive, or they do. See that it's you, aye? May your path be ever Gilded.%SPEECH_OFF%"
         ru = "[img]gfx/ui/events/event_155.png[/img]У входа на арену столпились десятки бойцов. Некоторые стоят молча, не желая давать другим хоть какого-то намёка относительно своих способностей. Однако другие с лихвой затмевают их немногословность, напропалую хвастаясь своими умениями, то ли будучи уверенными в своей силе, то ли надеясь скрыть страх за показной храбростью.\n\nСедой распорядитель арены поднимает свиток и постукивает по нему крюком, закреплённым на обрубке другой руки.\n\n%SPEECH_ON%Твой противник сегодня - <who:t>. С арены живым уйдёт кто-то один. Уж постарайся, чтобы это был ты, а? Пусть Златоликий вечно озаряет твой путь.%SPEECH_OFF%"
-        skip_unmatched = true  // glued from three strings
     }
     // en = "A grizzled man, the master of the arena, holds up a scroll and taps it with a hook for a hand.\n\n"
     // en = "%SPEECH_ON%You'll be facing the <World.Arena.getCurrentComposition().getDisplayName()>. Either you leave the arena alive, or they do. See that it's you, aye? May your path be ever Gilded.%SPEECH_OFF%"
     // en = "[img]gfx/ui/events/event_147.png[/img]{The arena master talks as if he doesn't even remember your face, then again he probably doesn't.%SPEECH_ON%Here's your pay, please come again.%SPEECH_OFF% | Without even raising his head from a rag of papyrus, the arena master throws you a purse of coin.%SPEECH_ON%I heard the crowds, and so here are your crowns. May you come visit the pits again.%SPEECH_OFF% | The arena master is waiting for you.%SPEECH_ON%That was a mighty fine show, Crownling. Would not mind it in the slightest if you come back again.%SPEECH_OFF%}"
-    {
+    {  // noqa: unmatched (glued from two strings)
         en = "[img]gfx/ui/events/event_147.png[/img]{The arena master talks as if he doesn't even remember your face, then again he probably doesn't.%SPEECH_ON%Here's your pay, please come again.%SPEECH_OFF% | Without even raising his head from a rag of papyrus, the arena master throws you a purse of coin.%SPEECH_ON%I heard the crowds, and so here are your crowns. May you come visit the pits again.%SPEECH_OFF% | The arena master is waiting for you.%SPEECH_ON%That was a mighty fine show, Crownling. Would not mind it in the slightest if you come back again.%SPEECH_OFF%}There are still other matches you could participate in today, if you so choose."
         ru = "[img]gfx/ui/events/event_147.png[/img]{Распорядитель арены обращается к вам так, будто не помнит вашего лица - впрочем, скорее всего, и правда не помнит.%SPEECH_ON%Вот твоя плата. Прошу, приходи снова.%SPEECH_OFF% | Даже не подняв взгляд от папирусного свитка, распорядитель арены бросает вам кошель, полный крон.%SPEECH_ON%Я слышал ликование зрителей, а вот и твои кроны. Надеюсь, ты посетишь нашу арену ещё раз.%SPEECH_OFF% | Распорядитель арены ждёт вас.%SPEECH_ON%Отличное представление, алчущий крон. Нисколько не возражаю, если ты вернёшься сюда снова.%SPEECH_OFF%}Сегодня можно провести и другие бои, если пожелаете."
-        skip_unmatched = true  // glued from two strings
     }
-    {
+    {  // noqa: unmatched (glued from two strings)
         en = "[img]gfx/ui/events/event_147.png[/img]{The arena master talks as if he doesn't even remember your face, then again he probably doesn't.%SPEECH_ON%Here's your pay, please come again.%SPEECH_OFF% | Without even raising his head from a rag of papyrus, the arena master throws you a purse of coin.%SPEECH_ON%I heard the crowds, and so here are your crowns. May you come visit the pits again.%SPEECH_OFF% | The arena master is waiting for you.%SPEECH_ON%That was a mighty fine show, Crownling. Would not mind it in the slightest if you come back again.%SPEECH_OFF%}The arena will be closed for the day, but you could return as early as tomorrow."
         ru = "[img]gfx/ui/events/event_147.png[/img]{Распорядитель арены обращается к вам так, будто не помнит вашего лица - впрочем, скорее всего, и правда не помнит.%SPEECH_ON%Вот твоя плата. Прошу, приходи снова.%SPEECH_OFF% | Даже не подняв взгляд от папирусного свитка, распорядитель арены бросает вам кошель, полный крон.%SPEECH_ON%Я слышал ликование зрителей, а вот и твои кроны. Надеюсь, ты посетишь нашу арену ещё раз.%SPEECH_OFF% | Распорядитель арены ждёт вас.%SPEECH_ON%Отличное представление, алчущий крон. Нисколько не возражаю, если ты вернёшься сюда снова.%SPEECH_OFF%}Арена закрыта на сегодня, но вы можете вернуться завтра."
-        skip_unmatched = true  // glued from two strings
     }
     {
         en = "{Victory! | Are you not entertained?! | Killed it. | A bloody spectacle.}"
@@ -3197,155 +3084,130 @@ local pairs = [
         ff = "Золотая"
         fp = "Золотые"
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Fighting Pit of <whose:str>"
         ru = "<how:ff> бойцовая яма <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Fighting Pit of <town:str>"
         ru = "<how:ff> бойцовая яма (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Fighting Pit of <whose:str>"
         ru = "Бойцовая яма <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Fighting Pit of <town:str>"
         ru = "Бойцовая яма (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Fighting Pit"
         ru = "<how:ff> бойцовая яма"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Arena of <whose:str>"
         ru = "<how:ff> арена <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Arena of <town:str>"
         ru = "<how:ff> арена (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Arena of <whose:str>"
         ru = "Арена <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Arena of <town:str>"
         ru = "Арена (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Arena"
         ru = "<how:ff> арена"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Coliseum of <whose:str>"
         ru = "<how:fm> колизей <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Coliseum of <town:str>"
         ru = "<how:fm> колизей (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Coliseum of <whose:str>"
         ru = "Колизей <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Coliseum of <town:str>"
         ru = "Колизей (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Coliseum"
         ru = "<how:fm> колизей"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Pits of <whose:str>"
         ru = "<how:fp> ямы <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Pits of <town:str>"
         ru = "<how:fp> ямы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Pits of <whose:str>"
         ru = "Ямы <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Pits of <town:str>"
         ru = "Ямы (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Pits"
         ru = "<how:fp> ямы"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Ampitheater of <whose:str>"
         ru = "<how:fm> амфитеатр <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Ampitheater of <town:str>"
         ru = "<how:fm> амфитеатр (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Ampitheater of <whose:str>"
         ru = "Амфитеатр <whose:fg>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The Ampitheater of <town:str>"
         ru = "Амфитеатр (<town:t>)"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "The <how:word> Ampitheater"
         ru = "<how:fm> амфитеатр"
-        skip_unmatched = true
     }
 ]
 ::Rosetta.add(rosetta, pairs);

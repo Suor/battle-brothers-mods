@@ -33,11 +33,10 @@ local pairs = [
         ru = "Нельзя починить"
     }
     // en = "Worn in <slotName> Slot"
-    {
+    {  // noqa: unmatched (glued from a ::Const.ItemSlot key, only the torch shows it)
         // text = "Worn in " + slotName + " Slot",
         en = "Worn in Mainhand Slot"
         ru = "Берётся в руку вместо оружия"
-        skip_unmatched = true  // glued from a ::Const.ItemSlot key, only the torch shows it
     }
     {
         // text = "Maximum Fatigue [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.StaminaModifier + "[/color]",
@@ -349,65 +348,55 @@ local pairs = [
         fn = "Неведомое"
         fp = "Неведомые"
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Burrow"
         ru = "<adj:ff> нора"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Cave"
         ru = "<adj:ff> пещера"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Cavern"
         ru = "<adj:fn> подземелье"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Den"
         ru = "<adj:ff> берлога"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Grotto"
         ru = "<adj:fm> грот"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Hollow"
         ru = "<adj:ff> расселина"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Lair"
         ru = "<adj:fn> логово"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Nest"
         ru = "<adj:fn> гнездо"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Tangle"
         ru = "<adj:fm> бурелом"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Warren"
         ru = "<adj:fp> катакомбы"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
     // en = "Burrow"
     // en = "Cave"
@@ -469,41 +458,35 @@ local pairs = [
         fm = "Шепчущий"
         ff = "Шепчущая"
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Cabin"
         ru = "<adj:ff> изба"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Hut"
         ru = "<adj:ff> хижина"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Lodge"
         ru = "<adj:ff> сторожка"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Retreat"
         ru = "<adj:fm> приют"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Shack"
         ru = "<adj:ff> лачуга"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
-    {
+    {  // noqa: unmatched (glued at runtime from two name lists)
         mode = "pattern"
         en = "<adj:word> Shed"
         ru = "<adj:fm> сарай"
-        skip_unmatched = true  // glued at runtime from two name lists
     }
     // en = "Cabin"
     // en = "Hut"
@@ -977,11 +960,10 @@ local pairs = [
         ru = "Сумка с поистине бесконечным запасом полезных вещиц"
     }
     // en = "Gain [$ $|Skill+cp_bottomless_bag_effect]"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Gain <o:tag><name:str><c:tag>"
         ru = "Получает <o><name:t><c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/items/accessory/cp_falcon_item.nut
     {
@@ -1035,11 +1017,10 @@ local pairs = [
         ru = "Мешочек особой дроби, что вспыхивает при попадании."
     }
     // en = "Gain [$ $|Skill+cp_loaded_incendiary_shot_effect] when you reload your weapon"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Gain <o:tag><name:str><c:tag> when you reload your weapon"
         ru = "Получает <o><name:t><c> при перезарядке оружия"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/items/ammo/cp_incendiary_bag_large.nut
     {
@@ -1144,15 +1125,13 @@ local pairs = [
         en = "Take <m:val_tag> <more:word> Miasma Damage"
         ru = "Получает на <m> <more:t> урона от миазмов"
     }
-    {
+    {  // noqa: unmatched (comes from MSU colorizeMultWithText())
         en = "more"
         ru = "больше"
-        skip_unmatched = true  // comes from MSU colorizeMultWithText()
     }
-    {
+    {  // noqa: unmatched (comes from MSU colorizeMultWithText())
         en = "less"
         ru = "меньше"
-        skip_unmatched = true  // comes from MSU colorizeMultWithText()
     }
     // FILE: scripts/items/tools/cp_wooden_torch.nut
     {
@@ -1227,11 +1206,10 @@ local pairs = [
         ru = "Малые корни"
     }
     // en = "Inflict [$ $|Skill+rooted_effect] to the target"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Inflict <o:tag><name:str><c:tag> to the target"
         ru = "Накладывает на цель <o><name:t><c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     {
         // text = "Has a range of " + ::MSU.Text.colorizeValue(this.getMaxRange()) + " tiles",
@@ -1259,11 +1237,10 @@ local pairs = [
         n5 = "Имеет дальность в <r> клеток."
     }
     // en = "Apply the [Harassed by Hawk effect|Skill+cp_harassed_by_hawk_effect] to the target for 1 turn."
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Apply the <o:tag>Harassed by Hawk effect<c:tag> to the target for 1 turn."
         ru = "Накладывает на цель эффект <o>'Ястреб мешает'<c> на 1 ход."
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/skills/actives/cp_release_owl_skill.nut
     {
@@ -1353,22 +1330,20 @@ local pairs = [
         ru = "В конце хода берёт в руки случайный предмет из списка"
     }
     // en = "Will not trigger because you are [stunned|Skill+stunned_effect]"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Will not trigger because you are <o:tag>stunned<c:tag>"
         ru = "Не сработает: персонаж <o>оглушён<c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     {
         en = "Will not trigger because you are fleeing"
         ru = "Не сработает: персонаж отступает"
     }
     // en = "Does not trigger while [stunned|Skill+stunned_effect] or fleeing"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Does not trigger while <o:tag>stunned<c:tag> or fleeing"
         ru = "Не срабатывает, если персонаж <o>оглушён<c> или отступает"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " equips " + ::MSU.Text.colorPositive(randomItem.getName()));
@@ -1422,11 +1397,10 @@ local pairs = [
         en = "Your torch loses <n:int_tag> condition at the end of each <o:tag>round<c:tag>"
         ru = "Ваш факел теряет <n> ед. прочности в конце каждого <o>хода боя<c>"
     }
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "<o1:tag><t:str><c1:tag> loses <n:int_tag> condition at the end of each <o:tag>round<c:tag>"
         ru = "<o1><t:t><c1> теряет <n> ед. прочности в конце каждого <o>хода боя<c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/skills/effects/cp_creative_effect.nut
     {
@@ -1504,11 +1478,10 @@ local pairs = [
         ru = "Огнестрел заряжен сжатой сетью."
     }
     // en = "Inflict [$ $|Skill+net_effect] on a hit"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Inflict <o:tag><name:str><c:tag> on a hit"
         ru = "При попадании накладывает <o><name:t><c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     {
         // text = "Deal " + ::MSU.Text.colorizeMultWithText(this.m.CP_DamageTotalMult) + " damage",

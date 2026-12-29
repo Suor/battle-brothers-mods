@@ -179,10 +179,9 @@ local pairs = [
         ru = "Метать запасные топоры, копья и кинжалы в режиме автопилота"
     }
     // MSU appends the lock and its reason to the description
-    {
+    {  // noqa: unmatched (MSU glues the lock reason to the description)
         en = "Throw backup axes, spears and daggers in autopilot mode\n<lock:str>"
         split = "\n"
-        skip_unmatched = true  // MSU glues the lock reason to the description
     }
     {
         en = "Auto break free and wake up"

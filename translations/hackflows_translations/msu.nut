@@ -125,41 +125,35 @@ local pairs = [
         fl = "музыкальный инструмент"
     }
     // Categories made of these. The one with fewer types matches more too, so goes later
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>/<b:str>/<c:str>, One-Handed"
         ru = "<a:t>/<b:fl>/<c:fl>, одноручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>/<b:str>/<c:str>, Two-Handed"
         ru = "<a:t>/<b:fl>/<c:fl>, двуручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>/<b:str>, One-Handed"
         ru = "<a:t>/<b:fl>, одноручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>/<b:str>, Two-Handed"
         ru = "<a:t>/<b:fl>, двуручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>, One-Handed"
         ru = "<a:t>, одноручное"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<a:str>, Two-Handed"
         ru = "<a:t>, двуручное"
-        skip_unmatched = true
     }
     // FILE: msu/hooks/states/tactical_state.nut
     {
@@ -490,79 +484,66 @@ local pairs = [
         ru = "Сфокусировать камеру на активном персонаже"
     }
     // FILE: msu/hooks/skills/skill.nut
-    {
+    {  // noqa: unmatched
         en = "Cutting"
         fm = "режущий"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Piercing"
         fm = "колющий"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Blunt"
         fm = "дробящий"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "Burning"
         fm = "огненный"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Inflicts <w:word> Damage <c:tag>\n\n<text:str>"
         ru = "<o>Наносит <w:fm> урон<c>\n\n<text>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Inflicts <p1:int>% <w1:word>, <p2:int>% <w2:word> Damage <c:tag>\n\n<text:str>"
         ru = "<o>Наносит урон: <p1>% <w1:fm>, <p2>% <w2:fm><c>\n\n<text>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<o:tag>Inflicts <p1:int>% <w1:word>, <p2:int>% <w2:word>, <p3:int>% <w3:word> Damage <c:tag>\n\n<text:str>"
         ru = "<o>Наносит урон: <p1>% <w1:fm>, <p2>% <w2:fm>, <p3>% <w3:fm><c>\n\n<text>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has a range of <r:val_tag> tiles on even ground, more if shooting downhill"
         ru = "Имеет дальность в <r> клеток на равнине. При стрельбе с возвышенности дальность увеличивается"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has a range of <r:val_tag> tiles on even ground, less if shooting downhill"
         ru = "Имеет дальность в <r> клеток на равнине. При стрельбе с возвышенности дальность уменьшается"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has a range of <r:val_tag> tiles on even ground or if shooting downhill"
         ru = "Имеет дальность в <r> клеток на равнине. При стрельбе с возвышенности дальность та же"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has <a:val_tag> chance to hit"
         ru = "<a> к шансу на попадание"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has <a:val_tag> chance to hit, and <b:val_tag> per tile of distance"
         ru = "<a> к шансу на попадание и <b> за каждую клетку до цели"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Has <b:val_tag> chance to hit  per tile of distance"
         ru = "<b> к шансу на попадание за каждую клетку до цели"
-        skip_unmatched = true
     }
     // Not shown to the player
     // en = "Timer: <this.ID> stopped at <time> ms"

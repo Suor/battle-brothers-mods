@@ -1044,8 +1044,7 @@ local pairs = [
         ru = "Донесения посредника"
     }
     // FILE: mod_pandoras_hobby/hooks/items/item.nut
-    {
-        skip_unmatched = true  // captures and punctuation alone are never extracted
+    {  // noqa: unmatched (captures and punctuation alone are never extracted)
         mode = "pattern"
         en = "<name:str> (<archetype:word>):"
         ru = "<name:t> (<archetype:t>):"
@@ -2536,66 +2535,58 @@ local pairs = [
     }
     // FILE: scripts/items/shields/named/ph_named_craftable_lindwurm_shield.nut
     // PrefixList, the game puts it before a name from ShieldNames
-    {
+    {  // noqa: unmatched
         // en = "Golden"
         mode = "pattern"
         en = "Golden <name:str>"
         ru = "Золотой <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Lindwurm"
         mode = "pattern"
         en = "Lindwurm <name:str>"
         ru = "Линдвурмов <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Scaly"
         mode = "pattern"
         en = "Scaly <name:str>"
         ru = "Чешуйчатый <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Wurm"
         mode = "pattern"
         en = "Wurm <name:str>"
         ru = "Драконий <name:t>"
-        skip_unmatched = true
     }
     {
         en = "This sturdy shield fashioned from the shimmering golden scales of a Lindwurm champion makes for protection nigh indestructible."
         ru = "Этот прочный щит из переливчатой золотой чешуи чемпиона-линдвурма даёт почти несокрушимую защиту."
     }
     // FILE: scripts/items/shields/named/ph_named_craftable_schrat_shield.nut
-    {
+    {  // noqa: unmatched
         // en = "Living"
         mode = "pattern"
         en = "Living <name:str>"
         ru = "Живой <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Ever-growing"
         mode = "pattern"
         en = "Ever-growing <name:str>"
         ru = "Вечнорастущий <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Woody"
         mode = "pattern"
         en = "Woody <name:str>"
         ru = "Древесный <name:t>"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         // en = "Schrat"
         mode = "pattern"
         en = "Schrat <name:str>"
         ru = "Лешачий <name:t>"
-        skip_unmatched = true
     }
     {
         en = "A schrat shield that has been fed some sprouts to grow. It's hideous, but it sort of grows on you."
@@ -3037,11 +3028,10 @@ local pairs = [
         en = "Have allied relations with a noble house or city state"
         ru = "Достичь союзных отношений с благородным домом или городом-государством"
     }
-    {
+    {  // noqa: unmatched (" [+N]" is glued on while the requirement is not met)
         mode = "pattern"
         en = "Have allied relations with a noble house or city state [+<cost:int>]"
         ru = "Достичь союзных отношений с благородным домом или городом-государством [+<cost>]"
-        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "Joro"
@@ -3146,11 +3136,10 @@ local pairs = [
         en = "Have at least one cultist or converted cultist on your roster"
         ru = "Иметь в отряде хотя бы одного культиста или обращённого культиста"
     }
-    {
+    {  // noqa: unmatched (" [+N]" is glued on while the requirement is not met)
         mode = "pattern"
         en = "Have at least one cultist or converted cultist on your roster [+<cost:int>]"
         ru = "Иметь в отряде хотя бы одного культиста или обращённого культиста [+<cost>]"
-        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "Spook"
@@ -3216,11 +3205,10 @@ local pairs = [
         en = "Slay a Champion"
         ru = "Убить чемпиона"
     }
-    {
+    {  // noqa: unmatched (" [+N]" is glued on while the requirement is not met)
         mode = "pattern"
         en = "Slay a Champion [+<cost:int>]"
         ru = "Убить чемпиона [+<cost>]"
-        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "The Collector"
@@ -3255,11 +3243,10 @@ local pairs = [
         en = "Retired a man with a permanent injury that isn't indebted"
         ru = "Отправить в отставку бойца с увечьем, не из непрощённых"
     }
-    {
+    {  // noqa: unmatched (" [+N]" is glued on while the requirement is not met)
         mode = "pattern"
         en = "Retired a man with a permanent injury that isn't indebted [+<cost:int>]"
         ru = "Отправить в отставку бойца с увечьем, не из непрощённых [+<cost>]"
-        skip_unmatched = true  // " [+N]" is glued on while the requirement is not met
     }
     {
         en = "Ol' Wardog"
@@ -4744,28 +4731,24 @@ local pairs = [
     }
     // en = "Once per [round|Concept.Round], when you [wait|Concept.Wait] or end your [turn|Concept.Turn], take <::MSU.Text.colorNegative(this.m.Damage/2)> [Hitpoint|Concept.Hitpoints] Damage"
     // en = "Once per [round|Concept.Round], when you [wait|Concept.Wait] or end your [turn|Concept.Turn], take <::MSU.Text.colorNegative(this.m.Damage)> [Hitpoint|Concept.Hitpoints] Damage"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Once per <o1:tag>round<c1:tag>, when you <o2:tag>wait<c2:tag> or end your <o3:tag>turn<c3:tag>, take <dmg:val_tag> <o4:tag>Hitpoint<c4:tag> Damage"
         ru = "Раз за <o1>ход боя<c1>, при <o2>ожидании<c2> или в конце своего <o3>хода<c3>, получает <dmg> урона <o4>ОЗ<c4>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // en = "Recover <::MSU.Text.colorizeMultWithText(this.m.HitpointRecoveryMult)> [Hitpoints|Concept.Hitpoints]"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Recover <mult:val_tag> <more:word> <o:tag>Hitpoints<c:tag>"
         ru = "Восстанавливает на <mult> <more:t> <o>ОЗ<c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
-    {
+    {  // noqa: unmatched (comes from MSU colorizeMultWithText())
         en = "more"
         ru = "больше"
-        skip_unmatched = true  // comes from MSU colorizeMultWithText()
     }
-    {
+    {  // noqa: unmatched (comes from MSU colorizeMultWithText())
         en = "less"
         ru = "меньше"
-        skip_unmatched = true  // comes from MSU colorizeMultWithText()
     }
     // FILE: scripts/skills/effects/ph_conqueror_potion_effect.nut
     {
@@ -4869,11 +4852,10 @@ local pairs = [
         ru = "Напуган до смерти"
     }
     // en = "Inflicts [$ $|Skill+withered_effect] on hit"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "Inflicts <o:tag><effect:str><c:tag> on hit"
         ru = "Накладывает на цель эффект <o><effect:t><c> при попадании"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     // FILE: scripts/skills/ph_champs/ph_champ_horrific_scream.nut
     {
@@ -4891,11 +4873,10 @@ local pairs = [
         ru = "<user> использует умение \'Ужасающий крик\'"
     }
     // en = "All targets in radius receive one or more mental [morale checks|Concept.Morale]"
-    {
+    {  // noqa: unmatched (parseString() turns [text|Key] into tags)
         mode = "pattern"
         en = "All targets in radius receive one or more mental <o:tag>morale checks<c:tag>"
         ru = "Все цели в радиусе проходят одну или несколько ментальных <o>проверок боевого духа<c>"
-        skip_unmatched = true  // parseString() turns [text|Key] into tags
     }
     {
         en = "Wail originates from the user, then echoes on each adjacent tile."

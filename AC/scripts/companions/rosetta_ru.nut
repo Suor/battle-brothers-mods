@@ -208,35 +208,30 @@ local pairs = [
     // en = "the Howler"
     // en = "Greyfang"
     // en = "the Dreadwolf"
-    {
+    {  // noqa: unmatched (glued at runtime)
         mode = "pattern"
         en = "<name:str> the Wolf"
         ru = "<name:t> Волк"
-        skip_unmatched = true  // glued at runtime
     }
-    {
+    {  // noqa: unmatched (glued at runtime)
         mode = "pattern"
         en = "<name:str> the Grey"
         ru = "<name:t> Серый"
-        skip_unmatched = true  // glued at runtime
     }
-    {
+    {  // noqa: unmatched (glued at runtime)
         mode = "pattern"
         en = "<name:str> the Howler"
         ru = "<name:t> Ревун"
-        skip_unmatched = true  // glued at runtime
     }
-    {
+    {  // noqa: unmatched (glued at runtime)
         mode = "pattern"
         en = "<name:str> Greyfang"
         ru = "<name:t> Серый Клык"
-        skip_unmatched = true  // glued at runtime
     }
-    {
+    {  // noqa: unmatched (glued at runtime)
         mode = "pattern"
         en = "<name:str> the Dreadwolf"
         ru = "<name:t> Ужасный Волк"
-        skip_unmatched = true  // glued at runtime
     }
     {
         en = "Wardog Collar"
@@ -1040,20 +1035,17 @@ local pairs = [
     // en = "Killed by "  // glued to the killer's name, the patterns below
     // en = "Beheaded by "
     // en = "Disemboweled by "
-    {
-        skip_unmatched = true  // glued to the killer's name at runtime
+    {  // noqa: unmatched (glued to the killer's name at runtime)
         mode = "pattern"
         en = "Killed by <killer:str>"
         ru = "Убит / <killer>"
     }
-    {
-        skip_unmatched = true  // glued to the killer's name at runtime
+    {  // noqa: unmatched (glued to the killer's name at runtime)
         mode = "pattern"
         en = "Beheaded by <killer:str>"
         ru = "Обезглавлен / <killer>"
     }
-    {
-        skip_unmatched = true  // glued to the killer's name at runtime
+    {  // noqa: unmatched (glued to the killer's name at runtime)
         mode = "pattern"
         en = "Disemboweled by <killer:str>"
         ru = "Выпотрошен / <killer>"
@@ -1342,150 +1334,126 @@ local pairs = [
     }
 
     // The game's own translation says a corpse "был убит" whatever the name's gender
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "<name:str> был убит здесь."
         ru = "<name:t> был убит здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         en = "был убит"
         ff = "была убита"
         fn = "было убито"
         fp = "были убиты"
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Lightning <killed:str> здесь."
         ru = "Молния <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Bullet <killed:str> здесь."
         ru = "Пуля <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Comet <killed:str> здесь."
         ru = "Комета <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Grunt <killed:str> здесь."
         ru = "Рявка <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Blaze <killed:str> здесь."
         ru = "Вспышка <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Alpha <killed:str> здесь."
         ru = "Альфа <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Storm <killed:str> здесь."
         ru = "Буря <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Shade <killed:str> здесь."
         ru = "Полутень <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Menace <killed:str> здесь."
         ru = "Гроза <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Dust <killed:str> здесь."
         ru = "Пыль <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Shadow <killed:str> здесь."
         ru = "Тень <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Mayhem <killed:str> здесь."
         ru = "Смута <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Razor <killed:str> здесь."
         ru = "Бритва <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Fury <killed:str> здесь."
         ru = "Ярость <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Dot <killed:str> здесь."
         ru = "Точка <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Winter <killed:str> здесь."
         ru = "Зима <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Banshee <killed:str> здесь."
         ru = "Баньши <killed:ff> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Echo <killed:str> здесь."
         ru = "Эхо <killed:fn> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Justice <killed:str> здесь."
         ru = "Правосудие <killed:fn> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Omen <killed:str> здесь."
         ru = "Знамение <killed:fn> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Lore <killed:str> здесь."
         ru = "Предание <killed:fn> здесь."
-        skip_unmatched = true
     }
-    {
+    {  // noqa: unmatched
         mode = "pattern"
         en = "Twilight <killed:str> здесь."
         ru = "Сумерки <killed:fp> здесь."
-        skip_unmatched = true
     }
 ]
 ::Rosetta.add(rosetta, pairs);

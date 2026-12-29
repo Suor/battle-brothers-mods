@@ -138,8 +138,7 @@ local pairs = [
         en = "This jar contains the soul of <name:str_tag>, who fought numerous battles and slained countless enemies over the ages. <rest:str>"
         ru = "В этом кувшине заключена душа воина по имени <name>, что прошёл бессчётные битвы и сразил несметных врагов за минувшие века. <rest:t>"
     }
-    {
-        skip_unmatched = true  // the description is glued from fragments at runtime
+    {  // noqa: unmatched (the description is glued from fragments at runtime)
         mode = "pattern"
         en = "He did not do much after that though and died being level <level:int_tag>. <rest:str>"
         ru = "С тех пор он мало чем отличился и погиб на <level> уровне. <rest:t>"
@@ -154,8 +153,7 @@ local pairs = [
         n5 = "На ваших глазах он сокрушил <n> врагов и погиб на <level> уровне. <rest:t>"
     }
     // en = " It was his first death in new times."
-    {
-        skip_unmatched = true
+    {  // noqa: unmatched
         en = "It was his first death in new times."
         ru = "Это была его первая смерть в новые времена."
     }
