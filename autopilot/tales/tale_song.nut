@@ -26,11 +26,12 @@ local function freeRow(_spots, _fits = @(_tiles) true) {
     throw "no free row";
 }
 local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null,
-    _tool = "scripts/items/weapons/lute") {
+    _tool = "scripts/items/weapons/lute", _offhand = null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local bro = ::Tales.byName("Torkel");
     ::Tales.equip(bro, _tool);
+    if (_offhand != null) ::Tales.equip(bro, _offhand);
     ::APT.clearBag(bro);
     t.state.restore <- ::Tales.tolerateRfAI();
     // The two hold their place, whatever they'd like
@@ -171,6 +172,16 @@ test("plays before a foe as fast as a wolf comes, 7 tiles off", function (t) {
     t.eq(songs(t), [1]);
 });
 
+test("a new song weighs more than a walk to the foe", function (t) {
+    if (Hardened) return;
+    yield lute(t, 1, 4, 1, null, null, "scripts/items/weapons/arming_sword",
+        "scripts/items/tools/bard_horn");
+    songs(t);
+    local first = ::APT.autoBehaviors("Torkel")[0].scores;
+    t.eq([first.ai_engage_melee > 0, first.autopilot_play_song > first.ai_engage_melee],
+        [true, true]);
+});
+
 test("comes to allies fighting out of reach, then plays", function (t) {
     yield lute(t, 12, 1, 6);
     local rounds = songs(t);
@@ -287,8 +298,8 @@ test("doesn't come where a free foe can reach him", {needs = ["map"]}, function 
 
 // What the song is worth over Bertel and Wendel, each of _tired Fatigue
 foreach (what, d in {
-    "fresh, no song yet": {tired = 0, song = false, gain = 4}
-    "tired, no song yet": {tired = 20, song = false, gain = 6}
+    "fresh, no song yet": {tired = 0, song = false, gain = 8}
+    "tired, no song yet": {tired = 20, song = false, gain = 10}
     "fresh, the song still on": {tired = 0, song = true, gain = 2}
     "tired, the song still on": {tired = 20, song = true, gain = 4}
 }) {
