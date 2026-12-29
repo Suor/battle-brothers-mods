@@ -11,3 +11,8 @@ test("all the translations are loaded, that of Reforged wins", function (t) {
     t.eq(["Resolve", "General", "Honor"].map(@(s) ::Rosetta._(s)), ["решимость", "Общие", "Долг"]);
     t.eq(::Rosetta._("Arena Masters"), "Мастера боёв");
 });
+
+test("a reward of others isn't taken for an item", function (t) {
+    local money = "[color=#1e861e]280[/color]";
+    t.eq(::Rosetta._("You gain " + money + " Crowns"), "Вы получаете " + money + " крон");
+});

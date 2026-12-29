@@ -7825,14 +7825,14 @@ local pairs = [
     {
         mode = "pattern"
         en = "You gain  <item:str>"
-        ru = "Вы получаете <item:t?>"
+        ru = "Вы получаете <item:t>"
         skip_unmatched = true
     }
     {
         // text = "You gain " + ::Const.Strings.getArticle(item.getName()) + item.getName()
         mode = "pattern"
         en = "You gain <item:str>"
-        ru = "Вы получаете <item:t?>"
+        ru = "Вы получаете <item:t>"
     }
     {
         mode = "pattern"
