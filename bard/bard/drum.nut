@@ -1,8 +1,51 @@
-// These have a drum for the player already
-if (!::Const.DLC.Wildmen || ::Hooks.hasMod("mod_hardened")
-    || ::Hooks.hasMod("mod_north_expansion")) return;
+// Northern Expansion has a drum for the player already
+if (!::Const.DLC.Wildmen || ::Hooks.hasMod("mod_north_expansion")) return;
 
 ::Bard.HasDrum = true;
+// So does Hardened, there only a bard beats it our way
+local isHardened = ::Hooks.hasMod("mod_hardened");
+local function isDrummer(_actor) {
+    return ::std.Util.isKindOf(_actor, "player")
+        && (!isHardened || _actor.getSkills().hasSkill("background.minstrel"));
+}
+
+::Bard.mh.hook("scripts/items/weapons/barbarians/drum_item", function (q) {
+    // The barbarians' beat reaches the whole field
+    q.onEquip = @(__original) function () {
+        __original();
+        if (isDrummer(this.getContainer().getActor())) this.setBardSkill();
+    }
+
+    q.setBardSkill <- function () {
+        foreach (s in clone this.m.SkillPtrs)
+            if (s.getID() == "actives.drums_of_war") this.removeSkill(s);
+        this.addSkill(::new("scripts/skills/actives/bard_drum_skill"));
+        // Counted as a bow, so that the drummers keep back
+        this.m.ItemType = this.m.ItemType & ~::Const.Items.ItemType.RangedWeapon;
+        this.m.RangeMax = this.m.RangeIdeal = 1;
+    }
+});
+
+if (isHardened) {
+    ::Bard.mh.hook("scripts/entity/tactical/player", function (q) {
+        q.onDeserialize = @(__original) function (_in) {
+            __original(_in);
+            // Items are loaded before the background
+            local item = this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+            if (item != null && item.getID() == "weapon.barbarian_drum" && isDrummer(this)
+                && !this.getSkills().hasSkill("actives.bard_drum")) item.setBardSkill();
+        }
+    });
+    // It lists the skills a nobody would get
+    local getSkills = ::Reforged.Items.getSkills;
+    ::Reforged.Items.getSkills = function (_item) {
+        foreach (s in _item.getSkills())
+            if (s.getID() == "actives.bard_drum") return _item.getSkills();
+        return getSkills(_item);
+    }
+    return;
+}
+
 ::Bard.mh.hook("scripts/items/weapons/barbarians/drum_item", function (q) {
     q.create = @(__original) function () {
         __original();
@@ -22,18 +65,6 @@ if (!::Const.DLC.Wildmen || ::Hooks.hasMod("mod_hardened")
 
     q.getTooltip = @(__original) function () {
         return ::Bard.getInstrumentTooltip(this, "Two-Handed");
-    }
-
-    // The barbarians' beat reaches the whole field
-    q.onEquip = @(__original) function () {
-        __original();
-        if (!::std.Util.isKindOf(this.getContainer().getActor(), "player")) return;
-        foreach (s in clone this.m.SkillPtrs)
-            if (s.getID() == "actives.drums_of_war") this.removeSkill(s);
-        this.addSkill(::new("scripts/skills/actives/bard_drum_skill"));
-        // Counted as a bow, so that the drummers keep back
-        this.m.ItemType = this.m.ItemType & ~::Const.Items.ItemType.RangedWeapon;
-        this.m.RangeMax = this.m.RangeIdeal = 1;
     }
 });
 

@@ -538,13 +538,13 @@ test("towns of tundra and snow are the north", function (t) {
         [true, true, false]);
 });
 
-// How many of 60 restocks of a market had the item
-local function restocksWith(_id, _north) {
+// How many of the restocks of a market had the item
+local function restocksWith(_id, _north, _times = 60) {
     local town = ::World.EntityManager.getSettlements().filter(
         @(_, s) s.hasBuilding("building.marketplace"))[0];
     town.m.IsBardNorthern = _north;
     local stash = town.getBuilding("building.marketplace").getStash(), ret = 0;
-    for (local i = 0; i < 60; i++) {
+    for (local i = 0; i < _times; i++) {
         town.updateShop(true);
         if (stash.getItems().filter(
             @(_, item) item != null && item.getID() == _id).len() > 0) ret++;
@@ -559,8 +559,6 @@ test("markets of the north sell a horn at times, others never do", function (t) 
     t.eq(restocksWith("tool.bard_horn", false), 0, "elsewhere");
 });
 
-// Hardened has a drum of its own
-if (!::Tales.factor("hardened")) {
 local Drum = "actives.bard_drum", DrumItem = "scripts/items/weapons/barbarians/drum_item";
 local drummer = function () {
     local b = bard();
@@ -725,27 +723,49 @@ test("a frenzy says what it does, has pictures and beats of its own", function (
     t.probe("perk", ::Const.Perks.findById(RousingPerk).Tooltip);
 });
 
-test("the drum has its pictures, says what it does", function (t) {
-    local b = drummer(), item = held(b, "Mainhand"), skill = b.getSkills().getSkillByID(Drum);
-    t.eq([item.getIcon(), item.getIconLarge()],
-        ["tools/bard_drum_70x70.png", "tools/bard_drum.png"]);
-    t.eq(item.getValue(), 200, "price");
+// Hardened has a drum of its own
+if (!::Tales.factor("hardened")) test("the drum has its pictures and price", function (t) {
+    local item = held(drummer(), "Mainhand");
+    t.eq([item.getIcon(), item.getIconLarge(), item.getValue()],
+        ["tools/bard_drum_70x70.png", "tools/bard_drum.png", 200]);
+});
+
+if (::Tales.factor("hardened")) test("Hardened's drum is ours in the hands of a bard only",
+        {needs = ["saves"]}, function (t) {
+    local other = allies(bard())[0];
+    local beats = @(_bro) [Drum, "actives.drums_of_war"]
+        .map(@(id) _bro.getSkills().hasSkill(id));
+    ::Tales.equip(other, DrumItem);
+    drummer();
+    t.eq([beats(bard()), beats(other)], [[true, false], [false, true]]);
+    t.eq(held(bard(), "Mainhand").getValue(), held(other, "Mainhand").getValue(), "price");
+
+    t.state.other <- other.getName();
+    t.save("drums");
+    yield t.load("drums");
+    t.eq([beats(bard()), beats(::Tales.byName(t.state.other))],
+        [[true, false], [false, true]], "loaded");
+});
+
+test("the drum says what it does", function (t) {
+    local skill = drummer().getSkills().getSkillByID(Drum);
     // The game has the picture in a brush only
     t.eq([skill.m.Icon, skill.m.IconDisabled],
         ["bard/active_drum.png", "bard/active_drum_sw.png"]);
     local texts = skill.getTooltip().filter(@(_, r) r.id >= 10).map(@(r) r.text);
     local good = ::std.Text.positive;
-    t.eq(texts, ["Allies within 4 tiles lose " + good(8) + " Fatigue",
+    // Hardened adds what item it is by
+    t.eq(texts.slice(0, 2), ["Allies within 4 tiles lose " + good(8) + " Fatigue",
         "Can be used once a round"]);
 });
 
-test("markets of the north sell a drum rarely, others never do", function (t) {
-    local north = restocksWith("weapon.barbarian_drum", true);
+if (!::Tales.factor("hardened")) test("markets of the north sell a drum rarely, others never do",
+        function (t) {
+    local north = restocksWith("weapon.barbarian_drum", true, 300);
     t.probe("restocks with a drum", north);
-    t.ok(north > 0 && north < 20, "rarely in the north: " + north);
+    t.ok(north > 0 && north < 100, "rarely in the north: " + north);
     t.eq(restocksWith("weapon.barbarian_drum", false), 0, "elsewhere");
 });
-}
 
 local Drummer = "scripts/entity/tactical/humans/barbarian_drummer";
 
