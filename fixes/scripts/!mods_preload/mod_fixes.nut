@@ -59,6 +59,9 @@ mod.queue(">mod_msu", function () {
     // Esc in a character screen popup closes only the popup
     ::Hooks.registerJS("ui/mods/fixes/character_screen.js");
 
+    // Buttons in a level up show no tooltip, it covers the rows above
+    ::Hooks.registerJS("ui/mods/fixes/level_up.js");
+
     // A refused repair in a shop doesn't throw in the page
     ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
 
