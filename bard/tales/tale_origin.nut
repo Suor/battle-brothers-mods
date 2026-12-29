@@ -200,3 +200,23 @@ test("no bard, no song", function (t) {
     ::World.getPlayerRoster().remove(t.roster()[0]);
     t.eq(::Bard.canSing(), false);
 });
+
+test("the bard has 3 talents of two stars or more, one is to hit with", function (t) {
+    local roster = ::World.getPlayerRoster(), A = ::Const.Attributes, bad = [], hits = {};
+    for (local i = 0; i < 40; i++) {
+        roster.clear();
+        ::World.Assets.getOrigin().onSpawnAssets();
+        local bard = roster.getAll()[0], talents = bard.getTalents();
+        local stars = talents.filter(@(_, s) s > 0);
+        local melee = talents[A.MeleeSkill] > 0, ranged = talents[A.RangedSkill] > 0;
+        // Level ups are rolled by the same talents, never the least with stars
+        local low = talents.filter(@(a, s) s > 0 && bard.m.Attributes[a].filter(
+            @(_, up) up <= ::Const.AttributesLevelUp[a].Min).len() > 0);
+        if (bard.getBackground().getID() != "background.minstrel" || stars.len() != 3
+            || stars.find(1) != null || !melee && !ranged || low.len() > 0)
+            bad.push(::std.Debug.pp(talents));
+        if (melee) hits.melee <- true;
+        if (ranged) hits.ranged <- true;
+    }
+    t.eq([bad, hits.len()], [[], 2]);
+});

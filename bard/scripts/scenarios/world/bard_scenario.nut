@@ -20,6 +20,7 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
         foreach (one in crew) {
             local bro = roster.create("scripts/entity/tactical/player");
             bro.m.HireTime = ::Time.getVirtualTimeF();
+            if (one[0] == "minstrel") this.raiseTalents(bro);
             bro.setStartValuesEx([one[0] + "_background"]);
             bro.setPlaceInFormation(one[1]);
             bro.improveMood(1.0, "Had a merry night");
@@ -34,6 +35,26 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
         local stash = ::World.Assets.getStash();
         foreach (food in ["smoked_ham_item", "mead_item"])
             stash.add(::new("scripts/items/supplies/" + food));
+    }
+
+    // Two stars or more in each talent, one of them is in melee or ranged skill.
+    // Done as they are rolled, level ups and Reforged's perk tree depend on them.
+    function raiseTalents(_bro) {
+        local fill = _bro.fillTalentValues;
+        _bro.fillTalentValues = function () {
+            fill.call(this);
+            local talents = this.m.Talents, had = [];
+            foreach (i, stars in talents) {
+                if (stars == 0) continue;
+                talents[i] = ::Math.max(stars, 2);
+                had.push(i);
+            }
+            local hits = [::Const.Attributes.MeleeSkill, ::Const.Attributes.RangedSkill];
+            if (had.len() == 0 || talents[hits[0]] + talents[hits[1]] > 0) return;
+            local from = Rand.choice(had);
+            talents[Rand.choice(hits)] = talents[from];
+            talents[from] = 0;
+        }
     }
 
     function dress(_bro) {
