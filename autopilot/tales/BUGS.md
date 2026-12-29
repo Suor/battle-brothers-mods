@@ -55,11 +55,10 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   in 2026-02); posts https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=154264770 and
   https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=170094812 (2026-05-25: player-controlled
   town mercenaries are not auto, "68 vs 37" fights). Author: Stronghold has an option to let them fight on their own.
-- Suspected code: `autopilot/hooks/turn_sequence_bar.nut:9-20` — `canAuto` requires a `player_agent`/no agent, not a
-  guest; Stronghold allies controlled by the player are probably non-`player` or guests.
-- Repro idea: a player-controlled ally that is not `scripts/entity/tactical/player` (or `isGuest()`), turn AI on.
+- Suspected code: `canAuto` in `autopilot/hooks/turn_sequence_bar.nut` requires a `player_agent`/no agent; Stronghold
+  allies controlled by the player are probably non-`player`. Guests are automated (`tale_guests.nut`).
+- Repro idea: a player-controlled ally that is not `scripts/entity/tactical/player` , turn AI on.
   Assert the documented behavior: it is skipped and does not block the turn order (turn passes to the player, no hang).
-- Test `known_bugs::KB8…` passes (by design, works): a guest stays manual, the turn order goes on.
 
 ### KB10. Wait-all confirmation popup becomes unresponsive — not reproduced, open, cause unknown
 - Source: Nexus post https://www.nexusmods.com/battlebrothers/mods/675?tab=posts&jump_to_comment=136011837
@@ -676,7 +675,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - The same fixed NgGH's Alp: with his Auto-Teleportation on he fades away when he or another alp is
   hit, by `ai_alp_teleport` of his agent, which AI control replaces. Test: `tale_nggh.nut`.
 - Fixed 2026-12-22: end-of-turn help (`autopilot/hooks/actor.nut`: Recover, bandages, break free,
-  reload) is for all player's descendants but guests. Test: `tale_nggh.nut`, "a tired unhold…".
+  reload) is for all player's descendants. Test: `tale_nggh.nut`, "a tired unhold…".
 
 ### KB45. A bro waiting next to where his walk ends hangs the battle — high, fixed (2026-12-26)
 - Seen 2026-12-26 in a simulated battle (Reforged, a bro with Adrenaline): "the index 'IsEmpty' does
@@ -834,8 +833,7 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 ### Feature requests / by design (skipped)
 Friendly fire by ranged/AoE bros (many requests; partly reduced in 2.7.1/2.8.0); per-bro auto toggle; a "don't use
 ranged/AoE" option; keybind for AI start (Q added in 2.8.0); voice of Davkul, Perfect Focus, Legends Vala/Druid skills,
-slingshot, Time-Crossing Commando, dragonslayer skills not used (need behaviors or `AIBehaviorID`); guests (elder's son,
-hunters, monster-hunt archers) not automated (intentional); more defensive/aggressive modes; lute bards charging;
+slingshot, Time-Crossing Commando, dragonslayer skills not used (need behaviors or `AIBehaviorID`); more defensive/aggressive modes; lute bards charging;
 ranged bros not switching to melee when out of ammo until an enemy is adjacent.
 
 ## Test runs: failures that weren't mod bugs

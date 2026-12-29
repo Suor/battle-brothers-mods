@@ -46,6 +46,17 @@ local function foesStay() {
     state.autopilot_FoesSeen = {round = round, tiles = tiles, stay = stay};
     return stay;
 }
+// Who a contract has us guard: an envoy, an elder's son. Guests who came to fight are armed.
+local function isWard(_bro) {
+    if (!_bro.isGuest()) return false;
+    local items = _bro.getItems(), Slot = ::Const.ItemSlot;
+    local own = clone items.getAllItemsAtSlot(Slot.Bag);
+    own.push(items.getItemAtSlot(Slot.Mainhand));
+    foreach (item in own)
+        if (item != null && item != -1 && item.isItemType(::Const.Items.ItemType.Weapon))
+            return false;
+    return true;
+}
 local function lineHeld(_bro, _allies) {
     foreach (a in _allies)
         if (a.getID() != _bro.getID() && ::std.Util.isKindOf(a, "player")
@@ -68,6 +79,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         m._oldAgent <- getAIAgent();
         local mode = m._autopilot <- {ranged = false, throwing = false};
         mode.ranged <- isArmedWithRangedWeapon();
+        if (isWard(this)) mode.ward <- true;
 
         // Check if throwing
         local weapon = m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -121,7 +133,9 @@ mod.hook("scripts/entity/tactical/player", function (q) {
                     m.Properties.BehaviorMult[id] = 0.0;
             }
             // Out of the foes' reach behind the line; with no line to stand behind he'd only run
-            if (!(minstrel || mode.careful) || m.Actor.isArmedWithRangedWeapon() || !lineHeld(m.Actor, m.KnownAllies))
+            if (!("ward" in mode)
+                && (!(minstrel || mode.careful) || m.Actor.isArmedWithRangedWeapon()
+                    || !lineHeld(m.Actor, m.KnownAllies)))
                 m.Properties.BehaviorMult[ID.KeepSafe] = 0.0;
         }
 
@@ -274,6 +288,13 @@ mod.hook("scripts/entity/tactical/player", function (q) {
                 || getItems().hasBlockedSlot(::Const.ItemSlot.Mainhand)) {
             agent.removeBehavior(Const.AI.Behavior.ID.PickupWeapon);
             agent.removeBehavior(Const.AI.Behavior.ID.AP_SeekWeapon);
+        }
+
+        if ("ward" in mode) {
+            local keep = [ID.KeepSafe, ID.Disengage, ID.BreakFree, ID.Flee, ID.AttackDefault,
+                          ID.Idle];
+            foreach (b in clone agent.m.Behaviors)
+                if (keep.find(b.getID()) == null) agent.removeBehavior(b.getID());
         }
 
         agent.finalizeBehaviors();

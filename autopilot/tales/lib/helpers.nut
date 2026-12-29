@@ -262,14 +262,15 @@
 
 // _name kept back, the rest of the company fit, _foes thugs coming. At the end of each of his turns t.state.ends gets
 // [round, foes in no zone of control who can reach him next turn, all who can, tiles to the nearest ally].
-::APT.behindLine <- function (_t, _name, _foes = 3) {
+::APT.behindLine <- function (_t, _name, _foes = 3, _before = null) {
     ::APT.probeReset();
     local last = {who = null}, keepSafe = ::new("scripts/ai/tactical/behaviors/ai_keep_safe");
     local ends = _t.state.ends <- [];
-    local p = ::APT.pilot({each = function (_st, t) {
+    local p = ::APT.pilot({before = _before, each = function (_st, t) {
         local e = ::Tactical.TurnSequenceBar.getActiveEntity(), who = e == null ? null : e.getName();
-        local bro = ::Tales.byName(_name);
-        if (last.who == _name && who != _name && bro.isAlive() && bro.isPlacedOnMap()) {
+        local found = ::APT.company().filter(@(_, b) b.getName() == _name);  // a guest is no bro
+        if (last.who == _name && who != _name && found.len() > 0 && found[0].isPlacedOnMap()) {
+            local bro = found[0];
             local free = 0, reach = 0, ally = 99, tile = bro.getTile();
             foreach (h in ::Tales.hostiles()) {
                 local d = keepSafe.queryActorTurnsNearTarget(h, tile, bro);

@@ -186,20 +186,6 @@ test("A2: AI confirmed with a non-player ally in the company: no error, bros on 
     t.eq(seen.cancel, null, "KB19 fixed: cancel with a non-player ally: no error");
 });
 
-test("KB8: a guest is not automated and doesn't block the turn order", function (t) {
-    ::Tales.toughen(null, true);
-    ::Tales.byName("Wendel").setGuest(true);
-    local seen = t.state.seen <- {};
-    local p = ::APT.pilot({each = function (_st, t) {
-        if (!("wendel" in t.state.seen)) t.state.seen.wendel <- "_autopilot" in ::Tales.byName("Wendel").m;
-    }});
-    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
-    ::Tales.byName("Wendel").setGuest(false);
-    t.eq(seen.wendel, false, "the guest stays under human control");
-    t.eq(p.st.stuck, [], "no stuck turn");
-    t.eq(t.result.survivors.enemies, 0, "company wins");
-});
-
 test("KB9: an ActorRef of a gone ally answers what ai_protect asks", function (t) {
     local ref = ::ActorRef({getName = @() "Gone"});
     t.eq(ref.isAlive(), false, "isAlive");

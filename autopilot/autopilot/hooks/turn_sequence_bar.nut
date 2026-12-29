@@ -18,7 +18,7 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
         if (_entity == null) _entity = getActiveEntity();
         // Other player-controlled actors (summons, charmed foes) bring their own AI
         return this.isHumanControlled(_entity) && ::std.Util.isKindOf(_entity, "player")
-            && !_entity.isGuest() && (!("_isIgnored" in _entity.m) || !_entity.m._isIgnored)
+            && (!("_isIgnored" in _entity.m) || !_entity.m._isIgnored)
             && (::Autopilot.conf("player") || !_entity.getSkills().hasSkill("trait.player"));
     }
 

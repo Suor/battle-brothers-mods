@@ -36,7 +36,7 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
     }
 
     q.onTurnEnd = @(__original) function () {
-        if (::std.Util.isKindOf(this, "player") && !isGuest()
+        if (::std.Util.isKindOf(this, "player")
                 && getMoraleState() != Const.MoraleState.Fleeing
                 && !::Tactical.State.isAutoRetreat() && isPlacedOnMap()) {
             local freewake = ::Autopilot.conf("freewake");
