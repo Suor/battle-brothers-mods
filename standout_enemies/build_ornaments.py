@@ -2,7 +2,7 @@
 """Builds quirk ornaments: brushes/standout_enemies.brush and its gfx atlas.
 
 As vanilla does for its origins' champions, an ornament is the champion's plate with an emblem in
-place of the skull. Codex draws each emblem big, in bone, on #00d000:
+place of the skull. Codex or agy draws each emblem big, in bone, on #00d000:
 gfx/_gen/ornaments/wip/emblem_<name>_out.png (ignored by git). It is shrunk, sharpened and given
 the skull's colours: sprite se_<emblem>, se_<emblem>_greenskins on the orcs' plate.
 Run from anywhere: ./build_ornaments.py
@@ -22,6 +22,8 @@ BRUSHER = ROOT.parent.parent / "3rdparty/bbrusher.exe"
 # the champion plate and its skull's box (x0, x1, y0, y1, inclusive) in it
 PLATES = {"bust_miniboss": (43, 61, 18, 41), "bust_miniboss_greenskins": (47, 69, 20, 47)}
 EMBLEM = (30, 26)  # the box an emblem fits in, as big as the lone wolf's head
+HANGING = {"fangs": (28, 24)}  # those hanging from the plate's rim, their boxes
+LOWER = 7  # rows they go lower: farther down the tile in front covers them
 SHARPEN = {"snarl": 250}  # unsharp mask percent where 120 isn't enough
 DARK = (28, 22, 16)  # outline and shadow, dyed to the skull's darkest
 
@@ -79,7 +81,8 @@ def emblem(name):
     alpha = np.clip(1 - (green - 40) / 60, 0, 1) * 255
     img = Image.fromarray(np.dstack([rgb, alpha]).astype("uint8"))
     img = img.crop(img.getbbox())
-    k = min(EMBLEM[0] / img.width, EMBLEM[1] / img.height)
+    box = HANGING.get(name, EMBLEM)
+    k = min(box[0] / img.width, box[1] / img.height)
     size = (round(img.width * k), round(img.height * k))
     img = img.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
     sharp = SHARPEN.get(name, 120)
@@ -108,15 +111,17 @@ def ornament(plate, name):
     img, a = unskulled(plate)
     em = emblem(name)
     x0, x1, _, y1 = PLATES[plate]
-    top = y1 + 1 - em.shape[0]
-    pad = max(0, -top)
-    img = np.pad(img, ((pad, 0), (0, 0), (0, 0)))
+    bottom = y1 + 1 + (LOWER if name in HANGING else 0)
+    top = bottom - em.shape[0]
+    pad, pad_below = max(0, -top), max(0, bottom - img.shape[0])
+    img = np.pad(img, ((pad, pad_below), (0, 0), (0, 0)))
     x, y = (x0 + x1 + 1 - em.shape[1]) // 2, top + pad
     under = img[y: y + em.shape[0], x: x + em.shape[1]]
     k = em[..., 3:] / 255
     under[..., :3] = em[..., :3] * k + under[..., :3] * (1 - k)
     under[..., 3] = em[..., 3] + under[..., 3] * (1 - k[..., 0])
     a["bottom"] = str(int(a["bottom"]) + pad)
+    a["top"] = str(int(a["top"]) - pad_below)
     return Image.fromarray(img.clip(0, 255).astype("uint8")), a
 
 

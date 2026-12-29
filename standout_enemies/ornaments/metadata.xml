@@ -5,6 +5,8 @@
   <sprite id="se_bull_greenskins" offsetY="35" width="174" height="214" img="se_bull_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
   <sprite id="se_cracked" offsetY="35" width="140" height="248" img="se_cracked.png" left="-48" right="50" top="-67" bottom="-25" />
   <sprite id="se_cracked_greenskins" offsetY="35" width="174" height="214" img="se_cracked_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_fangs" offsetY="35" width="140" height="248" img="se_fangs.png" left="-48" right="50" top="-74" bottom="-25" />
+  <sprite id="se_fangs_greenskins" offsetY="35" width="174" height="214" img="se_fangs_greenskins.png" left="-56" right="54" top="-80" bottom="-25" />
   <sprite id="se_fox" offsetY="35" width="140" height="248" img="se_fox.png" left="-48" right="50" top="-67" bottom="-25" />
   <sprite id="se_fox_greenskins" offsetY="35" width="174" height="214" img="se_fox_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
   <sprite id="se_grimoire" offsetY="35" width="140" height="248" img="se_grimoire.png" left="-48" right="50" top="-67" bottom="-25" />

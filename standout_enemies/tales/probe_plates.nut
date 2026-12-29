@@ -81,6 +81,8 @@ test("quirks 3", @(t) shoot(t, "quirks_3", [enemy("Quickshot", "bandit_marksman"
     enemy("SkilledNecro", "necromancer")]));
 test("quirks 4", @(t) shoot(t, "quirks_4", [enemy("Fast", "ghoul"), enemy("Fast", "bandit_thug"),
     ["Fearless" "humans/barbarian_thrall"], enemy("Fearless", "bandit_thug")]));
+test("quirks 5", @(t) shoot(t, "quirks_5", [enemy("Masterwork", "zombie"),
+    ["bust_miniboss" "enemies/zombie"], enemy("Masterwork", "zombie_yeoman")]));
 local thug = "enemies/bandit_thug";
 test("brushes", @(t) shoot(t, "brushes", [["se_bull" thug], ["se_heart" thug], ["se_snake" thug],
     ["se_fox" thug]]));
