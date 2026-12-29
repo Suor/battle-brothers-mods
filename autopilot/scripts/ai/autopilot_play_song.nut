@@ -1,9 +1,8 @@
 // Radius of each song and what an ally in a fight gains from it: 2 for the resolve,
-// more when he is shaken. Effect is what tells he has heard it
+// more when he is shaken
 local songs = {
     ["actives.bard_play"] = { // Proper Bard
         Radius = @(_skill) _skill.m.Radius,
-        Effect = "effects.bard_song",
         function gain(_ally, _entity) {
             local song = _ally.getSkills().getSkillByID("effects.bard_song");
             if (song != null && song.m.TurnsLeft >= ::Bard.Play.Turns) return 0;
@@ -14,7 +13,6 @@ local songs = {
     },
     ["actives.hd_battle_song"] = { // Hardened
         Radius = @(_skill) _skill.m.HD_Radius,
-        Effect = "effects.rf_inspired_by_song",
         function gain(_ally, _entity) {
             // Stacks with his own song only
             local song = _ally.getSkills().getSkillByID("effects.rf_inspired_by_song");
@@ -27,20 +25,17 @@ local songs = {
 songs["actives.bard_horn"] <- songs["actives.bard_play"];
 songs["actives.bard_drum"] <- {
     Radius = @(_skill) _skill.m.Radius,
-    Effect = "effects.bard_drum",
     // Twice the relief of a song, no resolve
     gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_drum") ? 0
         : _ally.getFatigue() >= ::Bard.Drum.FatigueRelief ? 2 : 0
 };
 songs["actives.bard_frenzy"] <- {
     Radius = @(_skill) _skill.m.Radius,
-    Effect = "effects.bard_frenzy",
     // While it lasts it only shocks more foes, the tired need rest more
     gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_frenzy") ? 1 : 3
 };
 songs["actives.bard_rousing"] <- {
     Radius = @(_skill) _skill.m.Radius,
-    Effect = null,
     // As the plain song for one to shake something off, more for one to get his turn back
     function gain(_ally, _entity) {
         local skills = _ally.getSkills(), ret = 0;
@@ -59,7 +54,6 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         MaxChecks = 32,
         MaxDanger = 0.9, // Under a single free foe in reach
         DangerMult = 4.0,
-        MinFresh = 2, // Hearing it anew, for a fighter to play before he goes to a foe
         Radius = 0
     },
     function create() {
@@ -102,8 +96,7 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
             local gain = _song.gain(a, _entity);
             if (gain == 0) continue;
             gain += ::Math.max(0, ::Const.MoraleState.Steady - morale);
-            local fresh = _song.Effect == null || !a.getSkills().hasSkill(_song.Effect);
-            ret.push({Tile = tile, Gain = gain, Fresh = fresh});
+            ret.push({Tile = tile, Gain = gain});
         }
         return ret;
     }
@@ -112,18 +105,6 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         local gain = 0;
         foreach (l in _listeners) if (l.Tile.getDistanceTo(_tile) <= _radius) gain += l.Gain;
         return gain;
-    }
-
-    // Walks to a foe score many times any song
-    function playBeforeWalk(_listeners, _tile, _radius) {
-        local fresh = 0;
-        foreach (l in _listeners)
-            if (l.Fresh && l.Tile.getDistanceTo(_tile) <= _radius) fresh++;
-        if (fresh < this.m.MinFresh) return;
-        foreach (name in ["EngageMelee", "AP_MoveEngage", "AP_StepNHit", "AP_Leap"]) {
-            local walk = this.getAgent().getBehavior(::Const.AI.Behavior.ID[name]);
-            if (walk != null) walk.m.Score = 0;
-        }
     }
 
     // As ai_engage_ranged sees it, but a foe held by an ally hardly counts: he rarely walks off
@@ -187,7 +168,7 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
             local flee = danger > this.m.MaxDanger
                 && this.getProperties().BehaviorMult[::Const.AI.Behavior.ID.KeepSafe] > 0;
             local limit = flee ? this.m.MaxDanger : ::Math.maxf(this.m.MaxDanger, danger);
-            local best = null, bestPlays = false, checks = 0;
+            local best = null, checks = 0;
             local bestWorth = flee ? 0 : worth / (1 + danger * this.m.DangerMult);
             local fatigueLeft = _entity.getFatigueMax() - _entity.getFatigue();
             yield null;
@@ -212,7 +193,6 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
                 spotWorth /= 1 + spotDanger * this.m.DangerMult;
                 if (spotDanger > limit || spotWorth <= bestWorth) continue;
                 best = spot.Tile;
-                bestPlays = plays;
                 bestWorth = spotWorth;
             }
             if (best != null) {
@@ -223,7 +203,6 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
                     score = ::Math.maxf(score, keepSafe.getScore());
                     keepSafe.m.Score = 0;
                 }
-                if (bestPlays) this.playBeforeWalk(listeners, best, radius);
                 return score;
             }
 
@@ -248,7 +227,6 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         }
         if (gain == 0 || !canPlay) return 0;
         this.m.Skill = skill;
-        this.playBeforeWalk(listeners, myTile, radius);
         // As vanilla's rally: 0.1 of the base score per point
         return score * 0.1 * gain * this.getFatigueScoreMult(skill);
     }
