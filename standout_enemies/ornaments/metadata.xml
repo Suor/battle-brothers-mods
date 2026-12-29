@@ -7,6 +7,8 @@
   <sprite id="se_cracked_greenskins" offsetY="35" width="174" height="214" img="se_cracked_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
   <sprite id="se_fox" offsetY="35" width="140" height="248" img="se_fox.png" left="-48" right="50" top="-67" bottom="-25" />
   <sprite id="se_fox_greenskins" offsetY="35" width="174" height="214" img="se_fox_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
+  <sprite id="se_grimoire" offsetY="35" width="140" height="248" img="se_grimoire.png" left="-48" right="50" top="-67" bottom="-25" />
+  <sprite id="se_grimoire_greenskins" offsetY="35" width="174" height="214" img="se_grimoire_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
   <sprite id="se_hand" offsetY="35" width="140" height="248" img="se_hand.png" left="-48" right="50" top="-67" bottom="-25" />
   <sprite id="se_hand_greenskins" offsetY="35" width="174" height="214" img="se_hand_greenskins.png" left="-56" right="54" top="-73" bottom="-25" />
   <sprite id="se_headshot" offsetY="35" width="140" height="248" img="se_headshot.png" left="-48" right="50" top="-67" bottom="-25" />

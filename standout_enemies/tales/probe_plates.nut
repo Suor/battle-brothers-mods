@@ -77,7 +77,8 @@ test("quirks 2", @(t) shoot(t, "quirks_2", [enemy("Stubborn", "zombie"),
     enemy("Dreadful", "orc_warlord"), enemy("Cursed", "skeleton_light"),
     enemy("Headshot", "bandit_marksman")]));
 test("quirks 3", @(t) shoot(t, "quirks_3", [enemy("Quickshot", "bandit_marksman"),
-    enemy("Sly", "goblin_fighter"), ["bust_miniboss_greenskins" "enemies/orc_warrior"]]));
+    enemy("Sly", "goblin_fighter"), ["bust_miniboss_greenskins" "enemies/orc_warrior"],
+    enemy("SkilledNecro", "necromancer")]));
 test("quirks 4", @(t) shoot(t, "quirks_4", [enemy("Fast", "ghoul"), enemy("Fast", "bandit_thug"),
     ["Fearless" "humans/barbarian_thrall"], enemy("Fearless", "bandit_thug")]));
 local thug = "enemies/bandit_thug";

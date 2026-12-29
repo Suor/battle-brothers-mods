@@ -51,6 +51,7 @@ local Config = se.Config <- {
         Cursed = "cracked"
         Headshot = "headshot"
         Quickshot = "arrows"
+        SkilledNecro = "grimoire"
     }
 }
 
