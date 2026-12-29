@@ -108,6 +108,22 @@ foreach (tired in [true, false]) {
     });
 }
 
+if (!Hardened) test("starts a frenzy, beats for the tired while it lasts", function (t) {
+    ::Tales.byName("Torkel").getSkills().add(
+        ::new("scripts/skills/perks/perk_bard_rousing"));
+    yield lute(t, 3, 2, 2, function (t) {
+        foreach (name in ["Bertel", "Wendel"]) {
+            local a = ::Tales.byName(name);
+            a.getBaseProperties().FatigueRecoveryRate = 0;
+            a.getSkills().update();
+            a.setFatigue(60);
+        }
+    }, null, "scripts/items/weapons/barbarians/drum_item");
+    local frenzies = songs(t, "actives.bard_frenzy"), beats = songs(t, "actives.bard_drum");
+    t.probe("rounds", [frenzies, beats]);
+    t.eq([frenzies[0] < beats[0], beats.len() > 0], [true, true]);
+});
+
 if (!Hardened) test("rouses the shaken rather than plays, plays to others", function (t) {
     ::Tales.byName("Torkel").getSkills().add(
         ::new("scripts/skills/perks/perk_bard_rousing"));

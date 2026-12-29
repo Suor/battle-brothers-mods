@@ -29,6 +29,11 @@ songs["actives.bard_drum"] <- {
     gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_drum") ? 0
         : _ally.getFatigue() >= ::Bard.Drum.FatigueRelief ? 2 : 0
 };
+songs["actives.bard_frenzy"] <- {
+    Radius = @(_skill) _skill.m.Radius,
+    // While it lasts it only shocks more foes, the tired need rest more
+    gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_frenzy") ? 1 : 3
+};
 songs["actives.bard_rousing"] <- {
     Radius = @(_skill) _skill.m.Radius,
     // As the plain song for one to shake something off, more for one to get his turn back
