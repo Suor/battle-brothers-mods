@@ -435,7 +435,7 @@ local pairs = [
     }
     // FILE: scripts/skills/actives/bard_frenzy_skill.nut
     {
-        en = "Battle Frenzy"
+        en = "Battle Trance"
         ru = "Боевой раж"
     }
     {

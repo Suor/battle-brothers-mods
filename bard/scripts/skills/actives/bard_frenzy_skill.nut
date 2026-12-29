@@ -4,7 +4,7 @@ this.bard_frenzy_skill <- this.inherit("scripts/skills/actives/bard_rousing_skil
     function create() {
         this.bard_rousing_skill.create();
         this.m.ID = "actives.bard_frenzy";
-        this.m.Name = "Battle Frenzy";
+        this.m.Name = "Battle Trance";
         this.m.Description = "Beat a wild rhythm that drives nearby allies into a frenzy"
             + " and rings in the ears of the enemy.";
         this.m.Icon = "bard/active_frenzy.png";

@@ -6,7 +6,7 @@ this.bard_frenzy_effect <- this.inherit("scripts/skills/effects/bard_roused_effe
     function create() {
         this.bard_roused_effect.create();
         this.m.ID = "effects.bard_frenzy";
-        this.m.Name = "Battle Frenzy";
+        this.m.Name = "Battle Trance";
         this.m.Icon = "bard/effect_frenzy.png";
         this.m.Overlay = "bard_frenzied";
         // Injuries look at it in their turn
