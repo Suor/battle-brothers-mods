@@ -10,7 +10,7 @@ if ("checkVersion" in ::Rosetta) { if (!::Rosetta.checkVersion(rosetta)) return 
 else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
 
 local pairs = [
-    {  // noqa: unmatched
+    {  // noqa: unmatched, no-word (all of a line, no other ones have it)
         mode = "pattern"
         en = "[<name:str>|Skill+<id:str>] (<ap:str_tag>, <f:str_tag>)"
         ru = "[<name:t>|Skill+<id>] (<ap>, <f>)"
@@ -168,9 +168,32 @@ local pairs = [
         ru = "Полный живот (<who:t?>)"
     }
     {  // noqa: unmatched
-        mode = "pattern"
-        en = "[u][size=15]<title:str>[/size][/u]"
-        ru = "[u][size=15]<title:t>[/size][/u]"
+        en = "[u][size=15]Traits[/size][/u]"
+        ru = "[u][size=15]Черты[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Effects[/size][/u]"
+        ru = "[u][size=15]Эффекты[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Perks[/size][/u]"
+        ru = "[u][size=15]Навыки[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Equipped Items[/size][/u]"
+        ru = "[u][size=15]Снаряжение[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Items in bag[/size][/u]"
+        ru = "[u][size=15]Предметы в сумке[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Items on ground[/size][/u]"
+        ru = "[u][size=15]Предметы на земле[/size][/u]"
+    }
+    {  // noqa: unmatched
+        en = "[u][size=15]Actives[/size][/u]"
+        ru = "[u][size=15]Активные умения[/size][/u]"
     }
     {  // noqa: unmatched
         en = "Southern Sword"
@@ -7510,9 +7533,8 @@ local pairs = [
     // en = "Garrison: <::Math.floor(garrisonScore).tointeger()>%%"
     {  // noqa: unmatched
         // Name = format("<span style=\"color:%s\">Unknown garrison</span>", ::Const.UI.Color.NegativeValue),
-        mode = "pattern"
-        en = "<o:str>span style=\"color:<h:str>Unknown garrison<c:str>"
-        ru = "<o>span style=\"color:<h>Неизвестный гарнизон<c>"
+        en = "<span style=\"color:#8f1e1e\">Unknown garrison</span>"
+        ru = "<span style=\"color:#8f1e1e\">Неизвестный гарнизон</span>"
     }
     // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\">Unknown garrison</span>"
     // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\"><_s></span>"
@@ -7530,7 +7552,7 @@ local pairs = [
         ru = "<o>Неизвестный боец<c>: <who:t?>"
     }
     // en = "<colorNeg(An unknown)> <singular>"
-    {  // noqa: unmatched
+    {  // noqa: unmatched, no-word (a pattern has no "<" of HTML)
         // return singular != null
         //  ? colorNeg("An unknown") + " " + singular
         //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
@@ -7558,7 +7580,7 @@ local pairs = [
         ru = "<o><n:t?> неизвестных бойцов<c>: <who:t?>"
     }
     // en = "<colorNeg(num +  unknown)> <_faction.RF_getScoutingName()>"
-    {  // noqa: unmatched
+    {  // noqa: unmatched, no-word (a pattern has no "<" of HTML)
         // return singular != null
         //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
         //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
