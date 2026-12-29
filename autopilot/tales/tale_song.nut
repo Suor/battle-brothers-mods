@@ -26,11 +26,12 @@ local function freeRow(_spots, _fits = @(_tiles) true) {
     throw "no free row";
 }
 local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null,
-    _tool = "scripts/items/weapons/lute") {
+    _tool = "scripts/items/weapons/lute", _offhand = null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local bro = ::Tales.byName("Torkel");
     ::Tales.equip(bro, _tool);
+    if (_offhand != null) ::Tales.equip(bro, _offhand);
     ::APT.clearBag(bro);
     t.state.restore <- ::Tales.tolerateRfAI();
     // The two hold their place, whatever they'd like
@@ -160,6 +161,27 @@ if (!Hardened) test("rouses one asleep of a tired company", function (t) {
 test("doesn't play with no foe near", function (t) {
     yield lute(t, 3, 12, 2);
     t.eq(songs(t), [], "rounds played");
+});
+
+test("plays before a foe as fast as a wolf comes, 7 tiles off", function (t) {
+    yield lute(t, 1, 7, 1, function (t) {
+        local foe = ::Tales.hostiles()[0];
+        foe.getBaseProperties().ActionPoints = 12;
+        foe.getSkills().update();
+    });
+    t.eq(songs(t), [1]);
+});
+
+test("a fighter with a horn plays before he goes to the foe", function (t) {
+    if (Hardened) return;
+    yield lute(t, 1, 4, 3, null, null, "scripts/items/weapons/arming_sword",
+        "scripts/items/tools/bard_horn");
+    t.eq(songs(t, "actives.bard_horn")[0], 1, "first song");
+    local first = ::APT.autoBehaviors("Torkel").filter(@(_, b) b.round == 1);
+    t.eq([first[0].what, "ai_engage_melee" in first[0].scores], ["autopilot_play_song", false],
+        "his first deed, no walking to the foe weighed against it");
+    t.eq(::APT.autoBehaviors("Torkel").filter(@(_, b) b.what == "ai_engage_melee").len() > 0, true,
+        "goes to the foe after");
 });
 
 test("comes to allies fighting out of reach, then plays", function (t) {
