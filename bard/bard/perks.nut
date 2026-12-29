@@ -53,7 +53,8 @@ if ("DynamicPerks" in getroottable() && typeof ::DynamicPerks != "string") {
     mod.hook("scripts/entity/tactical/player", function (q) {
         q.onDeserialize = @(__original) function (_in) {
             __original(_in);
-            if (this.getBackground().getID() != Minstrel) return;
+            local background = this.getBackground(); // A guest has none
+            if (background == null || background.getID() != Minstrel) return;
             local tree = this.getPerkTree();
             foreach (perk in perks)
                 if (!tree.hasPerk(perk.ID)) tree.addPerk(perk.ID, perk.Row + 1);
