@@ -42,7 +42,7 @@ local Config = se.Config <- {
     // The emblem on a quirked enemy's plate, as a champion has a skull
     Emblems = {
         Big = "bull"
-        Fast = "snake"
+        Fast = "daggers"
         Fearless = "heart"
         Furious = "snarl"
         Sly = "fox"
