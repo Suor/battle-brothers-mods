@@ -78,7 +78,7 @@ test("starts in the north by a town of 30, others are 35 to 65", function (t) {
     t.eq([all[1] < 50, all.top() > 50], [true, true], "some worse, some better");
 });
 
-test("relations drift to the middle as ever", function (t) {
+test("relations drift to the middle as ever", {needs = ["worldgen"]}, function (t) {
     local f = ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement)[0];
     f.setPlayerRelation(30.0);
     f.normalizeRelation();
