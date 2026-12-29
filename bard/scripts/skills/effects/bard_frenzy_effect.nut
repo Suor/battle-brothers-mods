@@ -1,5 +1,8 @@
 this.bard_frenzy_effect <- this.inherit("scripts/skills/effects/bard_roused_effect", {
-    m = {},
+    m = {
+        IsInjurable = true,
+        HitFrame = null
+    },
     function create() {
         this.bard_roused_effect.create();
         this.m.ID = "effects.bard_frenzy";
@@ -24,6 +27,13 @@ this.bard_frenzy_effect <- this.inherit("scripts/skills/effects/bard_roused_effe
 
     function onUpdate(_properties) {
         this.bard_roused_effect.onUpdate(_properties);
+        this.m.IsInjurable = _properties.IsAffectedByInjuries;
         _properties.IsAffectedByInjuries = false;
+    }
+
+    // The game takes one who feels no injuries for one who can't get them
+    function onAfterUpdate(_properties) {
+        if (this.m.HitFrame == ::Time.getFrame())
+            _properties.IsAffectedByInjuries = this.m.IsInjurable;
     }
 });

@@ -244,3 +244,15 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `World.Assets` is gone already.
 - Shows as: "the index 'refillAmmo' does not exist" at the very end of the log. Seen in the game
   with Reforged, the code is vanilla's.
+
+## V21. One under Iron Will gets no new injuries, though its text says he does
+
+- The effect promises that injuries "suffered, old or new" are felt once the combat ends
+  (`skills/effects/iron_will_effect.nut:19`), an injury's tooltip says the same
+  (`skills/injury/injury.nut:114-130`). It sets `IsAffectedByInjuries = false` (`:70`), which the
+  injuries look at to do nothing, but `entity/tactical/actor.nut:1679` deals none at all to such a
+  one: the flag also marks the undead and beasts who can't be injured.
+- Shows as: a potion that protects from injuries for the whole battle. Reforged's adrenaline and
+  any mod's effect setting the flag do the same.
+- Worked around: Proper Bard, for its battle frenzy only (`bard/bard/hooks.nut`), test
+  `bard/tales/tale_core.nut`, "a frenzy: injuries are suffered, felt only once it's over".

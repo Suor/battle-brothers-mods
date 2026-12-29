@@ -680,6 +680,32 @@ test("a frenzy: allies near act sooner and feel no injuries for 2 turns", functi
     t.eq([out.turns, out.after, out.bard], [2, [false, true], false]);
 });
 
+test("a frenzy: injuries are suffered, felt only once it's over", function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, a = allies(b)[0], skills = a.getSkills(), out = t.state.out;
+        local ID = "injury.stabbed_guts";
+        a.setHitpoints(a.getHitpointsMax());
+        local tough = a.getFatigueMax(), was = a.getHitpoints();
+        play(b, Frenzy);
+        local hit = clone ::Const.Tactical.HitInfo;
+        hit.DamageRegular = 20;
+        hit.DamageDirect = 1.0;
+        hit.BodyPart = ::Const.BodyPart.Body;
+        hit.Injuries = [{ID = ID, Threshold = 0.01, Script = "injury/stabbed_guts_injury"}];
+        local foe = ::Tales.hostiles()[0];
+        a.onDamageReceived(foe, foe.getSkills().getAttackOfOpportunity(), hit);
+        // The injury alone would leave him at 60%
+        out.hurt <- [skills.hasSkill(ID), a.getHitpoints() > was * 0.7 && a.getHitpoints() < was];
+        out.during <- [a.getFatigueMax() == tough, a.getCurrentProperties().IsAffectedByInjuries];
+        skills.removeByID("effects.bard_frenzy");
+        skills.update();
+        out.after <- [a.getFatigueMax() < tough, a.getCurrentProperties().IsAffectedByInjuries];
+    });
+    yield battle(t, steps, @() true, frenzied);
+    t.eq(out, {hurt = [true, true], during = [true, false], after = [true, true]});
+});
+
 foreach (chance in [0, 100]) {
     local chance = chance;
     test("a frenzy: enemies within 4 tiles are shellshocked, chance " + chance, function (t) {

@@ -75,6 +75,33 @@ mod.hook("scripts/entity/world/settlement", function (q) {
         return ret;
     }
 });
+
+// A hit in a frenzy leaves an injury, he only doesn't feel it yet
+mod.hook("scripts/entity/tactical/actor", function (q) {
+    q.onDamageReceived = @(__original) function (_attacker, _skill, _hitInfo) {
+        local frenzy = this.getSkills().getSkillByID("effects.bard_frenzy");
+        if (frenzy == null) return __original(_attacker, _skill, _hitInfo);
+        frenzy.m.HitFrame = ::Time.getFrame();
+        local ret = __original(_attacker, _skill, _hitInfo);
+        frenzy.m.HitFrame = null;
+        if (this.isAlive()) this.getSkills().update();
+        return ret;
+    }
+});
+mod.hook("scripts/skills/skill_container", function (q) {
+    q.add = @(__original) function (_skill, _order = 0) {
+        if (_skill.isType(::Const.SkillType.TemporaryInjury)) {
+            local frenzy = this.getSkillByID("effects.bard_frenzy");
+            // Some take hitpoints as they are added
+            if (frenzy != null && frenzy.m.HitFrame != null) {
+                frenzy.m.HitFrame = null;
+                this.update();
+            }
+        }
+        return __original(_skill, _order);
+    }
+});
+
 foreach (size in ["small", "medium", "large"])
     foreach (land in ["tundra", "snow"])
         foreach (kind in ["village", "fort"])
