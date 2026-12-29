@@ -65,6 +65,9 @@ mod.queue(">mod_msu", function () {
     // A refused repair in a shop doesn't throw in the page
     ::Hooks.registerJS("ui/mods/fixes/town_shop.js");
 
+    // An item sold or taken while dragged isn't dropped after that
+    ::Hooks.registerJS("ui/mods/fixes/item_drop.js");
+
     // The wheel moves lists and texts by rows, not pages
     ::Hooks.registerJS("ui/mods/fixes/list_scroll.js");
 
