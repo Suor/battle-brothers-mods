@@ -4,9 +4,8 @@ var RandomPerk = {
     Favored: {
         'perk.nine_lives': 3, 'perk.underdog': 3, 'perk.hackflows.flesh_on_the_bones': 2,
         'perk.rf_promised_potential': 9, 'perk.hackflows.potential_0': 9, 'perk.rf_discovered_talent': 9,
-        'perk.nimble': 5, 'perk.battle_forged': 5, 'perk.brawny': 5,
-        'perk.rf_poise': 5, 'perk.rf_skirmisher': 5, 'perk.rf_bulwark': 5,
-        'perk.hackflows.stabilized': 5,
+        'perk.nimble': 5, 'perk.battle_forged': 5, 'perk.rf_poise': 5, 'perk.hackflows.stabilized': 5,
+        'perk.brawny': 2, 'perk.rf_skirmisher': 2, 'perk.rf_bulwark': 2,
         // Few bros have these
         'pg.special.rf_rising_star': 2, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
         'pg.special.rf_marksmanship': 2, 'pg.special.rf_back_to_basics': 2, 'pg.special.rf_fencer': 2,
