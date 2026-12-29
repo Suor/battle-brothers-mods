@@ -7,7 +7,7 @@ var RandomPerk = {
         'perk.nimble': 5, 'perk.battle_forged': 5, 'perk.rf_poise': 5, 'perk.hackflows.stabilized': 5,
         'perk.brawny': 2, 'perk.rf_skirmisher': 2, 'perk.rf_bulwark': 2,
         // Few bros have these
-        'pg.special.rf_rising_star': 2, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
+        'pg.special.rf_rising_star': 3, 'pg.special.rf_gifted': 2, 'pg.special.rf_man_of_steel': 2,
         'pg.special.rf_marksmanship': 2, 'pg.special.rf_back_to_basics': 2, 'pg.special.rf_fencer': 2,
         'pg.special.rf_student': 2,
     },

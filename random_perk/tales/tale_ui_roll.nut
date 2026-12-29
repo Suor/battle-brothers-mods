@@ -478,7 +478,7 @@ test("perks at odds with the taken ones are rarer, a group's bonus is capped", f
     // Rare in Reforged, an ordinary perk in vanilla
     t.eq(["rf_rising_star@special.rf_rising_star", "gifted@special.rf_gifted", "gifted",
           "student@special.rf_student", "student"]
-        .map(@(id) weight(id, "")), [2000, 2000, 1000, 2000, 1000], "rare perks");
+        .map(@(id) weight(id, "")), [3000, 2000, 1000, 2000, 1000], "rare perks");
     // By base skills and by perks: the bigger divisor of the two
     style = "ranged";
     t.eq(["", "mastery.bow", "mastery.bow bullseye", "rf_hybridization@rf_throwing"]
