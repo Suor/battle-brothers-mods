@@ -4232,7 +4232,7 @@ local pairs = [
         // "Skills build up " + ::MSU.Text.colorPositive("25%") + " less [Fatigue|Concept.Fatigue].",
         mode = "pattern"
         en = "Skills build up <v:val_tag> less [Fatigue|Concept.Fatigue]."
-        ru = "Удары топором тратят на <v> меньше [выносливости|Concept.Fatigue]"
+        ru = "Умения тратят на <v> меньше [выносливости|Concept.Fatigue]."
     }
     {
         // "[$ $|Skill+round_swing] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit."

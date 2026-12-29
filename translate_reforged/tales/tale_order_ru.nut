@@ -16,3 +16,9 @@ test("a reward of others isn't taken for an item", function (t) {
     local money = "[color=#1e861e]280[/color]";
     t.eq(::Rosetta._("You gain " + money + " Crowns"), "Вы получаете " + money + " крон");
 });
+
+test("weapon masteries share a phrase, it names no weapon", function (t) {
+    local much = "[color=#1e861e]25%[/color]";
+    t.eq(::Rosetta._("Skills build up " + much + " less [Fatigue|Concept.Fatigue]."),
+        "Умения тратят на " + much + " меньше [выносливости|Concept.Fatigue].");
+});
