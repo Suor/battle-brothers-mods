@@ -31,7 +31,11 @@ addPerk({
     Tooltip = "Learn a rousing song, for the lute or the horn. Allies near shake off everything"
         + " that dazes, puts to sleep, horrifies, staggers or distracts them, but not a stun."
         + "\n\nThey gain " + good("+" + ::Bard.Rousing.Initiative) + " Initiative for "
-        + ::Bard.Rousing.Turns + " turns.\n\nOnly one song can be played a round."
+        + ::Bard.Rousing.Turns + " turns."
+        + (::Bard.HasDrum ? "\n\nA drum gives as much Initiative, dulls the pain of injuries"
+            + " and has a " + good(::Bard.Rousing.ShockChance + "%")
+            + " chance to shellshock each enemy near." : "")
+        + "\n\nOnly one song can be played a round."
     Icon = "bard/perk_rousing.png"
     IconDisabled = "bard/perk_rousing_sw.png"
     Row = 5

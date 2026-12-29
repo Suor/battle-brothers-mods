@@ -10,7 +10,9 @@ and take heart. He isn't another bannerman, his songs are short and he has to ke
 - two perks of his own:
     - Music (tier 4) - +15 Resolve instead of +10, a lute lulls only foes, a horn costs 5 AP, not 6
     - Rousing (tier 6) - a song to shake allies out of sleep, daze, horror, stagger and distraction,
-      also gives them +30 Initiative for 2 turns. Won't help against a stun
+      also gives them +30 Initiative for 2 turns. Won't help against a stun. On a drum it is a battle
+      frenzy instead: allies gain the same Initiative and feel no injuries, and each enemy within
+      4 tiles has a 25% chance to be shellshocked
 - bards of the northern towns come with a horn instead of a lute, dressed and armed as barbarians
   if you have Warriors of the North
 

@@ -10,6 +10,8 @@ this.bard_drum_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
         this.m.Overlay = "active_163";
         this.m.SoundOnUse = ["sounds/enemies/dlc4/wardrums_01.wav",
             "sounds/enemies/dlc4/wardrums_02.wav", "sounds/enemies/dlc4/wardrums_03.wav"];
+        this.m.RousingSounds = ["sounds/bard/rouse_drum_01.wav",
+            "sounds/bard/rouse_drum_02.wav", "sounds/bard/rouse_drum_03.wav"];
         this.m.SoundVolume = 1.5;
         this.m.SleepChance = 0;
     }

@@ -67,7 +67,11 @@ local pairs = [
         // Tooltip = "Learn a rousing song, for the lute or the horn. Allies near shake off everything"
         //     + " that dazes, puts to sleep, horrifies, staggers or distracts them, but not a stun."
         //     + "\n\nThey gain " + good("+" + ::Bard.Rousing.Initiative) + " Initiative for "
-        //     + ::Bard.Rousing.Turns + " turns.\n\nOnly one song can be played a round."
+        //     + ::Bard.Rousing.Turns + " turns."
+        //     + (::Bard.HasDrum ? "\n\nA drum gives as much Initiative, dulls the pain of injuries"
+        //         + " and has a " + good(::Bard.Rousing.ShockChance + "%")
+        //         + " chance to shellshock each enemy near." : "")
+        //     + "\n\nOnly one song can be played a round."
         plural = "turns"
         en = "Learn a rousing song, for the lute or the horn. Allies near shake off everything that dazes, puts to sleep, horrifies, staggers or distracts them, but not a stun.\n\nThey gain <initiative:int_tag> Initiative for <turns:int> turns.\n\nOnly one song can be played a round."
         n1 = "Бодрящая песня для лютни или рога. Ближайшие союзники стряхивают с себя сон, ужас,"
@@ -81,6 +85,36 @@ local pairs = [
         n5 = "Бодрящая песня для лютни или рога. Ближайшие союзники стряхивают с себя сон, ужас,"
            + " растерянность и всё, что выбило из них дух или ошеломило, но не оглушение."
            + "\n\nОни получают <initiative> к инициативе на <turns> ходов."
+           + "\n\nЗа раунд можно сыграть только одну песню."
+    }
+    {
+        // Tooltip = "Learn a rousing song, for the lute or the horn. Allies near shake off everything"
+        //     + " that dazes, puts to sleep, horrifies, staggers or distracts them, but not a stun."
+        //     + "\n\nThey gain " + good("+" + ::Bard.Rousing.Initiative) + " Initiative for "
+        //     + ::Bard.Rousing.Turns + " turns."
+        //     + (::Bard.HasDrum ? "\n\nA drum gives as much Initiative, dulls the pain of injuries"
+        //         + " and has a " + good(::Bard.Rousing.ShockChance + "%")
+        //         + " chance to shellshock each enemy near." : "")
+        //     + "\n\nOnly one song can be played a round."
+        plural = "turns"
+        en = "Learn a rousing song, for the lute or the horn. Allies near shake off everything that dazes, puts to sleep, horrifies, staggers or distracts them, but not a stun.\n\nThey gain <initiative:int_tag> Initiative for <turns:int> turns.\n\nA drum gives as much Initiative, dulls the pain of injuries and has a <chance:str_tag> chance to shellshock each enemy near.\n\nOnly one song can be played a round."
+        n1 = "Бодрящая песня для лютни или рога. Ближайшие союзники стряхивают с себя сон, ужас,"
+           + " растерянность и всё, что выбило из них дух или ошеломило, но не оглушение."
+           + "\n\nОни получают <initiative> к инициативе на <turns> ход."
+           + "\n\nБарабан даёт столько же инициативы, заглушает боль от травм"
+           + " и с шансом <chance> контузит каждого врага рядом."
+           + "\n\nЗа раунд можно сыграть только одну песню."
+        n2 = "Бодрящая песня для лютни или рога. Ближайшие союзники стряхивают с себя сон, ужас,"
+           + " растерянность и всё, что выбило из них дух или ошеломило, но не оглушение."
+           + "\n\nОни получают <initiative> к инициативе на <turns> хода."
+           + "\n\nБарабан даёт столько же инициативы, заглушает боль от травм"
+           + " и с шансом <chance> контузит каждого врага рядом."
+           + "\n\nЗа раунд можно сыграть только одну песню."
+        n5 = "Бодрящая песня для лютни или рога. Ближайшие союзники стряхивают с себя сон, ужас,"
+           + " растерянность и всё, что выбило из них дух или ошеломило, но не оглушение."
+           + "\n\nОни получают <initiative> к инициативе на <turns> ходов."
+           + "\n\nБарабан даёт столько же инициативы, заглушает боль от травм"
+           + " и с шансом <chance> контузит каждого врага рядом."
            + "\n\nЗа раунд можно сыграть только одну песню."
     }
     // FILE: scripts/!mods_preload/mod_bard.nut
@@ -398,6 +432,48 @@ local pairs = [
     {
         en = "Drumbeat"
         ru = "Бой барабана"
+    }
+    // FILE: scripts/skills/actives/bard_frenzy_skill.nut
+    {
+        en = "Battle Frenzy"
+        ru = "Боевой раж"
+    }
+    {
+        en = "Beat a wild rhythm that drives nearby allies into a frenzy and rings in the ears of the enemy."
+        ru = "Отбивать бешеный ритм, от которого ближайшие союзники впадают в раж, а у врагов звенит в ушах."
+    }
+    {
+        // text = "Allies within " + this.m.Radius + " tiles gain " + good("+" + r.Initiative)
+        //     + " Initiative and feel no temporary injuries for " + r.Turns + " turns"});
+        plural = "turns"
+        en = "Allies within <range:int> tiles gain <initiative:int_tag> Initiative and feel no temporary injuries for <turns:int> turns"
+        n1 = "Союзники в радиусе <range> клеток получают <initiative> к инициативе"
+           + " и не чувствуют временных травм <turns> ход"
+        n2 = "Союзники в радиусе <range> клеток получают <initiative> к инициативе"
+           + " и не чувствуют временных травм <turns> хода"
+        n5 = "Союзники в радиусе <range> клеток получают <initiative> к инициативе"
+           + " и не чувствуют временных травм <turns> ходов"
+    }
+    {
+        // text = "Each enemy in range has a " + good(r.ShockChance + "%")
+        //     + " chance to be shellshocked"});
+        mode = "pattern"
+        en = "Each enemy in range has a <chance:str_tag> chance to be shellshocked"
+        ru = "Каждый враг в этом радиусе получает контузию с шансом <chance>"
+    }
+    // FILE: scripts/skills/effects/bard_frenzy_effect.nut
+    {
+        // return "The beat of a drum drives this character on. It will last for "
+        //     + this.m.TurnsLeft + " more turn(s).";
+        plural = "turns"
+        en = "The beat of a drum drives this character on. It will last for <turns:int> more turn(s)."
+        n1 = "Барабанный бой гонит этого персонажа вперёд. Эффект спадёт через <turns> ход."
+        n2 = "Барабанный бой гонит этого персонажа вперёд. Эффект спадёт через <turns> хода."
+        n5 = "Барабанный бой гонит этого персонажа вперёд. Эффект спадёт через <turns> ходов."
+    }
+    {
+        en = "Not affected by temporary injuries"
+        ru = "Не чувствует временных травм"
     }
 ]
 ::Rosetta.add(rosetta, pairs);

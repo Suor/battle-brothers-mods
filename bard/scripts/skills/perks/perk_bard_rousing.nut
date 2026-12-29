@@ -17,9 +17,12 @@ this.perk_bard_rousing <- this.inherit("scripts/skills/skill", {
     function onAdded() {
         if (!this.getContainer().hasSkill("actives.bard_rousing"))
             this.getContainer().add(::new("scripts/skills/actives/bard_rousing_skill"));
+        if (!this.getContainer().hasSkill("actives.bard_frenzy"))
+            this.getContainer().add(::new("scripts/skills/actives/bard_frenzy_skill"));
     }
 
     function onRemoved() {
         this.getContainer().removeByID("actives.bard_rousing");
+        this.getContainer().removeByID("actives.bard_frenzy");
     }
 });

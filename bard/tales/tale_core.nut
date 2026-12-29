@@ -473,13 +473,15 @@ test("Rousing: takes the instrument's reach, cost and place, needs one", functio
     t.eq(out.engaged, true, "blown amid a melee");
 });
 
-test("the lute and the horn have three tunes and three rousing ones, all in the mod", function (t) {
+test("each instrument has three rousing tunes, the lute and the horn three more", function (t) {
     local files = ::IO.enumerateFiles("sounds/bard/").map(@(f) f + ".wav");
     files.sort();
     local horn = ::new("scripts/skills/actives/bard_horn_skill").m;
     local lute = ::new("scripts/skills/actives/bard_play_skill").m;
-    local sets = [horn.SoundOnUse, lute.SoundOnUse, horn.RousingSounds, lute.RousingSounds];
-    t.eq(sets.map(@(s) s.len()), [3, 3, 3, 3]);
+    local drum = ::new("scripts/skills/actives/bard_drum_skill").m;
+    local sets = [horn.SoundOnUse, lute.SoundOnUse, drum.RousingSounds, horn.RousingSounds,
+        lute.RousingSounds];
+    t.eq(sets.map(@(s) s.len()), [3, 3, 3, 3, 3]);
     local all = [];
     foreach (s in sets) all.extend(s);
     t.eq(all, files);
@@ -628,6 +630,99 @@ test("a drum takes both hands, is ours only in a brother's", function (t) {
     }];
     yield battle(t, steps);
     t.eq(out.foe, [false, true, true]);
+});
+
+local Frenzy = "actives.bard_frenzy";
+local frenzied = function () {
+    local b = drummer();
+    b.getSkills().add(::new("scripts/skills/perks/perk_bard_rousing"));
+    return b;
+};
+
+test("Rousing on a drum is a frenzy, on others a wake-up call", function (t) {
+    local b = frenzied();
+    local shown = @() [Rousing, Frenzy].map(@(id) !b.getSkills().getSkillByID(id).isHidden());
+    t.eq(shown(), [false, true], "a drum");
+    b.getItems().unequip(held(b, "Mainhand"));
+    b.getSkills().update();
+    t.eq(shown(), [false, false], "bare hands");
+    ::Tales.equip(b, "scripts/items/weapons/lute");
+    t.eq(shown(), [true, false], "a lute");
+    b.getSkills().removeByID(RousingPerk);
+    b.getSkills().update();
+    t.eq(b.getSkills().hasSkill(Frenzy), false, "without the perk");
+});
+
+test("a frenzy: allies near act sooner and feel no injuries for 2 turns", function (t) {
+    local out = t.state.out <- {}, steps = gather();
+    steps.push(function (t) {
+        local b = t.state.bard, a = allies(b)[0], skills = a.getSkills(), out = t.state.out;
+        local at = @() [a.getCurrentProperties().getMeleeSkill(), a.getInitiative()];
+        local healthy = at();
+        skills.add(::new("scripts/skills/injury/broken_arm_injury"));
+        out.hurt <- at()[0] < healthy[0];
+        a.setFatigue(0);
+        b.setFatigue(0);
+        out.used <- play(b, Frenzy);
+        out.cost <- [9 - b.getActionPoints(), b.getFatigue()];
+        out.gain <- [at()[0] - healthy[0], at()[1] - healthy[1]];
+        out.again <- [play(b, Frenzy), play(b, Drum)];
+        local effect = skills.getSkillByID("effects.bard_frenzy");
+        out.turns <- effect.m.TurnsLeft;
+        effect.onTurnEnd();
+        effect.onTurnEnd();
+        skills.update();
+        out.after <- [skills.hasSkill("effects.bard_frenzy"), at()[0] < healthy[0]];
+        out.bard <- b.getSkills().hasSkill("effects.bard_frenzy");
+    });
+    yield battle(t, steps, @() true, frenzied);
+    t.eq([out.hurt, out.used, out.cost], [true, true, [6, 20]]);
+    t.eq(out.gain, [0, 30], "melee skill to a healthy one's, initiative");
+    t.eq(out.again, [false, false], "one song a round");
+    t.eq([out.turns, out.after, out.bard], [2, [false, true], false]);
+});
+
+foreach (chance in [0, 100]) {
+    local chance = chance;
+    test("a frenzy: enemies within 4 tiles are shellshocked, chance " + chance, function (t) {
+        local out = t.state.out <- {};
+        t.state.chance <- ::Bard.Rousing.ShockChance;
+        ::Bard.Rousing.ShockChance = chance;
+        local steps = gather();
+        steps.push(function (t) {
+            local b = t.state.bard, faction = ::Tales.hostiles()[0].getFaction();
+            // Any near would stop a drummer
+            t.state.near <- [2, 4].map(@(d) ::Tales.spawn(Thug, farFrom(b, d), faction));
+            t.state.far <- ::Tales.spawn(Thug, farFrom(b, 5), faction);
+            foreach (a in [t.state.near[0], t.state.near[1], t.state.far])
+                a.getBaseProperties().IsResistantToAnyStatuses = false;
+            play(b, Frenzy);
+            local shocked = @(a) a.getSkills().hasSkill("effects.shellshocked");
+            t.state.out.foes <- [shocked(t.state.near[0]), shocked(t.state.near[1]),
+                shocked(t.state.far)];
+            t.state.out.allies <- allies(b).filter(@(_, a) shocked(a)).len();
+        });
+        yield battle(t, steps, @() true, frenzied);
+        ::Bard.Rousing.ShockChance = t.state.chance;
+        t.eq(out, {foes = [chance == 100, chance == 100, false], allies = 0});
+    });
+}
+
+test("a frenzy says what it does, has pictures and beats of its own", function (t) {
+    local b = frenzied(), skill = b.getSkills().getSkillByID(Frenzy);
+    local effect = ::new("scripts/skills/effects/bard_frenzy_effect");
+    local texts = skill.getTooltip().filter(@(_, r) r.id >= 10).map(@(r) r.text);
+    local good = ::std.Text.positive;
+    t.eq(texts, ["Allies within 4 tiles gain " + good("+30") + " Initiative and feel no"
+            + " temporary injuries for 2 turns",
+        "Each enemy in range has a " + good("25%") + " chance to be shellshocked",
+        "Only one song can be played a round"]);
+    t.eq([skill.m.Icon, skill.m.IconDisabled, effect.m.Icon], ["bard/active_frenzy.png",
+        "bard/active_frenzy_sw.png", "bard/effect_frenzy.png"]);
+    t.eq([skill.m.Overlay, effect.m.Overlay].map(@(id) ::doesBrushExist(id)), [true, true]);
+    t.eq(skill.m.SoundOnUse, ["sounds/bard/rouse_drum_01.wav", "sounds/bard/rouse_drum_02.wav",
+        "sounds/bard/rouse_drum_03.wav"]);
+    t.probe("perk", ::Const.Perks.findById(RousingPerk).Tooltip);
 });
 
 test("the drum has its pictures, says what it does", function (t) {

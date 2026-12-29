@@ -22,6 +22,7 @@ local def = ::Bard <- {
     Rousing = {
         Initiative = 30
         Turns = 2
+        ShockChance = 25
         Cures = ["effects.sleeping", "effects.dazed", "effects.horrified", "effects.staggered",
             "effects.distracted", "effects.shellshocked", "effects.rf_worn_down",
             "effects.rf_grieving_malaise"]
