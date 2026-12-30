@@ -50,8 +50,10 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
             ap -= _cost.ActionPointsRequired;
             fatigue -= _cost.FatigueRequired;
         }
-        return ::Math.min(_skill.getItem().getAmmo(), ::Math.min(ap / _skill.getActionPointCost(),
-            fatigue / ::Math.max(1, _skill.getFatigueCost())));
+        // A perk might make a throw free
+        return ::Math.min(_skill.getItem().getAmmo(),
+            ::Math.min(ap / ::Math.max(1, _skill.getActionPointCost()),
+                fatigue / ::Math.max(1, _skill.getFatigueCost())));
     }
 
     // Free tiles a turn's walk may reach, the nearest first

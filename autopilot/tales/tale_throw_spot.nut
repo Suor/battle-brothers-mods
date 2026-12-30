@@ -97,3 +97,14 @@ test("a bard with AP for a throw only throws rather than walks for a song to com
         [], false, then);
     t.eq(picks(t)[0], "ai_attack_default", "threw");
 });
+
+// Reforged's Opportunist makes a throw free
+test("a throw costing no AP doesn't break his turn", function (t) {
+    local then = function () {
+        local skill = ::Tales.byName("Torkel").getSkills().getSkillByID("actives.throw_javelin");
+        skill.getActionPointCost <- @() 0;
+    };
+    yield throwing(t, {Torkel = [1, 2], Bertel = [4, 2], Wendel = [4, 4]}, [[5, 2]], 1,
+        [], false, then);
+    t.eq(picks(t).slice(0, 2), ["autopilot_throw_spot", "ai_attack_default"], "stepped, threw");
+});
