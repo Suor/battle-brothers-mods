@@ -1,3 +1,7 @@
+0.5.3
+- put Summon before Entangling Roots and Regrowth on the skill bar
+- fixed gear lost on taking Beastform after a battle
+- fixed some tooltips left untranslated
 Compatibility:
 - requires stdlib 2.7+
 
