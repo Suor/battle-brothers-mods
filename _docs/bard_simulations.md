@@ -34,6 +34,7 @@ Wins %, ± is about 6 at 275-336 battles a setup.
 | 12-29 | bal16 | grown by levels, 8 and 11 | 336 | lute 53, pike 48, trance 42, drum 40 | pike 49, lute 48, trance 42, drum 37 |
 | 12-30 | bal17, bal19 | same, songs AI of `bard-ai` | 336 | lute 60, horn swordsman 52, pike 50, shield 48, trance 45, drum 43, nobody 38 | lute 52, pike 48, shield 45, trance 44, horn swordsman 43, drum 36, nobody 36 |
 | 12-30 | bal21, 4 easy blocks | Vibe men, 11 and 15 | 96 | - | horn hybrid 86 (without the horn 72), lute 82, lute and Rousing 86, thrower 81, horn thrower 77, horn swordsman 75-82, pike 78, shield 77 |
+| 12-30 | bal21, 4 hard blocks | Vibe men, 11 and 15, no Bash on the lute | 96 | - | horn hybrid 25 (without the horn 23), lute 26, lute and Rousing 24, thrower 20, horn thrower 20, horn swordsman 19-23, pike 21, shield 28 |
 
 Between series numbers aren't compared: companies, enemies and the AI differ.
 
@@ -55,6 +56,8 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
 - Throws are counted for the first bundle only, a new one has skills of its own.
 - **The first 4 blocks of bal21 were too easy**, 80% won, nomads always: little room for a gain to
   show. The enemies' resources were raised by the wins of each fight, aiming at a half.
+- **The next 4 were too hard**, 23% won: resources were guessed from one point, while +15-25% of
+  them turns 90% of wins into 10%. Take the middle between two measured strengths, by each fight.
 - Rousing valued by what it gives is played 0.2-0.5 times a battle: a horn with it is the same man
   measured twice.
 - An old series left running took half of the cores: stop it by pid before a new one.
