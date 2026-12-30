@@ -219,6 +219,9 @@ def readme_bbcode(md):
                 lists.append((indent, "[/list]"))
             out.append(f"[*]{inline(item[3])}[/*]")
             continue
+        if lists and re.match(r" +\S", line):  # a wrapped item
+            out[-1] = out[-1].removesuffix("[/*]") + f" {inline(line.strip())}[/*]"
+            continue
         close()
         if head := re.match(r"#+ (.*)", line):
             # A heading and a list have margins of their own: a blank line by them adds a line break
