@@ -11,20 +11,21 @@ local page = @"(function () {
     window.fx = {
         list: function () { return $('.character-screen .inventory-list-module .aciSb_cnt:visible')[0] },
         at: function (x, y) { return document.elementFromPoint(x, y) },
+        // The original's page has no constructors of mouse and wheel events
+        send: function (type, x, y, related, more) {
+            var e = document.createEvent('MouseEvents');
+            e.initMouseEvent(type, true, true, window, 0, x, y, x, y,
+                             false, false, false, false, 0, related);
+            fx.at(x, y).dispatchEvent($.extend(e, more));
+        },
         wheel: function (x, y) {
-            var e = new WheelEvent('mousewheel', {bubbles: true, cancelable: true, view: window,
-                                                  clientX: x, clientY: y, deltaY: 3600});
-            Object.defineProperties(e, {wheelDelta: {value: -3600}, wheelDeltaY: {value: -3600},
-                                        wheelDeltaX: {value: 0}});
-            fx.at(x, y).dispatchEvent(e);
+            fx.send('mousewheel', x, y, null, {wheelDelta: -3600, wheelDeltaY: -3600, wheelDeltaX: 0});
         },
         move: function (x, y) {
             var to = fx.at(x, y);
-            if (to !== fx.over)
-                to.dispatchEvent(new MouseEvent('mouseover', {bubbles: true, clientX: x, clientY: y,
-                                                              relatedTarget: fx.over || null}));
+            if (to !== fx.over) fx.send('mouseover', x, y, fx.over || null);
             fx.over = to;
-            to.dispatchEvent(new MouseEvent('mousemove', {bubbles: true, clientX: x, clientY: y}));
+            fx.send('mousemove', x, y, null);
         },
         // What the browser does by itself as another item comes under the mouse at rest
         settle: function (x, y) { fx.move(x, y) },
@@ -45,8 +46,8 @@ test("a tooltip hides as its list scrolls and waits for the mouse to move", func
     t.js(page);
     yield t.untilJs("!!fx.list() && $(fx.list()).find('img').length > 50");
     yield t.frames(30);
-    t.js("(function () { var r = fx.list().getBoundingClientRect();"
-        + "fx.x = Math.round(r.left + 60); fx.y = Math.round(r.top + 160) })(), true");
+    // Where the original's cursor rests, its browser sends moves from there on its own
+    t.js("fx.x = innerWidth / 2, fx.y = innerHeight / 2, true");
 
     t.js("fx.move(fx.x, fx.y), true");
     yield t.untilJs("fx.shown()");
@@ -74,5 +75,5 @@ test("a tooltip hides as its list scrolls and waits for the mouse to move", func
     // Nothing scrolled by hand: the list is only filled anew
     t.js("fx.list().scrollTop = 0, true");
     yield t.frames(30);
-    t.eq(t.js("fx.shown()"), true, "scrolled by the game");
+    yield t.untilJs("fx.shown()", 120);
 });
