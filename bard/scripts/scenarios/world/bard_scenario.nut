@@ -27,6 +27,7 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
         }
         local bros = roster.getAll();
         ::Bard.dressNorthern(bros[0]);
+        if (this.isThrower(bros[0])) this.armToThrow(bros[0]);
         foreach (bro in bros.slice(2)) this.dress(bro);
         local bruise = ::new("scripts/skills/injury/bruised_leg_injury");
         bruise.setOutOfCombat(true);
@@ -55,6 +56,34 @@ this.bard_scenario <- this.inherit("scripts/scenarios/world/starting_scenario", 
             talents[Rand.choice(hits)] = talents[from];
             talents[from] = 0;
         }
+    }
+
+    // Is he closer to a bard's best roll in ranged skill than in melee, a star is worth 5
+    function isThrower(_bro) {
+        local b = _bro.getBaseProperties(), stars = _bro.getTalents(), A = ::Const.Attributes;
+        return b.RangedSkill - 42 + stars[A.RangedSkill] * 5
+            > b.MeleeSkill - 57 + stars[A.MeleeSkill] * 5;
+    }
+
+    function armToThrow(_bro) {
+        local items = _bro.getItems();
+        items.unequip(items.getItemAtSlot(::Const.ItemSlot.Mainhand));
+        items.equip(::new(Rand.choice(["scripts/items/weapons/throwing_axe",
+            "scripts/items/weapons/javelin"])));
+        if ("Reforged" in getroottable()) this.teachToThrow(_bro.getPerkTree());
+    }
+
+    // Throwing takes place of another weapon in Reforged's perk tree
+    function teachToThrow(_tree) {
+        local throwing = "pg.rf_throwing";
+        if (_tree.hasPerkGroup(throwing)) return;
+        local weapons = ::DynamicPerks.PerkGroupCategories.findById("pgc.rf_weapon").getGroups()
+            .filter(@(_, id) _tree.hasPerkGroup(id));
+        // These take both hands, no place for a horn
+        local useless = weapons.filter(@(_, id) id == "pg.rf_bow" || id == "pg.rf_crossbow");
+        if (weapons.len() > 0)
+            _tree.removePerkGroup(Rand.choice(useless.len() > 0 ? useless : weapons));
+        _tree.addPerkGroup(throwing);
     }
 
     function dress(_bro) {

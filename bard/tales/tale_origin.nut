@@ -220,3 +220,68 @@ test("the bard has 3 talents of two stars or more, one is to hit with", function
     }
     t.eq([bad, hits.len()], [[], 2]);
 });
+
+test("the bard is armed for his better skill, by its maximum and stars", function (t) {
+    local roster = ::World.getPlayerRoster(), A = ::Const.Attributes, bard = t.roster()[0];
+    local throws = function (_melee, _ranged, _meleeStars, _rangedStars) {
+        local props = bard.getBaseProperties(), talents = bard.getTalents();
+        props.MeleeSkill = _melee;
+        props.RangedSkill = _ranged;
+        talents[A.MeleeSkill] = _meleeStars;
+        talents[A.RangedSkill] = _rangedStars;
+        return ::World.Assets.getOrigin().isThrower(bard);
+    };
+    t.eq([throws(57, 42, 0, 0), throws(56, 42, 0, 0), throws(57, 41, 0, 0)],
+        [false, true, false], "by a maximum of each");
+    t.eq([throws(57, 33, 0, 2), throws(57, 32, 0, 2), throws(57, 32, 0, 3)],
+        [true, false, true], "a star is 5");
+    t.eq([throws(47, 42, 2, 0), throws(47, 42, 3, 0), throws(47, 32, 2, 3)],
+        [false, false, true], "stars in both");
+
+    local armed = {}, bad = [];
+    for (local i = 0; i < 40; i++) {
+        roster.clear();
+        ::World.Assets.getOrigin().onSpawnAssets();
+        local one = roster.getAll()[0];
+        local weapon = one.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+        local isThrown = weapon.isItemType(::Const.Items.ItemType.RangedWeapon);
+        armed[weapon.getID()] <- true;
+        if (isThrown != ::World.Assets.getOrigin().isThrower(one)
+            || !one.getSkills().hasSkill("actives.bard_horn")) bad.push(weapon.getID());
+    }
+    local ids = ::std.Table.keys(armed);
+    ids.sort();
+    t.eq([bad, ids], [[], ["weapon.antler_cleaver", "weapon.claw_club", "weapon.javelin",
+                           "weapon.throwing_axe"]]);
+});
+
+if (::Tales.factor("reforged"))
+test("a thrower has Throwing in his tree, in place of another weapon", function (t) {
+    local roster = ::World.getPlayerRoster(), bad = [], thrown = 0;
+    local weapons = ::DynamicPerks.PerkGroupCategories.findById("pgc.rf_weapon").getGroups();
+    for (local i = 0; i < 60; i++) {
+        roster.clear();
+        ::World.Assets.getOrigin().onSpawnAssets();
+        local bard = roster.getAll()[0], tree = bard.getPerkTree();
+        if (!::World.Assets.getOrigin().isThrower(bard)) continue;
+        thrown++;
+        local his = weapons.filter(@(_, id) tree.hasPerkGroup(id));
+        if (!tree.hasPerkGroup("pg.rf_throwing") || his.len() < 2
+            || tree.getPerkTier("perk.mastery.throwing") != 4) bad.push(his);
+    }
+    t.eq([bad, thrown > 0], [[], true]);
+
+    local tree = ::Tales.recruit("minstrel_background").getPerkTree();
+    local teach = function (_groups) {
+        foreach (id in weapons) if (tree.hasPerkGroup(id)) tree.removePerkGroup(id);
+        foreach (id in _groups) tree.addPerkGroup("pg.rf_" + id);
+        ::World.Assets.getOrigin().teachToThrow(tree);
+        return weapons.filter(@(_, id) tree.hasPerkGroup(id)).map(@(id) id.slice(6));
+    }
+    t.eq(teach(["axe", "bow"]), ["axe", "throwing"], "a bow goes first");
+    t.eq(teach(["crossbow", "sword"]), ["sword", "throwing"], "so does a crossbow");
+    t.eq(teach(["sword", "throwing"]), ["sword", "throwing"], "has it already");
+    t.eq(teach(["sword"]), ["throwing"]);
+    t.eq([tree.hasPerk("perk.mastery.sword"), tree.hasPerk("perk.mastery.throwing")],
+        [false, true]);
+});
