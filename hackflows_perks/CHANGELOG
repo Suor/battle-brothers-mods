@@ -1,7 +1,7 @@
 1.7.0
 - Promised Potential works in vanilla too, paupers get it in place of Student
 - Rising Potential also cures a permanent injury, the level up dialog shows it
-- fixed Full Force missing under Reforged
+- fixed Full Force missing from the Tough perk group (Reforged)
 Compatibility:
 - requires stdlib 2.7+
 
