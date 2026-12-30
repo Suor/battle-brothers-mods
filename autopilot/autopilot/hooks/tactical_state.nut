@@ -17,6 +17,7 @@ mod.hook("scripts/states/tactical_state", function (q) {
     q.m.autopilot_UpdatingFrame <- -1;
     // {round, tiles = foes' tiles by ID, stay = none of them came closer since the round before}
     q.m.autopilot_FoesSeen <- null;
+    q.m.autopilot_HeldSince <- null;
 
     // Reforged takes V for its hit chances, it gets the key only when we have nothing to cancel
     q.onKeyInput = @(__original) function (key) {

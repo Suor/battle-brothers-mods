@@ -15,6 +15,9 @@ local def = ::Autopilot <- {
     quickSwitch = true
     // Staying power below which a bro doesn't approach enemies, 0 turns this off
     CarefulBelow = 0.35
+    // Rounds the company waits out of reach for foes to come under its first blow, 0 turns off
+    // the care not to walk under theirs
+    HoldRounds = 2
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
@@ -90,6 +93,7 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     ::include("autopilot/recover");
     ::include("autopilot/better_raise_undead");
     ::include("autopilot/fixes");
+    ::include("autopilot/first_blow");
     ::include("autopilot/verbose");
     ::Hooks.registerJS("ui/mods/autopilot_new.js");
     ::Hooks.registerCSS("ui/mods/autopilot_new.css");

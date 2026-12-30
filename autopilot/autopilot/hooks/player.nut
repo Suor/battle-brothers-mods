@@ -46,6 +46,8 @@ local function foesStay() {
     state.autopilot_FoesSeen = {round = round, tiles = tiles, stay = stay};
     return stay;
 }
+::Autopilot.isEngaged <- engaged;
+::Autopilot.foesCome <- @() !foeDefends() && !foesStay();
 // Who a contract has us guard: an envoy, an elder's son. Guests who came to fight are armed.
 local function isWard(_bro) {
     if (!_bro.isGuest()) return false;

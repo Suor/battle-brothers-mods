@@ -374,7 +374,7 @@ test("in a bigger fight plays for most, out of the foes' reach", {needs = ["map"
     ::APT.clearBag(bro);
     t.state.restore <- ::Tales.tolerateRfAI();
     local heard = countHeard(bro, Radius);
-    yield ::APT.behindLine(t, "Torkel", 6);
+    yield ::APT.behindLine(t, "Torkel", 8);
     t.state.restore();
     t.probe("heard", heard);
     t.probe("turn ends", t.state.ends);

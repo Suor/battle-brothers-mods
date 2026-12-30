@@ -1,0 +1,79 @@
+// mode: campaign seed=bbtest-battle fresh=1
+// mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
+// include: lib/helpers.nut
+
+// Bros don't end a walk under the foes' first blow.
+
+// A clear level row of tiles easy to walk, _len long
+local function row(_len) {
+    local costs = ::Tales.byName("Bertel").getActionPointCosts();
+    for (local y = 6; y < 26; y++)
+        for (local x = 6; x < 28 - _len; x++) {
+            local tiles = [];
+            for (local i = 0; i < _len; i++) tiles.push(::Tactical.getTileSquare(x + i, y));
+            if (tiles.filter(@(_, t) !t.IsEmpty
+                || t.Type == ::Const.Tactical.TerrainType.Impassable
+                || costs[t.Type] > 2).len() > 0) continue;
+            foreach (tile in tiles) tile.Level = 0;
+            return tiles;
+        }
+    throw "no clear row";
+}
+local placed = @(_e, t) t.state.spots
+    .filter(@(_, s) s[0].getTile().ID != s[1].ID).len() == 0;
+local function sturdy(_foe) {
+    _foe.getBaseProperties().Hitpoints += 1000;
+    _foe.getSkills().update();
+    _foe.setHitpoints(_foe.getHitpointsMax());
+}
+// Bertel alone against thugs in a row, the first _dist tiles away, _then(foe) before the start.
+// One thug would hold his ground, three come.
+local function duel(t, _dist, _foes, _rounds, _then = @(_f) null) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/weapons/arming_sword");
+    ::Tales.byName("Torkel").setPlaceInFormation(18);
+    ::Tales.byName("Wendel").setPlaceInFormation(19);
+    local p = t.state.p <- ::APT.pilot({
+        before = [function (_e, t) {
+            local tiles = row(_dist + _foes), nav = ::Tactical.getNavigator();
+            t.state.spots <- [[::Tales.byName("Bertel"), tiles[0]]];
+            foreach (i, foe in ::Tales.hostiles()) {
+                sturdy(foe);
+                _then(foe);
+                t.state.spots.push([foe, tiles[_dist + i]]);
+            }
+            foreach (s in t.state.spots) nav.teleport(s[0], s[1], null, null, false);
+        }, function (_e, t) {
+            if (!placed(_e, t)) return false;
+            ::APT.probeReset();
+        }],
+        each = function (_st, t) {
+            if (::Time.getRound() > _rounds) ::Tales.killAll();
+        }});
+    return t.battle({entities = ::Tales.thugs(_foes), player = p.fn, maxFrames = 30000,
+        terrain = "tactical.plains"});
+}
+// Misses too: use() tells of a hit
+local attacks = @() ::APProbe.uses.filter(@(_, u) u.target != null && u.target != u.who)
+    .map(@(u) u.who);
+
+test("lets quicker foes come and strikes first", {needs = ["map"]}, function (t) {
+    yield duel(t, 4, 3, 2, function (_foe) {
+        _foe.getBaseProperties().Initiative += 200;
+        _foe.getSkills().update();
+    });
+    t.probe("Bertel", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
+    local who = attacks();
+    t.probe("attacks", who);
+    t.eq(t.state.p.st.stuck, [], "no stuck turn");
+    t.eq(who.len() > 0 ? who[0] : null, "Bertel", "the first blow");
+});
+
+test("goes for a foe who doesn't come", {needs = ["map"]}, function (t) {
+    yield duel(t, 6, 1, 5, @(f) f.getSkills().add(::new("scripts/skills/effects/rooted_effect")));
+    local rounds = ::APProbe.uses.filter(@(_, u) u.who == "Bertel" && u.target != null)
+        .map(@(u) u.round);
+    t.probe("Bertel's attacks", rounds);
+    t.eq(rounds.len() > 0 && rounds[0] <= 4, true, "strikes by the 4th round");
+});

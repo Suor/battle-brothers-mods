@@ -14,7 +14,14 @@ test("a bro with the Dragon Slayer strikes with its skills", function (t) {
     local bertel = ::Tales.byName("Bertel");
     bertel.getBaseProperties().Stamina += 100;
     ::Tales.equip(bertel, "scripts/items/weapons/dragon_slayer");
-    local p = ::APT.pilot();
+    // Sturdy: the backup throws and bolts don't finish them before he comes
+    local p = ::APT.pilot({before = function (_e, t) {
+        foreach (h in ::Tales.hostiles()) {
+            h.getBaseProperties().Hitpoints += 300;
+            h.getSkills().update();
+            h.setHitpoints(h.getHitpointsMax());
+        }
+    }});
     yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
     local uses = ::Tales.uniq(::APT.autoUses("Bertel").map(@(u) u.what), true);
     t.probe("Bertel's uses", uses);
