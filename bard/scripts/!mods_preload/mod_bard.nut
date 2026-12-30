@@ -50,7 +50,7 @@ local def = ::Bard <- {
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("stdlib >= 2.0");
+mod.require("stdlib >= 2.7");
 mod.conflictWith("mod_legends [it has lute songs and a bard tree of its own]");
 // Reforged and Hardened replace lute.onEquip whole, we wrap it on top
 mod.queue(">stdlib", ">mod_reforged", ">mod_hardened", ">mod_dynamic_perks",
