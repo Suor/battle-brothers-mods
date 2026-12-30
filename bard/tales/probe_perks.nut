@@ -24,7 +24,7 @@ test("perks", function (t) {
     local bro = ::Tales.hire("minstrel_background");
     foreach (item in bro.getItems().getAllItems()) bro.getItems().unequip(item);
     foreach (path in ["weapons/arming_sword", "tools/bard_horn",
-            "armor/barbarians/hide_and_bone_armor", "helmets/barbarians/leather_headband"])
+            "armor/barbarians/hide_and_bone_armor", "helmets/nasal_helmet"])
         ::Tales.equip(bro, ::new("scripts/items/" + path));
     levelUp(bro, 8);
     foreach (id in ["perk.colossus", "perk.recover", "perk.rotation", "perk.bard_music",
@@ -49,7 +49,7 @@ test("perks", function (t) {
             + " o.top + e.height() * 0.6] })(" + icon + ")");
         ::UI.setCursorPosition((at[0] * k).tointeger(), (at[1] * k).tointeger());
         t.js(icon + ".mouseenter().mouseover(), true");
-        yield t.frames(90);
+        yield t.untilJs("$('.ui-control-tooltip-module:visible').css('opacity') > 0.98", 600);
         t.shot("perks_" + name);
         t.js(icon + ".mouseleave().mouseout(), true");
         yield t.frames(30);

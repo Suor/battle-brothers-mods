@@ -7,9 +7,9 @@
 // [background, level, weapon, offhand, armor, helmet, x, y]: the front stands at x = 14
 local company = [
     ["minstrel_background", 8, "weapons/arming_sword", "tools/bard_horn",
-        "armor/barbarians/hide_and_bone_armor", "helmets/barbarians/leather_headband", 14, 14],
+        "armor/barbarians/hide_and_bone_armor", "helmets/nasal_helmet", 14, 14],
     ["minstrel_background", 7, "weapons/barbarians/drum_item", null,
-        "armor/padded_leather", null, 13, 14],
+        "armor/leather_lamellar", "helmets/closed_mail_coif", 13, 14],
     ["sellsword_background", 9, "weapons/warbrand", null,
         "armor/lamellar_harness", "helmets/flat_top_with_mail", 14, 12],
     ["retired_soldier_background", 8, "weapons/fighting_spear", "shields/heater_shield",
