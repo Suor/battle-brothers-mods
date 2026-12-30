@@ -55,9 +55,19 @@ class Discord:
                                     "params": {"url": "https://discord.com/channels/@me", "background": True}}))
                 ws.recv(timeout=10)
             time.sleep(10)
-        tab = next(t for t in tabs() if t["type"] == "page" and "discord.com" in t["url"])
-        self.ws = connect(tab["webSocketDebuggerUrl"], max_size=None, open_timeout=10)
         self.msg_id = 0
+        for tab in tabs():
+            if tab["type"] != "page" or "discord.com" not in tab["url"]:
+                continue
+            self.ws = connect(tab["webSocketDebuggerUrl"], max_size=None, open_timeout=10)
+            try:
+                self.cdp("Page.setWebLifecycleState", {"state": "active"}, timeout=5)
+                self.cdp("Runtime.evaluate", {"expression": "1"}, timeout=5)
+                break
+            except TimeoutError:  # a hung tab
+                self.ws.close()
+        else:
+            sys.exit("No Discord tab answers")
         for i in range(40):
             if self.js(HOOK):  # the page sends some authed request every few seconds
                 return
@@ -67,10 +77,10 @@ class Discord:
             time.sleep(2)
         sys.exit("The Discord page sent no authed request — logged out, or Discord changed")
 
-    def cdp(self, method, params):
+    def cdp(self, method, params, timeout=60):
         self.msg_id += 1
         self.ws.send(json.dumps({"id": self.msg_id, "method": method, "params": params}))
-        while (msg := json.loads(self.ws.recv(timeout=60))).get("id") != self.msg_id:  # skip events
+        while (msg := json.loads(self.ws.recv(timeout=timeout))).get("id") != self.msg_id:  # skip events
             pass
         return msg
 
