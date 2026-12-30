@@ -2,7 +2,7 @@
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// Bros don't end a walk under the foes' first blow.
+// Bros don't end a walk under the foes' first blow, and shoot whom they can hit.
 
 // A clear level row of tiles easy to walk, _len long
 local function row(_len) {
@@ -76,4 +76,50 @@ test("goes for a foe who doesn't come", {needs = ["map"]}, function (t) {
         .map(@(u) u.round);
     t.probe("Bertel's attacks", rounds);
     t.eq(rounds.len() > 0 && rounds[0] <= 4, true, "strikes by the 4th round");
+});
+
+test("an archer shoots whom he can hit", {needs = ["map"]}, function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    foreach (name in ["Bertel", "Wendel"]) ::APT.noWalk(::Tales.byName(name));
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(torkel, "scripts/items/ammo/quiver_of_arrows");
+    ::APT.clearBag(torkel);
+    local p = ::APT.pilot({
+        before = [function (_e, t) {
+            local tiles = row(7), nav = ::Tactical.getNavigator(), foes = ::Tales.hostiles();
+            t.state.spots <- [[::Tales.byName("Torkel"), tiles[0]], [foes[0], tiles[6]],
+                [foes[1], tiles[4]]];
+            foreach (f in foes) {
+                f.getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+            }
+            // Almost dead and bare, but there is hardly a way to hit him
+            foreach (slot in [::Const.ItemSlot.Head, ::Const.ItemSlot.Body]) {
+                local item = foes[0].getItems().getItemAtSlot(slot);
+                if (item != null) foes[0].getItems().unequip(item);
+            }
+            foes[0].getBaseProperties().RangedDefense += 90;
+            foes[0].getSkills().update();
+            foes[0].setHitpoints(25);
+            foes[0].setName("Hard");
+            foes[1].setName("Easy");
+            foreach (s in t.state.spots) nav.teleport(s[0], s[1], null, null, false);
+        }, placed],
+        each = function (_st, t) {
+            if (!("chances" in t.state)) {
+                local shot = ::Tales.byName("Torkel").getSkills()
+                    .getSkillByID("actives.quick_shot");
+                t.state.chances <- ::Tales.hostiles()
+                    .map(@(f) [f.getName(), shot.getHitchance(f)]);
+                t.probe("chances", t.state.chances);
+            }
+            if (::Time.getRound() > 3) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000,
+        terrain = "tactical.plains"});
+    local shots = ::APProbe.uses.filter(@(_, u) u.who == "Torkel" && u.target != null)
+        .map(@(u) u.target);
+    t.probe("shots", shots);
+    t.eq(shots.len() > 0 ? shots[0] : null, "Easy", "whom he shoots first");
 });

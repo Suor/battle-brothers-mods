@@ -296,6 +296,9 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
         local best = null, bestScore = 0.0;
         foreach (t in _targets) {
             local score = __original(_entity, [t], _skills);
+            // Vanilla gives the chance to hit little weight
+            if (score > 0 && ::Autopilot.isUnderAIControl(_entity))
+                score *= this.m.SelectedSkill.getHitchance(t.Actor) / 100.0;
             if (score > bestScore) { best = t; bestScore = score; }
         }
         return __original(_entity, best == null ? _targets : [best], _skills);
