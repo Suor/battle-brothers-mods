@@ -658,13 +658,13 @@ Strategy = se.Strategy <- {
                 local num = Rand.poly(plan.necromancer.len(), 0.5 + maturity * 0.25);
                 if (num) {
                     // Separate masterwork from other quirks
-                    local quirks = Util.concat(plan.zombie, plan.zombie_good);
+                    local quirks = zombiePlan ? Util.concat(plan.zombie, plan.zombie_good) : [];
                     num += quirks.filter(@(_, q) q == Quirk.Masterwork).len();
                     quirks = quirks.filter(@(_, q) q != Quirk.Masterwork);
 
                     // Replan, masterwork goes to good zombies first, the rest is spreaded evenly
-                    plan.zombie = [];
-                    plan.zombie_good = [];
+                    plan.zombie <- [];
+                    plan.zombie_good <- [];
                     stats.grow(plan, array(num, Quirk.Masterwork), [1 0], ["zombie_good" "zombie"]);
                     stats.grow(plan, quirks, [1 1], ["zombie_good" "zombie"]);
                 }

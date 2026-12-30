@@ -108,3 +108,31 @@ test("SE-KB6: goblins of a party are all Sly, all Agile or mixed", function (t) 
     }
     t.eq(seen, {sly = true, fast = true, mixed = true}, "parties met");
 });
+
+// BUGS.md KB7
+test("SE-KB7: a skilled necromancer of few zombies, none of them quirked", function (t) {
+    local se = ::StandoutEnemies, S = se.Strategy, Rand = ::std.Rand;
+    local troop = @(s) {Script = "scripts/entity/tactical/enemies/" + s, Variant = 0};
+    local party = {m = {Troops = ["necromancer" "zombie" "zombie_nomad"].map(troop)},
+        getName = @() "Zombies", getFaction = @() 0};
+    local stats = se.partyStats(party), got = {};
+    stats.scale <- 1.0;
+    local necro = S.Necromancer.getPlan, zombie = S.Zombie.getPlan, poly = Rand.poly;
+    S.Necromancer.getPlan = @(_, __ = null) {necromancer = [se.Quirk.SkilledNecro]};
+    S.Zombie.getPlan = @(_, __ = null) null;
+    foreach (n in [0, 1]) {
+        local masters = n;
+        Rand.poly = @(...) masters;
+        try {
+            local plan = got[masters] <- S.NecroZombie.getPlan(stats, 0.5);
+            foreach (type, quirks in plan) plan[type] = quirks.map(@(q) q.pp);
+        } catch (e) got[masters] <- e;
+    }
+    S.Necromancer.getPlan = necro;
+    S.Zombie.getPlan = zombie;
+    Rand.poly = poly;
+    t.eq(got, {
+        [0] = {necromancer = ["SkilledNecro"]},
+        [1] = {necromancer = ["SkilledNecro"], zombie = [], zombie_good = ["Masterwork"]}
+    }, "plans by the number of masterworks");
+});

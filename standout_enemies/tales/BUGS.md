@@ -31,6 +31,11 @@ None.
 
 ## Fixed
 
+### KB7. Infinite loading of a battle with a necromancer and a few zombies — fixed after 1.4.1
+- Found by reading the code on 2026-12-30, no reports: a skilled necromancer got a Masterwork zombie
+  when none of his zombies was to be quirked. Needs less than 5 of them and about day 75.
+- Test: `core::SE-KB7: a skilled necromancer of few zombies, none of them quirked`
+
 ### KB6. Goblin parties always got a mix of Agile and Sly, never all of one — fixed after 1.4.1
 - Found by reading the code on 2026-12-28, no reports: the `switch` picking a party's quirks had no
   `break`.
