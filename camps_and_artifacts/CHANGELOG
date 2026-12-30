@@ -1,3 +1,11 @@
+3.6.3
+- make artifact shields as durable as named ones (Reforged)
+- drop armor attachments that fit layered armor (Legends)
+- fixed artifact fencing sword's tooltip (Reforged)
+- fixed saves broken by a cultist in artifact armor, old ones load again (Legends)
+Compatibility:
+- requires Modern Hooks instead of Adam's modhooks
+
 3.6.2
 - Legends 20 support
 
