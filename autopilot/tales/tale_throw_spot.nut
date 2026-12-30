@@ -108,3 +108,12 @@ test("a throw costing no AP doesn't break his turn", function (t) {
         [], false, then);
     t.eq(picks(t).slice(0, 2), ["autopilot_throw_spot", "ai_attack_default"], "stepped, threw");
 });
+
+// Rooted, as he'd step to throw otherwise
+test("with foes out of range keeps his javelins in hand behind the line", function (t) {
+    local then = @() ::Tales.byName("Torkel").getSkills().add(
+        ::new("scripts/skills/effects/rooted_effect"));
+    yield throwing(t, {Torkel = [0, 2], Bertel = [1, 1], Wendel = [1, 3]}, [[7, 2]], 1,
+        ["scripts/items/weapons/arming_sword"], false, then);
+    t.eq(picks(t).filter(@(_, what) what == "ai_switchto_melee"), [], "no sword drawn");
+});

@@ -105,6 +105,11 @@ mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
         local items = _entity.getItems();
         local held = _entity.getTile().hasZoneOfControlOtherThan(_entity.getAlliedFactions());
         if (::Autopilot.isInstrument(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;
+        // A thrower behind the line waits for the foes to come in range
+        local mode = _entity.m._autopilot, main = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+        if (!held && mode.throwing && mode.behindLine && main != null
+            && main.isItemType(::Const.Items.ItemType.Ammo) && main.getAmmo() > 0)
+            return ::Const.AI.Behavior.Score.Zero;
         if (held || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || _entity.getCurrentProperties().IsStunned
             || _entity.getActionPoints() < ::Const.Tactical.Settings.SwitchItemAPCost) return score;
         // Vanilla keeps a bow with an empty quiver till a foe is adjacent
