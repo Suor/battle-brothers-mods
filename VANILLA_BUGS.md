@@ -256,3 +256,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   any mod's effect setting the flag do the same.
 - Worked around: Proper Bard, for its battle frenzy only (`bard/bard/hooks.nut`), test
   `bard/tales/tale_core.nut`, "a frenzy: injuries are suffered, felt only once it's over".
+
+## V22. One killed while flying crashes the game
+
+- Knocked back, hurled or teleported units are moved by `Tactical.getNavigator()`. One killed before
+  he lands leaves it moving nobody: the game dies with an access violation in `Tactical.update()`
+  some frames later.
+- Shows as: a crash to desktop with no error in the log. Vanilla's own skills hurt a unit from the
+  navigator's callback, once he has landed, so it takes a mod to hit this.
+- Worked around: nothing of ours kills in flight, our tests did. Ask
+  `Tactical.getNavigator().isTravelling(entity)` first. modern-bb-engine goes on with the battle, W7
+  in its `docs/vanilla_weirdness.md`.
