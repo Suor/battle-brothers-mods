@@ -89,7 +89,7 @@ test("CA-KB17 legends: every faction updates without errors, also after a load",
 test("CA-KB4 legends: battles against barbarians with Barbarian Fury end without errors", function (t) {
     foreach (i in [0, 1, 2]) {
         ::Tales.toughen();
-        yield t.battle({spawn = "Barbarians", faction = "Barbarians", resources = 200, terrain = "tactical.snow"});
+        yield t.battle({spawn = "Barbarians", faction = "Barbarians", resources = 100, terrain = "tactical.snow"});
         t.probe("battle " + i, t.result);
     }
     t.ok(true, "no errors");

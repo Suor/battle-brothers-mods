@@ -78,8 +78,7 @@ found no bugs beyond the reported ones.
 - Suspected code: not located (native crash; Barbarian Fury swaps positions — maybe an oversized C&A camp party / artifact item on a barbarian under Legends).
 - Repro: Legends; battle vs a C&A barbarian camp (`barbarian_sacred_grove_location`) with a thrall having `barbarian_fury_skill`; run the AI for several rounds and assert no crash. Low priority unless the engine runs Legends.
 - Not reproduced on Legends 19.4.23: `legends_bugs_ca::CA-KB4 legends: ...`, three AI-vs-AI battles against Legends'
-  `Barbarians` spawn (200 resources) with C&A loaded end without errors (16 700–27 500 frames each). C&A's sacred grove
-  party wasn't used.
+  `Barbarians` spawn (100 resources) with C&A loaded end without errors. C&A's sacred grove party wasn't used.
 
 ### KB5. Camp tooltips disappear when the revealed camp is out of view range — open (author: "Known issue")
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/678?tab=bugs&issue_id=860914 (3.4)
