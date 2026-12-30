@@ -1,3 +1,7 @@
+2.0.5
+- show a cross in place of a shield for a bro without a hand
+- fixed an error on entering a town with a recruit missing a hand
+
 2.0.4
 - fixed a weapon lost upon missing a hand when "restore equipment" option is on
 
