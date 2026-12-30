@@ -117,7 +117,8 @@ def changelog_entry(version, path="CHANGELOG"):
 
 def announcement(version):
     url = makefile_var("URL")
-    where = f" on [NexusMods](<{url[0]}>)" if url else ""
+    site = "GitHub" if url and "github.com" in url[0] else "NexusMods"  # not on Nexus yet
+    where = f" on [{site}](<{url[0]}>)" if url else ""
     return f"**Released {version}**{where}:\n{changelog_entry(version)}"
 
 
