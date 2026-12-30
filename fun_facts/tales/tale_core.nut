@@ -105,6 +105,11 @@ test("a kill while charmed is recorded as charmed, after the charm as not", func
             local a = t.state.a, b = t.state.b;
             t.state.seen.charmed <- [a.getSkills().hasSkill("effects.charmed"), a.getFlags().get("Charmed")];
             ::Tactical.getNavigator().teleport(b, ::Tales.freeNear(a), null, null, false);
+        },
+        // The original crashes when one dies in flight
+        @(t) !::Tactical.getNavigator().isTravelling(t.state.b),
+        function (t) {
+            local a = t.state.a, b = t.state.b;
             ::FFT.setSurvival(b, false);
             b.setHitpoints(1);
             t.rolls([1], {range = [1, 100]});
