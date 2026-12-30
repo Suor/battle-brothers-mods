@@ -22,7 +22,9 @@ this.cursed_skill <- this.inherit("scripts/skills/skill", {
     }
 
     function curse(_target) {
-        if (!_target.isAlive()) return;
+        if (_target == null || !_target.isAlive()) return;
+        // Bleeding, acid and fire count as his own hits
+        if (_target.getID() == this.getContainer().getActor().getID()) return;
         _target.getSkills().add(this.new("scripts/skills/cursed_effect"));
     }
 

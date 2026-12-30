@@ -31,6 +31,11 @@ None.
 
 ## Fixed
 
+### KB8. A Cursed one cursed himself by bleeding, damage by nobody threw — fixed after 1.4.1
+- Found by reading the code on 2026-12-30, no reports: bleeding, acid and fire count as his own hits,
+  a mortar and a corpse explosion have no attacker.
+- Test: `core::SE-KB8: a Cursed one curses who hurts or misses him, but not himself`
+
 ### KB7. Infinite loading of a battle with a necromancer and a few zombies — fixed after 1.4.1
 - Found by reading the code on 2026-12-30, no reports: a skilled necromancer got a Masterwork zombie
   when none of his zombies was to be quirked. Needs less than 5 of them and about day 75.

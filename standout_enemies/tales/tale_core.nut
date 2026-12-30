@@ -136,3 +136,37 @@ test("SE-KB7: a skilled necromancer of few zombies, none of them quirked", funct
         [1] = {necromancer = ["SkilledNecro"], zombie = [], zombie_good = ["Masterwork"]}
     }, "plans by the number of masterworks");
 });
+
+// BUGS.md KB8
+test("SE-KB8: a Cursed one curses who hurts or misses him, but not himself", function (t) {
+    ::Tales.toughen();
+    local got = t.state.got <- {};
+    yield t.battle({entities = [::Tales.unit("GoblinFighter", "enemies/goblin_fighter")],
+        player = ::Tales.scripted([
+            function (t) {
+                local e = ::Tales.hostiles()[0], skills = e.getSkills(), bros = t.roster();
+                local cursed = @(a) a.getSkills().hasSkill("standout_enemies.effects.cursed");
+                e.getBaseProperties().Hitpoints = 200;
+                skills.update();
+                e.setHitpoints(200);
+                ::StandoutEnemies.applyQuirk(e, ::StandoutEnemies.Quirk.Cursed);
+                local function hurt(_attacker) {
+                    local info = clone ::Const.Tactical.HitInfo;
+                    info.DamageRegular = 3;
+                    info.DamageDirect = 1.0;
+                    info.BodyPart = ::Const.BodyPart.Body;
+                    info.FatalityChanceMult = 0.0;
+                    e.onDamageReceived(_attacker, null, info);
+                }
+                hurt(e);
+                t.state.got.himself <- cursed(e);
+                try { hurt(null); t.state.got.nobody <- "ok"; }
+                catch (ex) { t.state.got.nobody <- ex; skills.m.IsUpdating = false; }
+                hurt(bros[0]);
+                skills.onMissed(bros[1], null);
+                t.state.got.bros <- bros.slice(0, 3).map(cursed);
+            },
+            function () { ::Tales.killAll(); }
+        ])});
+    t.eq(got, {himself = false, nobody = "ok", bros = [true, true, false]}, "who is cursed");
+});
