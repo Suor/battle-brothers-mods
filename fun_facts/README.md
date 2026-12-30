@@ -1,6 +1,6 @@
 # Fun Facts Mod
 
-Keeps some history on your brothers shows it in bro's popups. Shows the same info in obituary popup if bro dies. Currently this is:
+Keeps some history on your brothers shows it in bro's popups. Shows the same info in obituary popup if bro dies or leaves. Currently this is:
 
 - deaths
 - chopped or crushed heads and gutted enemies
@@ -39,7 +39,6 @@ To use built-in russian translation will also need to install [Rosetta][] and th
 
 - hire price of bros hired through events, i.e. the bastard assassin (6000) or the lindwurm slayer (5000)
 - money paid for a tryout
-- injuries from events (brawls, accidents) are not counted
 - surviving a killing blow with a permanent injury counts as a death, think of telling it apart
 - battles entered with a real injury, not just low HP: the battle log's `Start.Injured` already says so, but not which injury, which would make it funnier
 - a bro killed by an enemy after a fellow bro dealt him most of the damage: "Clubbed Some Bro and left him for the wolves", with the killer's name in place of the wolves
