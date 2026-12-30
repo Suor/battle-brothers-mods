@@ -1,7 +1,7 @@
 local def = ::HackflowsPerks <- {
     ID = "mod_hackflows_perks"
     Name = "Hackflow's Perks"
-    Version = "1.6.3"
+    Version = "1.7.0"
     Updates = {
         nexus = "https://www.nexusmods.com/battlebrothers/mods/673"
         github = "https://github.com/Suor/battle-brothers-mods/tree/master/hackflows_perks"
@@ -65,7 +65,7 @@ local Str = ::std.Str, Text = ::std.Text;
 ::include("hackflows_perks/rosetta_ru");
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("stdlib >= 2.0");
+mod.require("stdlib >= 2.7");
 mod.queue(">mod_msu", ">mod_heal_repair_fix", ">mod_reforged", function () {
     if (::Hooks.hasMod("mod_msu")) {
         def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
