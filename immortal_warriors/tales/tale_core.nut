@@ -72,6 +72,8 @@ test("an immortal killed in battle returns his soul to the stash", function (t) 
     t.state.a <- a;
     yield t.battle({spawn = "BanditRaiders", resources = 30, player = function (t) {
         if (!::Tales.inBattle() || ::Tactical.State.isBattleEnded()) return;
+        // Leave shows the loading screen: to no effect, and for good, while the first one is still there
+        if (::LoadingScreen.isVisible()) return;
         local a = t.state.a;
         // Not FatalityType.None: vanilla's isReallyKilled then rolls to survive with a permanent injury
         if (a.isAlive() && a.isPlacedOnMap()) { a.kill(null, null, ::Const.FatalityType.Decapitated); return; }
