@@ -1,3 +1,11 @@
+1.3.1
+- show what Promoted Surgeon fixed on its own line in the level up dialog
+- fixed a promotion staying after loading an older save
+- fixed promoting a rehired follower again
+- fixed Bounty Hunter's promotion (Hardened)
+- fixed promotions lost on load or kept by a replaced follower (Legends 19)
+- fixed a click on a locked slot opening hiring
+
 1.3.0
 - builtin russian translation (req. Rosetta)
 - fixed MSU order request
