@@ -64,7 +64,7 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
   perks were those grown, the tree a random one. Professional and Weapon Master, which give perks by
   the tree, worked wrong. A quarter of the men of level 15 also took a mastery of a foreign weapon.
 - **One roll of enemies' strength for all 24 fights of a seed in bal21**: wins went from 9% to 77% by
-  seed, "too easy" and "too hard" blocks were partly that. Differences are fair, their ± too narrow.
+  seed, "too easy" and "too hard" blocks were partly that. Differences are fair, ± by seeds is the same.
   Lost trees and stars changed nothing seen: 3 wins of 48 with them, 5 without on the same seeds.
 - Rousing valued by what it gives is played 0.2-0.5 times a battle: a horn with it is the same man
   measured twice.
