@@ -93,6 +93,7 @@ test("a thrown net comes back for 6 ammo after the battle", function (t) {
             t.state.during.push([off == null ? null : off.getID(), off == null ? null : off.getAmmo(),
                 skill.isUsable(), e.getSkills().hasSkill("effects.net")]);
         },
+        ::Tales.wait(60),  // the net falls on the target later, it should live till then
         @() ::Tales.killAll()
     ])});
     t.eq(during, [["tool.throwing_net", 0, false, true]], "[offhand, its ammo, usable, target netted] after the throw");
