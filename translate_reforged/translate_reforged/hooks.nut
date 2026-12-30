@@ -2,13 +2,15 @@
 local mh = ::TranslateReforged.mh, _ = ::Rosetta._;
 local Str = ::std.Str, Strings = ::Const.Strings;
 
-// Reforged adds English titles to the names of the game, already Russian
+// Reforged adds English titles to names, those of the game are already Russian
+local titles = [["Al-", "Аль-"], ["Ibn ", "ибн "], ["Sir ", "Сэр "], ["Lord ", "Лорд "]];
+local function retitleOne(_name) {
+    foreach (pair in titles)
+        if (Str.startswith(_name, pair[0])) return pair[1] + _(Str.cutprefix(_name, pair[0]));
+    return _(_name);
+}
 local function retitle(_names) {
-    return _names.map(function (name) {
-        foreach (pair in [["Al-", "Аль-"], ["Ibn ", "ибн "], ["Sir ", "Сэр "], ["Lord ", "Лорд "]])
-            name = Str.replace(name, pair[0], pair[1]);
-        return name;
-    });
+    return _names.map(@(name) Str.join(" ибн ", Str.split(" Ibn ", name).map(retitleOne)));
 }
 foreach (key in ["SouthernNamesLast", "SouthernOfficerTitles", "KnightNames"])
     Strings[key] = retitle(Strings[key]);

@@ -38,6 +38,10 @@ test("titles of Reforged's names are Russian", function (t) {
         t.eq(::Const.Strings[key].filter(@(_, n) n.find("Sir") != null), []);
     }
     t.eq(::Const.Strings.SouthernNamesLast.find("Ibn Хасан"), null);
+    // The names Reforged adds are translated too, "Al-Munir"
+    local latin = regexp("[A-Za-z]");
+    foreach (key in ["SouthernNamesLast", "SouthernOfficerTitles", "KnightNames"])
+        t.eq(::Const.Strings[key].filter(@(_, n) latin.search(n) != null), [], key);
     t.eq(::Const.Strings.RF_KnightAnointedNames.filter(@(_, n) n.find("Лорд ") != 0), []);
     t.eq(::Const.Strings.BanditLeaderNames.find("Разбойный барон"), null);
 });
