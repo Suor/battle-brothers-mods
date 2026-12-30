@@ -1,8 +1,12 @@
-NEXT
+1.3.0
+- count injuries from events, potions and before hiring
+- count medicine spent on permanent injuries (Pandora's Hobby)
 - show bros who left in the obituary
 - fixed kills marked charmed after the charm is gone
 - fixed breaking translation of other mods
 - fixed part of the costs tooltip left untranslated
+Compatibility:
+- requires Modern Hooks instead of Adam's modhooks
 
 1.2.1
 - Legends 20 support: training hall lessons counted again
