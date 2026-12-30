@@ -48,6 +48,10 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
   blows.
 - The trance at half fatigue did nothing in vanilla: weapon skills overwrite the multiplier set
   through MSU. It has to be done in `getFatigueCost`.
+- **A thrower without a horn drew his sword on the first turn and ran at the foes alone**, all
+  throwers before bal21 did if they had one: the gain of a horn over the same man is overstated in
+  bal8-14. A free throw by Reforged's Opportunist froze his turn, too. Both fixed in `bard-ai`.
+- Throws are counted for the first bundle only, a new one has skills of its own.
 - An old series left running took half of the cores: stop it by pid before a new one.
 - An AI tuned on some seeds gains less on others: a tuned value is checked on new ones.
 
