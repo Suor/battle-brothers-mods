@@ -1,7 +1,7 @@
 # Proper Bard: log of balance simulations
 
-Read it before a new series, add a row after. Rules are in `simulations.md`. Raw results and stands
-are in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
+Read it before a new series, add a row after. Rules are in the workshop's `docs/simulations.md`. Raw
+results and stands are in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
 
 ## Setups to use
 
@@ -60,6 +60,9 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
   show. The enemies' resources were raised by the wins of each fight, aiming at a half.
 - **The next 4 were too hard**, 23% won: resources were guessed from one point, while +15-25% of
   them turns 90% of wins into 10%. Take the middle between two measured strengths, by each fight.
+- **bal21's men lost their perk trees and stars between growing and fighting**: stats, traits and
+  perks were those grown, the tree a random one. Professional and Weapon Master, which give perks by
+  the tree, worked wrong. A quarter of the men of level 15 also took a mastery of a foreign weapon.
 - Rousing valued by what it gives is played 0.2-0.5 times a battle: a horn with it is the same man
   measured twice.
 - An old series left running took half of the cores: stop it by pid before a new one.
