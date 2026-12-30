@@ -36,7 +36,7 @@ Wins %, ± is about 6 at 275-336 battles a setup.
 | 12-30 | bal21, 4 easy blocks | Vibe men, 11 and 15 | 96 | - | horn hybrid 86 (without the horn 72), lute 82, lute and Rousing 86, thrower 81, horn thrower 77, horn swordsman 75-82, pike 78, shield 77 |
 | 12-30 | bal21, 4 hard blocks | Vibe men, 11 and 15, no Bash on the lute | 96 | - | horn hybrid 25 (without the horn 23), lute 26, lute and Rousing 24, thrower 20, horn thrower 20, horn swordsman 19-23, pike 21, shield 28 |
 | 12-30 | bal21, 10 even blocks | the same | 240 | - | horn hybrid 48 (without the horn 39), lute 44, lute and Rousing 44, thrower 44, horn thrower 46, horn swordsman 40-42, pike 42, shield 42 |
-| 12-30 | bal21, all three | the same | 432 | - | gains: horn to a hybrid +9±5, to a thrower -1±4; lute over pike +3±4; horn swordsman over shield -3±4; honest Rousing +1±3 |
+| 12-30 | bal21, all three | the same | 432 | - | gains: horn to a hybrid +9±5, to a thrower -1±4; lute over pike +3±4; horn swordsman over shield -3±4; honest Rousing +1±3; the swordsman: "no walking to a foe if the song is worth more" -2±4.5 (`man` over `manW`), never walking to melee +2±4 (`manH` over `man`) |
 
 Between series numbers aren't compared: companies, enemies and the AI differ.
 
