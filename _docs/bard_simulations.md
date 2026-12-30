@@ -13,7 +13,12 @@ are in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
 - Baselines: nobody, a pike for the second row, a sword and shield for the first, the same thrower
   or hybrid without a horn.
 - Music taken in all. Reforged gives Recover to everybody, no perk is spent on it there.
-- What matters most: Reforged with The Rogue Vibe, vanilla next.
+- **Balanced now: Reforged with The Rogue Vibe only**, levels 11 and 15. Men are grown by its own
+  level-up cards, a perk is taken only from those offered (`bal21/grow.nut`, dumped to `men.nut`).
+  Bards are minstrels, a baseline is the same man without Music and Rousing: another perk offered
+  at that level instead.
+- Rousing: two AIs, one plays it for foes in reach the +30 Initiative overtakes, Dodge and
+  Overwhelm, the other just takes turns with the song.
 
 ## Series
 
@@ -43,6 +48,7 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
   blows.
 - The trance at half fatigue did nothing in vanilla: weapon skills overwrite the multiplier set
   through MSU. It has to be done in `getFatigueCost`.
+- An old series left running took half of the cores: stop it by pid before a new one.
 - An AI tuned on some seeds gains less on others: a tuned value is checked on new ones.
 
 ## Before a long run
