@@ -54,19 +54,15 @@ regression test green. Test ids `HP-KB<n>` are entry <n>.
   Force. Only the tooltip text is lost: Sato's `lone_wolf_effect` hook (10%, 2 tiles) still applies, so the tree
   describes the vanilla perk. Appending to the rows instead of inserting would avoid it.
 
-### HP1. Full Force never reaches Reforged's "large" perk group — low (new)
-- Test: `reforged::HP1: perks are added to Reforged's perk groups`
-- Observed: `groups the mod targets that Reforged lacks: expected [], got ["pg.rf_large"]`.
-- Cause: `hackflows_perks/scripts/!mods_preload/mod_hackflows_perks.nut:146` maps `"pg.rf_large"`,
-  which Reforged 0.8.18 and 0.9.3 don't have; the wrapper of `PerkGroups.add` just never sees it, silently.
-- Still fails on Reforged 0.9.3 (and with Hardened 1.26.3), 2026-11-12, the same way. The rest of the Reforged suite
-  passes.
-
 ### Potential re-adds overflowing perks at the wrong tier — noticed, not tested
 - `perk_hackflows_potential.addPerkTrees` (copied from Reforged's Realized Potential) re-adds
   overflowing perks with `tier = i + 1` where `i` is the perk's position in the row, not the row.
 
 ## Fixed
+
+### HP1. Full Force never reached Reforged's "Large" perk group — fixed in 1.7.0 (`b15f057`)
+- Reforged renamed the group to Tough, `pg.rf_tough`; the mod still named `pg.rf_large`.
+- Test: `reforged` checks that Reforged has every group the mod adds perks to.
 
 ### KB3. Crash under vanilla (no Reforged): `the index 'perk.rf_promised_potential' does not exist` — fixed in 1.6.3 ("fixed the mod not working under vanilla"; 1.6.2 also says "fixed occasional crash")
 - Source: Nexus posts https://www.nexusmods.com/battlebrothers/mods/673?tab=posts&jump_to_comment=166860625 (2026-03-16), ...=173892969 (2026-08-15)
