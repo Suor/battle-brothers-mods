@@ -16,7 +16,9 @@
     if (old != null) items.unequip(old);
     items.equip(::ACT.collar(_type));
     _bro.getSkills().getSkillByID("actives.unleash_companion").onUse(_bro, _tile);
-    return _tile.getEntity();
+    local e = _tile.getEntity();
+    e.setDiscovered(true);  // players unleash in sight only, the test's tiles may be out of it
+    return e;
 }
 
 // Feasts once with _actor (Gruesome Feast on its own tile, as the AI uses it); the growth shows
