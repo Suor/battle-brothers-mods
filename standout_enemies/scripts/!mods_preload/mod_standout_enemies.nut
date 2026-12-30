@@ -276,9 +276,9 @@ Quirk = se.Quirk <- {
             // TODO: nomads/bandits
             Mod.ensureHelmet(e, ["open_leather_cap", "full_leather_cap"], 60);
 
-            // Ensure not using a crossbow
-            local weapon = Mod.getWeapon(e);
-            if (!weapon || weapon.m.ID.find("crossbow") != null) {
+            // Ensure not using a crossbow, a zombie bites only with an empty hand
+            local weapon = Mod.getWeapon(e), isZombie = e.getFlags().has("zombie_minion");
+            if (!isZombie && (!weapon || weapon.m.ID.find("crossbow") != null)) {
                 local bow = Mod.isSouthern(e) ? "oriental/composite_bow" : "hunting_bow";
                 Mod.setWeapon(e, [bow]);
             }

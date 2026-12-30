@@ -31,6 +31,10 @@ None.
 
 ## Fixed
 
+### KB9. A Quickshot risen without a weapon got a bow and couldn't attack — fixed after 1.4.1
+- Found by reading the code on 2026-12-30, no reports: a zombie bites only with an empty hand.
+- Test: `corpses::SE-KB9: a Quickshot gets a bow, but not when he rises`
+
 ### KB8. A Cursed one cursed himself by bleeding, damage by nobody threw — fixed after 1.4.1
 - Found by reading the code on 2026-12-30, no reports: bleeding, acid and fire count as his own hits,
   a mortar and a corpse explosion have no attacker.

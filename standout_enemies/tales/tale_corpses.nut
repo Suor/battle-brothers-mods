@@ -183,3 +183,31 @@ test("Agile left of wolfriders are as strong as made Agile once", function (t) {
     t.eq(got, {goblin_fighter = same, wolf = same},
         "an heir of an Agile one vs one made Agile once");
 });
+
+// BUGS.md KB9: a zombie bites only with an empty hand
+test("SE-KB9: a Quickshot gets a bow, but not when he rises", function (t) {
+    local got = t.state.got <- {}, units = [];
+    for (local i = 0; i < 2; i++)
+        units.push(::Tales.unit("BanditMarksman", "enemies/bandit_marksman"));
+    yield t.battle({entities = units, player = ::Tales.scripted([
+        function (t) {
+            local weapon = function (e) {
+                local item = e.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+                return item && item.getID();
+            }
+            foreach (i, e in ::Tales.hostiles()) {
+                local items = e.getItems(), row = t.state.got[i ? "crossbow" : "unarmed"] <- {};
+                items.clear();
+                if (i) items.equip(::new("scripts/items/weapons/crossbow"));
+                ::StandoutEnemies.applyQuirk(e, ::StandoutEnemies.Quirk.Quickshot);
+                row.alive <- weapon(e);
+                local risen = raise(e);
+                row.risen <- weapon(risen);
+                row.bites <- risen.getSkills().getSkillByID("actives.zombie_bite").isUsable();
+            }
+        },
+        function () { ::Tales.killAll(); }
+    ])});
+    local shot = {alive = "weapon.hunting_bow", risen = null, bites = true};
+    t.eq(got, {unarmed = shot, crossbow = shot}, "weapons alive and risen");
+});
