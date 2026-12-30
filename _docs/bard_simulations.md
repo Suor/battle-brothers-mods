@@ -1,0 +1,51 @@
+# Proper Bard: log of balance simulations
+
+Read it before a new series, add a row after. Rules are in `simulations.md`. Raw results and stands are
+in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
+
+## Setups to use
+
+- **Horn: a hybrid or a thrower**, a sword in the bag. In the first row a horn man with a sword and no
+  shield gains little, so he never stands for "the horn". If measured, he is a man for it: high Melee
+  Defense, and the AI keeps him out of the thick of it.
+- **Lute**: second row, a sword in the bag.
+- **Drum**: second row, a sword in the bag.
+- Baselines: nobody, a pike for the second row, a sword and shield for the first, the same thrower or
+  hybrid without a horn.
+- Music taken in all. Reforged gives Recover to everybody, no perk is spent on it there.
+- What matters most: Reforged with The Rogue Vibe, vanilla next.
+
+## Series
+
+Wins %, ± is about 6 at 275-336 battles a setup.
+
+| Date | Dir | Company | Battles a setup | Vanilla | Reforged |
+| --- | --- | --- | --- | --- | --- |
+| 12-25 | balance | hand-set stats, level 6 | 280 | nobody 35, pike 47, lute 49, banner 52, Rally 60 | - |
+| 12-26 | bal5 | same | 275 | pike 49, lute 58, lute and Rousing 61, Rally 65 | - |
+| 12-26 | bal8-11 | same | 275 / 375 | horn thrower 65, lute 61-63, horn hybrid 58, horn swordsman 52, thrower 43-51, hybrid 49, swordsman 47 | Rally 70, lute 64-66, horn thrower 60-63, horn hybrid 59, horn swordsman 56, pike 54, thrower 52, hybrid 52, swordsman 52 |
+| 12-29 | bal13 | same | 264 / 359 | lute 64, pike 55, drum 49, drum and trance 51 | lute 70, pike 60, drum 50, drum and trance 57 |
+| 12-29 | bal14 | same | 264 / 358 | horn hybrid 63, horn swordsman 59, shield 49 | horn hybrid 64, horn swordsman 57, shield 56 |
+| 12-29 | bal16 | grown by levels, 8 and 11 | 336 | lute 53, pike 48, trance 42, drum 40 | pike 49, lute 48, trance 42, drum 37 |
+| 12-30 | bal17, bal19 | same, songs AI of `bard-ai` | 336 | lute 60, horn swordsman 52, pike 50, shield 48, trance 45, drum 43, nobody 38 | lute 52, pike 48, shield 45, trance 44, horn swordsman 43, drum 36, nobody 36 |
+
+Between series numbers aren't compared: companies, enemies and the AI differ.
+
+## Mistakes made
+
+- **Rousing on lute and horn was never measured before bal20**: the AI played it 0.02-0.06 times a battle,
+  only to shake something off, never for the Initiative. "No gain from Rousing" is void.
+- **bal17 and bal19 took the horn by a swordsman**, though bal8-11 had shown a thrower gains more.
+- **Reforged men of level 11 spent a perk on Recover** in bal16-19.
+- **"Blows made" counted hits**: a skill's `use` returns false on a miss. Wins are not affected.
+- **Average fatigue of the company hides the tired**: the back row and two-handers are fresh while men
+  with shields end turns at 70-80%. Look by role, at the end of a turn, and at missed second blows.
+- The trance at half fatigue did nothing in vanilla: weapon skills overwrite the multiplier set through
+  MSU. It has to be done in `getFatigueCost`.
+- An AI tuned on some seeds gains less on others: a tuned value is checked on new ones.
+
+## Before a long run
+
+1. The setups are the best known from the table above.
+2. In a few battles count what the setup is for: songs of each kind, throws, blows.
+3. Watch one with `--watch`, see the men's screens.

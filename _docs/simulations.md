@@ -1,5 +1,7 @@
 # Balance simulations
 
+Before a series read the log of the past ones, after it add a row: `bard_simulations.md`.
+
 The same battle many times under Autopilot, with one man of the company differing: who wins more.
 Run in bbtales' engine (`--env engine`), the result a table of setups ("arms") with wins, ± and what
 the man did.
