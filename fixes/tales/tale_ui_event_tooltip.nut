@@ -18,7 +18,7 @@ local function catchTip(t) {
 }
 
 test("a sellsword leaving for a better deal shows his tooltip", function (t) {
-    local bro = t.roster()[0];
+    local bro = t.roster()[0], id = bro.getID();
     ::Tales.Autoplay = false;
     local ev = ::World.Events.getEvent("event.sellsword_gets_better_deal");
     ev.m.Sellsword = bro;
@@ -31,7 +31,8 @@ test("a sellsword leaving for a better deal shows his tooltip", function (t) {
 
     local link = "img[src*=kills] + .text .msu-nested-tooltip-source";
     yield t.untilJs("$('" + link + "').length > 0");
-    t.eq([::Tales.byId(bro.getID()), ::Tactical.getEntityByID(bro.getID())], [null, null], "gone");
+    t.eq([::Tales.byId(id), ::Tactical.getEntityByID(id)], [null, null], "gone");
+    bro.getID = @() 1969629218;  // in the original a gone bro's id is read from freed memory
     catchTip(t);
     t.hover(link);
     yield t.untilJs("window.fxTip !== undefined");
