@@ -3,7 +3,7 @@ local def = ::HackFixes <- {
     Name = "Hackflow's Fixes"
     Version = "0.5.0"
     Updates = {
-        nexus = "https://www.nexusmods.com/battlebrothers/mods/..."
+        nexus = "https://www.nexusmods.com/battlebrothers/mods/1397"
         github = "https://github.com/Suor/battle-brothers-mods/tree/master/fixes"
         tagPrefix = "fixes-"
     }
@@ -35,7 +35,7 @@ mod.queue(">mod_msu", function () {
         def.msu <- ::MSU.Class.Mod(def.ID, def.Version, def.Name);
 
         local msd = ::MSU.System.Registry.ModSourceDomain, upd = def.Updates;
-        // def.msu.Registry.addModSource(msd.NexusMods, upd.nexus);
+        def.msu.Registry.addModSource(msd.NexusMods, upd.nexus);
         if ("GitHubTags" in msd) {
             def.msu.Registry.addModSource(msd.GitHubTags, upd.github, {Prefix = upd.tagPrefix});
             def.msu.Registry.setUpdateSource(msd.GitHubTags);
