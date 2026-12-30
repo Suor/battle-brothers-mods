@@ -1,9 +1,7 @@
 1.7.0
-- Promised Potential in vanilla: replaces Student in vanilla, only for paupers
-- Vanilla: Rising Potential cures an injury or a bad trait, Realized Potential grants a perk point
-- Reforged: Rising Potential cures a permanent injury, grants a weapon perk group if none
-- show what Potential cured or unlocked on level up
-- fixed Full Force missing under Reforged, which renamed its perk group
+- Promised Potential works in vanilla too, paupers get it in place of Student
+- Rising Potential also cures a permanent injury, the level up dialog shows it
+- fixed Full Force missing under Reforged
 Compatibility:
 - requires stdlib 2.7+
 
