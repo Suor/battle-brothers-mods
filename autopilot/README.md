@@ -51,9 +51,10 @@ Plays nice with:
 - Swifter
 - Reforged (most active skills are used)
 - Legends (many skills used, many not)
-- Hardened
+- Hardened (plays the lute)
 - [Proper Necromancer][necro] (uses Raise Undead and Possess)
 - [Proper Druid][druid] (summon, entangle and regrowth)
+- Proper Bard (plays the lute, horn and drums)
 - Accessory Companions (including Legends)
 - Pandora's Hobby (new skills work)
 - North Expansion (beat the drums)
@@ -92,8 +93,10 @@ Aside from better compatibility my modifications to auto bros behavior include:
 - bandage, free and wake allies
 - melee bros shoot a bow or sling from the bag
 - badly wounded bros stay back while others can fight
+- archers rotate out of melee
+- guests of a contract fight too, unarmed ones keep safe
 - equip a net or a shield from bag (completely new behaviors)
-- swap for a new quiver from the bag
+- swap for a new quiver or bundle of javelins from the bag
 - much better Raise Undead behavior
 - better ranged target selection (no more shooting at geists)
 - mind spent fatigue more when thinking of using shield wall, split shield, adrenaline, rotation, knock back and disengage
@@ -105,6 +108,7 @@ Aside from better compatibility my modifications to auto bros behavior include:
     - do not be afraid of throwing over the shoulder of an ally
     - do not move next to an ally to protect him, i.e. like a melee bro
     - account for missile diversion properly
+    - step to where there is a clear throw
 - some hotkeys added
 
 Support some skills from third-party mods:

@@ -1,10 +1,21 @@
-NEXT
+3.3.0
+- control guests of a contract too, unarmed ones keep safe
+- throw javelins better: draw a second bundle, step to a clear throw, mind allies near a foe less
+- unleash dogs before the lines meet when outnumbered
+- draw a bow or crossbow as a melee bro only with someone to shoot
 - rotate archers out of melee
-- compat with Non-Human Recruits and NgGH Magic Origins
+Compat:
+- support Proper Bard: play various music with lute, horn and drums
+- play lute in Hardened
+- support Non-Human Recruits and NgGH Magic Origins
+- Sprint only to attack the same turn (Reforged)
+- fixed AI skipping some of its choices with a net in the bag (Reforged)
 Fixes:
-- fixed losing a bag item a bro can't equip
-- fixed badly wounded bros idling when foes can't come
 - draw a loaded crossbow when out of bolts
+- fixed losing a bag item a bro can't equip
+- fixed a rare battle hang on uneven ground, a vanilla bug
+- fixed badly wounded bros idling when foes can't come
+- fixed battle hanging when a dog's owner bleeds out
 
 3.2.0
 - taunt foes off weaker allies
