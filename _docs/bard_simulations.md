@@ -1,17 +1,17 @@
 # Proper Bard: log of balance simulations
 
-Read it before a new series, add a row after. Rules are in `simulations.md`. Raw results and stands are
-in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
+Read it before a new series, add a row after. Rules are in `simulations.md`. Raw results and stands
+are in `bard/gfx/bard/_gen/sims/` (not in git), a series is a `bal*` dir there.
 
 ## Setups to use
 
-- **Horn: a hybrid or a thrower**, a sword in the bag. In the first row a horn man with a sword and no
-  shield gains little, so he never stands for "the horn". If measured, he is a man for it: high Melee
-  Defense, and the AI keeps him out of the thick of it.
+- **Horn: a hybrid or a thrower**, a sword in the bag. In the first row a horn man with a sword and
+  no shield gains little, so he never stands for "the horn". If measured, he is a man for it: high
+  Melee Defense, and the AI keeps him out of the thick of it.
 - **Lute**: second row, a sword in the bag.
 - **Drum**: second row, a sword in the bag.
-- Baselines: nobody, a pike for the second row, a sword and shield for the first, the same thrower or
-  hybrid without a horn.
+- Baselines: nobody, a pike for the second row, a sword and shield for the first, the same thrower
+  or hybrid without a horn.
 - Music taken in all. Reforged gives Recover to everybody, no perk is spent on it there.
 - What matters most: Reforged with The Rogue Vibe, vanilla next.
 
@@ -33,15 +33,16 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
 
 ## Mistakes made
 
-- **Rousing on lute and horn was never measured before bal20**: the AI played it 0.02-0.06 times a battle,
-  only to shake something off, never for the Initiative. "No gain from Rousing" is void.
+- **Rousing on lute and horn was never measured before bal20**: the AI played it 0.02-0.06 times a
+  battle, only to shake something off, never for the Initiative. "No gain from Rousing" is void.
 - **bal17 and bal19 took the horn by a swordsman**, though bal8-11 had shown a thrower gains more.
 - **Reforged men of level 11 spent a perk on Recover** in bal16-19.
 - **"Blows made" counted hits**: a skill's `use` returns false on a miss. Wins are not affected.
-- **Average fatigue of the company hides the tired**: the back row and two-handers are fresh while men
-  with shields end turns at 70-80%. Look by role, at the end of a turn, and at missed second blows.
-- The trance at half fatigue did nothing in vanilla: weapon skills overwrite the multiplier set through
-  MSU. It has to be done in `getFatigueCost`.
+- **Average fatigue of the company hides the tired**: the back row and two-handers are fresh while
+  men with shields end turns at 70-80%. Look by role, at the end of a turn, and at missed second
+  blows.
+- The trance at half fatigue did nothing in vanilla: weapon skills overwrite the multiplier set
+  through MSU. It has to be done in `getFatigueCost`.
 - An AI tuned on some seeds gains less on others: a tuned value is checked on new ones.
 
 ## Before a long run
