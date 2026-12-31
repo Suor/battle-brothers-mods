@@ -303,3 +303,19 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: the turn of a tired archer never ends, "No good tile in range" repeats in the log.
 - Worked around: Autopilot (`autopilot/autopilot/fixes.nut`), test
   `autopilot/tales/tale_walk_fatigue.nut`.
+
+## V26. One rising from the dead isn't known to AI, and others act before he is up
+
+- `actor.riseFromGround` (`entity/tactical/actor.nut:699-712`) makes him no target for the second he
+  rises. `strategy.compileKnownOpponents` (`ai/tactical/strategy.nut:540`) skips such ones and runs
+  as a turn starts, so whose turn begins within that second doesn't know him till the next one. The
+  first of a round starts his turn before the dead of that round have come at all.
+- As a round starts the game shows each rise and waits (`tactical_entity_manager.nut:924`), but AI
+  may begin to think with the last ones still to come, if the camera is slow. A necromancer raises
+  with no camera and no wait (`skills/actives/raise_undead.nut:63`,
+  `raise_all_undead_skill.nut:60`), a schrat's saplings come so too: the player and foes hidden from
+  him act at once, others look around for 0.9 s first.
+- Off the screen a rise ends only when the camera gets there, `onRender` ends it: he can't be
+  attacked till then.
+- Shows as: one whose turn begins then doesn't go for the raised that turn.
+- Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`), test `autopilot/tales/tale_raised.nut`.

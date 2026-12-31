@@ -386,6 +386,65 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
     }
 })
 
+// One rising from the ground is no target for a second, so AI doesn't know him, while others act.
+// He is a foe from the start now, and nobody starts to act nor is given orders till all are up.
+mod.hook("scripts/camera/tactical_camera_director", function (q) {
+    // By time, not by IsRaising: off the screen it lasts till he is drawn
+    q.m.autopilot_RisingTill <- 0.0;
+    q.autopilot_isRising <- @() ::Time.getVirtualTimeF() < this.m.autopilot_RisingTill;
+    q.autopilot_isToRise <- function () {
+        foreach (e in this.m.Events)
+            if (e.State != ::Const.Tactical.CameraEventState.WaitOnFinalization
+                && typeof e.Tag == "table" && "IsResurrectable" in e.Tag) return true;
+        return false;
+    }
+})
+mod.hook("scripts/entity/tactical/actor", function (q) {
+    q.riseFromGround = @(__original) function (_speedMult = 1.0) {
+        __original(_speedMult);
+        if (this.m.IsRaising) this.m.IsAttackable = true;
+        local camera = ::Tactical.CameraDirector;
+        if (this.getTile().IsVisibleForPlayer)
+            camera.m.autopilot_RisingTill = ::Math.maxf(camera.m.autopilot_RisingTill,
+                ::Time.getVirtualTimeF() + ::Const.Combat.ResurrectAnimationTime * _speedMult);
+        // Foes are looked for as a turn starts, the first of a round has started his
+        local all = ::Tactical.TurnSequenceBar.getCurrentEntities();
+        local agent = all.len() == 0 ? null : all[0].getAIAgent();
+        if (agent != null) agent.getStrategy().compileKnownOpponents();
+    }
+})
+mod.hook("scripts/ai/tactical/agent", function (q) {
+    q.m.autopilot_IsActing <- false;
+    q.think = @(__original) function (_evaluateOnly = false) {
+        if (!::Tactical.CameraDirector.autopilot_isToRise()) __original(_evaluateOnly);
+    }
+    q.evaluate = @(__original) function (_entity) {
+        this.m.autopilot_IsActing = false;
+        __original(_entity);
+    }
+    // False is "not done yet", he is asked again the next frame
+    q.execute = @(__original) function (_entity) {
+        if (!this.m.autopilot_IsActing
+            && ::Tactical.CameraDirector.autopilot_isRising()) return false;
+        this.m.autopilot_IsActing = true;
+        return __original(_entity);
+    }
+})
+mod.hook("scripts/states/tactical_state", function (q) {
+    q.isInputLocked = @(__original) function () {
+        return __original() || ::Tactical.CameraDirector.autopilot_isRising();
+    }
+})
+// The buttons don't ask if the input is locked
+mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar", function (q) {
+    foreach (name in ["onNextTurnButtonPressed", "onWaitTurnButtonPressed",
+            "onEndTurnAllButtonPressed", "onWaitTurnAllButtonPressed",
+            "onShieldWallButtonPressed", "onIgnoreButtonPressed"])
+        q[name] = @(__original) function () {
+            if (!::Tactical.CameraDirector.autopilot_isRising()) __original();
+        }
+})
+
 local function getBound(_actor, _index) {
     local result = _actor[_index];
     if (typeof result == "function") result = result.bindenv(_actor);
