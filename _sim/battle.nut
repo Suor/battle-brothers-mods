@@ -8,16 +8,30 @@
         Ghosts = "Zombies", UndeadArmy = "Undead",
         Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
         Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
-        NomadRaiders = "OrientalBandits"},
+        NomadRaiders = "OrientalBandits", BanditCamp = "Bandits"},
+    // Who sits in a camp to be stormed, as in the contract to drive brigands away
+    Camps = {BanditCamp = "BanditDefenders"},
+    // As the game has it for a bandits' camp on the world map
+    function camp(_p) {
+        local place = clone ::Const.Tactical.LocationTemplate;
+        place.Template = ["tactical.human_camp", null];
+        place.Fortification = ::Const.Tactical.FortificationType.Palisade;
+        place.CutDownTrees = true;
+        place.OwnedByFaction = _p.Entities[0].Faction;
+        _p.LocationTemplate = place;
+        _p.IsAttackingLocation = true;
+        _p.CombatID = "LocationBattle";
+    },
     function party(_b) {
         // Each battle rolls its party by itself: the roll of resources moves wins a lot
         if (_b.party == "Thugs") return ::Tales.thugs(_b.res);
         ::Math.seedRandom(_b.seed);
         local type = ::Const.FactionType[this.Factions[_b.party]];
+        local list = _b.party in this.Camps ? this.Camps[_b.party] : _b.party;
         local faction = ::World.FactionManager.getFactionOfType(type).getID();
         for (local i = 0; i < 100; i++) {
             local into = [];
-            ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[_b.party], _b.res,
+            ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[list], _b.res,
                 faction);
             if (!("with" in _b)) return into;
             foreach (u in into) if (u.Script.find(_b["with"]) != null) return into;
@@ -81,7 +95,7 @@
         t.state.sim.restore <- ::Tales.catchErrors(t.state.sim.errors);
         local wait = t.battle({entities = units, faction = this.Factions[_b.party],
             terrain = "tactical." + _b.land, seed = _b.seed,
-            enemyAttacks = _b.by == "theirs",
+            enemyAttacks = _b.by == "theirs", setup = _b.party in this.Camps ? this.camp : null,
             maxFrames = 200000, player = function () {
                 if (!::Tales.inBattle()) return;
                 // The same men, foes and map, other rolls. Not after the loading screen: it goes

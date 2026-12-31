@@ -32,6 +32,7 @@ KINDS = {
     "start": {"BanditRoamers": (120, 170, 215, 230),
               "BanditDefenders": (120, 170, 215, 230), "BanditRaiders": (120, 170, 215, 230)},
     "bandits": {"BanditRaiders": (380, 530, 740), "BanditBoss": (380, 530, 740)},
+    "camp": {"BanditCamp": (350, 490, 680, 110, 155, 200, 215)},
     "barbarians": {"Barbarians": (440, 620, 785)},
     "orcs": {"OrcRaiders": (330, 460, 615)},
     "goblins": {"GoblinRaiders": (360, 505, 615)},
@@ -51,9 +52,11 @@ WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
-levels_of = lambda kind: LEVELS if kind in KINDS and kind != "start" else DAYS
+levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else
+                          LEVELS if kind in KINDS and kind != "start" else DAYS)
 COMPANIES = 14
 SIDES = ["ours", "theirs"]  # who came on whom on the world map
+sides_of = lambda kind: ["ours"] if kind == "camp" else SIDES
 # What the game itself makes of the first bandits: resources of the party of "Follow the Tracks",
 # "Drive off Brigands" and of roamers, and how our strength scales them by day on Expert
 OWN = {"BanditRaiders": 80, "BanditDefenders": 110, "BanditRoamers": 85}
@@ -295,12 +298,12 @@ class Bank:
             yield
 
     def even(self, n=None):
-        """The first n even battles of each kind, half of them by each side, all kinds in turn."""
+        """The first n even battles of each kind, by each side alike, all kinds in turn."""
         out = [[b for b in self.all.values()
                 if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
                 and b["land"] in self.lands and b["level"] in self.levels
-                and b["id"] not in self.skip][:half(n)]
-               for k in self.kinds for by in SIDES]
+                and b["id"] not in self.skip][:share(n, k)]
+               for k in self.kinds for by in sides_of(k)]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
 
     def fought(self):
@@ -356,8 +359,8 @@ class Bank:
             for b, r in Bank(argparse.Namespace(**{**vars(self.args), "check": False})).fought()]
         while True:
             have = collections.Counter((b["kind"], b["by"]) for b in self.even())
-            short = {k: half(n) - have[k] for k in itertools.product(self.kinds, SIDES)
-                     if have[k] < half(n)}
+            short = {(k, by): share(n, k) - have[k, by] for k in self.kinds for by in sides_of(k)
+                     if have[k, by] < share(n, k)}
             if self.part == "own":
                 for k, m in short.items():
                     self.propose(*k, m, {})
@@ -387,7 +390,7 @@ class Bank:
             say("  even: " + ", ".join(f"{k} {have[k]}" for k in self.kinds))
 
 
-half = lambda n: None if n is None else (n + 1) // 2
+share = lambda n, kind: None if n is None else math.ceil(n / len(sides_of(kind)))
 
 
 def say(what):
