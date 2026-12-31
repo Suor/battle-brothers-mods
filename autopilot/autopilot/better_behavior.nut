@@ -107,6 +107,22 @@ mod.hook("scripts/ai/tactical/behaviors/ai_switchto_melee", function (q) {
         if (::Autopilot.isInstrument(items.getItemAtSlot(::Const.ItemSlot.Mainhand))) return held ? score : ::Const.AI.Behavior.Score.Zero;
         if (held || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || _entity.getCurrentProperties().IsStunned
             || _entity.getActionPoints() < ::Const.Tactical.Settings.SwitchItemAPCost) return score;
+        // Vanilla keeps a bow with an empty quiver till a foe is adjacent
+        if (score == 0 && ::std.Table.get(_entity.m._autopilot, "lastStand")
+            && _entity.isArmedWithRangedWeapon()) {
+            local main = items.getItemAtSlot(::Const.ItemSlot.Mainhand), best = null, bestScore = 0;
+            foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag)) {
+                if (!item.isItemType(::Const.Items.ItemType.MeleeWeapon)
+                    || !items.isActionAffordable([main, item])) continue;
+                local worth = getWeaponScore(item);
+                if (worth > bestScore) { best = item; bestScore = worth; }
+            }
+            if (best != null) {
+                m.WeaponToEquip = best;
+                return ::Const.AI.Behavior.Score.SwitchToMelee
+                    * getProperties().BehaviorMult[m.ID];
+            }
+        }
         foreach (item in items.getAllItemsAtSlot(::Const.ItemSlot.Bag))
             if (::Autopilot.isInstrument(item) && "_apPutAway" in item.m) {
                 this.m.WeaponToEquip = item;

@@ -10,9 +10,13 @@ local function wounded(_bro) {
     local max = hpMax + head * _bro.getArmorMax(B.Head) + body * _bro.getArmorMax(B.Body);
     return now < low * max;
 }
+local function isShooter(_bro) {
+    return "_autopilot" in _bro.m && _bro.m._autopilot.ranged && !_bro.m._autopilot.throwing;
+}
 // Badly wounded bros don't approach enemies while some other bro is fit to hold the line in melee.
 // Stops at the first fit one, so it's all the bros only when all are wounded.
 local function holdsLine(_bro) {
+    if (isShooter(_bro)) return false;  // even with a sword drawn
     local main = _bro.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
     return _bro.isArmedWithMeleeWeapon() && _bro.getIdealRange() == 1
         && !::Autopilot.isInstrument(main);
@@ -65,15 +69,16 @@ local function lineHeld(_bro, _allies) {
             && holdsLine(a) && !wounded(a)) return true;
     return false;
 }
-local function isCareful(_bro, _allies) {
-    if (!::Autopilot.conf("playSafe")) return false;
-    if (!wounded(_bro)) return false;
-    if (lineHeld(_bro, _allies)) return true;
-    local fight = engaged(_bro);
+// No line to stand behind, and the foes won't come or already have: everyone fights
+local function nobodySafe(_bro, _allies) {
+    if (lineHeld(_bro, _allies)) return false;
+    if (engaged(_bro)) return true;
     foreach (a in _allies)
-        if (::std.Util.isKindOf(a, "player") && engaged(a)) fight = true;
-    // No line to stand behind: let the foes come rather than charge them
-    return !fight && !foeDefends() && !foesStay();
+        if (::std.Util.isKindOf(a, "player") && engaged(a)) return true;
+    return foeDefends() || foesStay();
+}
+local function isCareful(_bro, _allies) {
+    return ::Autopilot.conf("playSafe") && wounded(_bro) && !nobodySafe(_bro, _allies);
 }
 
 mod.hook("scripts/entity/tactical/player", function (q) {
@@ -134,6 +139,10 @@ mod.hook("scripts/entity/tactical/player", function (q) {
                 foreach (id in [ID.EngageMelee, ID.AP_StepNHit, ID.AP_Leap])
                     m.Properties.BehaviorMult[id] = 0.0;
             }
+            // Nothing to shoot, and no one is left to keep him from the foes
+            mode.lastStand <- isShooter(m.Actor) && !minstrel && !::Autopilot.canShoot(m.Actor)
+                && nobodySafe(m.Actor, m.KnownAllies);
+            if (mode.lastStand && !mode.careful) m.Properties.BehaviorMult[ID.EngageMelee] = 1.0;
             // Out of the foes' reach behind the line; with no line to stand behind he'd only run
             if (!("ward" in mode)
                 && (!(minstrel || mode.careful) || m.Actor.isArmedWithRangedWeapon()

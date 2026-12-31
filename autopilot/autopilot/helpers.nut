@@ -63,6 +63,10 @@
     if (ammo != null && ammo.getAmmo() > 0 && ammo.getAmmoType() == type) return true;
     return ::Autopilot.bagAmmo(_entity, type).len() > 0;
 }
+::Autopilot.canShoot <- function (_entity) {
+    return _entity.isArmedWithRangedWeapon()
+        && hasAmmoFor(_entity, _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand));
+}
 // AP left after walking to within _range of _tile this turn, -1 if out of reach
 ::Autopilot.apLeftAfterWalk <- function (_entity, _tile, _range = 0) {
     local cost = ::Autopilot.walkCost(_entity, _tile, _range);

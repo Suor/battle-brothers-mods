@@ -98,10 +98,8 @@ test("all bros wounded: they fight a foe holding his ground", function (t) {
     t.eq(t.result.survivors.enemies, 0, "company wins");
 });
 
-test("all bros wounded, the foes can't come: they wait a round, then attack", function (t) {
-    ::Tales.toughen(null, true);
-    ::APT.probeReset();
-    foreach (bro in t.roster()) wound(bro);
+// Three thugs rooted 7 tiles away
+local function farFoes(t) {
     local p = ::APT.pilot({
         before = function (_e, t) {
             local nav = ::Tactical.getNavigator(), far = [];
@@ -120,11 +118,49 @@ test("all bros wounded, the foes can't come: they wait a round, then attack", fu
             watchCareful(_st, t);
             if (::Time.getRound() > 6) ::Tales.killAll();
         }});
-    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    return t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+}
+
+test("all bros wounded, the foes can't come: they wait a round, then attack", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    foreach (bro in t.roster()) wound(bro);
+    yield farFoes(t);
     local walks = ::APT.autoBehaviors("Bertel").filter(@(_, b) b.what == "ai_engage_melee");
     t.probe("Bertel", ::APT.autoBehaviors("Bertel").map(@(b) [b.round, b.what]));
     t.eq([t.state.first.Bertel, walks.len() > 0 ? walks[0].round : null], [true, 2],
          "careful at first, the round he goes for the foes");
+});
+
+// Torkel with an empty quiver and a sword in the bag
+local function noArrows() {
+    ::APT.emptyQuiverArcher(["scripts/items/weapons/arming_sword"]);
+}
+local function firstWalk(_who) {
+    local walks = ::APT.autoBehaviors(_who).filter(@(_, b) b.what == "ai_engage_melee");
+    return walks.len() > 0 ? walks[0].round : null;
+}
+
+test("an archer out of arrows is no line: he and the wounded wait a round, then attack",
+        function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    foreach (name in ["Bertel", "Wendel"]) wound(::Tales.byName(name));
+    noArrows();
+    yield farFoes(t);
+    t.probe("Torkel", ::APT.autoBehaviors("Torkel").map(@(b) [b.round, b.what]));
+    t.eq([t.state.first.Bertel, firstWalk("Bertel"), firstWalk("Torkel")], [true, 2, 2],
+         "Bertel careful at first, the rounds Bertel and Torkel go for the foes");
+});
+
+test("an archer out of arrows stays back while a fit bro fights", function (t) {
+    ::Tales.toughen(null, true);
+    ::APT.probeReset();
+    wound(::Tales.byName("Bertel"));
+    noArrows();
+    yield farFoes(t);
+    t.eq([firstWalk("Wendel") != null, firstWalk("Bertel"), firstWalk("Torkel")],
+         [true, null, null], "Wendel goes for the foes, Bertel and Torkel don't");
 });
 
 test("only an archer and a minstrel are fit: the wounded melee bro waits for the foe, then fights", function (t) {
