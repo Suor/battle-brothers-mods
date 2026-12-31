@@ -48,7 +48,7 @@ SIDES = ["ours", "theirs"]  # who came on whom on the world map
 # What the game itself makes of the first bandits: resources of the party of "Follow the Tracks",
 # "Drive off Brigands" and of roamers, and how our strength scales them by day on Expert
 OWN = {"BanditRaiders": 80, "BanditDefenders": 110, "BanditRoamers": 85}
-SCALED = {3: 0.92, 10: 1.04, 20: 1.31, 40: 1.35}
+SCALED = {3: 0.92, 10: 1.04, 20: 1.30, 40: 1.36}
 # "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
 # players lose it with 4 men and win with 6
 THUGS = [(4, 3), (6, 3), (8, 10)]
