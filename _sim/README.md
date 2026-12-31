@@ -72,7 +72,8 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 - `man`: side, class, name, main and off hand, as the battle starts;
 - `start`, `end` of a turn, `wait`, `flee`, `rally`;
 - `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
-  ranged, the chance to hit and how many of ours stand beside the target;
+  ranged and how many of its foes stand beside the target;
+- `roll`, for each one attacked: the skill, his id and the chance to hit him;
 - `death`: the killer's id and skill.
 
 ## New companies

@@ -1,5 +1,6 @@
 // Writes down a battle: who is where as turns start and end, waits, skills with what they aim at.
-// It only looks, draws no random numbers: a traced battle goes as the same one untraced
+// It only looks: a traced battle goes as the same one untraced. So it never asks for a chance to
+// hit, some perks note that they were asked
 ::Sim.Trace <- {
     line = @(_cells) ::logInfo("TRACE|" + ::Tales.join("|", _cells) + "|END"),
     function write(_what, _e, _more = "") {
@@ -33,7 +34,7 @@
         if (_target != null && _s.isAttack() && !_target.isAlliedWith(e)) {
             // Foes of the target next to it, him who hits too if he is there
             more.extend([_target.getID(), _s.m.IsRanged ? "ranged" : "melee",
-                _s.getHitchance(_target), split(this.look(_target), ",")[1]]);
+                split(this.look(_target), ",")[1]]);
         }
         this.write("skill", e, ::Tales.join(";", more));
     },
@@ -52,6 +53,16 @@
         _e.wait <- function () {
             T.write("wait", this);
             return wait.call(this);
+        };
+        local attacked = _e.onAttacked;
+        _e.onAttacked <- function (_attacker) {
+            for (local i = 2, s; i < 9 && (s = ::getstackinfos(i)) != null; i++) {
+                if (!("attackInfo" in s.locals)) continue;
+                T.write("roll", _attacker, ::Tales.join(";", [s.locals["this"].ClassName,
+                    this.getID(), s.locals.attackInfo.ChanceToHit]));
+                break;
+            }
+            return attacked.call(this, _attacker);
         };
         local morale = _e.setMoraleState, die = _e.onDeath;
         _e.setMoraleState <- function (_m) {
