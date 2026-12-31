@@ -153,6 +153,7 @@ local function dangerFrom(c, _foe, _tile) {
     local far = ::Autopilot.isOverTurnsAway(_foe, _tile, B.RangedEngageKeepMinTurnsAway);
     return c.dangers[key] <- far ? 0.0 : c.b.getDangerFromActor(_foe, _tile, c.e);
 }
+// null when there is no way or it's too dangerous
 Engage.walkTo <- function (c, t) {
     if (t.Tile.isSameTileAs(c.tile))
         return {ap = 0, danger = c.b.m.CurrentDanger, near = false, later = false};
@@ -168,6 +169,7 @@ Engage.walkTo <- function (c, t) {
     foreach (foe in c.b.m.PotentialDanger) {
         there += dangerFrom(c, foe, t.Tile);
         stop += dangerFrom(c, foe, path.End);
+        if (there > c.maxDanger || stop > c.maxDanger) return null;
     }
     w.danger = ::Math.maxf(there, stop);
     return w;
@@ -260,6 +262,7 @@ Engage.selectTile <- function (_b, _entity, _range, _lineOfFire) {
     tiles.sort(_b.onSortByScore);
 
     local best = null, walk = null, bestScore = -9000, stayScore = -9000;
+    c.maxDanger <- m.CurrentDanger + 2 + c.p.EngageDangerTolerance;
     n = 0;
     foreach (t in tiles) {
         if (_b.isAllottedTimeReached(time)) {
@@ -269,7 +272,7 @@ Engage.selectTile <- function (_b, _entity, _range, _lineOfFire) {
         }
         if (++n > B.RangedEngageMaxAttempts && best != null) break;
         local w = Engage.walkTo(c, t);
-        if (w == null || w.danger > m.CurrentDanger + 2 + c.p.EngageDangerTolerance) continue;
+        if (w == null || w.danger > c.maxDanger) continue;
         local score = 0 - w.ap + t.TileScore - w.danger * B.RangedEngageDangerMult;
         if (t.Tile.isSameTileAs(c.tile)) stayScore = score;
         if (score < bestScore || score == bestScore && w.danger >= walk.danger) continue;
