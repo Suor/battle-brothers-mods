@@ -49,6 +49,14 @@
             at[keys.top()] <- value;
         }
     },
+    // So many of those behind have a wardog, polearms first
+    Dogs = 0, DogsMode = "atwill",
+    function dogs() {
+        ::APT.setting("dogsMode", this.DogsMode);
+        local men = ::World.getPlayerRoster().getAll().slice(-5);
+        for (local i = 0; i < this.Dogs; i++)
+            ::Tales.equip(men[i], "scripts/items/accessory/wardog_item");
+    },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
     function sides() {
         local ours = [0, 0, 0], theirs = [0, 0, 0], P = ::Const.BodyPart;
@@ -84,6 +92,8 @@
         this.Deaths = [];
         foreach (b in ::World.getPlayerRoster().getAll()) this.watch(b);
         local units = this.party(_b);
+        // After the foes: a dog draws rolls as it's made
+        this.dogs();
         local st = {track = [], late = false, round = 0, end = null, begun = false};
         local pilot = ::APT.pilot({});
         t.state.sim <- {st = st, size = ::World.getPlayerRoster().getSize(), pilot = pilot.st,
