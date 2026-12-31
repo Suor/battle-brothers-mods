@@ -43,6 +43,7 @@ local function lute(t, _away, _foe, _rounds, _then = null, _bertel = null,
             local tiles = freeRow([[0, 0], [_bertel || _away, 0], [_away, 1], [_away + _foe, 0]]);
             foreach (i, a in who) nav.teleport(a, tiles[i], null, null, false);
             t.state.placed <- [who, tiles.map(@(tile) tile.ID)];
+            t.state.foeTile <- tiles[3];
             foe.getBaseProperties().Hitpoints += 1000;
             foe.getSkills().update();
             foe.setHitpoints(foe.getHitpointsMax());
@@ -84,6 +85,24 @@ local function countHeard(_bro, _radius) {
 test("plays each round while allies in reach fight", function (t) {
     yield lute(t, 3, 1, 3);
     t.eq(songs(t), [1, 2, 3], "rounds played");
+});
+
+// Hardened's song is for his own faction only
+test("plays for a caravan guard: " + (Hardened ? "no" : "yes"), function (t) {
+    yield lute(t, 3, 1, 2, function (t) {
+        // As the undead, to whom nobody plays
+        foreach (name in ["Bertel", "Wendel"])
+            ::Tales.byName(name).m.MoraleState = ::Const.MoraleState.Ignore;
+        local friends = [];
+        foreach (f in ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement))
+            if (f.isAlliedWith(::Const.Faction.Player)) friends.push(f.getID());
+        local guard = ::Tales.spawn("scripts/entity/tactical/humans/caravan_guard",
+            ::Tales.freeNear({getTile = @() t.state.foeTile}), friends[0]);
+        guard.getBaseProperties().Hitpoints += 1000;
+        guard.getSkills().update();
+        guard.setHitpoints(guard.getHitpointsMax());
+    });
+    t.eq(songs(t).len() > 0, !Hardened);
 });
 
 if (!Hardened) test("blows a horn too", function (t) {

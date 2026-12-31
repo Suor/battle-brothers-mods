@@ -1,7 +1,8 @@
 // Radius of each song and what an ally in a fight gains from it: 4 for the resolve,
-// more when he is shaken
+// more when he is shaken. Those with IsForAllies are heard by all of them, others by his faction
 local songs = {
     ["actives.bard_play"] = { // Proper Bard
+        IsForAllies = true
         Radius = @(_skill) _skill.m.Radius,
         function gain(_ally, _entity) {
             local song = _ally.getSkills().getSkillByID("effects.bard_song");
@@ -12,6 +13,7 @@ local songs = {
         }
     },
     ["actives.hd_battle_song"] = { // Hardened
+        IsForAllies = false
         Radius = @(_skill) _skill.m.HD_Radius,
         function gain(_ally, _entity) {
             // Stacks with his own song only
@@ -24,17 +26,20 @@ local songs = {
 };
 songs["actives.bard_horn"] <- songs["actives.bard_play"];
 songs["actives.bard_drum"] <- {
+    IsForAllies = true
     Radius = @(_skill) _skill.m.Radius,
     // Twice the relief of a song, no resolve
     gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_drum") ? 0
         : _ally.getFatigue() >= ::Bard.Drum.FatigueRelief ? 2 : 0
 };
 songs["actives.bard_frenzy"] <- {
+    IsForAllies = true
     Radius = @(_skill) _skill.m.Radius,
     // While it lasts it only shocks more foes, the tired need rest more
     gain = @(_ally, _entity) _ally.getSkills().hasSkill("effects.bard_frenzy") ? 1 : 3
 };
 songs["actives.bard_rousing"] <- {
+    IsForAllies = true
     Radius = @(_skill) _skill.m.Radius,
     // As the plain song for one to shake something off, more for one to get his turn back
     function gain(_ally, _entity) {
@@ -88,8 +93,10 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
                 // Wolves bite from farther off in a turn, a tile takes 2 AP at least
                 Range = ::Math.max(this.m.FoeRange, o.Actor.getActionPointsMax() / 2 + 1)
             });
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction())) {
+        foreach (actors in ::Tactical.Entities.getAllInstances()) foreach (a in actors) {
             if (a.getID() == _entity.getID() || !::std.Actor.isValidTarget(a)) continue;
+            if (_song.IsForAllies ? !a.isAlliedWith(_entity) || a.isNonCombatant()
+                : a.getFaction() != _entity.getFaction()) continue;
             local morale = a.getMoraleState(), tile = a.getTile();
             if (morale == ::Const.MoraleState.Ignore) continue;
             if (!::std.Array.any(foes, @(foe) foe.Tile.getDistanceTo(tile) <= foe.Range)) continue;
