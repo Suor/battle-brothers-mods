@@ -33,6 +33,9 @@ mod's page: `_docs/screenshots.md`.
    page comes from `URL = ...` in the mod's Makefile — many don't have one, then pass the page url
    or id as an argument. Needs `NEXUSMODS_KEY` in `../../.env`. When README changed, `nexus.py describe` sets the
    page description from it (`-n` only prints the BBCode).
+   To fix a posted changelog entry: the mod's edit page, Files, the file's "More actions" menu,
+   "Edit changelog". The API only appends, so `add-changelog` again would double the lines. The form
+   may double them too: look at the mod's Logs tab after, if so delete the entry and add it anew.
 10. Discord: announce in the mod's thread in each hub it has one — Legends, Reforged, BB Modding.
     `../_scripts/discord.py announce X.Y.Z` posts the full CHANGELOG entry, subheaders included,
     under `**Released X.Y.Z** on [NexusMods](<URL>):` to the threads listed in the Makefile's
