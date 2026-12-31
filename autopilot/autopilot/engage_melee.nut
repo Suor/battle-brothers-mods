@@ -366,12 +366,15 @@ Engage.tileBehind <- function (c, _tile) {
     }
     return t;
 }
-local function tilesAround(_tile) {
+// Empty tiles near, that under _leaver too
+local function tilesAround(_tile, _leaver = null) {
     local tiles = [];
     for (local i = 0; i < 6; i++) {
         if (!_tile.hasNextTile(i)) continue;
         local next = _tile.getNextTile(i);
-        if (next.IsEmpty && ::Math.abs(_tile.Level - next.Level) <= 1) tiles.push(next);
+        local isEmpty = next.IsEmpty
+            || _leaver != null && next.ID == _leaver.getTile().ID;
+        if (isEmpty && ::Math.abs(_tile.Level - next.Level) <= 1) tiles.push(next);
     }
     return tiles;
 }
@@ -743,27 +746,37 @@ local function enoughLeap(c) {
             && o.Actor.getSkills().hasSkill("actives.darkflight")) n++;
     return n > 0 && n >= c.allies.filter(@(_, a) !isWeak(c, a)).len();
 }
-// Those who leap come by themselves, chasing them only bares our shooters and pikes
+// Tiles to leap on beside our shooters with none else of ours near but _entity. One more man near
+// is enough for a vampire to leap elsewhere
+local function bareTiles(c) {
+    local bare = {};
+    foreach (a in c.allies) {
+        if (!c.b.isRangedUnit(a)) continue;
+        foreach (tile in tilesAround(a.getTile(), c.e)) bare[tile.ID] <- tile;
+    }
+    foreach (a in c.allies) {
+        if (a.getID() == c.e.getID() || c.b.isRangedUnit(a)) continue;
+        foreach (id, tile in clone bare)
+            if (tile.getDistanceTo(a.getTile()) <= 1) delete bare[id];
+    }
+    return bare;
+}
+// Those who leap come by themselves, chasing them only bares our shooters
 Engage.Chosen.push(["guardBack", function (c, t, w) {
     if (w.attack || w.useSkill || c.inReach != 0 || c.reach != 1 || !c.melee
         || isWeak(c, c.e) || !enoughLeap(c)) return false;
-    local spots = {};
-    foreach (a in c.allies) {
-        if (!isWeak(c, a)) continue;
-        local at = a.getTile();
-        if (at.getDistanceTo(c.tile) == 1 && ::Math.abs(at.Level - c.tile.Level) <= 1) {
-            w.off = true;
-            return true;
-        }
-        foreach (tile in tilesAround(at)) {
-            if (negative(c, tile)) continue;
-            if (!(tile.ID in spots)) spots[tile.ID] <- {tile = tile, weak = 0};
-            spots[tile.ID].weak++;
-        }
-    }
-    local list = [], far = @(s) c.tile.getDistanceTo(s.tile);
-    foreach (s in spots) if (far(s) * 2 <= c.ap) list.push(s);
-    list.sort(@(a, b) b.weak <=> a.weak || far(a) <=> far(b) || a.tile.ID <=> b.tile.ID);
+    local bare = bareTiles(c), spots = {};
+    local covers = function (_tile) {
+        local n = 0;
+        foreach (b in bare) if (b.getDistanceTo(_tile) <= 1) n++;
+        return n;
+    };
+    foreach (b in bare) foreach (tile in tilesAround(b))
+        if (!(tile.ID in spots) && !negative(c, tile))
+            spots[tile.ID] <- {tile = tile, covers = covers(tile)};
+    local here = covers(c.tile), list = [], far = @(s) c.tile.getDistanceTo(s.tile);
+    foreach (s in spots) if (far(s) * 2 <= c.ap && s.covers > here) list.push(s);
+    list.sort(@(a, b) b.covers <=> a.covers || far(a) <=> far(b) || a.tile.ID <=> b.tile.ID);
     foreach (i, s in list) {
         if (i >= B.EngageMaxAttempts) break;
         if (!c.navigator.findPath(c.tile, s.tile, w.settings, 0)) continue;
@@ -775,7 +788,10 @@ Engage.Chosen.push(["guardBack", function (c, t, w) {
         w.complete = w.waitBefore = w.waitAfter = false;
         return true;
     }
-    return false;
+    foreach (a in c.allies)
+        if (isWeak(c, a) && a.getTile().getDistanceTo(c.tile) == 1) here++;
+    w.off = here > 0;
+    return w.off;
 }]);
 Engage.evaluate <- function (_b, _entity) {
     local m = _b.m, score = 1.0;

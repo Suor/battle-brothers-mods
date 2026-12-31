@@ -142,10 +142,10 @@ test("stands by an archer when vampires come", {needs = ["map"]}, function (t) {
     t.probe("guard", S.seen);
     t.eq(S.seen.guards, 1, "beside the archer");
 });
-test("keeps beside him", {needs = ["map"]}, function (t) {
+test("keeps beside him, on the side nobody covers", {needs = ["map"]}, function (t) {
     yield guarding(t, 13, Vampires());
     t.probe("guard", S.seen);
-    t.eq(S.seen.guards, "stays", "beside the archer already");
+    t.eq(S.seen.guards, 1, "beside the archer still");
 });
 test("hunts them when they are few", {needs = ["map"]}, function (t) {
     yield guarding(t, 13, Vampires(2));
