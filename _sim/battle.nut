@@ -59,7 +59,8 @@
     function dogs() {
         if (this.Dogs == 0) return;
         ::APT.setting("dogsMode", this.DogsMode);
-        local men = ::World.getPlayerRoster().getAll().slice(-5);
+        local men = ::World.getPlayerRoster().getAll();
+        men = men.slice(::Math.max(0, men.len() - 5));
         for (local i = 0; i < this.Dogs; i++)
             ::Tales.equip(men[i], "scripts/items/accessory/" + this.Dog + "_item");
     },
