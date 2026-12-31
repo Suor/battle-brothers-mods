@@ -26,6 +26,19 @@ local def = ::HackFixes <- {
         }
         return flags.get("fx_UID");
     }
+
+    // is a function the game's own, neither wrapped nor replaced
+    function isVanilla(_func, _file) {
+        local infos = _func.getinfos();
+        if (infos.native) return false;
+        // The game's own files may be named in full, with backslashes
+        local src = split(infos.src, "/\\"), file = split(_file, "/");
+        while (file.len() > 0 && src.len() > 0 && src.top() == file.top()) {
+            src.pop();
+            file.pop();
+        }
+        return file.len() == 0;
+    }
 }
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
 mod.queue(">mod_msu", function () {
@@ -107,5 +120,5 @@ mod.queue(">mod_msu", function () {
 foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "armor_fatigue",
     "arena_collar", "free_perks", "restore_dropped", "no_camps", "event_leavers", "camera_focus",
     "camera_level", "shift_focus", "space_continues", "space_results", "esc_cancel", "log_key",
-    "contract_parties", "offhand_split", "taunt_icon", "find_event"])
+    "contract_parties", "offhand_split", "taunt_icon", "find_event", "fast_skills"])
     ::include("fixes/" + fix);
