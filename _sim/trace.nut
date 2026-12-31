@@ -40,12 +40,18 @@
         }
         this.write("skill", e, ::Tales.join(";", more));
     },
+    // Whether his side defends, as he has seen it this turn
+    function holds(_e) {
+        local agent = _e.getAIAgent();
+        return agent != null && agent.getStrategy() != null && agent.getStrategy().isDefending();
+    },
     function wrap(_e) {
         local T = this, container = _e.getSkills();
         foreach (name in ["onTurnStart", "onTurnEnd"]) {
             local what = name == "onTurnStart" ? "start" : "end", orig = _e[name];
             _e[name] <- function () {
-                if (what == "end" && this.isAlive() && this.isPlacedOnMap()) T.write(what, this);
+                if (what == "end" && this.isAlive() && this.isPlacedOnMap())
+                    T.write(what, this, T.holds(this) ? "holds" : "");
                 local ret = orig.call(this);
                 if (what == "start" && this.isAlive() && this.isPlacedOnMap()) T.write(what, this);
                 return ret;
