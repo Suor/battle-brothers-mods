@@ -66,6 +66,8 @@ Between series numbers aren't compared: companies, enemies and the AI differ.
 - **One roll of enemies' strength for all 24 fights of a seed in bal21**: wins went from 9% to 77% by
   seed, "too easy" and "too hard" blocks were partly that. Differences are fair, ± by seeds is the same.
   Lost trees and stars changed nothing seen: 3 wins of 48 with them, 5 without on the same seeds.
+- **All battles here are started by us**, `t.battle` knows no other way: foes may hold their ground
+  then. Those who attack the company nearly always come on, that isn't measured.
 - Rousing valued by what it gives is played 0.2-0.5 times a battle: a horn with it is the same man
   measured twice.
 - An old series left running took half of the cores: stop it by pid before a new one.
