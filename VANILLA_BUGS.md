@@ -267,3 +267,17 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Worked around: nothing of ours kills in flight, our tests did. Ask
   `Tactical.getNavigator().isTravelling(entity)` first. modern-bb-engine goes on with the battle, W7
   in its `docs/vanilla_weirdness.md`.
+
+## V23. One who waits right after a kill takes away the next one's turn
+
+- A death lets one more man into the page's turn bar (`removeEntity`,
+  `ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar.nut:283-296`), `addEntity`
+  there selects the first man anew, and 0.4 s later reports him by
+  `onEntityEnteredFirstSlotFully`. That unlocks the bar for anyone still in the queue
+  (`:1037-1050`), so for one who has waited since too. The next one, not started yet, is active
+  then, and his AI agent still holds `IsFinished` of the last round: his turn ends at once.
+- Shows as: a man or a foe skips his turn with all his action points. A player hardly waits that
+  fast, foes do and so do bros under autopilot: seen in 3 of 4 big battles under Reforged.
+- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`): the late report of one who waits
+  unlocks nothing; test `autopilot/tales/tale_lost_turn.nut`, `--env ui` or `game`: without the
+  page the turns aren't lost.
