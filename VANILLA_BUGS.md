@@ -281,3 +281,12 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Worked around: Autopilot (`autopilot/autopilot/fixes.nut`): the late report of one who waits
   unlocks nothing; test `autopilot/tales/tale_lost_turn.nut`, `--env ui` or `game`: without the
   page the turns aren't lost.
+
+## V24. Strike Down raises an error when the target shakes the stun off
+
+- `strike_down_skill.onUse` (`skills/actives/strike_down_skill.nut:99-109`) adds the stun, then sets
+  its turns. One resistant to statuses may shake it off as it is added, `stunned_effect.onAdded`
+  (`skills/effects/stunned_effect.nut:61-74`), and it's out of its container by then. `setTurns`
+  (`:29`) checks `getContainer() != null`, but that is a weak reference to nothing, not null.
+- Shows as: "the index 'getActor' does not exist" in the log, the stun is shaken off as it should
+  be. Seen in a battle under Reforged, happens without mods as well.
