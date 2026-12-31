@@ -150,8 +150,7 @@ local function walkFrom(_entity, _settings) {
 local function dangerFrom(c, _foe, _tile) {
     local key = _foe.getID() + ":" + _tile.ID;
     if (key in c.dangers) return c.dangers[key];
-    local far = ::Autopilot.isOverTurnsAway(_foe, _tile, B.RangedEngageKeepMinTurnsAway);
-    return c.dangers[key] <- far ? 0.0 : c.b.getDangerFromActor(_foe, _tile, c.e);
+    return c.dangers[key] <- c.b.getDangerFromActor(_foe, _tile, c.e);
 }
 // null when there is no way or it's too dangerous
 Engage.walkTo <- function (c, t) {

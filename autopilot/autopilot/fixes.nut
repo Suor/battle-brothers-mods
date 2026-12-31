@@ -386,6 +386,15 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
     }
 })
 
+// One too far to be a danger is told without a path search
+mod.hook("scripts/ai/tactical/behaviors/ai_engage_ranged", function (q) {
+    q.getDangerFromActor = @(__original) function (_actor, _target, _entity) {
+        local turns = ::Const.AI.Behavior.RangedEngageKeepMinTurnsAway;
+        if (::Autopilot.isOverTurnsAway(_actor, _target, turns)) return 0.0;
+        return __original(_actor, _target, _entity);
+    }
+})
+
 // One rising from the ground is no target for a second, so AI doesn't know him, while others act.
 // He is a foe from the start now, and nobody starts to act nor is given orders till all are up.
 mod.hook("scripts/camera/tactical_camera_director", function (q) {
