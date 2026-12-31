@@ -14,7 +14,7 @@ import config
 import mod
 from build import git, has_repo, installed, is_known, run
 
-MODS = mod.ROOT / "mods"
+MODS = Path(__file__).parent  # mods/ or its worktree
 SCRIPTS = MODS / "_scripts"
 RULE = "--------------------------- {} ---------------------------------"
 SKIP = {"_includes", "tmp", "hook_check", "fix_reforged", "mod_vap", "stupid_game", "camps_LPE",
@@ -101,7 +101,7 @@ def install_all():
         # A file synced from the other laptop keeps its old mtime, its ctime is when it came
         current = not copies and all(max(f.stat().st_mtime, f.stat().st_ctime) <= built
                                      for f in files)
-        if current and not os.environ.get("FORCE"):
+        if current and not (os.environ.get("FORCE") or os.environ.get("REBUILD")):
             fresh += 1
             continue
         make(dir)
@@ -123,7 +123,8 @@ HEALTH = Path("~/.cache/bbm-health").expanduser()
 def health():
     """load my last campaign with all the mods as install would leave them, the game isn't touched
 
-    In both the engine and the original game. The mods are those of the data dir, ours built anew.
+    In both the engine and the original game. The mods are those of the data dir, ours built anew,
+    run in a worktree of mods/ from it.
     HEALTH_FROM=<host> in .env takes the mods and the campaign from there by ssh.
     """
     HEALTH.mkdir(parents=True, exist_ok=True)
@@ -132,8 +133,14 @@ def health():
     data = HEALTH / "data"
     _fetch_played(data)
     shutil.rmtree(HEALTH / "replaced_mods", ignore_errors=True)
-    run(sys.executable, mod.ROOT / "bb.py", "-d", MODS, "install",
-        env=os.environ | {"DATA_DIR": str(data)}, stdin=subprocess.DEVNULL)
+    print(f"The mods are of {MODS}", flush=True)
+    # A build of another worktree may be newer than the files here
+    built_of = HEALTH / "built_of"
+    same = built_of.exists() and built_of.read_text() == str(MODS)
+    built_of.unlink(missing_ok=True)
+    run(sys.executable, mod.ROOT / "bb.py", "-d", MODS, "install", stdin=subprocess.DEVNULL,
+        env=os.environ | {"DATA_DIR": str(data)} | ({} if same else {"REBUILD": "1"}))
+    built_of.write_text(str(MODS))
     tale = [sys.executable, mod.ROOT / "bbtales/bbtales.py", "--data", data,
             SCRIPTS / "tale_health.nut", "--env"]
     print("Loading the campaign, the original game may take a couple of minutes")
