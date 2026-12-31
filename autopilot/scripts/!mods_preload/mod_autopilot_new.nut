@@ -118,6 +118,7 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
     ::include("autopilot/better_raise_undead");
     ::include("autopilot/fixes");
     ::include("autopilot/first_blow");
+    ::include("autopilot/orders");
     ::include("autopilot/verbose");
     ::Hooks.registerJS("ui/mods/autopilot_new.js");
     ::Hooks.registerCSS("ui/mods/autopilot_new.css");

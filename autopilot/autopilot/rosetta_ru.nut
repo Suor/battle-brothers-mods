@@ -297,5 +297,8 @@ local pairs = [
     // en = "targets"
     // en = "Miasma"
     // en = "Horror"
+    // FILE: autopilot/orders.nut
+    // en = "skeleton"
+    // en = "order"
 ]
 ::Rosetta.add(rosetta, pairs);

@@ -103,6 +103,7 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
             }
         }
 
+        ::Autopilot.cancelOrder();
         m.IsOnAI = false;
         m.IsSkippingRound = false;
         m.IsWaitingRound = false;

@@ -138,6 +138,8 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
             local mode = m.Actor.m._autopilot, ID = ::Const.AI.Behavior.ID;
+            if (::Autopilot.placeOf(m.Actor) != null)
+                m.Properties.BehaviorMult[ID.EngageRanged] = 0.0;
             // A lute breaks on the first foe, draw what's in the bag
             if (::Autopilot.isInstrument(main) && ::std.Array.any(
                     items.getAllItemsAtSlot(::Const.ItemSlot.Bag),
@@ -208,6 +210,7 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             agent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_throw_net"));
         }
         agent.addBehavior(::new("scripts/ai/autopilot_move_engage"));
+        agent.addBehavior(::new("scripts/ai/autopilot_form_up"));
         if (::Hooks.hasMod("mod_legends")) agent.addBehavior(::new("scripts/ai/autopilot_leap"));
         // Legends 20 backup throws are skills of their own that no AI behavior lists; ours only, not enemies'
         local attack = agent.getBehavior(::Const.AI.Behavior.ID.AttackDefault);

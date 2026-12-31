@@ -35,6 +35,8 @@ local mod = ::Hooks.getMod("mod_autopilot_new");
 // Scored as engage_melee is, ordered before it to leave agent intentions to the walk
 ::MSU.AI.addBehavior("AP_MoveEngage", "AP.MoveEngage",
     ::Const.AI.Behavior.Order.EngageMelee - 1, ::Const.AI.Behavior.Score.Engage);
+::MSU.AI.addBehavior("AP_FormUp", "AP.FormUp",
+    ::Const.AI.Behavior.Order.EngageMelee - 1, 1000);
 // Order and score of ai_pickup_weapon
 ::MSU.AI.addBehavior("AP_SeekWeapon", "AP.SeekWeapon", 35, 1000);
 
