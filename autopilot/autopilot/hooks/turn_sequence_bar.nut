@@ -1,6 +1,17 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
 local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 
+local function handToAI(e) {
+    if (::std.Util.isKindOf(e, "player")) e.enableAIControl();
+    else {
+        e.m.autopilot_PlayerAgent <- e.getAIAgent();
+        e.setAIAgent(e.m.autopilot_OwnAgent);
+    }
+    // For next line from Adam: seems to cause intermittent crashes...
+    // But works fine for me so far.
+    e.getAIAgent().onTurnStarted();
+}
+
 mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_bar",
         function (q) {
     q.m.CancelPending <- false;
@@ -17,7 +28,8 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
     q.canAuto <- function (_entity = null) {
         if (_entity == null) _entity = getActiveEntity();
         // Other player-controlled actors (summons, charmed foes) bring their own AI
-        return this.isHumanControlled(_entity) && ::std.Util.isKindOf(_entity, "player")
+        return this.isHumanControlled(_entity)
+            && (::std.Util.isKindOf(_entity, "player") || "autopilot_OwnAgent" in _entity.m)
             && (!("_isIgnored" in _entity.m) || !_entity.m._isIgnored)
             && (::Autopilot.conf("player") || !_entity.getSkills().hasSkill("trait.player"));
     }
@@ -64,6 +76,7 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
     q.hasAutoActions <- function () {
         return m.IsOnAI || m.IsSkippingRound || m.IsWaitingRound
             || ::std.Array.any(m.AllEntities, @(e) ::Autopilot.isUnderAIControl(e)
+                || ::Autopilot.isOnOwnAI(e)
                 || "_isIgnored" in e.m && e.m._isIgnored
                 || "autoSkills" in e.m && e.m.autoSkills.len() > 0);
     }
@@ -83,6 +96,10 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
                 // forcing the bro to wait. Gating in case Reforged is not installed.
                 if (::std.Util.isIn("IsWaitingTurn", e.m)) e.m.IsWaitingTurn = false;
                 if (::std.Util.isKindOf(e, "player")) e.cancelAIControl();
+                else if (::Autopilot.isOnOwnAI(e)) {
+                    e.setAIAgent(e.m.autopilot_PlayerAgent);
+                    delete e.m.autopilot_PlayerAgent;
+                }
             }
         }
 
@@ -106,12 +123,7 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
             m.IsOnAI = true;
             m.JSHandle.call("showStatsPanel", false);
             foreach(e in m.AllEntities) {
-                if (canAuto(e)) {
-                    e.enableAIControl();
-                    // For next line from Adam: seems to cause intermittent crashes...
-                    // But works fine for me so far.
-                    e.getAIAgent().onTurnStarted();
-                }
+                if (canAuto(e)) handToAI(e);
             }
         }.bindenv(this), null);
         if (willShow) m.JSHandle.call("showAIOneButton", {all = _("All"), one = _("This one")});
@@ -122,13 +134,18 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
         local e = getActiveEntity();
         if (!canAuto(e)) return;
         Tactical.State.cancelCurrentAction();
-        e.enableAIControl();
-        e.getAIAgent().onTurnStarted();
+        handToAI(e);
     }
 
     // The cancel needs to be here to prevent auto skills, those are called indirectly from here
     q.onEntityEntersFirstSlot = @(__original) function (_entityId) {
         if (m.CancelPending) cancelAutoActions();
+        if (m.IsOnAI) {
+            // A companion let out while on AI
+            local entry = findEntityByID(m.CurrentEntities, _entityId);
+            if (entry && "autopilot_OwnAgent" in entry.entity.m && canAuto(entry.entity))
+                handToAI(entry.entity);
+        }
         return __original(_entityId)
     }
 

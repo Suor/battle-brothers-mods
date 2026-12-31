@@ -1,6 +1,14 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
 
 mod.hook("scripts/entity/tactical/actor", function (q) {
+    // AC gives a grown companion over to the player, on autopilot its own AI plays it
+    q.setAIAgent = @(__original) function (_agent) {
+        if (_agent != null && _agent.getID() == ::Const.AI.Agent.ID.Player && m.AIAgent != null
+                && ClassName.find("companions_") == 0 && !("autopilot_OwnAgent" in m))
+            m.autopilot_OwnAgent <- m.AIAgent;
+        __original(_agent);
+    }
+
     q.addAutoSkill <- function(skillId) {
         if(!("autoSkills" in m)) m.autoSkills <- [];
         m.autoSkills.append(skillId);

@@ -115,7 +115,7 @@ mod.hook("scripts/states/tactical_state", function (q) {
         local e = Tactical.TurnSequenceBar.getActiveEntity();
         if (e == null) {
             Tactical.TurnSequenceBar.initNextTurn();
-        } else if (::Autopilot.isUnderAIControl(e)) {
+        } else if (::Autopilot.isUnderAIControl(e) || ::Autopilot.isOnOwnAI(e)) {
             local pos = Tactical.TurnSequenceBar.getTurnPosition();
 
             this.m.autopilot_IsInputLocked = true;

@@ -8,6 +8,8 @@ local def = ::Autopilot <- {
         tagPrefix = "autopilot-new-"
     }
     function isUnderAIControl(_actor) {return "_autopilot" in _actor.m}
+    // The player's companion handed to its own AI, see actor.setAIAgent()
+    function isOnOwnAI(_actor) {return "autopilot_PlayerAgent" in _actor.m}
     // Our AI fixes go to our bros always, to everyone else by the setting
     function fixesAI(_actor) {return isUnderAIControl(_actor) || conf("enemyFixes")}
     quickSwitch = true
