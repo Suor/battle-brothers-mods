@@ -57,10 +57,21 @@
     // So many of those behind have a dog, polearms first
     Dogs = 0, Dog = "wardog", DogsMode = "atwill",
     function dogs() {
+        if (this.Dogs == 0) return;
         ::APT.setting("dogsMode", this.DogsMode);
         local men = ::World.getPlayerRoster().getAll().slice(-5);
         for (local i = 0; i < this.Dogs; i++)
             ::Tales.equip(men[i], "scripts/items/accessory/" + this.Dog + "_item");
+    },
+    // So many have a whip in the bag: one-handed too, so no blow or shield is lost to it. Each
+    // company has both men
+    Whips = 0,
+    function whips() {
+        foreach (b in ::World.getPlayerRoster().getAll()) {
+            local i = ["dodge 4", "nimble 7"].find(b.getName());
+            if (i != null && i < this.Whips)
+                b.getItems().addToBag(::new("scripts/items/weapons/battle_whip"));
+        }
     },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
     function sides() {
@@ -99,6 +110,7 @@
         local units = this.party(_b);
         // After the foes: a dog draws rolls as it's made
         this.dogs();
+        this.whips();
         local st = {track = [], late = false, round = 0, end = null, begun = false};
         local pilot = ::APT.pilot({});
         t.state.sim <- {st = st, size = ::World.getPlayerRoster().getSize(), pilot = pilot.st,
