@@ -22,8 +22,8 @@ this.bard_blow_horn <- this.inherit("scripts/ai/tactical/behaviors/ai_boost_stam
                 && foe.Actor.getTile().getDistanceTo(here) <= range)) return 0;
 
         local listeners = 0;
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_entity.getFaction()))
-            if (skill.isHeardBy(a) && !a.getSkills().hasSkill("effects.bard_song")
+        foreach (a in skill.getListeners())
+            if (!a.getSkills().hasSkill("effects.bard_song")
                 && a.getMoraleState() != ::Const.MoraleState.Ignore) listeners++;
         if (listeners < this.m.MinListeners) return 0;
 

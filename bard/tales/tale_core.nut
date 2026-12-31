@@ -756,6 +756,36 @@ if (!::Tales.factor("hardened")) test("the drum has its pictures and price", fun
         ["tools/bard_drum_70x70.png", "tools/bard_drum.png", 200]);
 });
 
+// Of a caravan or a town, not of the company
+local function guard(_near) {
+    local friends = [];
+    foreach (f in ::World.FactionManager.getFactionsOfType(::Const.FactionType.Settlement))
+        if (f.isAlliedWith(::Const.Faction.Player)) friends.push(f.getID());
+    return ::Tales.spawn("scripts/entity/tactical/humans/caravan_guard",
+        ::Tales.freeNear(_near), friends[0]);
+}
+foreach (tune in [
+    [["lute"], Play, Song], [["arming_sword", "tools/bard_horn"], Horn, Song],
+    [["barbarians/drum_item"], "actives.bard_drum", "effects.bard_drum"],
+    [["lute"], Rousing, "effects.bard_roused"],
+    [["barbarians/drum_item"], "actives.bard_frenzy", "effects.bard_frenzy"]
+]) {
+    local gear = tune[0], skill = tune[1], effect = tune[2];
+    test("a caravan guard hears it too: " + skill, function (t) {
+        yield battle(t, function (t) {
+            local b = t.state.bard, ally = guard(b), foe = ::Tales.hostiles()[0];
+            t.state.played <- play(b, skill);
+            t.state.heard <- [ally, foe].map(@(a) a.getSkills().hasSkill(effect));
+        }, @() true, function () {
+            local b = rouser();
+            foreach (item in gear)
+                ::Tales.equip(b, "scripts/items/" + (item.find("tools/") == 0 ? "" : "weapons/") + item);
+            return b;
+        });
+        t.eq([t.state.played, t.state.heard], [true, [true, false]], "[played, [guard, foe]]");
+    });
+}
+
 if (::Tales.factor("hardened")) test("Hardened's drum is ours in the hands of a bard only",
         {needs = ["saves"]}, function (t) {
     local other = allies(bard())[0];

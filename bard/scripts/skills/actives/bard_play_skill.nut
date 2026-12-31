@@ -109,6 +109,15 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
             && _actor.getTile().getDistanceTo(user.getTile()) <= this.m.Radius;
     }
 
+    // Guards of a caravan or a town as well as the company, but not donkeys
+    function getListeners() {
+        local user = this.getContainer().getActor(), ret = [];
+        foreach (actors in ::Tactical.Entities.getAllInstances())
+            foreach (a in actors)
+                if (this.isHeardBy(a) && a.isAlliedWith(user) && !a.isNonCombatant()) ret.push(a);
+        return ret;
+    }
+
     // The undead and the like know no morale, nor sleep
     function getDrowsy() {
         local ret = [];
@@ -122,8 +131,7 @@ this.bard_play_skill <- this.inherit("scripts/skills/skill", {
 
     function onUse(_user, _targetTile) {
         this.m.IsSpent = true;
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
-            if (!this.isHeardBy(a)) continue;
+        foreach (a in this.getListeners()) {
             a.getSkills().add(::new("scripts/skills/effects/bard_song_effect"));
             a.getSkills().getSkillByID("effects.bard_song").raiseResolve(this.getResolve());
         }

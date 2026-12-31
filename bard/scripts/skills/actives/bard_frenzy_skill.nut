@@ -34,8 +34,7 @@ this.bard_frenzy_skill <- this.inherit("scripts/skills/actives/bard_rousing_skil
 
     function onUse(_user, _targetTile) {
         this.getInstrument().m.IsSpent = true;
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
-            if (!this.isHeardBy(a)) continue;
+        foreach (a in this.getListeners()) {
             a.getSkills().add(::new("scripts/skills/effects/bard_frenzy_effect"));
             a.setDirty(true);
         }

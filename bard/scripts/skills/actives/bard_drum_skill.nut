@@ -33,8 +33,8 @@ this.bard_drum_skill <- this.inherit("scripts/skills/actives/bard_play_skill", {
 
     function onUse(_user, _targetTile) {
         this.m.IsSpent = true;
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
-            if (!this.isHeardBy(a) || a.getSkills().hasSkill("effects.bard_drum")) continue;
+        foreach (a in this.getListeners()) {
+            if (a.getSkills().hasSkill("effects.bard_drum")) continue;
             local effect = ::new("scripts/skills/effects/bard_drum_effect");
             effect.m.Relief = this.getRelief();
             a.getSkills().add(effect);

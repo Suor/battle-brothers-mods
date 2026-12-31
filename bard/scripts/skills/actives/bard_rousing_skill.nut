@@ -51,8 +51,7 @@ this.bard_rousing_skill <- this.inherit("scripts/skills/actives/bard_play_skill"
 
     function onUse(_user, _targetTile) {
         this.getInstrument().m.IsSpent = true;
-        foreach (a in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction())) {
-            if (!this.isHeardBy(a)) continue;
+        foreach (a in this.getListeners()) {
             foreach (id in ::Bard.Rousing.Cures) a.getSkills().removeByID(id);
             a.getSkills().add(::new("scripts/skills/effects/bard_roused_effect"));
             a.setDirty(true);
