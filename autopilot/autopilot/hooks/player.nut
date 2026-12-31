@@ -133,6 +133,13 @@ mod.hook("scripts/entity/tactical/player", function (q) {
             if (minstrel) m.Properties.BehaviorMult[::Const.AI.Behavior.ID.EngageMelee] = 0.0;
 
             local mode = m.Actor.m._autopilot, ID = ::Const.AI.Behavior.ID;
+            // A lute breaks on the first foe, draw what's in the bag
+            if (::Autopilot.isInstrument(main) && ::std.Array.any(
+                    items.getAllItemsAtSlot(::Const.ItemSlot.Bag),
+                    @(it) it.isItemType(::Const.Items.ItemType.MeleeWeapon)
+                        && !::Autopilot.isInstrument(it)))
+                foreach (id in [ID.AttackDefault, ID.KnockOut])
+                    m.Properties.BehaviorMult[id] = 0.0;
             if (mode.throwing) mode.behindLine <- lineHeld(m.Actor, m.KnownAllies);
             mode.careful <- isCareful(m.Actor, m.KnownAllies);
             if (mode.careful) {

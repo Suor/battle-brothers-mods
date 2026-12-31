@@ -158,6 +158,20 @@ if (!Hardened) test("rouses one asleep of a tired company", function (t) {
     t.eq(songs(t, "actives.bard_rousing"), [1], "rounds roused");
 });
 
+local blows = ["actives.bash", "actives.knock_out"];
+if (!Hardened) test("doesn't break his lute on a foe", function (t) {
+    yield lute(t, 2, -1, 3, @(_t) ::APT.bag(::Tales.byName("Torkel"),
+        "scripts/items/weapons/dagger"));
+    songs(t);
+    t.eq(::APT.autoUses("Torkel").filter(@(_, u) blows.find(u.what) != null), []);
+});
+
+if (!Hardened) test("hits with the lute having nothing else", function (t) {
+    yield lute(t, 2, -1, 3);
+    songs(t);
+    t.eq(::APT.autoUses("Torkel").filter(@(_, u) blows.find(u.what) != null).len() > 0, true);
+});
+
 test("doesn't play with no foe near", function (t) {
     yield lute(t, 3, 12, 2);
     t.eq(songs(t), [], "rounds played");
