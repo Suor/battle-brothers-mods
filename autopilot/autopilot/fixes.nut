@@ -104,6 +104,19 @@ mod.hook("scripts/ai/tactical/behaviors/ai_engage_melee", function (q) {
     }
 })
 
+// A path costs one whose fatigue builds up faster as much as its steps do. Counted cheaper, it's
+// chosen by AI again and again, no step of it is made and the turn never ends.
+mod.hook("scripts/entity/tactical/actor", function (q) {
+    q.getFatigueCosts = @(__original) function () {
+        local mult = this.getCurrentProperties().FatigueEffectMult;
+        return __original().map(@(c) ::Math.ceil(c * mult).tointeger());
+    }
+    q.getLevelFatigueCost = @(__original) function () {
+        return ::Math.ceil(__original() * this.getCurrentProperties().FatigueEffectMult)
+            .tointeger();
+    }
+})
+
 // Break out of ai_engage_melee spin: vanilla onExecute can return true with zero tile/AP
 // progress (e.g. findPath fails post-eval), then evaluate picks the same TargetTile from an
 // unchanged world and the bro cycles ~1/sec. Detector: full onExecute series returned true
