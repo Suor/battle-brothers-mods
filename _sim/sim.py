@@ -24,6 +24,7 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 LIKE = PINS / "like.json"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
 SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
+X1 = SLOTS.with_name("x1.py")
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
@@ -481,13 +482,17 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
                       "yield ::Sim.battle(t, b); ::Sim.report(t, b); });\n"
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
-        want = jobs if jobs == "short" or int(jobs) <= 4 else f"4-{jobs}"
+        want = jobs if jobs in ("short", "x1") or int(jobs) <= 4 else f"4-{jobs}"
         # slot.py puts the number of threads it took in place of SLOTS
         bbtales = [sys.executable, at / "bbtales.py", "--env", where, "-j", "SLOTS"]
         command = [sys.executable, SLOTS, want, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
+        if jobs == "x1":
+            command = [sys.executable, X1, at, dir]
         subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT)
     rows = collect(dir / "out.txt", list(byarm), env)
+    for r in rows:
+        r["on"] = "x1" if jobs == "x1" else "p1"
     if trace:
         write_down(dir / "out.txt", list(byarm), trace)
     else:
@@ -809,8 +814,10 @@ def main():
                     help="for trace: the original game must fight as the engine does")
     ap.add_argument("-j", default="4",
                     help="threads at most, a series starts with 4 free; or 'short': the lane of "
-                         "quick tries, 2 minutes at most")
+                         "quick tries, 2 minutes at most; or 'x1': there, engine only")
     a = ap.parse_args()
+    if a.j == "x1" and a.env == "game":
+        ap.error("no original game on x1")
     a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
     if a.own:
         a.kinds = a.kinds if a.kinds == "thugs" else "start"
