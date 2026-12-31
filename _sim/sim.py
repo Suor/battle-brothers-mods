@@ -377,8 +377,10 @@ class Bank:
                 return
             if not short:
                 return
-            w = strengths([(b, r) for b, r in self.fought() if r["arm"] == arm.key] + known)
-            tried = self.tries(arm)
+            # One base or another, foes that make a battle even are about the same
+            all = [(b, r) for b, r in self.fought() if r["rep"] >= SCREEN_REP]
+            w, tried = strengths(all + known), self.tries(arm)
+            known_of = collections.Counter((b["kind"], b["by"]) for b, _ in all + known)
             going = [b for b in self.all.values()
                      if "even" not in b and b["part"] == self.part
                      and (b["kind"], b["by"]) in short]
@@ -386,8 +388,7 @@ class Bank:
                 # About a fifth turns out even
                 waits = sum((b["kind"], b["by"]) == k for b in going)
                 # As many as what is known of their strength bears
-                seen = sum((self.all[i]["kind"], self.all[i]["by"]) == k for i in tried)
-                going += self.propose(*k, max(0, min(max(8, seen // 2), 3 * m) - waits), w)
+                going += self.propose(*k, max(0, min(max(8, known_of[k] // 2), 3 * m) - waits), w)
             fight([(arm, b, SCREEN_REP + len(tried[b["id"]])) for b in going], pins, env, jobs)
             tried, verdicts, again = self.tries(arm), [], []
             for b in going:
