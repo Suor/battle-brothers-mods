@@ -20,6 +20,8 @@ BBM = HERE.parents[1]
 MODS = BBM / "mods"
 WORK = MODS / "_sim" / "_work"  # one for all the worktrees, so that a battle is fought once
 RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
+# {version: [older ones]} whose fights are as good, though a few go other ways
+LIKE = PINS / "like.json"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
 SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
@@ -45,8 +47,6 @@ KINDS = {
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
-# Those where the dead rise: the engine fights some of them otherwise than the game
-CLOSED = {"zombies", "geists", "necromancer", "draugr"}
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
@@ -106,7 +106,7 @@ def snapshot(source, sub, parts, repo=MODS):
 
 def runner():
     """A copy of bbtales as committed with the engine it has built: battles don't change when those
-    do. Work dirs and the store of mods stay common."""
+    do. Work dirs but the runs and the store of mods stay common."""
     live = BBM / "bbtales"
     ask = "import config as c; print(c.engine_bin('bbtales')); print(c.ENGINE)"
     said = subprocess.run([sys.executable, "-c", ask], cwd=live, capture_output=True, text=True)
@@ -134,8 +134,12 @@ def runner():
               if not re.match(r"(engine|bin)\s*=", l)]
     (tmp / "bbtales.toml").write_text("\n".join(
         [f'engine = "{out}/src"', f'bin = "{out}/release"', *config]) + "\n")
-    for shared in ["work", "mods"]:
-        (tmp / shared).symlink_to(live / shared)
+    (tmp / "mods").symlink_to(live / "mods")
+    # Runs of its own: clearing those of a copy never reaches anybody else's
+    (tmp / "work/runs").mkdir(parents=True)
+    for shared in (live / "work").iterdir():
+        if shared.name != "runs":
+            (tmp / "work" / shared.name).symlink_to(shared)
     out.parent.mkdir(exist_ok=True)
     return tmp.rename(out)
 
@@ -491,7 +495,7 @@ def trace(arms, bank, a, pins, env):
         bank.calibrate(None, a.n, pins, env, a.j)
     bs = bank.even(a.n)
     dir = WORK / "traces" / f"{time.strftime('%m%d-%H%M%S')}-{os.getpid()}"
-    known = by_arm(env)
+    known = by_arm(env)[env]
     todo = [(arm, b, rep) for b in bs for rep in range(a.reps) for arm in arms]
     for r in fight(todo, pins, env, a.j, dir, a.env):
         old = known[r["arm"]].get((r["id"], r["rep"]))
@@ -533,17 +537,23 @@ def odds(strata):
 
 
 def by_arm(env):
-    out = collections.defaultdict(dict)
+    """{version: {arm: {(battle, rep): result}}}, of this version first, then of those whose
+    pairs count too."""
+    like = json.loads(LIKE.read_text()) if LIKE.exists() else {}
+    out = {e: collections.defaultdict(dict) for e in [env, *like.get(env, [])]}
     for r in load(RESULTS):
-        if r["env"] == env and "rep" in r:
-            out[r["arm"]][r["id"], r["rep"]] = r
+        if r["env"] in out and "rep" in r:
+            out[r["env"]][r["arm"]][r["id"], r["rep"]] = r
     return out
 
 
 def compared(arm, base, battles, results):
-    """[(battle, the arm's results, the base's)] of the battles both fought."""
-    rows = lambda x, b: [r for i in range(SCREEN_REP) if (r := results[x.key].get((b["id"], i)))]
-    return [(b, x, y) for b in battles if (x := rows(arm, b)) and (y := rows(base, b))]
+    """[(battle, the arm's results, the base's)] of the battles both fought in one version: other
+    rolls of another one aren't a difference of the arms."""
+    rows = lambda x, b, of: [r for i in range(SCREEN_REP) if (r := of[x.key].get((b["id"], i)))]
+    pairs = lambda b: ((b, x, y) for of in results.values()
+                       if (x := rows(arm, b, of)) and (y := rows(base, b, of)))
+    return [p for b in battles if (p := next(pairs(b), None))]
 
 
 mean = lambda rs, f: sum(map(f, rs)) / len(rs)
@@ -609,7 +619,10 @@ CONDITIONS = [
 def table(arms, battles, results):
     base, *others = arms
     for a in arms:
-        rs = [r for b in battles for (i, rep), r in results[a.key].items()
+        fought = {}
+        for of in results.values():
+            fought = {**of[a.key], **fought}
+        rs = [r for b in battles for (i, rep), r in fought.items()
               if i == b["id"] and rep < SCREEN_REP]
         if rs:
             print(f"{a.name}: {a.commit}, {a.key}; battles {len(rs)}, "
@@ -691,9 +704,14 @@ def run(arms, bank, a, pins, env):
         now = battles[:math.ceil(len(battles) * look / LOOKS)]
         results = by_arm(env)
         going = [x for x in others if x.name not in stopped]
+        reps = lambda x: range(max(a.base_reps, a.reps) if x is base else a.reps)
+        lack = lambda x, b, of: [i for i in reps(x) if (b["id"], i) not in of[x.key]]
+        # A pair whole in an older version is taken as it is, else both are fought in this one
+        anew = {(x, b["id"]) for x in going or [base] for b in now
+                if all(lack(x, b, of) or lack(base, b, of) for of in results.values())}
         todo = [(x, b, i) for x in [base, *going] for b in now
-                for i in range(max(a.base_reps, a.reps) if x is base else a.reps)
-                if (b["id"], i) not in results[x.key]]
+                if any((y, b["id"]) in anew for y in ([x] if x in going else going or [base]))
+                for i in lack(x, b, results[env])]
         if going or not others:
             fight(todo, pins, env, a.j)
         results = by_arm(env)
@@ -751,10 +769,7 @@ def main():
     ap.add_argument("-j", default="4",
                     help="threads, or 'short': the lane of quick tries, 2 minutes at most")
     a = ap.parse_args()
-    a.kinds = ",".join(k for k in KINDS if k not in CLOSED) if a.kinds == "all" else a.kinds
-    if a.cmd in ("run", "trace", "calibrate") and (shut := CLOSED & set(a.kinds.split(","))):
-        sys.exit(f"{', '.join(sorted(shut))}: closed, the dead rise there and the engine fights "
-                 "some of these battles otherwise than the game, wait for the next pin")
+    a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
     if a.own:
         a.kinds = a.kinds if a.kinds == "thugs" else "start"
     if a.cmd == "pin":

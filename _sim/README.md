@@ -66,7 +66,8 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
   to switch a move on, but rows are many and one in 20 is off zero by chance (those of under 8
   battles get no mark): check such a one on battles of its own, `--kinds`, `--levels`, `--land`.
 - `--log` adds a row to `../_docs/autopilot_ai/log.md`, with commits and the stand's version.
-- Results of another version of the stand, men or common mods (`sim.py pin`) are never mixed.
+- Results of another version of the stand, men or common mods (`sim.py pin`) are never mixed in a
+  pair. Whole pairs of the older versions `_work/pins/like.json` names for this one count.
 - `pin` copies bbtales and the engine too, battles run under these copies. Their new versions,
   as those of the common mods, are taken by `pin` alone.
 
