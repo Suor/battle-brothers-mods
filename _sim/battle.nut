@@ -5,7 +5,7 @@
         BanditRoamers = "Bandits", BanditDefenders = "Bandits", Barbarians = "Barbarians",
         OrcRaiders = "Orcs", GoblinRaiders = "Goblins",
         Zombies = "Zombies", ZombiesAndGhosts = "Zombies", Necromancer = "Zombies",
-        UndeadArmy = "Undead",
+        Ghosts = "Zombies", UndeadArmy = "Undead",
         Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
         Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
         NomadRaiders = "OrientalBandits"},

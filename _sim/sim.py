@@ -37,12 +37,16 @@ KINDS = {
     "zombies": {"Zombies": (380, 525, 645), "Necromancer": (260, 362, 500)},
     "shaman": {"GoblinRaiders": (360, 505, 615)},
     "geists": {"ZombiesAndGhosts": (380, 525, 645)},
+    "ghosts": {"Ghosts": (300, 420, 560)},
     "necromancer": {"Necromancer": (260, 362, 500)},
-    "undead": {"UndeadArmy": (330, 455, 700), "RF_DraugrBarrows": (350, 490, 760)},
+    "undead": {"UndeadArmy": (330, 455, 700)},
+    "draugr": {"RF_DraugrBarrows": (350, 490, 760)},
     "vampires": {"Vampires": (310, 430, 575)},
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
+# Those where the dead rise: the engine fights some of them otherwise than the game
+CLOSED = {"zombies", "geists", "necromancer", "draugr"}
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
@@ -747,7 +751,10 @@ def main():
     ap.add_argument("-j", default="4",
                     help="threads, or 'short': the lane of quick tries, 2 minutes at most")
     a = ap.parse_args()
-    a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
+    a.kinds = ",".join(k for k in KINDS if k not in CLOSED) if a.kinds == "all" else a.kinds
+    if a.cmd in ("run", "trace", "calibrate") and (shut := CLOSED & set(a.kinds.split(","))):
+        sys.exit(f"{', '.join(sorted(shut))}: closed, the dead rise there and the engine fights "
+                 "some of these battles otherwise than the game, wait for the next pin")
     if a.own:
         a.kinds = a.kinds if a.kinds == "thugs" else "start"
     if a.cmd == "pin":
