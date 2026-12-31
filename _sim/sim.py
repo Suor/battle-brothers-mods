@@ -247,6 +247,10 @@ class Bank:
                for k in self.kinds for by in SIDES]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
 
+    def strengths(self, env):
+        return strengths([(self.all[r["id"]], r) for r in load(RESULTS)
+                          if r["env"] == env and r["id"] in self.all])
+
     def propose(self, *args):
         with self.locked():
             return self._propose(*args)
@@ -593,11 +597,24 @@ def verdict(pairs, look):
         return "no gain to expect"
 
 
+def mixed(battles, w):
+    """In such an order that each look sees kinds, sides and easy and hard ones alike."""
+    stand = lambda b: sum(w.get(f, 0.0) for f in features(b))
+    hard = lambda b: (-b.get("men", 0), math.log(b["res"]) - stand(b))
+    by = collections.defaultdict(list)
+    for b in battles:
+        by[b["kind"], b["by"]].append(b)
+    # The middle of each four by rank goes first, so that a part is no easier than the whole
+    at = {b["id"]: ([2, 0, 1, 3][i % LOOKS], i) for bs in by.values()
+          for i, b in enumerate(sorted(bs, key=hard))}
+    return sorted(battles, key=lambda b: at[b["id"]])
+
+
 def run(arms, bank, a, pins, env):
     base, *others = arms
     if len(bank.even(a.n)) < a.n * len(bank.kinds):
         bank.calibrate(base, a.n, pins, env, a.j)
-    battles, stopped = bank.even(a.n), {}
+    battles, stopped = mixed(bank.even(a.n), bank.strengths(env)), {}
     for look in range(1, LOOKS + 1):
         now = battles[:math.ceil(len(battles) * look / LOOKS)]
         results = by_arm(env)
@@ -665,9 +682,7 @@ def main():
     pins, env = common(a.check)
     bank = Bank(a)
     if a.cmd == "strength":
-        rows = [(bank.all[r["id"]], r) for r in load(RESULTS)
-                if r["env"] == env and r["id"] in bank.all]
-        for k, v in sorted(strengths(rows).items()):
+        for k, v in sorted(bank.strengths(env).items()):
             print(f"{k:28} {math.exp(v):.0f}" if k[0].isupper() else f"{k:28} ×{math.exp(v):.2f}")
         return
     arms = [Arm(s) for s in a.arms]
