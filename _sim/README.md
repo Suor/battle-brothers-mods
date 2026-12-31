@@ -76,7 +76,7 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 
 `event|round|id|column,row,height|nearest foe,foes beside,hitpoints %,armor %,AP|more`
 
-- `man`: side, class, name, main and off hand, as the battle starts;
+- `man`: side, class, name, main and off hand, as the battle starts or as he comes into it;
 - `start`, `end` of a turn, `wait`, `flee`, `rally`;
 - `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
   ranged and how many of its foes stand beside the target;

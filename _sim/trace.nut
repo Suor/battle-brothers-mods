@@ -3,7 +3,9 @@
 // hit, some perks note that they were asked
 ::Sim.Trace <- {
     line = @(_cells) ::logInfo("TRACE|" + ::Tales.join("|", _cells) + "|END"),
+    New = {},  // those who came in the midst of a battle and aren't written down yet
     function write(_what, _e, _more = "") {
+        this.meet(_e);
         this.line([_what, ::Time.getRound(), _e.getID(), this.at(_e.getTile()),
             this.look(_e), _more]);
     },
@@ -56,6 +58,7 @@
         };
         local attacked = _e.onAttacked;
         _e.onAttacked <- function (_attacker) {
+            T.meet(this);
             for (local i = 2, s; i < 9 && (s = ::getstackinfos(i)) != null; i++) {
                 if (!("attackInfo" in s.locals)) continue;
                 T.write("roll", _attacker, ::Tales.join(";", [s.locals["this"].ClassName,
@@ -68,6 +71,7 @@
             "onOtherActorFleeing", "onTurnStart", "onMovementFinish", "onNewTurn", "onUse",
             "onCombatStarted"];
         _e.checkMorale <- function (_change, _difficulty, _type = 0, _icon = "", _noLine = false) {
+            T.meet(this);
             // A check may be set off by another one, the innermost cause is his own
             local cause = "?";
             for (local i = 2, s; i < 12 && (s = ::getstackinfos(i)) != null; i++) {
@@ -99,6 +103,7 @@
             return ret;
         };
         _e.onDeath <- function (_killer, _skill, _tile, _fatality) {
+            T.meet(this);
             local by = _killer == null ? "-" : _killer.getID();
             T.line(["death", ::Time.getRound(), this.getID(), _tile == null ? "-" : T.at(_tile), "",
                 by + ";" + (_skill == null ? "-" : _skill.ClassName)]);
@@ -110,20 +115,42 @@
             return before.call(this, _skill, _tile, _target, _forFree);
         };
     },
+    function man(_e) {
+        local items = _e.getItems(), held = function (_slot) {
+            local i = items.getItemAtSlot(::Const.ItemSlot[_slot]);
+            return i == null || i == -1 ? "-" : i.ClassName;
+        };
+        local side = _e.getFaction() == ::Const.Faction.Player ? "ours"
+            : _e.isAlliedWithPlayer() ? "ally" : "foe";
+        this.write("man", _e, ::Tales.join(";", [side, _e.ClassName, _e.getName(),
+            held("Mainhand"), held("Offhand")]));
+    },
+    // As one is added he has neither a tile nor his items yet
+    function meet(_e) {
+        if (!(_e.getID() in this.New) || !_e.isPlacedOnMap()) return;
+        delete this.New[_e.getID()];
+        this.man(_e);
+    },
     function begin(_b) {
         this.line(["battle", _b.id, _b.rep, _b.party, _b.res, _b.land, _b.level,
             ::Tactical.State.getStrategicProperties().IsPlayerInitiated ? "ours" : "theirs"]);
-        foreach (i, all in ::Tactical.Entities.getAllInstances()) foreach (e in all) {
+        local T = this, entities = ::Tactical.Entities.get(), add = entities.addInstance;
+        local known = {};
+        this.New = {};
+        foreach (all in entities.getAllInstances()) foreach (e in all) {
             if (!e.isAlive() || e.isNonCombatant()) continue;
-            local items = e.getItems(), held = function (_slot) {
-                local i = items.getItemAtSlot(::Const.ItemSlot[_slot]);
-                return i == null || i == -1 ? "-" : i.ClassName;
-            };
-            local side = i == ::Const.Faction.Player ? "ours"
-                : e.isAlliedWithPlayer() ? "ally" : "foe";
-            this.write("man", e, ::Tales.join(";", [side, e.ClassName, e.getName(),
-                held("Mainhand"), held("Offhand")]));
+            known[e.getID()] <- true;
+            this.man(e);
             this.wrap(e);
         }
+        entities.addInstance <- function (_actor) {
+            add.call(this, _actor);
+            local id = _actor.getID();
+            // One who changes sides is added again
+            if (id in known || _actor.isNonCombatant()) return;
+            known[id] <- true;
+            T.New[id] <- true;
+            T.wrap(_actor);
+        };
     }
 };
