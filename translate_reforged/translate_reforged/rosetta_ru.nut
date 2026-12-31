@@ -7600,6 +7600,11 @@ local pairs = [
         ru = "Чёрный монолит"
     }
     // FILE: mod_reforged/hooks/entity/world/settlement.nut
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "You were there <d:str> and noticed"
+        ru = "Вы были там <d:t> и заметили"
+    }
     {
         // text = format("You were there %s", ::Reforged.Text.getDaysAgoAsText(::World.getTime().Days - this.getFlags().get("RF_LastVisitDay")))
         mode = "pattern"

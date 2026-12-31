@@ -91,3 +91,20 @@ test("a line of Whirling Death in the battle log doesn't take other ones", funct
     t.eq([bro + "has Whirling Death" bro + "has Foo"].map(::Rosetta._),
         [bro + "под эффектом 'Вихрь смерти'" bro + "has Foo"]);
 });
+
+test("the last visit to a town is Russian, with news and without", function (t) {
+    local town = ::World.EntityManager.getSettlements()[0];
+    local today = ::World.getTime().Days;
+    local visit = function (_ago, _news) {
+        town.getFlags().set("RF_LastVisitDay", today - _ago);
+        town.m.RF_LastVisitContracts.clear();
+        town.m.RF_LastVisitSituations = _news;
+        return ::Rosetta._(town.RF_getLastVisitInfoTooltip()[0].text);
+    };
+    local days = [0, 1, 2, 4, 6, 9];
+    local ru = ["сегодня", "вчера", "пару дней назад", "несколько дней назад",
+        "около недели назад", "очень давно"];
+    t.eq(days.map(@(d) visit(d, [])), ru.map(@(s) "Вы были там " + s));
+    local news = [::new("scripts/entity/world/settlements/situations/well_supplied_situation")];
+    t.eq(days.map(@(d) visit(d, news)), ru.map(@(s) "Вы были там " + s + " и заметили"));
+});
