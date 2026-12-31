@@ -44,7 +44,7 @@ local function onTurn(t, _do) {
         terrain = "tactical.plains"});
 }
 
-local S = {calls = 0, seen = {}, change = null};
+local S = {calls = 0, seen = {}, change = null, stance = null};
 local function askWeighed(_bro, _evaluate) {
     local isAsked = function () { S.calls = 0; _evaluate(); return S.calls > 0; };
     S.seen = {on = isAsked()};
@@ -74,4 +74,42 @@ test("parts are switched by weights", {needs = ["map"]}, function (t) {
 test("the walk chosen may be changed", {needs = ["map"]}, function (t) {
     yield onTurn(t, askChanged);
     t.eq(S.seen, {goes = true, waits = true, stays = true}, "what he does");
+});
+
+// Goes first of the stances, adds a known number
+::Autopilot.EngageMelee.Stance.insert(0, ["testStance", function (c, t, w) {
+    if (S.stance == null) return false;
+    w.score += 100;
+    S.stance.push(w);
+    return true;
+}]);
+local function askNumbers(_bro, _evaluate) {
+    local W = ::Autopilot.Weights, walked = function (_weight) {
+        W.testStance <- _weight;
+        S.stance = [];
+        _evaluate();
+        local score = ::Math.round(S.stance[0].score);
+        S.stance = null;
+        delete W.testStance;
+        return score;
+    };
+    local one = walked(1);
+    S.seen = {stance = [walked(2) - one, walked(0.5) - one]};
+
+    ::Tales.equip(_bro, "scripts/items/weapons/pitchfork");
+    _bro.getAIAgent().onUpdate();
+    _bro.getAIAgent().compileKnownAllies();
+    local waited = function (_weight) {
+        W.afterShields <- _weight;
+        local r = _evaluate();
+        delete W.afterShields;
+        return r.waits ? r.score : 0;
+    };
+    local wait = waited(1);
+    S.seen.wait <- [wait > 0, waited(2) / wait, waited(0)];
+}
+test("stances and the wait for shields are weighed", {needs = ["map"]}, function (t) {
+    recruit("daytaler_background", "bludgeon", 5);
+    yield onTurn(t, askNumbers);
+    t.eq(S.seen, {stance = [100, -50], wait = [true, 2, 0]}, "by the weights");
 });

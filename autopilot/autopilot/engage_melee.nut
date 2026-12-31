@@ -585,7 +585,12 @@ Engage.walkTo <- function (c, t) {
     w.spears = c.b.querySpearwallValueForTile(c.e, w.path.End) != 0;
 
     foreach (s in Stance) {
-        if (s[0] in c.weights && c.weights[s[0]] == 0 || !s[1](c, t, w)) continue;
+        local weight = ::std.Table.get(c.weights, s[0], 1), score = w.score, mult = w.mult;
+        if (weight == 0 || !s[1](c, t, w)) continue;
+        if (weight != 1) {
+            w.score = score + (w.score - score) * weight;
+            w.mult = mult * ::Math.pow(w.mult / mult, weight);
+        }
         w.stance = s[0];
         break;
     }
@@ -704,18 +709,21 @@ Engage.gate <- function (_b, _entity) {
     local weights = ::Autopilot.weightsFor(_entity);
     local on = @(_name) ::std.Table.get(weights, _name, 1) != 0;
     // A reach weapon goes after those with shields
-    local wait = false, bar = ::Tactical.TurnSequenceBar;
+    local wait = 0, bar = ::Tactical.TurnSequenceBar;
     if (on("afterShields") && _entity.getIdealRange() == 2 && !p.IgnoreTargetValueOnEngage
         && bar.isAllyStillToAct(_entity) && _entity.isArmedWithMeleeWeapon()) {
         foreach (a in agent.getKnownAllies())
             if (!a.isTurnDone() && a.isArmedWithMeleeWeapon() && a.getIdealRange() == 1
-                && a.getActionPoints() >= 4) { wait = true; break; }
+                && a.getActionPoints() >= 4) {
+                wait = ::std.Table.get(weights, "afterShields", 1);
+                break;
+            }
     }
-    if (!wait && on("delayedAttack"))
-        wait = strategy.isDelayedAttack() && bar.isOpponentStillToAct(_entity);
-    if (!wait) return null;
+    if (wait == 0 && on("delayedAttack")
+        && strategy.isDelayedAttack() && bar.isOpponentStillToAct(_entity)) wait = 1;
+    if (wait == 0) return null;
     m.IsWaitingBeforeMove = true;
-    return B.Score.Engage * 1.0;
+    return B.Score.Engage * 1.0 * wait;
 }
 local function logChoice(c, _tiles, t, w) {
     local foe = t.Actor == null ? "nobody" : t.Actor.getName();
