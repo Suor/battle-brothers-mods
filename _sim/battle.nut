@@ -1,4 +1,5 @@
 // One battle of the stand: our grown company under Autopilot New against a party the game rolled
+::Seconds <- {};
 ::Sim <- {
     Knobs = {}, MaxRounds = 50, Deaths = [],
     Factions = {BanditRaiders = "Bandits", BanditBoss = "Bandits", Thugs = "Bandits",
@@ -74,6 +75,16 @@
                 b.getItems().addToBag(::new("scripts/items/weapons/battle_whip"));
         }
     },
+    // Who of ::Seconds a grown company has in place of its second polearm: "sergeant"
+    Second = "", Hands = {sergeant = "tools/player_banner"},
+    function second(_b) {
+        local n = [7, 11, 15].find(_b.level);
+        if (this.Second == "" || n == null) return;
+        local c = _b.company % ::Men.len(), aside = _b.part == "check" ? ::Men.len() : 0;
+        local man = ::Seconds[this.Second][c + aside][n], worn = ::Grow.Worn.light[n];
+        man.items <- ["armor/" + worn[0], "helmets/" + worn[1], this.Hands[this.Second]];
+        ::Men[c][n].back12 = ::Trees[c + "|back12"] = man;
+    },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
     function sides() {
         local ours = [0, 0, 0], theirs = [0, 0, 0], P = ::Const.BodyPart;
@@ -105,6 +116,7 @@
         ::Math.seedRandom(_b.seed + 1);
         // Seeded by the clock otherwise, a mod may draw from it
         ::std.rng.reset(_b.seed + 1);
+        this.second(_b);
         ::SimMen.company(_b);
         this.Deaths = [];
         foreach (b in ::World.getPlayerRoster().getAll()) this.watch(b);

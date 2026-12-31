@@ -683,7 +683,8 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
 - Vanilla's bug, `VANILLA_BUGS.md` V19; foes hang the same. Autopilot's guards in `fixes.nut`
   against a `_tile` of 0 only moved the error on to `movementCosts.End.IsEmpty`.
 - Fixed: `ai_engage_melee` with a dead generator drops it and waits, or scores 0 if he can't.
-  The error is still logged once. Test: `tale_engage_own_tile.nut`.
+  For one under autopilot `engage_melee.nut` doesn't cut such a walk, so no error.
+  Test: `tale_engage_own_tile.nut`.
 
 ### KB46. A melee bro draws a crossbow with no one to shoot and puts it away the same turn — fixed (2026-12-28)
 - Found 2026-12-28 by us, no reports: a pike in hand, a crossbow in the bag; 8 AP gone, 4 with Quick

@@ -24,6 +24,7 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 LIKE = PINS / "like.json"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
 SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
+X1 = SLOTS.with_name("x1.py")
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
@@ -188,7 +189,7 @@ def nuts(env=None, check=False):
     men = ("grow", "men", "trees", "start_men", "company")
     dir = lambda n: HERE / "men" / ("check" if check and n in men[1:4] else "")
     all = [PINS / "helpers.nut", *(dir(n) / f"{n}.nut" for n in men),
-           HERE / "battle.nut", HERE / "measure.nut"]
+           HERE / "battle.nut", HERE / "measure.nut", HERE / "men/seconds/sergeant.nut"]
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
 
@@ -300,12 +301,15 @@ class Bank:
             self.read()
             yield
 
+    def suits(self, b):
+        """Whether it's one of those asked for, of any kind"""
+        return (b["part"] == self.part and b["land"] in self.lands and b["level"] in self.levels
+                and (not self.parties or b["party"] in self.parties))
+
     def even(self, n=None):
         """The first n even battles of each kind, by each side alike, all kinds in turn."""
         out = [[b for b in self.all.values()
-                if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
-                and b["land"] in self.lands and b["level"] in self.levels
-                and (not self.parties or b["party"] in self.parties)
+                if b.get("even") and self.suits(b) and (b["kind"], b["by"]) == (k, by)
                 and b["id"] not in self.skip][:share(n, k)]
                for k in self.kinds for by in sides_of(k)]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
@@ -387,8 +391,7 @@ class Bank:
             w, tried = strengths(all + known), self.tries(arm)
             known_of = collections.Counter((b["kind"], b["by"]) for b, _ in all + known)
             going = [b for b in self.all.values()
-                     if "even" not in b and b["part"] == self.part
-                     and (b["kind"], b["by"]) in short]
+                     if "even" not in b and self.suits(b) and (b["kind"], b["by"]) in short]
             for k, m in short.items():
                 # About a fifth turns out even
                 waits = sum((b["kind"], b["by"]) == k for b in going)
@@ -479,12 +482,17 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
                       "yield ::Sim.battle(t, b); ::Sim.report(t, b); });\n"
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
-        bbtales = [sys.executable, at / "bbtales.py", "--env", where,
-                   "-j", 1 if jobs == "short" else jobs]
-        command = [sys.executable, SLOTS, jobs, "nice", "-n", "10", *bbtales,
+        want = jobs if jobs in ("short", "x1") or int(jobs) <= 4 else f"4-{jobs}"
+        # slot.py puts the number of threads it took in place of SLOTS
+        bbtales = [sys.executable, at / "bbtales.py", "--env", where, "-j", "SLOTS"]
+        command = [sys.executable, SLOTS, want, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
+        if jobs == "x1":
+            command = [sys.executable, X1, at, dir]
         subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT)
     rows = collect(dir / "out.txt", list(byarm), env)
+    for r in rows:
+        r["on"] = "x1" if jobs == "x1" else "p1"
     if trace:
         write_down(dir / "out.txt", list(byarm), trace)
     else:
@@ -805,8 +813,11 @@ def main():
     ap.add_argument("--env", default="engine", choices=["engine", "game"],
                     help="for trace: the original game must fight as the engine does")
     ap.add_argument("-j", default="4",
-                    help="threads, or 'short': the lane of quick tries, 2 minutes at most")
+                    help="threads at most, a series starts with 4 free; or 'short': the lane of "
+                         "quick tries, 2 minutes at most; or 'x1': there, engine only")
     a = ap.parse_args()
+    if a.j == "x1" and a.env == "game":
+        ap.error("no original game on x1")
     a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
     if a.own:
         a.kinds = a.kinds if a.kinds == "thugs" else "start"

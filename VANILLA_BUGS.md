@@ -233,8 +233,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `hasNegativeTileEffect` if the AI ignores spearwalls), then "resuming dead generator" for good,
   the turn never ends.
 - Legends skips such a goal in its own `ai_engage_melee` ("Illegal path after clipping" in the log).
-- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`, the unit waits, then walks; the error is
-  still logged once); test `autopilot/tales/tale_engage_own_tile.nut`. Without mods:
+- Worked around: Autopilot, one under it waits, then walks (`autopilot/autopilot/engage_melee.nut`),
+  so does a foe, but the error is still logged once (`fixes.nut`); test `autopilot/tales/tale_engage_own_tile.nut`. Without mods:
   `bbtales/tales/tale_engage_own_tile.nut`, same in the game and in modern-bb-engine.
 
 ## V20. Quitting with the character screen open raises an error — harmless

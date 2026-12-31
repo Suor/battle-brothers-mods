@@ -4,7 +4,7 @@
 
 // Wendel on a cliff has AP only for a 2-step detour to the tile right below, which is next to his
 // own. One who may still wait cuts such a walk a tile short, i.e. to nothing, and vanilla then
-// reads tiles of the empty path's cost (VANILLA_BUGS.md, V19).
+// reads tiles of the empty path's cost (VANILLA_BUGS.md, V19). Ours waits with no error.
 
 local function around(_tile, _dist) {
     local res = [];
@@ -37,8 +37,6 @@ local function cliff(_bro, _foe) {
 }
 
 test("AP only for a detour to the next tile: a bro on AI waits, then walks it", function (t) {
-    t.expectErrors("getCostForPath() called with no path calculated");
-    t.expectErrors("the index 'IsEmpty' does not exist");
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local place = 18, wendel = ::Tales.byName("Wendel");

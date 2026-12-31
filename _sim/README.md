@@ -16,8 +16,9 @@ An arm is a name and where its mod is: a worktree, the mod's dir or a git ref, w
 after `?`, paths from the root table: `Autopilot.HoldRounds=2`, `Autopilot.Weights.NAME=0`. A wrong
 path is an error, a wrong name of a weight isn't: the arm just goes as the base, all differences 0.
 Each is copied as the run starts, so work on in the worktree.
-Threads are taken from the shared queue, `-j 4` by default. A stopped run goes on where it was if
-started again: fights are kept by blocks in `mods/_sim/_work/`, one for all worktrees.
+Threads are taken from the shared queue, `-j 4` by default, more is the most a run takes: it starts
+with 4 free. A stopped run goes on where it was if started again: fights are kept by blocks in
+`mods/_sim/_work/`, one for all worktrees.
 
 ## Companies and enemies
 
@@ -95,6 +96,10 @@ as it was on days 3, 10, 20 and 40; an item is written with its wear, `armor/gam
 ones: `men/mkgrow.py tales OUT 28 42`, run the tales by bbtales, then
 `men/mkgrow.py men DIR RUN_DIR...`. Each number is a company of its own, those of `men/check` are
 others. With other men the bank of even battles starts over.
+
+A man for the place of the second polearm, `Sim.Second=sergeant`, is grown by his role in
+`men/seconds_grow.nut`: `men/mkgrow.py tales OUT 0 28 sergeant`, then
+`men/mkgrow.py second sergeant RUN_DIR...`. These don't touch the bank.
 
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
