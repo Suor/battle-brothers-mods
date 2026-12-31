@@ -49,13 +49,13 @@
             at[keys.top()] <- value;
         }
     },
-    // So many of those behind have a wardog, polearms first
-    Dogs = 0, DogsMode = "atwill",
+    // So many of those behind have a dog, polearms first
+    Dogs = 0, Dog = "wardog", DogsMode = "atwill",
     function dogs() {
         ::APT.setting("dogsMode", this.DogsMode);
         local men = ::World.getPlayerRoster().getAll().slice(-5);
         for (local i = 0; i < this.Dogs; i++)
-            ::Tales.equip(men[i], "scripts/items/accessory/wardog_item");
+            ::Tales.equip(men[i], "scripts/items/accessory/" + this.Dog + "_item");
     },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
     function sides() {
