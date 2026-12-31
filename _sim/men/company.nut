@@ -10,6 +10,10 @@ local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 
     Line = [["shield1", 1], ["twohand2", 2], ["shield3", 3], ["dodge4", 4], ["twohand5", 5],
         ["nimble6", 6], ["nimble7", 7], ["back11", 11], ["back12", 12], ["thrower10", 13],
         ["bow14", 14], ["xbow17", 15]],
+    // Men with shields instead of those behind: 1 polearms and the thrower, 2 archers too.
+    // Two shields of a company fight already, so others come from the next ones of this level
+    Shields = 0, Spare = [[0, "shield8"], [1, "shield1"], [1, "shield3"], [1, "shield8"],
+        [2, "shield1"]],
     function man(_m, _tree, _level, _place) {
         local b = ::World.getPlayerRoster().create("scripts/entity/tactical/player"), r = _tree;
         b.setStartValuesEx([_m.bg], false);
@@ -59,7 +63,11 @@ local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 
                 this.man(m, m, m.level, m.place);
             return;
         }
-        local n = _b.company % ::Men.len(), c = ::Men[n][Levels[_b.level]];
-        foreach (d in this.Line) this.man(c[d[0]], ::Trees[n + "|" + d[0]], _b.level, d[1]);
+        local spare = [0, 3, 5][this.Shields];
+        foreach (i, d in this.Line) {
+            local s = i >= 7 && i < 7 + spare ? this.Spare[i - 7] : [0, d[0]];
+            local n = (_b.company + s[0]) % ::Men.len();
+            this.man(::Men[n][Levels[_b.level]][s[1]], ::Trees[n + "|" + s[1]], _b.level, d[1]);
+        }
     }
 };
