@@ -1,0 +1,124 @@
+// One battle of the stand: our grown company under Autopilot New against a party the game rolled
+::Sim <- {
+    Knobs = {}, MaxRounds = 50, Deaths = [],
+    Factions = {BanditRaiders = "Bandits", BanditBoss = "Bandits", Thugs = "Bandits",
+        BanditRoamers = "Bandits", BanditDefenders = "Bandits", Barbarians = "Barbarians",
+        OrcRaiders = "Orcs", GoblinRaiders = "Goblins",
+        Zombies = "Zombies", Necromancer = "Zombies", UndeadArmy = "Undead",
+        Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
+        Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
+        NomadRaiders = "OrientalBandits"},
+    function party(_b) {
+        // Each battle rolls its party by itself: the roll of resources moves wins a lot
+        if (_b.party == "Thugs") return ::Tales.thugs(_b.res);
+        ::Math.seedRandom(_b.seed);
+        local into = [], type = ::Const.FactionType[this.Factions[_b.party]];
+        ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[_b.party], _b.res,
+            ::World.FactionManager.getFactionOfType(type).getID());
+        return into;
+    },
+    // Knobs are paths from the root: "Autopilot.HoldRounds" = 0
+    function setKnobs(_knobs) {
+        foreach (path, value in _knobs) {
+            local at = getroottable(), keys = split(path, ".");
+            foreach (k in keys.slice(0, keys.len() - 1)) at = at[k];
+            if (!(keys.top() in at)) throw "no knob " + path;
+            at[keys.top()] = value;
+        }
+    },
+    // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
+    function sides() {
+        local ours = [0, 0, 0], theirs = [0, 0, 0], P = ::Const.BodyPart;
+        foreach (i, all in ::Tactical.Entities.getAllInstances()) foreach (e in all) {
+            if (!e.isAlive() || e.isNonCombatant()) continue;
+            local side = i == ::Const.Faction.Player ? ours
+                : e.isAlliedWithPlayer() ? null : theirs;
+            if (side == null) continue;
+            side[0]++;
+            side[1] += ::Math.round(100 * e.getHitpointsPct());
+            local max = e.getArmorMax(P.Head) + e.getArmorMax(P.Body);
+            local armor = e.getArmor(P.Head) + e.getArmor(P.Body);
+            side[2] += max > 0 ? ::Math.round(100.0 * armor / max) : 100;
+        }
+        ours.extend(theirs);
+        return ours;
+    },
+    // Who of ours fell, by whom, by what and when
+    function watch(_b) {
+        local die = _b.onDeath, role = split(_b.getName(), " ")[0];
+        _b.onDeath <- function (_killer, _skill, _tile, _fatality) {
+            ::Sim.Deaths.push(::Tales.join(":", [role, _killer == null ? "-" : _killer.ClassName,
+                _skill == null ? "-" : _skill.ClassName, ::Time.getRound()]));
+            return die.call(this, _killer, _skill, _tile, _fatality);
+        };
+    },
+    function battle(t, _b) {
+        this.setKnobs(this.Knobs);
+        ::Math.seedRandom(_b.seed + 1);
+        // Seeded by the clock otherwise, a mod may draw from it
+        ::std.rng.reset(_b.seed + 1);
+        ::SimMen.company(_b);
+        this.Deaths = [];
+        foreach (b in ::World.getPlayerRoster().getAll()) this.watch(b);
+        local units = this.party(_b);
+        local st = {track = [], late = false, round = 0, end = null, begun = false};
+        local pilot = ::APT.pilot({});
+        t.state.sim <- {st = st, size = ::World.getPlayerRoster().getSize(), pilot = pilot.st,
+            total = units.len(), errors = [], names = {}};
+        foreach (u in units) {
+            local n = split(u.Script, "/").top();
+            t.state.sim.names[n] <- n in t.state.sim.names ? t.state.sim.names[n] + 1 : 1;
+        }
+        t.state.sim.restore <- ::Tales.catchErrors(t.state.sim.errors);
+        local wait = t.battle({entities = units, faction = this.Factions[_b.party],
+            terrain = "tactical." + _b.land, seed = _b.seed,
+            enemyAttacks = _b.by == "theirs",
+            maxFrames = 200000, player = function () {
+                if (!::Tales.inBattle() || ::LoadingScreen.isVisible()) return;
+                // The same men, foes and map, other rolls
+                if (!st.begun) {
+                    st.begun = true;
+                    ::Sim.Measure.begin();
+                    if ("Trace" in ::Sim) ::Sim.Trace.begin(_b);
+                    ::Math.seedRandom(_b.seed + 7919 * (1 + _b.rep));
+                }
+                if (::Time.getRound() != st.round) {
+                    st.round = ::Time.getRound();
+                    st.track.push(::Sim.sides());
+                    if (st.round > ::Sim.MaxRounds && !st.late) {
+                        st.late = true;
+                        st.left <- ::Tales.survivors();
+                        ::Tales.killAll();
+                    }
+                }
+                pilot.fn();
+            }});
+        // The player isn't asked once a battle is over
+        local check = wait.check;
+        wait.check = function (w) {
+            if (st.end == null && !st.late && ::Tales.inBattle()
+                && ::Tactical.State.isBattleEnded()) {
+                st.end = ::Sim.sides();
+                st.cost <- ::Sim.Measure.cost();
+            }
+            return check.call(this, w);
+        };
+        return wait;
+    },
+    function report(t, _b) {
+        local s = t.state.sim, live = s.st.late ? s.st.left : t.result.survivors;
+        s.restore();
+        local errors = ::Tales.withoutRfAI(s.errors);
+        local first = errors.len() ? errors[0].tostring() : "";
+        t.probe("SIM", ::Tales.join("|", [_b.id, _b.rep, live.player, live.enemies, s.total,
+            s.st.round, s.st.late ? 1 : 0, s.pilot.stuck.len(), errors.len(),
+            ::Tales.join(";", s.st.track.map(@(x) ::Tales.join(",", x))),
+            s.st.end == null ? "" : ::Tales.join(",", s.st.end),
+            ::Tales.repr(s.names), ::Tales.join(" ", this.Deaths), s.size,
+            ::Tales.join(",", ::Sim.Measure.Risk.map(@(x) ::format("%.3f", x))),
+            "cost" in s.st ? ::Tales.join(",", s.st.cost) : "",
+            // Fell but lived, with a permanent injury
+            ::World.getPlayerRoster().getSize() - live.player,
+            first.slice(0, ::Math.min(150, first.len()))]));
+    }
+};

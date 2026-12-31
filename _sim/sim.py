@@ -1,0 +1,668 @@
+#!/usr/bin/env python3
+"""The stand: fights the same battles under several versions of Autopilot New, tells who wins more.
+
+    sim.py run base=master new=../mods_wt_foes [-n 16] [--kinds bandits,undead] [--land forest]
+    sim.py table base=master new=../mods_wt_foes      the table of what is fought already
+    sim.py calibrate base=master -n 16                find more even battles, 16 a kind
+    sim.py trace base=master --own --kinds thugs      who went where, a file a fight
+    sim.py strength                                 enemies' resources for a half of wins, as known
+    sim.py pin                                      take the other mods anew: old results stay
+
+An arm is name=SOURCE[?Knob.Path=value[&...]], SOURCE is a dir (a worktree or the mod itself) or
+a git ref. The first arm is the base. See README.md.
+"""
+import argparse, collections, hashlib, io, itertools, json, math, os, random, re, shutil
+import subprocess, sys, tarfile, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BBM = HERE.parents[1]
+MODS = BBM / "mods"
+WORK = MODS / "_sim" / "_work"  # one for all the worktrees, so that a battle is fought once
+RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
+LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
+SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
+REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
+
+# Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
+# as the series bal21 saw them, others are guesses
+KINDS = {
+    "start": {"BanditRoamers": (120, 170, 215), "BanditDefenders": (120, 170, 215),
+              "BanditRaiders": (120, 170, 215)},
+    "bandits": {"BanditRaiders": (380, 530, 740), "BanditBoss": (380, 530, 740)},
+    "barbarians": {"Barbarians": (440, 620, 785)},
+    "orcs": {"OrcRaiders": (330, 460, 615)},
+    "goblins": {"GoblinRaiders": (360, 505, 615)},
+    "nomads": {"NomadRaiders": (420, 590, 740)},
+    "zombies": {"Zombies": (380, 525, 645), "Necromancer": (260, 362, 500)},
+    "undead": {"UndeadArmy": (330, 455, 700), "RF_DraugrBarrows": (350, 490, 760)},
+    "vampires": {"Vampires": (310, 430, 575)},
+    "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
+}
+LANDS = ["plains", "forest", "hills", "swamp"]
+LEVELS = [7, 11, 15]
+DAYS = [3, 10, 20]  # what stands for a level of a start company
+levels_of = lambda kind: LEVELS if kind in KINDS and kind != "start" else DAYS
+COMPANIES = 14
+SIDES = ["ours", "theirs"]  # who came on whom on the world map
+# What the game itself makes of the first bandits: resources of the party of "Follow the Tracks",
+# "Drive off Brigands" and of roamers, and how our strength scales them by day on Expert
+OWN = {"BanditRaiders": 80, "BanditDefenders": 110, "BanditRoamers": 85}
+SCALED = {3: 0.86, 10: 1.20, 20: 1.70}
+# "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
+# players lose it with 4 men and win with 6
+THUGS = [(4, 3), (6, 3), (8, 10)]
+SLOPE = 10.0  # of logit of a win by ln of resources
+
+
+# ---- mods
+
+def tree_hash(path):
+    h = hashlib.sha1()
+    for f in sorted(p for p in path.rglob("*") if p.is_file()):
+        h.update(str(f.relative_to(path)).encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def snapshot(source, sub, parts, repo=MODS):
+    """A copy of the mod's parts that won't change under a run, its dir is named by its contents."""
+    WORK.mkdir(parents=True, exist_ok=True)
+    tmp = WORK / f"tmp{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir()
+    path = Path(source).expanduser()
+    if path.is_dir():
+        path = path / sub if (path / sub / "scripts").is_dir() else path
+        for p in parts:
+            if (path / p).exists():
+                shutil.copytree(path / p, tmp / p)
+    else:
+        tar = subprocess.run(["git", "-C", repo, "archive", f"{source}:{sub}"], capture_output=True)
+        if tar.returncode:
+            sys.exit(f"{source}: neither a dir nor a git ref: {tar.stderr.decode().strip()}")
+        with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as t:
+            t.extractall(tmp, filter="data")
+        for p in tmp.iterdir():
+            if p.name not in parts:
+                shutil.rmtree(p) if p.is_dir() else p.unlink()
+    if not (tmp / "scripts").is_dir():
+        sys.exit(f"{source}: no mod there")
+    out = WORK / "mods" / tree_hash(tmp)
+    if out.exists():
+        shutil.rmtree(tmp)
+    else:
+        out.parent.mkdir(exist_ok=True)
+        tmp.rename(out)
+    return out
+
+
+def pin():
+    """The mods common to all arms, by their last commits."""
+    PINS.mkdir(parents=True, exist_ok=True)
+    pins = {}
+    for id, repo, sub, parts in [
+            ("mod_vibe", BBM / "vibe", "", ["vibe", "scripts", "gfx", "ui", "sounds"]),
+            ("mod_random_perk", MODS, "random_perk", ["random_perk", "scripts", "gfx", "ui"]),
+            ("mod_fixes", MODS, "fixes", ["fixes", "scripts", "gfx", "ui"]),
+            ("stdlib", BBM / "stdlib", "", ["stdlib", "scripts", "gfx", "ui"])]:
+        pins[id] = snapshot("HEAD", sub, parts, repo).name
+    (PINS / "mods.json").write_text(json.dumps(pins, indent=1))
+    helpers = subprocess.run(["git", "-C", MODS, "show", "master:autopilot/tales/lib/helpers.nut"],
+                             capture_output=True, check=True).stdout
+    (PINS / "helpers.nut").write_bytes(helpers)
+    return pins
+
+
+def common():
+    """The common mods, and the hash of all that is the same for every arm."""
+    f = PINS / "mods.json"
+    pins = json.loads(f.read_text()) if f.exists() else pin()
+    h = hashlib.sha1(json.dumps([pins, REFORGED], sort_keys=True).encode())
+    for f in nuts():
+        h.update(f.read_bytes())
+    env = h.hexdigest()[:8]
+    if not nuts(env)[0].exists():
+        nuts(env)[0].parent.mkdir(parents=True)
+        for f, copy in zip(nuts(), nuts(env)):
+            shutil.copy(f, copy)
+    return pins, env
+
+
+def nuts(env=None):
+    """The stand's own scripts, or the copies a run takes: these may change as it waits."""
+    men = ("grow", "men", "trees", "start_men", "company")
+    all = [PINS / "helpers.nut", *(HERE / "men" / f"{n}.nut" for n in men),
+           HERE / "battle.nut", HERE / "measure.nut"]
+    return [WORK / "nuts" / env / f.name for f in all] if env else all
+
+
+def commit(source):
+    """What the arm was made of, for the log: a commit, + if there are changes over it."""
+    path = Path(source).expanduser()
+    git = lambda *args: subprocess.run(["git", "-C", path if path.is_dir() else MODS, *args],
+                                       capture_output=True, text=True).stdout.strip()
+    if not path.is_dir():
+        return git("rev-parse", "--short", source)
+    sub = path / "autopilot" if (path / "autopilot" / "scripts").is_dir() else path
+    changed = git("status", "--porcelain", "--", sub.resolve())
+    return git("rev-parse", "--short", "HEAD") + ("+" if changed else "")
+
+
+class Arm:
+    def __init__(self, spec):
+        self.name, _, rest = spec.partition("=")
+        source, _, knobs = rest.partition("?")
+        if not rest:
+            sys.exit(f"{spec}: an arm is name=SOURCE[?Knob=value]")
+        self.dir = snapshot(source, "autopilot", ["autopilot", "scripts", "gfx", "ui"])
+        self.commit = commit(source)
+        self.knobs = dict(k.split("=", 1) for k in knobs.split("&") if k)
+        set = "&".join(f"{k}={v}" for k, v in sorted(self.knobs.items()))
+        self.key = f"{self.dir.name}?{set}"
+
+
+# ---- battles
+
+def load(path):
+    return [json.loads(l) for l in open(path)] if path.exists() else []
+
+
+def append(path, rows):
+    with open(path, "a") as f:
+        f.write("".join(json.dumps(r) + "\n" for r in rows))
+
+
+won = lambda r: int(r["alive"] > 0 and not r["left"] and not r["late"])
+margin = lambda r: r["alive"] / r["size"] - r["left"] / r["total"]
+# Hitpoints and armor the company has left, the dead have none
+health = lambda r: (r["end"][1] + r["end"][2]) / 2 / r["size"] if won(r) and r["end"] else 0
+
+
+def features(b):
+    return [f"{b['party']}:{b['level']}", f"land:{b['kind']}:{b['land']}",
+            f"company:{b['company']}:{b['level']}", f"by:{b['kind']}:{b['by']}"]
+
+
+def strengths(rows):
+    """The logit of a win is SLOPE * (what we stand - ln resources), what we stand is a sum of
+    features: a party at a level, its landscape, our company. The most likely ones."""
+    w = {f"{p}:{l}": math.log(r[i]) for k, ps in KINDS.items()
+         for p, r in ps.items() for i, l in enumerate(levels_of(k))}
+    prior = dict(w)
+    sd = lambda k: 0.06 if k not in prior else 0.3 if int(k.split(":")[1]) in (7, *DAYS) else 0.15
+    by = collections.defaultdict(list)
+    for b, r in rows:
+        if not r["late"]:
+            for k in features(b):
+                by[k].append((features(b), math.log(b["res"]), won(r)))
+                w.setdefault(k, 0.0)
+    for _ in range(30):
+        for k, obs in by.items():
+            g, h = -(w[k] - prior.get(k, 0.0)) / sd(k) ** 2, 1 / sd(k) ** 2
+            for fs, x, y in obs:
+                p = 1 / (1 + math.exp(-SLOPE * (sum(w[f] for f in fs) - x)))
+                g += SLOPE * (y - p)
+                h += SLOPE ** 2 * p * (1 - p)
+            w[k] += g / h
+    return w
+
+
+# Tries to tell an even battle: it goes on while the mean margin is within these. Most battles are
+# decided before they start, whatever the rolls and the AI, and tell nothing about it.
+SCREEN = [0.75, 0.5, 0.35]
+SCREEN_REP = 100  # rolls apart from those compared, or chosen battles would flatter the base
+
+
+class Bank:
+    """Battles everybody fights, chosen by tries of a base, never by the results compared."""
+    def __init__(self, a):
+        men = hashlib.sha1(b"".join(f.read_bytes() for f in nuts()[1:6])).hexdigest()[:8]
+        self.path = WORK / f"bank-{men}.jsonl"
+        self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
+        self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
+        self.part = "own" if a.own else "check" if a.check else "tune"
+        self.read()
+
+    def read(self):
+        self.all = {}
+        for r in load(self.path):
+            self.all.setdefault(r["id"], {}).update(r)
+
+    def even(self, n=None):
+        """The first n even battles of each kind, half of them by each side, all kinds in turn."""
+        out = [[b for b in self.all.values()
+                if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
+                and b["land"] in self.lands and b["level"] in self.levels][:half(n)]
+               for k in self.kinds for by in SIDES]
+        return [b for bs in itertools.zip_longest(*out) for b in bs if b]
+
+    def propose(self, kind, by, n, w):
+        new, have = [], sum((b["kind"], b["by"], b["part"]) == (kind, by, self.part)
+                            for b in self.all.values())
+        for i in range(have, have + n):
+            rnd = random.Random(f"{self.part} {kind} {by} {i}")
+            b = {"id": f"{self.part}-{kind}-{by}-{i}", "part": self.part, "kind": kind, "by": by,
+                 "party": rnd.choice(list(KINDS.get(kind, "?"))), "land": rnd.choice(self.lands),
+                 "level": rnd.choice([l for l in levels_of(kind) if l in self.levels]),
+                 "company": rnd.randrange(COMPANIES), "seed": rnd.randrange(10 ** 6, 10 ** 9)}
+            if kind == "thugs":
+                men, day = THUGS[i % len(THUGS)]
+                b.update(party="Thugs", res=7, men=men, level=day, even=True)
+            elif self.part == "own":
+                skulls = rnd.choice([rnd.uniform(0.7, 0.85), rnd.uniform(0.95, 1.05)])
+                b["res"] = round(OWN[b["party"]] * SCALED[b["level"]] * skulls)
+                b["even"] = True
+            else:
+                b["res"] = round(math.exp(sum(w.get(f, 0.0) for f in features(b))))
+            new.append(b)
+        append(self.path, new)
+        self.all.update((b["id"], b) for b in new)
+        return new
+
+    def calibrate(self, arm, n, pins, env, jobs):
+        """Finds even battles till there are n of each kind."""
+        while True:
+            have = collections.Counter((b["kind"], b["by"]) for b in self.even())
+            short = {k: half(n) - have[k] for k in itertools.product(self.kinds, SIDES)
+                     if have[k] < half(n)}
+            if self.part == "own":
+                for k, m in short.items():
+                    self.propose(*k, m, {})
+                return
+            if not short:
+                return
+            rows = [(self.all[r["id"]], r) for r in load(RESULTS)
+                    if r["env"] == env and r["arm"] == arm.key and r["id"] in self.all]
+            w = strengths(rows)
+            tried = collections.defaultdict(list)
+            for b, r in rows:
+                if r["rep"] >= SCREEN_REP:
+                    tried[b["id"]].append(margin(r))
+            going = [b for b in self.all.values()
+                     if "even" not in b and b["part"] == self.part
+                     and (b["kind"], b["by"]) in short]
+            for k, m in short.items():
+                # About a fifth turns out even
+                waits = sum((b["kind"], b["by"]) == k for b in going)
+                going += self.propose(*k, max(0, min(8, 3 * m) - waits), w)
+            fight([(arm, b, SCREEN_REP + len(tried[b["id"]])) for b in going], pins, env, jobs)
+            rows = by_arm(env)[arm.key]
+            verdicts = []
+            for b in going:
+                ms = [margin(r) for rep in range(len(SCREEN))
+                      if (r := rows.get((b["id"], SCREEN_REP + rep)))]
+                if ms and abs(sum(ms) / len(ms)) > SCREEN[len(ms) - 1]:
+                    verdicts.append({"id": b["id"], "even": False})
+                elif len(ms) == len(SCREEN):
+                    verdicts.append({"id": b["id"], "even": True})
+            append(self.path, verdicts)
+            self.read()
+            have = collections.Counter(b["kind"] for b in self.even())
+            say("  even: " + ", ".join(f"{k} {have[k]}" for k in self.kinds))
+
+
+half = lambda n: None if n is None else (n + 1) // 2
+
+
+def say(what):
+    print(what, file=sys.stderr, flush=True)
+
+
+def nut(v):
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"[{json.dumps(k)}] = {nut(x)}" for k, x in v.items()) + "}"
+    return json.dumps(v)
+
+
+def knob(v):
+    return v if re.fullmatch(r"-?\d+(\.\d+)?|true|false|null", v) else json.dumps(v)
+
+
+def collect(out, arms, env):
+    """The results of a bbtales run, by its output."""
+    rows, now = [], time.strftime("%Y-%m-%d")
+    at = re.search(r"runs in (\S+)", out.read_text())
+    for log in Path(at[1]).rglob("events.log") if at else []:
+        errors = []
+        for l in open(log, errors="replace"):
+            if "BBTALES_BEGIN" in l:
+                errors = []
+            elif l.startswith("SCRIPT_ERROR"):
+                errors.append(l[13:].strip())
+            m = re.search(r'BBTALES_PROBE (\d+)::[^|]* \| SIM = "(.*)"', l)
+            if not m:
+                continue
+            f, arm = m[2].split("|"), arms[int(m[1])]
+            ints = ["rep", "alive", "left", "total", "rounds", "late", "stuck", "errors"]
+            ints = {k: int(x) for k, x in zip(ints, f[1:])}
+            ints["errors"] += len(errors)
+            rows.append({"env": env, "arm": arm.key, "id": f[0], **ints,
+                         "track": [[int(x) for x in s.split(",")] for s in f[9].split(";") if s],
+                         "end": [int(x) for x in f[10].split(",") if x],
+                         "party": f[11].replace('\\"', '"'), "deaths": f[12].split(),
+                         "size": int(f[13]), "risk": [float(x) for x in f[14].split(",")],
+                         "cost": [int(x) for x in f[15].split(",") if x], "down": int(f[16]),
+                         "error": errors[0] if errors else f[17], "date": now,
+                         "commit": arm.commit})
+    return rows
+
+
+def fight(todo, pins, env, jobs, trace=None, where="engine"):
+    """Fights [(arm, battle, rep)] and keeps the results, or writes the fights down to a dir"""
+    if not todo:
+        return
+    dir = WORK / "runs" / f"{time.strftime('%m%d-%H%M%S')}-{os.getpid()}-{len(todo)}"
+    dir.mkdir(parents=True)
+    byarm = collections.defaultdict(list)
+    for arm, b, rep in todo:
+        byarm[arm].append({**b, "rep": rep})
+    for i, (arm, bs) in enumerate(byarm.items()):
+        mods = " ".join(f"{id}@{WORK}/mods/{h}" for id, h in pins.items())
+        knobs = "".join(f"::Sim.Knobs[{json.dumps(k)}] <- {knob(v)};\n"
+                        for k, v in arm.knobs.items())
+        scripts = nuts(env) + [HERE / "trace.nut"] * bool(trace)
+        (dir / f"tale_{i}.nut").write_text(
+            f"// mode: campaign seed=bbtest-battle fresh=1 launch={i}\n"
+            f"// mods: {mods} mod_autopilot_new@{arm.dir} "
+            f"mod_fast_battle@{BBM}/bbtales/bench/mod_fast_battle {REFORGED}\n"
+            + "".join(f"// include: {f}\n" for f in scripts) + knobs
+            + "".join(f'test("{b["id"]} {b["rep"]}", function (t) {{ local b = {nut(b)}; '
+                      "yield ::Sim.battle(t, b); ::Sim.report(t, b); });\n"
+                      for b in bs))
+    with open(dir / "out.txt", "w") as out:
+        bbtales = [sys.executable, BBM / "bbtales/bbtales.py", "--env", where,
+                   "-j", 1 if jobs == "short" else jobs]
+        command = [sys.executable, SLOTS, jobs, "nice", "-n", "10", *bbtales,
+                   "--timeout", "7200", "--no-cache", dir]
+        subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT)
+    rows = collect(dir / "out.txt", list(byarm), env)
+    if trace:
+        write_down(dir / "out.txt", list(byarm), trace)
+    else:
+        append(RESULTS, rows)
+    lost = len(todo) - len(rows)
+    lost = f", {lost} gave no result, see {dir}/out.txt" if lost else ""
+    say(f"{time.strftime('%H:%M')} {len(rows)} battles{lost}")
+    if not rows:
+        sys.exit(1)
+    return rows
+
+
+def write_down(out, arms, dir):
+    """Fights as trace.nut saw them, a file for each"""
+    dir.mkdir(parents=True, exist_ok=True)
+    for log in Path(re.search(r"runs in (\S+)", out.read_text())[1]).rglob("events.log"):
+        arm = to = None
+        for l in open(log, errors="replace"):
+            if m := re.search(r"BBTALES_BEGIN (\d+)::", l):
+                arm, to = arms[int(m[1])], None
+            elif m := re.search(r"TRACE\|(.*)\|END", l):
+                f = m[1].split("|")
+                if f[0] == "battle":
+                    to = dir / f"{arm.name}-{f[1]}-{f[2]}.txt"
+                    to.write_text("")
+                with open(to, "a") as file:
+                    file.write(m[1] + "\n")
+
+
+def trace(arms, bank, a, pins, env):
+    """Fights the battles writing them down; a fight known already must end as it did."""
+    if a.own:
+        bank.calibrate(None, a.n, pins, env, a.j)
+    bs = bank.even(a.n)
+    dir = WORK / "traces" / time.strftime("%m%d-%H%M%S")
+    known = by_arm(env)
+    todo = [(arm, b, rep) for b in bs for rep in range(a.reps) for arm in arms]
+    for r in fight(todo, pins, env, a.j, dir, a.env):
+        old = known[r["arm"]].get((r["id"], r["rep"]))
+        if old and (old["track"], old["alive"], old["left"]) != (r["track"], r["alive"], r["left"]):
+            say(f"{r['id']} {r['rep']} went another way than untraced")
+    print(dir)
+
+
+# ---- tables
+
+def quantile(n):
+    """Student's, of 95 % for n values."""
+    return 1.96 + 2.5 / (n - 1) + 3 / (n - 1) ** 2
+
+
+def mean_ci(xs):
+    n = len(xs)
+    m = sum(xs) / n
+    var = sum((x - m) ** 2 for x in xs) / (n - 1) if n > 1 else math.inf
+    return m, quantile(n) * math.sqrt(var / n)
+
+
+def odds(strata):
+    """Odds of a win against the base's, Mantel-Haenszel by [(wins, fights, base's wins, fights)],
+    the interval by leaving out a battle at a time, but not less than by the counts: a few battles
+    all won by one side look too sure."""
+    parts = [(w * (m - v) / (n + m), (n - w) * v / (n + m)) for w, n, v, m in strata]
+    # A half of a win to each side keeps an odd at the edges finite
+    up, down = sum(p[0] for p in parts) + 0.25, sum(p[1] for p in parts) + 0.25
+    n, logs = len(parts), [math.log((up - a) / (down - b)) for a, b in parts]
+    mid = sum(logs) / n
+    counts = 0.0
+    for (w, k, v, m), (a, b) in zip(strata, parts):
+        p, q = (w + m - v) / (k + m), (k - w + v) / (k + m)
+        counts += p * a / up ** 2 + (p * b + q * a) / (up * down) + q * b / down ** 2
+    jackknife = (n - 1) / n * sum((x - mid) ** 2 for x in logs)
+    e = quantile(n) * math.sqrt(max(jackknife, counts / 2)) if n > 1 else math.inf
+    return up / down, up / down * math.exp(-e), up / down * math.exp(min(e, 50))
+
+
+def by_arm(env):
+    out = collections.defaultdict(dict)
+    for r in load(RESULTS):
+        if r["env"] == env and "rep" in r:
+            out[r["arm"]][r["id"], r["rep"]] = r
+    return out
+
+
+def compared(arm, base, battles, results):
+    """[(battle, the arm's results, the base's)] of the battles both fought."""
+    rows = lambda x, b: [r for i in range(SCREEN_REP) if (r := results[x.key].get((b["id"], i)))]
+    return [(b, x, y) for b in battles if (x := rows(arm, b)) and (y := rows(base, b))]
+
+
+mean = lambda rs, f: sum(map(f, rs)) / len(rs)
+
+
+def differ(pairs, f):
+    return mean_ci([mean(x, f) - mean(y, f) for _, x, y in pairs])
+
+
+FEW = 8  # intervals of fewer battles are too rough to call
+
+
+def line(name, pairs):
+    if len(pairs) < 2:
+        return f"{name:16} n{len(pairs)}, too few"
+    o, lo, hi = odds([(sum(map(won, x)), len(x), sum(map(won, y)), len(y)) for _, x, y in pairs])
+    star = lambda off: "*" if off and len(pairs) >= FEW else " "
+    avg = lambda i, f: sum(mean(p[i], f) for p in pairs) / len(pairs)
+    out = [f"{name:16} n{len(pairs):<4} {100 * avg(2, won):3.0f} → {100 * avg(1, won):3.0f} %",
+           f"×{o:.2f} ({lo:.2f}–{hi:.2f}){star(lo > 1 or hi < 1)}"]
+    for f, k, d in ((lambda r: r["alive"] * won(r), 1, 2), (health, 1, 1), (margin, 100, 1)):
+        m, e = differ(pairs, f)
+        out.append(f"{k * m:+.{d}f} ± {k * e:.{d}f}{star(abs(m) > e)}")
+    return " | ".join(out)
+
+
+# What a battle cost, less is better but for theirs
+COSTS = [
+    ("dead", lambda r: r["size"] - r["down"] - r["alive"]),
+    ("struck down", lambda r: r["down"]),
+    ("injuries", lambda r: r["cost"][2]),
+    ("hitpoints", lambda r: r["cost"][0]),
+    ("armor", lambda r: r["cost"][1]),
+    ("risk", lambda r: r["risk"][0]),
+    ("risk of theirs", lambda r: r["risk"][1]),
+]
+
+
+def costs(name, pairs):
+    pairs = [(b, *map(lambda rs: [r for r in rs if r["cost"]], p)) for b, *p in pairs]
+    pairs = [p for p in pairs if p[1] and p[2]]
+    if len(pairs) < 2:
+        return f"{name:16} n{len(pairs)}, too few"
+    out = [f"{name:16} n{len(pairs):<4}"]
+    for _, f in COSTS:
+        m, e = differ(pairs, f)
+        d = 0 if e >= 10 else 2
+        star = "*" if abs(m) > e and len(pairs) >= FEW else " "
+        out.append(f"{m:+.{d}f} ± {e:.{d}f}{star}")
+    return " | ".join(out)
+
+
+# What a move may be switched by, each a block of rows
+CONDITIONS = [
+    lambda b: {"ours": "we attack", "theirs": "they attack"}[b["by"]],
+    lambda b: f"day {b['level']:2}" if b["level"] in DAYS else f"level {b['level']:2}",
+    lambda b: b["party"],
+    lambda b: b["kind"],
+    lambda b: b["land"],
+]
+
+
+def table(arms, battles, results):
+    base, *others = arms
+    for a in arms:
+        rs = [r for b in battles for (i, rep), r in results[a.key].items()
+              if i == b["id"] and rep < SCREEN_REP]
+        if rs:
+            print(f"{a.name}: {a.commit}, {a.key}; battles {len(rs)}, "
+                  f"wins {100 * mean(rs, won):.0f} %, "
+                  f"alive {mean(rs, lambda r: r['alive'] * won(r)):.1f}, "
+                  f"rounds {mean(rs, lambda r: r['rounds']):.1f}, "
+                  f"cut {sum(r['late'] for r in rs)}, stuck {sum(r['stuck'] for r in rs)}, "
+                  f"with script errors {sum(r['errors'] > 0 for r in rs)}")
+    if others:
+        print("\nn even battles | wins | ×odds | men alive | health left, % "
+              "| margin: share of ours alive minus theirs, %."
+              "\nAgainst the base, 95 % intervals by battles, * is off zero")
+    for a in others:
+        pairs = compared(a, base, battles, results)
+        rows = [("all", pairs)]
+        for of in CONDITIONS:
+            by = collections.defaultdict(list)
+            for p in pairs:
+                by[of(p[0])].append(p)
+            if len(by) > 1:
+                rows += sorted(by.items())
+        print(f"\n== {a.name}")
+        print("\n".join(line(*row) for row in rows))
+        print("\nA battle's cost: " + " | ".join(name for name, _ in COSTS))
+        print("\n".join(costs(*row) for row in rows))
+
+
+# ---- series
+
+LOOKS = 4
+BOUND = 2.024  # O'Brien-Fleming, 4 looks, 5 % in all
+
+
+def verdict(pairs, look):
+    """Whether to stop at a look: the margin's gain is sure, or it's unlikely to become so."""
+    m, e = differ(pairs, margin)
+    if look == LOOKS or not e or math.isinf(e):
+        return None
+    z, part = quantile(len(pairs)) * m / e, look / LOOKS
+    if abs(z) > BOUND / math.sqrt(part):
+        return "better" if z > 0 else "worse"
+    # Should it go on as it goes now, the chance to end beyond the last bound
+    drift = z / math.sqrt(part)
+    ahead = (BOUND - z * math.sqrt(part) - drift * (1 - part)) / math.sqrt(1 - part)
+    if part >= 0.5 and 0.5 * math.erfc(ahead / math.sqrt(2)) < 0.05:
+        return "no gain to expect"
+
+
+def run(arms, bank, a, pins, env):
+    base, *others = arms
+    if len(bank.even(a.n)) < a.n * len(bank.kinds):
+        bank.calibrate(base, a.n, pins, env, a.j)
+    battles, stopped = bank.even(a.n), {}
+    for look in range(1, LOOKS + 1):
+        now = battles[:math.ceil(len(battles) * look / LOOKS)]
+        results = by_arm(env)
+        going = [x for x in others if x.name not in stopped]
+        todo = [(x, b, i) for x in [base, *going] for b in now
+                for i in range(a.base_reps if x is base else a.reps)
+                if (b["id"], i) not in results[x.key]]
+        if going or not others:
+            fight(todo, pins, env, a.j)
+        results = by_arm(env)
+        # The verdict on battles kept aside takes them all
+        for x in going if not (a.check or a.full) else ():
+            if v := verdict(compared(x, base, now, results), look):
+                stopped[x.name] = f"{v}, stopped at {len(now)} battles of {len(battles)}"
+                say(f"{x.name}: {stopped[x.name]}")
+    results = by_arm(env)
+    table(arms, battles, results)
+    for name, why in stopped.items():
+        print(f"\n{name}: {why}")
+    if a.log:
+        with open(LOG, "a") as f:
+            for x in others:
+                pairs = compared(x, base, battles, results)
+                _, *cells = line("", pairs).split(" | ")
+                knobs = "&".join(f"{k}={v}" for k, v in x.knobs.items())
+                f.write(f"| {time.strftime('%m-%d')} | {a.track} "
+                        f"| {a.log}: `{x.name}` {x.commit} {knobs}"
+                        f" over {base.commit}, {'kept aside' if a.check else 'usual'} battles, "
+                        f"{', '.join(bank.kinds)}, stand {env} "
+                        f"| {len(pairs)}, {sum(len(p[1]) for p in pairs)} fights "
+                        f"| odds {cells[0]}, alive {cells[1]}, health {cells[2]}, margin {cells[3]}"
+                        f"{'; ' + stopped[x.name] if x.name in stopped else ''} | - |\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["run", "table", "trace", "calibrate", "strength", "pin"])
+    ap.add_argument("arms", nargs="*")
+    ap.add_argument("-n", type=int, default=16, help="even battles a kind")
+    ap.add_argument("--kinds", default="start,bandits", help="of " + ", ".join(KINDS) + ", or all")
+    ap.add_argument("--land", default=",".join(LANDS))
+    ap.add_argument("--levels", help=f"of {LEVELS}, days {DAYS} for a start company")
+    ap.add_argument("--reps", type=int, default=1, help="fights of a battle, other rolls each")
+    ap.add_argument("--base-reps", type=int, default=3,
+                    help="the same of the base, fought once for everybody")
+    ap.add_argument("--check", action="store_true",
+                    help="the battles kept aside: the verdict on what was tuned on the usual ones")
+    ap.add_argument("--own", action="store_true",
+                    help="a start company against parties as strong as the game makes them")
+    ap.add_argument("--full", action="store_true", help="don't stop early")
+    ap.add_argument("--log", help="what is tried: a row for it in log.md")
+    ap.add_argument("--track", default="-")
+    ap.add_argument("--env", default="engine", choices=["engine", "game"],
+                    help="for trace: the original game must fight as the engine does")
+    ap.add_argument("-j", default="4",
+                    help="threads, or 'short': the lane of quick tries, 2 minutes at most")
+    a = ap.parse_args()
+    a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
+    if a.own:
+        a.kinds = a.kinds if a.kinds == "thugs" else "start"
+    if a.cmd == "pin":
+        return print(pin())
+    pins, env = common()
+    bank = Bank(a)
+    if a.cmd == "strength":
+        rows = [(bank.all[r["id"]], r) for r in load(RESULTS)
+                if r["env"] == env and r["id"] in bank.all]
+        for k, v in sorted(strengths(rows).items()):
+            print(f"{k:28} {math.exp(v):.0f}" if k[0].isupper() else f"{k:28} ×{math.exp(v):.2f}")
+        return
+    arms = [Arm(s) for s in a.arms]
+    if not arms or len({x.key for x in arms}) < len(arms):
+        sys.exit("arms are the same or none: " + ", ".join(f"{x.name} {x.key}" for x in arms))
+    if a.cmd == "calibrate":
+        return bank.calibrate(arms[0], a.n, pins, env, a.j)
+    if a.cmd == "table":
+        return table(arms, bank.even(), by_arm(env))
+    (trace if a.cmd == "trace" else run)(arms, bank, a, pins, env)
+
+
+if __name__ == "__main__":
+    main()

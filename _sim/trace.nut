@@ -1,0 +1,91 @@
+// Writes down a battle: who is where as turns start and end, waits, skills with what they aim at.
+// It only looks, draws no random numbers: a traced battle goes as the same one untraced
+::Sim.Trace <- {
+    line = @(_cells) ::logInfo("TRACE|" + ::Tales.join("|", _cells) + "|END"),
+    function write(_what, _e, _more = "") {
+        this.line([_what, ::Time.getRound(), _e.getID(), this.at(_e.getTile()),
+            this.look(_e), _more]);
+    },
+    // Column, row in the offset grid and the height
+    function at(_tile) {
+        local p = _tile.SquareCoords;
+        return p.X + "," + p.Y + "," + _tile.Level;
+    },
+    // How far the nearest foe is, how many are next to him; hitpoints, armor in %, action points
+    function look(_e) {
+        local near = 99, beside = 0, my = _e.getTile(), P = ::Const.BodyPart;
+        foreach (all in ::Tactical.Entities.getAllInstances()) foreach (e in all) {
+            if (!e.isAlive() || !e.isPlacedOnMap() || e.isNonCombatant() || e.isAlliedWith(_e))
+                continue;
+            local d = my.getDistanceTo(e.getTile());
+            if (d < near) near = d;
+            if (d == 1) beside++;
+        }
+        local max = _e.getArmorMax(P.Head) + _e.getArmorMax(P.Body);
+        local armor = _e.getArmor(P.Head) + _e.getArmor(P.Body);
+        return ::Tales.join(",", [near, beside, ::Math.round(100 * _e.getHitpointsPct()),
+            max > 0 ? ::Math.round(100.0 * armor / max) : 0, _e.getActionPoints()]);
+    },
+    function skill(_s, _tile, _target) {
+        local e = _s.getContainer().getActor();
+        if (!e.isPlacedOnMap()) return;
+        local more = [_s.ClassName, _tile == null ? "-" : this.at(_tile)];
+        if (_target != null && _s.isAttack() && !_target.isAlliedWith(e)) {
+            // Foes of the target next to it, him who hits too if he is there
+            more.extend([_target.getID(), _s.m.IsRanged ? "ranged" : "melee",
+                _s.getHitchance(_target), split(this.look(_target), ",")[1]]);
+        }
+        this.write("skill", e, ::Tales.join(";", more));
+    },
+    function wrap(_e) {
+        local T = this, container = _e.getSkills();
+        foreach (name in ["onTurnStart", "onTurnEnd"]) {
+            local what = name == "onTurnStart" ? "start" : "end", orig = _e[name];
+            _e[name] <- function () {
+                if (what == "end" && this.isAlive() && this.isPlacedOnMap()) T.write(what, this);
+                local ret = orig.call(this);
+                if (what == "start" && this.isAlive() && this.isPlacedOnMap()) T.write(what, this);
+                return ret;
+            };
+        }
+        local wait = _e.wait;
+        _e.wait <- function () {
+            T.write("wait", this);
+            return wait.call(this);
+        };
+        local morale = _e.setMoraleState, die = _e.onDeath;
+        _e.setMoraleState <- function (_m) {
+            local flees = @(_e) _e.getMoraleState() == ::Const.MoraleState.Fleeing;
+            local before = flees(this), ret = morale.call(this, _m), now = flees(this);
+            if (now != before && this.isPlacedOnMap()) T.write(now ? "flee" : "rally", this);
+            return ret;
+        };
+        _e.onDeath <- function (_killer, _skill, _tile, _fatality) {
+            local by = _killer == null ? "-" : _killer.getID();
+            T.line(["death", ::Time.getRound(), this.getID(), _tile == null ? "-" : T.at(_tile), "",
+                by + ";" + (_skill == null ? "-" : _skill.ClassName)]);
+            return die.call(this, _killer, _skill, _tile, _fatality);
+        };
+        local before = container.onBeforeAnySkillExecuted;
+        container.onBeforeAnySkillExecuted <- function (_skill, _tile, _target, _forFree) {
+            T.skill(_skill, _tile, _target);
+            return before.call(this, _skill, _tile, _target, _forFree);
+        };
+    },
+    function begin(_b) {
+        this.line(["battle", _b.id, _b.rep, _b.party, _b.res, _b.land, _b.level,
+            ::Tactical.State.getStrategicProperties().IsPlayerInitiated ? "ours" : "theirs"]);
+        foreach (i, all in ::Tactical.Entities.getAllInstances()) foreach (e in all) {
+            if (!e.isAlive() || e.isNonCombatant()) continue;
+            local items = e.getItems(), held = function (_slot) {
+                local i = items.getItemAtSlot(::Const.ItemSlot[_slot]);
+                return i == null || i == -1 ? "-" : i.ClassName;
+            };
+            local side = i == ::Const.Faction.Player ? "ours"
+                : e.isAlliedWithPlayer() ? "ally" : "foe";
+            this.write("man", e, ::Tales.join(";", [side, e.ClassName, e.getName(),
+                held("Mainhand"), held("Offhand")]));
+            this.wrap(e);
+        }
+    }
+};

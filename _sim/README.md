@@ -1,0 +1,83 @@
+# The stand
+
+Fights the same battles under several versions of Autopilot New, in Reforged with The Rogue Vibe,
+and tells who wins more, by enemies, landscape and level. General rules are in
+`../../docs/simulations.md`.
+
+```bash
+python3 _sim/sim.py run base=master new=../mods_wt_foes --track foes --log "circle against thugs"
+python3 _sim/sim.py run base=master 'hold=master?Autopilot.HoldRounds=2' --kinds start -n 32
+python3 _sim/sim.py run base=master new=../mods_wt_foes --kinds orcs --log "..."  # other enemies
+python3 _sim/sim.py run base=master new=../mods_wt_foes --check --log "..."       # the verdict
+python3 _sim/sim.py trace base=master --own --kinds thugs -n 6                    # who went where
+```
+
+An arm is a name and where its mod is: a worktree, the mod's dir or a git ref, with knobs to set
+after `?`, paths from the root table. Each is copied as the run starts, so work on in the worktree.
+Threads are taken from the shared queue, `-j 4` by default. A stopped run goes on where it was if
+started again: fights are kept by blocks in `mods/_sim/_work/`, one for all worktrees.
+
+## Companies and enemies
+
+- **Bandits come first**, at two stages, and are the default: they show the basic moves and
+  mistakes, others have ways of their own. Then `--kinds` of the rest or `all`: harm there
+  switches a move off against them, doesn't reject it.
+- `start`: 6, 8 and 10 men of days 3, 10 and 20. The early access origin's three, recruits of the
+  near towns and gear of their markets for the money of those days on Expert, `men/start.nut`.
+  Days, levels and income are rough estimates.
+- The rest: 12 grown men of levels 7, 11 and 15, by the game's cards, `men/grow.nut`.
+- Half of the battles begin with our attack, half with theirs: on whom we came may defend, one who
+  came on us hardly ever does.
+- `--own`: the start company against parties as strong as the game makes them, any, not even ones.
+  `--own --kinds thugs`: 7 thugs against 4, 6 and 8 of ours, where Expert players' results are
+  known, `../_docs/autopilot_ai/experts_early.md`.
+
+## How battles are chosen
+
+- **Resources of a party** are such that we win about half, by all that was fought before:
+  `sim.py strength`. It takes the kind, level, landscape and company into account.
+- **Even battles only.** Even so in 40% of battles all 9 setups of a bard's series won or all lost:
+  the men met, the map and the party's roll had decided it. Three tries by the base tell such ones
+  and they are dropped. `sim.py calibrate` does it, `run` when it lacks some.
+- Tries are never compared: the base fights the kept battles anew, 3 times, once for everybody.
+  A battle is refought with other rolls, the men, foes and map stay.
+- **Gains here are larger than over any battles**: these are the ones where the AI matters. Compare
+  odds, they hold better.
+
+## The verdict
+
+- `run` looks 4 times on the way and stops an arm that is surely better or worse (O'Brien-Fleming),
+  or isn't likely to show a gain. `--full` doesn't.
+- `--check` takes other battles, kept aside, all of them. Don't tune on them.
+- The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and
+  the margin, share of ours alive minus of theirs. The margin tells the most from few battles, so
+  it is what stops an arm; what goes in is decided by odds and men lost.
+- The second table is what a battle cost us: dead, struck down but living, injuries, hitpoints and
+  armor lost, and **risk**, chances to be killed summed over all blows, those missed too. On the
+  average it is the number of the fallen with less luck in it. Battles cut as too long have none.
+- Then the same by conditions: who attacked, day or level, party, kind, landscape. They tell where
+  to switch a move on, but rows are many and one in 20 is off zero by chance (those of under 8
+  battles get no mark): check such a one on battles of its own, `--kinds`, `--levels`, `--land`.
+- `--log` adds a row to `../_docs/autopilot_ai/log.md`, with commits and the stand's version.
+- Results of another version of the stand, men or common mods (`sim.py pin`) are never mixed.
+
+## The record
+
+`trace` writes a file a fight, a line an event:
+
+`event|round|id|column,row,height|nearest foe,foes beside,hitpoints %,armor %,AP|more`
+
+- `man`: side, class, name, main and off hand, as the battle starts;
+- `start`, `end` of a turn, `wait`, `flee`, `rally`;
+- `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
+  ranged, the chance to hit and how many of ours stand beside the target;
+- `death`: the killer's id and skill.
+
+## New start companies
+
+`men/mkstart.py tales OUT 14 20`, run the tales by bbtales, then `men/mkstart.py men RUN_DIR...`
+puts what they logged into `start_men.nut`, all companies anew: give it the runs of the old ones
+too. The bank of even battles starts over with other men.
+
+Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
+pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
