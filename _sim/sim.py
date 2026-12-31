@@ -45,6 +45,7 @@ KINDS = {
     "draugr": {"RF_DraugrBarrows": (350, 490, 760)},
     "vampires": {"Vampires": (310, 430, 575)},
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
+    "wolves": {"Direwolves": (370, 510, 650)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
 LANDS = ["plains", "forest", "hills", "swamp"]
