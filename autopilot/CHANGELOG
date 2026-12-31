@@ -1,3 +1,9 @@
+3.3.1
+- control grown companions too (Accessory Companions)
+- fixed battle hanging on free throws, tired archers and burns by Feral Rage (Reforged)
+- fixed the next one losing his turn when somebody waits right after a kill
+- V cancels autopilot again (Reforged 0.10)
+
 3.3.0
 - control guests of a contract too, unarmed ones keep safe
 - throw javelins better: draw a second bundle, step to a clear throw, mind allies near a foe less
