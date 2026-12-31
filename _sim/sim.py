@@ -260,7 +260,7 @@ class Bank:
     """Battles everybody fights, chosen by tries of a base, never by the results compared.
     Several may add to it at once: what was said of a battle first holds."""
     def __init__(self, a):
-        self.men = men_of(nuts(check=a.check))
+        self.args, self.men = a, men_of(nuts(check=a.check))
         self.path = WORK / f"bank-{self.men}.jsonl"
         self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
@@ -333,6 +333,10 @@ class Bank:
 
     def calibrate(self, arm, n, pins, env, jobs):
         """Finds even battles till there are n of each kind."""
+        # Foes are the same for the set kept aside, only men are others
+        known = [] if self.part != "check" else [
+            ({**b, "company": "tuned on"}, r)
+            for b, r in Bank(argparse.Namespace(**{**vars(self.args), "check": False})).fought()]
         while True:
             have = collections.Counter((b["kind"], b["by"]) for b in self.even())
             short = {k: half(n) - have[k] for k in itertools.product(self.kinds, SIDES)
@@ -343,7 +347,7 @@ class Bank:
                 return
             if not short:
                 return
-            w = strengths([(b, r) for b, r in self.fought() if r["arm"] == arm.key])
+            w = strengths([(b, r) for b, r in self.fought() if r["arm"] == arm.key] + known)
             tried = self.tries(arm)
             going = [b for b in self.all.values()
                      if "even" not in b and b["part"] == self.part
