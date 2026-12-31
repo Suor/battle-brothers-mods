@@ -11,8 +11,8 @@
 An arm is name=SOURCE[?Knob.Path=value[&...]], SOURCE is a dir (a worktree or the mod itself) or
 a git ref. The first arm is the base. See README.md.
 """
-import argparse, collections, hashlib, io, itertools, json, math, os, random, re, shutil
-import subprocess, sys, tarfile, time
+import argparse, collections, contextlib, fcntl, hashlib, io, itertools, json, math, os, random
+import re, shutil, subprocess, sys, tarfile, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -214,7 +214,8 @@ SCREEN_REP = 100  # rolls apart from those compared, or chosen battles would fla
 
 
 class Bank:
-    """Battles everybody fights, chosen by tries of a base, never by the results compared."""
+    """Battles everybody fights, chosen by tries of a base, never by the results compared.
+    Several may add to it at once: what was said of a battle first holds."""
     def __init__(self, a):
         men = hashlib.sha1(b"".join(f.read_bytes() for f in nuts()[1:6])).hexdigest()[:8]
         self.path = WORK / f"bank-{men}.jsonl"
@@ -226,7 +227,15 @@ class Bank:
     def read(self):
         self.all = {}
         for r in load(self.path):
-            self.all.setdefault(r["id"], {}).update(r)
+            b = self.all.setdefault(r["id"], {})
+            b.update({k: v for k, v in r.items() if k not in b})
+
+    @contextlib.contextmanager
+    def locked(self):
+        with open(self.path.with_suffix(".lock"), "w") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            self.read()
+            yield
 
     def even(self, n=None):
         """The first n even battles of each kind, half of them by each side, all kinds in turn."""
@@ -236,7 +245,11 @@ class Bank:
                for k in self.kinds for by in SIDES]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
 
-    def propose(self, kind, by, n, w):
+    def propose(self, *args):
+        with self.locked():
+            return self._propose(*args)
+
+    def _propose(self, kind, by, n, w):
         new, have = [], sum((b["kind"], b["by"], b["part"]) == (kind, by, self.part)
                             for b in self.all.values())
         for i in range(have, have + n):
