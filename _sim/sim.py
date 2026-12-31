@@ -35,10 +35,14 @@ KINDS = {
     "goblins": {"GoblinRaiders": (360, 505, 615)},
     "nomads": {"NomadRaiders": (420, 590, 740)},
     "zombies": {"Zombies": (380, 525, 645), "Necromancer": (260, 362, 500)},
+    "shaman": {"GoblinRaiders": (360, 505, 615)},
+    "geists": {"ZombiesAndGhosts": (380, 525, 645)},
+    "necromancer": {"Necromancer": (260, 362, 500)},
     "undead": {"UndeadArmy": (330, 455, 700), "RF_DraugrBarrows": (350, 490, 760)},
     "vampires": {"Vampires": (310, 430, 575)},
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
 }
+WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
@@ -317,6 +321,8 @@ class Bank:
                  "party": rnd.choice(list(KINDS.get(kind, "?"))), "land": rnd.choice(self.lands),
                  "level": rnd.choice([l for l in levels_of(kind) if l in self.levels]),
                  "company": rnd.randrange(COMPANIES), "seed": rnd.randrange(10 ** 6, 10 ** 9)}
+            if kind in WITH:
+                b["with"] = WITH[kind]
             if kind == "thugs":
                 men, day = THUGS[i % len(THUGS)]
                 b.update(party="Thugs", res=7, men=men, level=day, even=True)

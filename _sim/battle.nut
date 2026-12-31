@@ -4,7 +4,8 @@
     Factions = {BanditRaiders = "Bandits", BanditBoss = "Bandits", Thugs = "Bandits",
         BanditRoamers = "Bandits", BanditDefenders = "Bandits", Barbarians = "Barbarians",
         OrcRaiders = "Orcs", GoblinRaiders = "Goblins",
-        Zombies = "Zombies", Necromancer = "Zombies", UndeadArmy = "Undead",
+        Zombies = "Zombies", ZombiesAndGhosts = "Zombies", Necromancer = "Zombies",
+        UndeadArmy = "Undead",
         Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
         Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
         NomadRaiders = "OrientalBandits"},
@@ -12,10 +13,16 @@
         // Each battle rolls its party by itself: the roll of resources moves wins a lot
         if (_b.party == "Thugs") return ::Tales.thugs(_b.res);
         ::Math.seedRandom(_b.seed);
-        local into = [], type = ::Const.FactionType[this.Factions[_b.party]];
-        ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[_b.party], _b.res,
-            ::World.FactionManager.getFactionOfType(type).getID());
-        return into;
+        local type = ::Const.FactionType[this.Factions[_b.party]];
+        local faction = ::World.FactionManager.getFactionOfType(type).getID();
+        for (local i = 0; i < 100; i++) {
+            local into = [];
+            ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[_b.party], _b.res,
+                faction);
+            if (!("with" in _b)) return into;
+            foreach (u in into) if (u.Script.find(_b["with"]) != null) return into;
+        }
+        throw "no " + _b["with"] + " in " + _b.party + " of " + _b.res;
     },
     // Knobs are paths from the root: "Autopilot.HoldRounds" = 0
     function setKnobs(_knobs) {
