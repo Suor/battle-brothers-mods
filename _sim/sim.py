@@ -138,6 +138,10 @@ def nuts(env=None, check=False):
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
 
+def men_of(files):
+    return hashlib.sha1(b"".join(f.read_bytes() for f in files[1:6])).hexdigest()[:8]
+
+
 def commit(source):
     """What the arm was made of, for the log: a commit, + if there are changes over it."""
     path = Path(source).expanduser()
@@ -219,8 +223,8 @@ class Bank:
     """Battles everybody fights, chosen by tries of a base, never by the results compared.
     Several may add to it at once: what was said of a battle first holds."""
     def __init__(self, a):
-        men = b"".join(f.read_bytes() for f in nuts(check=a.check)[1:6])
-        self.path = WORK / f"bank-{hashlib.sha1(men).hexdigest()[:8]}.jsonl"
+        self.men = men_of(nuts(check=a.check))
+        self.path = WORK / f"bank-{self.men}.jsonl"
         self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
         self.part = "own" if a.own else "check" if a.check else "tune"
@@ -247,9 +251,21 @@ class Bank:
                for k in self.kinds for by in SIDES]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
 
-    def strengths(self, env):
-        return strengths([(self.all[r["id"]], r) for r in load(RESULTS)
-                          if r["env"] == env and r["id"] in self.all])
+    def fought(self):
+        """[(battle, result)] of this bank in all versions of the stand: choosing battles stands a
+        difference in rules, comparing arms doesn't."""
+        rows = [r for r in load(RESULTS) if r["id"] in self.all]
+        same = {e for e in {r["env"] for r in rows}
+                if nuts(e)[0].exists() and men_of(nuts(e)) == self.men}
+        return [(self.all[r["id"]], r) for r in rows if r["env"] in same]
+
+    def tries(self, arm):
+        """{battle: {try: result}}"""
+        out = collections.defaultdict(dict)
+        for b, r in self.fought():
+            if r["arm"] == arm.key and r["rep"] >= SCREEN_REP:
+                out[b["id"]][r["rep"] - SCREEN_REP] = r
+        return out
 
     def propose(self, *args):
         with self.locked():
@@ -290,13 +306,8 @@ class Bank:
                 return
             if not short:
                 return
-            rows = [(self.all[r["id"]], r) for r in load(RESULTS)
-                    if r["env"] == env and r["arm"] == arm.key and r["id"] in self.all]
-            w = strengths(rows)
-            tried = collections.defaultdict(list)
-            for b, r in rows:
-                if r["rep"] >= SCREEN_REP:
-                    tried[b["id"]].append(margin(r))
+            w = strengths([(b, r) for b, r in self.fought() if r["arm"] == arm.key])
+            tried = self.tries(arm)
             going = [b for b in self.all.values()
                      if "even" not in b and b["part"] == self.part
                      and (b["kind"], b["by"]) in short]
@@ -305,11 +316,9 @@ class Bank:
                 waits = sum((b["kind"], b["by"]) == k for b in going)
                 going += self.propose(*k, max(0, min(8, 3 * m) - waits), w)
             fight([(arm, b, SCREEN_REP + len(tried[b["id"]])) for b in going], pins, env, jobs)
-            rows = by_arm(env)[arm.key]
-            verdicts = []
+            tried, verdicts = self.tries(arm), []
             for b in going:
-                ms = [margin(r) for rep in range(len(SCREEN))
-                      if (r := rows.get((b["id"], SCREEN_REP + rep)))]
+                ms = [margin(r) for r in tried[b["id"]].values()]
                 if ms and abs(sum(ms) / len(ms)) > SCREEN[len(ms) - 1]:
                     verdicts.append({"id": b["id"], "even": False})
                 elif len(ms) == len(SCREEN):
@@ -614,7 +623,7 @@ def run(arms, bank, a, pins, env):
     base, *others = arms
     if len(bank.even(a.n)) < a.n * len(bank.kinds):
         bank.calibrate(base, a.n, pins, env, a.j)
-    battles, stopped = mixed(bank.even(a.n), bank.strengths(env)), {}
+    battles, stopped = mixed(bank.even(a.n), strengths(bank.fought())), {}
     for look in range(1, LOOKS + 1):
         now = battles[:math.ceil(len(battles) * look / LOOKS)]
         results = by_arm(env)
@@ -682,7 +691,7 @@ def main():
     pins, env = common(a.check)
     bank = Bank(a)
     if a.cmd == "strength":
-        for k, v in sorted(bank.strengths(env).items()):
+        for k, v in sorted(strengths(bank.fought()).items()):
             print(f"{k:28} {math.exp(v):.0f}" if k[0].isupper() else f"{k:28} ×{math.exp(v):.2f}")
         return
     arms = [Arm(s) for s in a.arms]
