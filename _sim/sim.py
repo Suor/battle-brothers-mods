@@ -278,6 +278,7 @@ class Bank:
         self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
         self.part = "own" if a.own else "check" if a.check else "tune"
+        self.skip = set(Path(a.skip).read_text().split()) if getattr(a, "skip", None) else set()
         self.read()
 
     def read(self):
@@ -297,7 +298,8 @@ class Bank:
         """The first n even battles of each kind, half of them by each side, all kinds in turn."""
         out = [[b for b in self.all.values()
                 if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
-                and b["land"] in self.lands and b["level"] in self.levels][:half(n)]
+                and b["land"] in self.lands and b["level"] in self.levels
+                and b["id"] not in self.skip][:half(n)]
                for k in self.kinds for by in SIDES]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
 
@@ -760,6 +762,8 @@ def main():
                     "not less than --reps")
     ap.add_argument("--check", action="store_true",
                     help="the battles kept aside: the verdict on what was tuned on the usual ones")
+    ap.add_argument("--skip", metavar="FILE",
+                    help="battles to leave out, their ids: a verdict is told by those not seen yet")
     ap.add_argument("--own", action="store_true",
                     help="a start company against parties as strong as the game makes them")
     ap.add_argument("--full", action="store_true", help="don't stop early")
