@@ -22,8 +22,10 @@
         foreach (path, value in _knobs) {
             local at = getroottable(), keys = split(path, ".");
             foreach (k in keys.slice(0, keys.len() - 1)) at = at[k];
-            if (!(keys.top() in at)) throw "no knob " + path;
-            at[keys.top()] = value;
+            // Weights holds only those changed
+            local isWeight = "Weights" in ::Autopilot && at == ::Autopilot.Weights;
+            if (!isWeight && !(keys.top() in at)) throw "no knob " + path;
+            at[keys.top()] <- value;
         }
     },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
