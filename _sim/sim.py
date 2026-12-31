@@ -281,6 +281,7 @@ class Bank:
         self.path = WORK / f"bank-{self.men}.jsonl"
         self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
+        self.parties = a.party.split(",") if getattr(a, "party", None) else None
         self.part = "own" if a.own else "check" if a.check else "tune"
         self.skip = set(Path(a.skip).read_text().split()) if getattr(a, "skip", None) else set()
         self.read()
@@ -303,6 +304,7 @@ class Bank:
         out = [[b for b in self.all.values()
                 if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
                 and b["land"] in self.lands and b["level"] in self.levels
+                and (not self.parties or b["party"] in self.parties)
                 and b["id"] not in self.skip][:share(n, k)]
                for k in self.kinds for by in sides_of(k)]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
@@ -333,7 +335,9 @@ class Bank:
         for i in range(have, have + n):
             rnd = random.Random(f"{self.part} {kind} {by} {i}")
             b = {"id": f"{self.part}-{kind}-{by}-{i}", "part": self.part, "kind": kind, "by": by,
-                 "party": rnd.choice(list(KINDS.get(kind, "?"))), "land": rnd.choice(self.lands),
+                 "party": rnd.choice([p for p in KINDS.get(kind, "?")
+                                      if not self.parties or p in self.parties]),
+                 "land": rnd.choice(self.lands),
                  "level": rnd.choice([l for l in levels_of(kind) if l in self.levels]),
                  "company": rnd.randrange(COMPANIES), "seed": rnd.randrange(10 ** 6, 10 ** 9)}
             if kind in WITH:
@@ -783,6 +787,7 @@ def main():
     ap.add_argument("--kinds", default="start,bandits", help="of " + ", ".join(KINDS) + ", or all")
     ap.add_argument("--land", default=",".join(LANDS))
     ap.add_argument("--levels", help=f"of {LEVELS}, days {DAYS} for a start company")
+    ap.add_argument("--party", help="of a kind's ones in KINDS, all by default")
     ap.add_argument("--reps", type=int, default=1, help="fights of a battle, other rolls each")
     ap.add_argument("--base-reps", type=int, default=3,
                     help="the same of the base, fought once for everybody, "
