@@ -381,6 +381,14 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
         }
         return ret;
     }
+    // Anyone added to the page's bar makes it report its first one anew, 0.4 s later. If he waits
+    // meanwhile, that would unlock the bar early and the next one's turn end before it starts
+    q.onEntityEnteredFirstSlotFully = @(__original) function (_entityId) {
+        local first = this.m.CurrentEntities.len() == 0 ? null : this.m.CurrentEntities[0];
+        local entry = this.findEntityByID(this.m.CurrentEntities, _entityId);
+        if (entry != null && entry.entity != first && entry.entity.isWaitActionSpent()) return;
+        return __original(_entityId);
+    }
     q.initNextTurnBecauseOfWait = @(__original) function () {
         // One who waits leaves the first slot too, vanilla notes it only for the dead
         this.m.LastCurrentRemoveTime = ::Time.getRealTimeF();
