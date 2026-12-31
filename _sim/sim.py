@@ -48,6 +48,8 @@ KINDS = {
     "wolves": {"Direwolves": (370, 510, 650)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
+# Those a check against the original game failed on
+CLOSED = {"draugr", "geists"}
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
@@ -770,7 +772,10 @@ def main():
     ap.add_argument("-j", default="4",
                     help="threads, or 'short': the lane of quick tries, 2 minutes at most")
     a = ap.parse_args()
-    a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
+    a.kinds = ",".join(k for k in KINDS if k not in CLOSED) if a.kinds == "all" else a.kinds
+    if a.cmd in ("run", "trace", "calibrate") and (shut := CLOSED & set(a.kinds.split(","))):
+        sys.exit(f"{', '.join(sorted(shut))}: closed, the engine fought them otherwise than the "
+                 "original game, the cause is being looked for")
     if a.own:
         a.kinds = a.kinds if a.kinds == "thugs" else "start"
     if a.cmd == "pin":
