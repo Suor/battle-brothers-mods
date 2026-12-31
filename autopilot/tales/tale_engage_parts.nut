@@ -25,7 +25,7 @@ local function same(t, _foes) {
 test("decides as vanilla", {needs = ["map"]}, @(t) same(t, 6));
 
 // _do(evaluate) on Bertel's turn, evaluate() gives the score and where he goes
-local function onTurn(t, _do) {
+local function onTurn(t, _do, _foes = null) {
     local p = ::APT.pilot({
         before = [function (_e, t) {
             local bro = ::Tales.byName("Bertel");
@@ -40,7 +40,8 @@ local function onTurn(t, _do) {
             bro.cancelAIControl();
         }],
         each = @(_st, t) ::Tales.killAll()});
-    return t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000,
+    return t.battle({entities = _foes == null ? ::Tales.thugs(3) : _foes, player = p.fn,
+        maxFrames = 30000,
         terrain = "tactical.plains"});
 }
 
@@ -112,4 +113,42 @@ test("stances and the wait for shields are weighed", {needs = ["map"]}, function
     recruit("daytaler_background", "bludgeon", 5);
     yield onTurn(t, askNumbers);
     t.eq(S.seen, {stance = [100, -50], wait = [true, 2, 0]}, "by the weights");
+});
+
+// How far from the archer he goes with the back row guarded and not
+local function askGuard(_bro, _evaluate) {
+    local archer = ::Tales.byName("Archer").getTile(), W = ::Autopilot.Weights;
+    local far = @(r) r.score > 0 ? r.tile.getDistanceTo(archer) : "stays";
+    _bro.getAIAgent().compileKnownAllies();
+    S.seen = {before = _bro.getTile().getDistanceTo(archer), guards = far(_evaluate())};
+    W.guardBack <- 0;
+    S.seen.off <- far(_evaluate());
+    delete W.guardBack;
+}
+local function guarding(t, _place, _foes) {
+    ::Tales.equip(::Tales.byName("Torkel"), "scripts/items/weapons/bludgeon");
+    local archer = ::Tales.hire("hunter_background", _place, "Archer");
+    ::Tales.equip(archer, "scripts/items/weapons/short_bow");
+    ::Tales.equip(archer, "scripts/items/ammo/quiver_of_arrows");
+    // Before foes come in reach
+    foreach (b in ::World.getPlayerRoster().getAll())
+        if (b.getName() == "Bertel") b.getBaseProperties().Initiative = 500;
+    return onTurn(t, askGuard, _foes);
+}
+local Vampires = @() array(3).map(@(_) {ID = ::Const.EntityType.Vampire, Variant = 0, Strength = 20,
+    Cost = 40, Row = 0, Script = "scripts/entity/tactical/enemies/vampire"});
+test("stands by an archer when vampires come", {needs = ["map"]}, function (t) {
+    yield guarding(t, 15, Vampires());
+    t.probe("guard", S.seen);
+    t.eq(S.seen.guards, 1, "beside the archer");
+});
+test("keeps beside him", {needs = ["map"]}, function (t) {
+    yield guarding(t, 13, Vampires());
+    t.probe("guard", S.seen);
+    t.eq(S.seen.guards, "stays", "beside the archer already");
+});
+test("goes for thugs as ever", {needs = ["map"]}, function (t) {
+    yield guarding(t, 17, null);
+    t.probe("guard", S.seen);
+    t.eq(S.seen.guards, S.seen.off, "the same tile");
 });

@@ -734,6 +734,47 @@ local function logChoice(c, _tiles, t, w) {
 // [name, function (c, t, w)] to change the walk chosen, w.off is not to go at all.
 // The first to return true wins.
 Engage.Chosen <- [];
+local function isWeak(c, _bro) { return c.b.isRangedUnit(_bro) || _bro.getIdealRange() > 1; }
+local function someoneLeaps(c) {
+    foreach (o in c.foes)
+        if (!o.Actor.isNull() && o.Actor.getMoraleState() != ::Const.MoraleState.Fleeing
+            && o.Actor.getSkills().hasSkill("actives.darkflight")) return true;
+    return false;
+}
+// Those who leap come by themselves, chasing them only bares our shooters and pikes
+Engage.Chosen.push(["guardBack", function (c, t, w) {
+    if (w.attack || w.useSkill || c.inReach != 0 || c.reach != 1 || !c.melee
+        || isWeak(c, c.e) || !someoneLeaps(c)) return false;
+    local spots = {};
+    foreach (a in c.allies) {
+        if (!isWeak(c, a)) continue;
+        local at = a.getTile();
+        if (at.getDistanceTo(c.tile) == 1 && ::Math.abs(at.Level - c.tile.Level) <= 1) {
+            w.off = true;
+            return true;
+        }
+        foreach (tile in tilesAround(at)) {
+            if (negative(c, tile)) continue;
+            if (!(tile.ID in spots)) spots[tile.ID] <- {tile = tile, weak = 0};
+            spots[tile.ID].weak++;
+        }
+    }
+    local list = [], far = @(s) c.tile.getDistanceTo(s.tile);
+    foreach (s in spots) if (far(s) * 2 <= c.ap) list.push(s);
+    list.sort(@(a, b) b.weak <=> a.weak || far(a) <=> far(b) || a.tile.ID <=> b.tile.ID);
+    foreach (i, s in list) {
+        if (i >= B.EngageMaxAttempts) break;
+        if (!c.navigator.findPath(c.tile, s.tile, w.settings, 0)) continue;
+        local path = pathCost(c, w);
+        if (!path.IsComplete) continue;
+        w.path = path;
+        w.tile = s.tile;
+        w.ap = path.ActionPointsRequired;
+        w.complete = w.waitBefore = w.waitAfter = false;
+        return true;
+    }
+    return false;
+}]);
 Engage.evaluate <- function (_b, _entity) {
     local m = _b.m, score = 1.0;
     m.OriginTile = m.TargetTile = m.TargetActor = null;
