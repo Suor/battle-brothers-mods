@@ -56,3 +56,48 @@ test("recover: one Thrust left, Dodge, surrounded, Recover outweighs Thrust", fu
     t.eq([recover > attack, recover <= 2 * attack], [true, true],
         "recover over attack, at most twice it");
 });
+
+// Weighing sets him to other fatigues, Dodge's defense going along with it
+local function weighed(_t, _break) {
+    local seen = _t.state.seen <- [], wendel = null;
+    local look = @() [wendel.getFatigue(), wendel.getInitiative(),
+        wendel.getCurrentProperties().getMeleeDefense()];
+    local watch = function (b) {
+        local gain = b.recoverGain;
+        if (_break) b.play <- function (_entity, _fatigue, _recover) {
+            this.measure(_entity, 0);
+            throw "broken";
+        }
+        b.recoverGain <- function (_entity, _skill, _opponents) {
+            _entity.getSkills().update();
+            local before = look(), ret = 0;
+            try {
+                ret = gain.call(this, _entity, _skill, _opponents);
+            } catch (e) {}
+            seen.push([before, look()]);
+            return ret;
+        }
+    }
+    return ::APT.recoverBattle(_t, function (_max, _thrust) {
+        wendel = ::Tales.byName("Wendel");
+        local set = wendel.setAIAgent;
+        // The autopilot's agent comes as it is turned on
+        wendel.setAIAgent <- function (_agent) {
+            set.call(this, _agent);
+            local b = _agent == null ? null : _agent.getBehavior(::Const.AI.Behavior.ID.Recover);
+            if (b != null) watch(b);
+        }
+        return _max - _thrust;
+    }, ["effects/dodge_effect"], 4);
+}
+test("recover: weighed, he is as tired as before", function (t) {
+    yield weighed(t, false);
+    t.eq(t.state.seen.len() > 0, true, "weighed at all");
+    foreach (s in t.state.seen) t.eq(s[1], s[0]);
+});
+test("recover: an error in weighing leaves him as tired as before", function (t) {
+    t.expectErrors("broken");
+    yield weighed(t, true);
+    t.eq(t.state.seen.len() > 0, true, "weighed at all");
+    foreach (s in t.state.seen) t.eq(s[1], s[0]);
+});

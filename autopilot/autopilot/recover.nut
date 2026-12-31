@@ -58,6 +58,7 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
     q.m.Foes <- null;
     q.m.Later <- Later;
     q.m.Measured <- null;
+    q.m.Him <- null;
 
     // Last, to weigh every attack's fresh score
     q.create = @(__original) function () {
@@ -95,7 +96,33 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
 
     // Attacks Recover gains him over this turn and the next ones, in his blows now
     q.recoverGain <- function (_entity, _skill, _opponents) {
-        local F = _entity.getFatigue();
+        local F = _entity.getFatigue(), was = _entity.m.Fatigue, error = null, ret = 0;
+        m.Him = readings(_entity);
+        try {
+            ret = gainAt(_entity, _skill, _opponents, F);
+        } catch (err) {
+            error = err;
+        }
+        _entity.m.Fatigue = was;
+        _entity.getSkills().update();
+        if (error != null) throw error;
+        return ret;
+    }
+
+    // Read once: measuring leaves him set to another fatigue
+    q.readings <- function (_entity) {
+        local p = _entity.getCurrentProperties(), s = m.Mine.skill;
+        return {
+            R = ::Math.max(0, p.FatigueRecoveryRate) * p.FatigueRecoveryRateMult
+            M = _entity.getFatigueMax()
+            cost = s.getActionPointCost()
+            fatigue = s.getFatigueCost()
+            ap = _entity.getActionPoints()
+            apMax = _entity.getActionPointsMax()
+        }
+    }
+
+    q.gainAt <- function (_entity, _skill, _opponents, F) {
         m.Foes = foesOf(_entity, _opponents);
         m.Measured = {};
         local recovered = ::Math.max(0, "getRecoveredFat" in _skill
@@ -137,37 +164,27 @@ mod.hook("scripts/ai/tactical/behaviors/ai_recover", function (q) {
     q.measure <- function (_entity, _fatigue) {
         local key = ::Math.round(_fatigue);
         if (key in m.Measured) return m.Measured[key];
-        local was = _entity.m.Fatigue, error = null;
         local r = {hit = 0.0, order = 0.0, taken = 0.0, foes = []};
         _entity.m.Fatigue = key;
         _entity.getSkills().update();
-        try {
-            r.hit = hitValue(m.Mine.skill, m.Mine.target);
-            r.order = nextOrder(_entity);
-            foreach (f in m.Foes) {
-                local taken = f.share * bestAttack(f.actor, _entity).value;
-                r.taken += taken;
-                r.foes.push({taken = taken, hit = hitValue(m.Mine.skill, f.actor)});
-            }
-        } catch (err) {
-            error = err;
+        r.hit = hitValue(m.Mine.skill, m.Mine.target);
+        r.order = nextOrder(_entity);
+        foreach (f in m.Foes) {
+            local taken = f.share * bestAttack(f.actor, _entity).value;
+            r.taken += taken;
+            r.foes.push({taken = taken, hit = hitValue(m.Mine.skill, f.actor)});
         }
-        _entity.m.Fatigue = was;
-        _entity.getSkills().update();
-        if (error != null) throw error;
         return m.Measured[key] <- r;
     }
 
     // His turns over the horizon from _fatigue, Recover first if _recover: {value, turns}
     q.play <- function (_entity, _fatigue, _recover) {
-        local p = _entity.getCurrentProperties(), M = _entity.getFatigueMax();
-        local R = ::Math.max(0, p.FatigueRecoveryRate) * p.FatigueRecoveryRateMult;
-        local c = m.Mine.skill.getActionPointCost(), f = m.Mine.skill.getFatigueCost();
-        local fat = _fatigue, ap = _entity.getActionPoints(), turns = [];
+        local M = m.Him.M, R = m.Him.R, c = m.Him.cost, f = m.Him.fatigue;
+        local fat = _fatigue, ap = m.Him.ap, turns = [];
         for (local i = 0; i < Horizon; i++) {
             if (i > 0) {
                 fat = ::Math.max(0, ::Math.min(M - 15, fat - R));
-                ap = _entity.getActionPointsMax();
+                ap = m.Him.apMax;
             }
             local n = _recover && i == 0 ? 0
                 : ::Math.min(ap / c, f > 0 ? ::Math.floor((M - fat) / f) : ap / c);
