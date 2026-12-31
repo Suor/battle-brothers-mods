@@ -481,9 +481,10 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
                       "yield ::Sim.battle(t, b); ::Sim.report(t, b); });\n"
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
-        bbtales = [sys.executable, at / "bbtales.py", "--env", where,
-                   "-j", 1 if jobs == "short" else jobs]
-        command = [sys.executable, SLOTS, jobs, "nice", "-n", "10", *bbtales,
+        want = jobs if jobs == "short" or int(jobs) <= 4 else f"4-{jobs}"
+        # slot.py puts the number of threads it took in place of SLOTS
+        bbtales = [sys.executable, at / "bbtales.py", "--env", where, "-j", "SLOTS"]
+        command = [sys.executable, SLOTS, want, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
         subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT)
     rows = collect(dir / "out.txt", list(byarm), env)
@@ -807,7 +808,8 @@ def main():
     ap.add_argument("--env", default="engine", choices=["engine", "game"],
                     help="for trace: the original game must fight as the engine does")
     ap.add_argument("-j", default="4",
-                    help="threads, or 'short': the lane of quick tries, 2 minutes at most")
+                    help="threads at most, a series starts with 4 free; or 'short': the lane of "
+                         "quick tries, 2 minutes at most")
     a = ap.parse_args()
     a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
     if a.own:

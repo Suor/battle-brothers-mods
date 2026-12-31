@@ -16,8 +16,9 @@ An arm is a name and where its mod is: a worktree, the mod's dir or a git ref, w
 after `?`, paths from the root table: `Autopilot.HoldRounds=2`, `Autopilot.Weights.NAME=0`. A wrong
 path is an error, a wrong name of a weight isn't: the arm just goes as the base, all differences 0.
 Each is copied as the run starts, so work on in the worktree.
-Threads are taken from the shared queue, `-j 4` by default. A stopped run goes on where it was if
-started again: fights are kept by blocks in `mods/_sim/_work/`, one for all worktrees.
+Threads are taken from the shared queue, `-j 4` by default, more is the most a run takes: it starts
+with 4 free. A stopped run goes on where it was if started again: fights are kept by blocks in
+`mods/_sim/_work/`, one for all worktrees.
 
 ## Companies and enemies
 
