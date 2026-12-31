@@ -117,6 +117,15 @@ mod.hook("scripts/entity/tactical/actor", function (q) {
     }
 })
 
+// A kill by fire comes with no skill, Reforged's Feral Rage reads it, and the error leaves the dead
+// one in the battle, which never ends then. Only a melee kill angers, so fire doesn't
+if (::Hooks.hasMod("mod_reforged"))
+        mod.hook("scripts/skills/perks/perk_rf_feral_rage", function (q) {
+    q.onTargetKilled = @(__original) function (_targetEntity, _skill) {
+        if (_skill != null) __original(_targetEntity, _skill);
+    }
+})
+
 // Break out of ai_engage_melee spin: vanilla onExecute can return true with zero tile/AP
 // progress (e.g. findPath fails post-eval), then evaluate picks the same TargetTile from an
 // unchanged world and the bro cycles ~1/sec. Detector: full onExecute series returned true
