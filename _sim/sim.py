@@ -631,21 +631,32 @@ def table(arms, battles, results):
 
 LOOKS = 4
 BOUND = 2.024  # O'Brien-Fleming, 4 looks, 5 % in all
+SAVED, ODDS = 0.5, 1.3  # men a battle, odds of a win: about the same on even battles
+fallen = lambda r: r["size"] - r["alive"]
 
 
 def verdict(pairs, look):
-    """Whether to stop at a look: the margin's gain is sure, or it's unlikely to become so."""
-    m, e = differ(pairs, margin)
-    if look == LOOKS or not e or math.isinf(e):
+    """Whether to stop at a look: men are surely saved or lost, or a useful gain is ruled out."""
+    if len(pairs) < FEW:
         return None
-    z, part = quantile(len(pairs)) * m / e, look / LOOKS
+    m, e = differ(pairs, fallen)
+    top = odds([(sum(map(won, x)), len(x), sum(map(won, y)), len(y)) for _, x, y in pairs])[2]
+    if e - m < SAVED or top < ODDS:
+        return f"no use, at best {e - m:.2f} men saved and odds ×{top:.2f}"
+    if look == LOOKS or not e:
+        return None
+    z, part = -quantile(len(pairs)) * m / e, look / LOOKS
     if abs(z) > BOUND / math.sqrt(part):
         return "better" if z > 0 else "worse"
-    # Should it go on as it goes now, the chance to end beyond the last bound
-    drift = z / math.sqrt(part)
-    ahead = (BOUND - z * math.sqrt(part) - drift * (1 - part)) / math.sqrt(1 - part)
-    if part >= 0.5 and 0.5 * math.erfc(ahead / math.sqrt(2)) < 0.05:
-        return "no gain to expect"
+
+
+def lacking(pairs):
+    """What a series not stopped has told, and how many more fights would tell of SAVED men."""
+    m, e = differ(pairs, fallen)
+    fights = sum(len(x) for _, x, _ in pairs)
+    more = math.ceil(fights * ((e / SAVED) ** 2 - 1))
+    return f"men saved {-m:+.2f} ± {e:.2f}" + (
+        f", ± {SAVED} takes some {more} more fights of it and the base each" if more > 0 else "")
 
 
 def mixed(battles, w):
@@ -671,7 +682,7 @@ def run(arms, bank, a, pins, env):
         results = by_arm(env)
         going = [x for x in others if x.name not in stopped]
         todo = [(x, b, i) for x in [base, *going] for b in now
-                for i in range(a.base_reps if x is base else a.reps)
+                for i in range(max(a.base_reps, a.reps) if x is base else a.reps)
                 if (b["id"], i) not in results[x.key]]
         if going or not others:
             fight(todo, pins, env, a.j)
@@ -684,6 +695,10 @@ def run(arms, bank, a, pins, env):
                 say(f"{x.name}: {stopped[x.name]}")
     results = by_arm(env)
     table(arms, battles, results)
+    for x in others:
+        pairs = compared(x, base, battles, results)
+        if x.name not in stopped and len(pairs) > 1:
+            stopped[x.name] = lacking(pairs)
     for name, why in stopped.items():
         print(f"\n{name}: {why}")
     if a.log:
@@ -712,7 +727,8 @@ def main():
     ap.add_argument("--levels", help=f"of {LEVELS}, days {DAYS} for a start company")
     ap.add_argument("--reps", type=int, default=1, help="fights of a battle, other rolls each")
     ap.add_argument("--base-reps", type=int, default=3,
-                    help="the same of the base, fought once for everybody")
+                    help="the same of the base, fought once for everybody, "
+                    "not less than --reps")
     ap.add_argument("--check", action="store_true",
                     help="the battles kept aside: the verdict on what was tuned on the usual ones")
     ap.add_argument("--own", action="store_true",

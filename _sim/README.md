@@ -50,12 +50,15 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 
 - Battles go mixed by kind, side and difficulty, so that a part of them tells of the whole.
 - `run` looks 4 times on the way and stops an arm that is surely better or worse (O'Brien-Fleming),
-  or isn't likely to show a gain. `--full` and `--own` don't.
+  or can't be of use: at best less than half a man saved or odds ×1.3. `--full` and `--own` don't.
+- An arm fought to the end isn't a "no" yet: `run` tells its interval and how many fights it lacks.
+  Give more by `--reps`, or by more battles, `-n`. Half a man, ±0.5, takes some 110-150 pairs of a
+  start company; of the grown one 130 if the arm changes a fight little, 350 if all of it.
 - `--check` takes other battles and other men, `men/check`, kept aside, all of them. Don't tune on
   them.
 - The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and
-  the margin, share of ours alive minus of theirs. The margin tells the most from few battles, so
-  it is what stops an arm; what goes in is decided by odds and men lost.
+  the margin, share of ours alive minus of theirs. Men fallen tell the most from few battles, even
+  ones too, so they are what stops an arm; what goes in is decided by odds and men lost.
 - The second table is what a battle cost us: dead, struck down but living, injuries, hitpoints and
   armor lost, and **risk**, chances to be killed summed over all blows, those missed too. On the
   average it is the number of the fallen with less luck in it. Battles cut as too long have none.
