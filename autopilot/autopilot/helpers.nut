@@ -67,6 +67,36 @@
     return _entity.isArmedWithRangedWeapon()
         && hasAmmoFor(_entity, _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand));
 }
+// Chances to hit _target and those a shot may go astray to, {hit, strays = [[actor, chance], ...]}
+::Autopilot.shotOdds <- function (_skill, _user, _target) {
+    local C = ::Const.Combat, from = _user.getTile(), to = _target.getTile();
+    local dist = from.getDistanceTo(to), props = _user.getCurrentProperties();
+    local hit = _skill.getHitchance(_target) / 100.0, blocked = 0.0, strays = [];
+    local function stray(_tile, _part) {
+        if (!_tile.IsOccupiedByActor || _part <= 0) return;
+        local actor = _tile.getEntity();
+        local chance = ::Math.max(5, _skill.getHitchance(actor) + props.HitChanceOnDiversion);
+        strays.push([actor, _part * chance / 100.0]);
+    }
+    if (dist > 1) {
+        local tiles = ::Const.Tactical.Common.getBlockedTiles(from, to, _user.getFaction());
+        if (tiles.len() > 0)
+            blocked = C.RangedAttackBlockedChance * props.RangedAttackBlockedChanceMult;
+        foreach (tile in tiles) stray(tile, blocked / tiles.len());
+    }
+    if (dist > 2) {
+        local miss = 1.0 - blocked - hit, behind = from.getDirectionTo(to);
+        for (local dir = 0; dir < ::Const.Direction.COUNT; dir++) {
+            if (!to.hasNextTile(dir)) continue;
+            local tile = to.getNextTile(dir);
+            if (tile.Level - to.Level > C.DiversionMaxLevelDifference) continue;
+            // A miss goes to a random side only from afar, straight on otherwise
+            if (dist >= C.DiversionSpreadMinDist) stray(tile, miss / ::Const.Direction.COUNT);
+            else if (dir == behind) stray(tile, miss);
+        }
+    }
+    return {hit = hit, strays = strays};
+}
 // AP left after walking to within _range of _tile this turn, -1 if out of reach
 ::Autopilot.apLeftAfterWalk <- function (_entity, _tile, _range = 0) {
     local cost = ::Autopilot.walkCost(_entity, _tile, _range);

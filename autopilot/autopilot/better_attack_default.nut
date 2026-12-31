@@ -123,6 +123,18 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
         //       Such skills will need to define .getAffectedTiles() though.
         local score = this.queryTargetValue(_entity, _target, _skill);
 
+        if ("_autopilot" in _entity.m) {
+            local allyCost = 4.0 * (1.0 - this.getProperties().TargetPriorityHittingAlliesMult);
+            local odds = ::Autopilot.shotOdds(_skill, _entity, _target);
+            score *= odds.hit;
+            foreach (s in odds.strays) {
+                score += s[1] * (_entity.isAlliedWith(s[0])
+                    ? -allyCost * s[0].getCurrentProperties().TargetAttractionMult
+                    : this.queryTargetValue(_entity, s[0], _skill));
+            }
+            return score;
+        }
+
         local myTile = _entity.getTile();
         local targetTile = _target.getTile();
 
@@ -170,10 +182,6 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
         // {
         //     score *= 1.0 + (1.0 - this.Math.minf(1.0, this.queryActorTurnsNearTarget(_target, myTile, _entity).Turns)) * ::Const.AI.Behavior.AttackDangerMult;
         // }
-
-        // Vanilla queryTargetValue underweights hitchance (small additive term, no factor on
-        // expectedDamage). Hitchance is engine-capped to [5, 95].
-        if ("_autopilot" in _entity.m) score *= _skill.getHitchance(_target) / 100.0;
 
         return score;
     }

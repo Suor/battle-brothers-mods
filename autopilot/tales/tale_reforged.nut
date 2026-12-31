@@ -231,6 +231,9 @@ test("throw bombs: a sling bro slings an acid flask from the bag", function (t) 
     local errors = [], restore = ::Tales.catchErrors(errors);
     local p = ::APT.pilot({before = [function (_e) {
         local thug = ::Tales.hostiles()[0], home = _e.getTile();
+        // Stays there in armor worth the acid: the AI picks a stone or the flask at random
+        thug.getSkills().add(::new("scripts/skills/effects/rooted_effect"));
+        ::Tales.equip(thug, "scripts/items/armor/coat_of_plates");
         foreach (a in ::std.Tile.iterAdjacent(home))
             foreach (b in ::std.Tile.iterAdjacent(a))
                 foreach (tile in ::std.Tile.iterAdjacent(b))
@@ -238,7 +241,8 @@ test("throw bombs: a sling bro slings an acid flask from the bag", function (t) 
                         ::Tactical.getNavigator().teleport(thug, tile, null, null, false);
                         return;
                     }
-    }, @(_e) ::Tales.hostiles()[0].getTile().getDistanceTo(_e.getTile()) == 3]});
+    }, @(_e) ::Tales.hostiles()[0].getTile().getDistanceTo(_e.getTile()) == 3],
+        each = function (_st, t) { if (::Time.getRound() > 8) ::Tales.killAll(); }});
     yield t.battle({entities = ::Tales.thugs(1), player = p.fn, maxFrames = 30000});
     restore();
     ::APT.resetSettings();

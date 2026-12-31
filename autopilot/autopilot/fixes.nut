@@ -293,13 +293,26 @@ mod.hook("scripts/ai/tactical/behaviors/ai_pickup_weapon", function (q) {
 mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
     q.selectBestTargetAndSkill = @(__original) function (_entity, _targets, _skills) {
         if (!::Autopilot.fixesAI(_entity)) return __original(_entity, _targets, _skills);
-        local best = null, bestScore = 0.0;
+        local best = null, bestScore = 0.0, myTile = _entity.getTile();
+        local ours = "_autopilot" in _entity.m;
         foreach (t in _targets) {
-            local score = __original(_entity, [t], _skills);
-            // Vanilla gives the chance to hit little weight
-            if (score > 0 && ::Autopilot.isUnderAIControl(_entity))
-                score *= this.m.SelectedSkill.getHitchance(t.Actor) / 100.0;
-            if (score > bestScore) { best = t; bestScore = score; }
+            if (!ours) {
+                local score = __original(_entity, [t], _skills);
+                if (score > bestScore) { best = t; bestScore = score; }
+                continue;
+            }
+            if (t.Actor.isNull() || !t.Actor.getTile().IsVisibleForEntity) continue;
+            local tile = t.Actor.getTile();
+            foreach (s in _skills) {
+                if (!s.isInRange(tile) || !s.onVerifyTarget(myTile, tile)) continue;
+                local score = this.scoreRangedTarget(_entity, t.Actor, s);
+                if (score > bestScore) { best = t; bestScore = score; }
+            }
+        }
+        if (ours && best == null) {  // Any shot does more harm than good
+            this.m.TargetTile = null;
+            this.m.SelectedSkill = null;
+            return 0.0;
         }
         return __original(_entity, best == null ? _targets : [best], _skills);
     }

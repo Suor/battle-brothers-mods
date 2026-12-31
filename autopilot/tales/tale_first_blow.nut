@@ -123,3 +123,39 @@ test("an archer shoots whom he can hit", {needs = ["map"]}, function (t) {
     t.probe("shots", shots);
     t.eq(shots.len() > 0 ? shots[0] : null, "Easy", "whom he shoots first");
 });
+
+test("an archer doesn't shoot over a bro", {needs = ["map"]}, function (t) {
+    local torkel = ::Tales.byName("Torkel");
+    ::Tales.equip(torkel, "scripts/items/weapons/hunting_bow");
+    ::Tales.equip(torkel, "scripts/items/ammo/quiver_of_arrows");
+    local p = ::APT.pilot({before = [function (_e, t) {
+        local tiles = row(11), nav = ::Tactical.getNavigator(), foes = ::Tales.hostiles();
+        // Easier to kill, but Bertel is in the line of fire
+        foes[0].setName("Behind");
+        foes[0].setHitpoints(10);
+        foes[1].setName("Open");
+        t.state.spots <- [[::Tales.byName("Torkel"), tiles[5]], [foes[0], tiles[0]],
+            [::Tales.byName("Bertel"), tiles[1]], [foes[1], tiles[10]]];
+        foreach (s in t.state.spots) nav.teleport(s[0], s[1], null, null, false);
+    }, function (_e, t) {
+        // The chance to hit counts only a seen tile as an obstacle
+        if (!placed(_e, t) || !t.state.spots[2][1].IsVisibleForPlayer) return false;
+        local torkel = ::Tales.byName("Torkel");
+        torkel.enableAIControl();
+        local shot = torkel.getSkills().getSkillByID("actives.quick_shot");
+        local bow = torkel.getAIAgent().getBehavior(::Const.AI.Behavior.ID.AttackBow);
+        local pick = function (_foes) {
+            bow.m.TargetTile = null;
+            bow.selectBestTargetAndSkill(torkel,
+                _foes.map(@(f) {Actor = ::WeakTableRef(f)}), [shot]);
+            return bow.m.TargetTile == null ? null : bow.m.TargetTile.getEntity().getName();
+        }
+        local foes = ::Tales.hostiles();
+        t.probe("chances", foes.map(@(f) [f.getName(), shot.getHitchance(f)]));
+        t.state.picks <- [pick(foes), pick([foes[1]]), pick([foes[0]])];
+        torkel.cancelAIControl();
+    }], each = function (_st, t) { if ("picks" in t.state) ::Tales.killAll(); }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000,
+        terrain = "tactical.plains"});
+    t.eq(t.state.picks, ["Open", "Open", null], "whom he shoots: both there, Open, Behind");
+});
