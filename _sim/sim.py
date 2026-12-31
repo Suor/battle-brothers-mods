@@ -269,6 +269,7 @@ def strengths(rows):
 # Tries to tell an even battle: it goes on while the mean margin is within these. Most battles are
 # decided before they start, whatever the rolls and the AI, and tell nothing about it.
 SCREEN = [0.75, 0.5, 0.35]
+SHIFT, SHIFTS = 0.2, 2  # of ln of resources by a margin of 1, how many times
 SCREEN_REP = 100  # rolls apart from those compared, or chosen battles would flatter the base
 
 
@@ -351,6 +352,15 @@ class Bank:
         self.all.update((b["id"], b) for b in new)
         return new
 
+    def evened(self, b, by):
+        """The battle once more, its foes stronger or weaker as it went: most of what makes a
+        battle uneven is its men, ground and party, not the rolls."""
+        id, _, times = b["id"].partition("~")
+        if int(times or 0) < SHIFTS:
+            old = {k: v for k, v in b.items() if k != "even"}
+            return {**old, "id": f"{id}~{int(times or 0) + 1}",
+                    "res": round(b["res"] * math.exp(SHIFT * by))}
+
     def calibrate(self, arm, n, pins, env, jobs):
         """Finds even battles till there are n of each kind."""
         # Foes are the same for the set kept aside, only men are others
@@ -375,16 +385,19 @@ class Bank:
             for k, m in short.items():
                 # About a fifth turns out even
                 waits = sum((b["kind"], b["by"]) == k for b in going)
-                going += self.propose(*k, max(0, min(8, 3 * m) - waits), w)
+                # As many as what is known of their strength bears
+                seen = sum((self.all[i]["kind"], self.all[i]["by"]) == k for i in tried)
+                going += self.propose(*k, max(0, min(max(8, seen // 2), 3 * m) - waits), w)
             fight([(arm, b, SCREEN_REP + len(tried[b["id"]])) for b in going], pins, env, jobs)
-            tried, verdicts = self.tries(arm), []
+            tried, verdicts, again = self.tries(arm), [], []
             for b in going:
                 ms = [margin(r) for r in tried[b["id"]].values()]
                 if ms and abs(sum(ms) / len(ms)) > SCREEN[len(ms) - 1]:
                     verdicts.append({"id": b["id"], "even": False})
+                    again.append(self.evened(b, sum(ms) / len(ms)))
                 elif len(ms) == len(SCREEN):
                     verdicts.append({"id": b["id"], "even": True})
-            append(self.path, verdicts)
+            append(self.path, verdicts + [b for b in again if b and b["id"] not in self.all])
             self.read()
             have = collections.Counter(b["kind"] for b in self.even())
             say("  even: " + ", ".join(f"{k} {have[k]}" for k in self.kinds))
