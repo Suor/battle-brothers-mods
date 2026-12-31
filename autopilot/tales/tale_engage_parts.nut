@@ -135,8 +135,8 @@ local function guarding(t, _place, _foes) {
         if (b.getName() == "Bertel") b.getBaseProperties().Initiative = 500;
     return onTurn(t, askGuard, _foes);
 }
-local Vampires = @() array(3).map(@(_) {ID = ::Const.EntityType.Vampire, Variant = 0, Strength = 20,
-    Cost = 40, Row = 0, Script = "scripts/entity/tactical/enemies/vampire"});
+local Vampires = @(_n = 5) array(_n).map(@(_) {ID = ::Const.EntityType.Vampire, Variant = 0,
+    Strength = 20, Cost = 40, Row = 0, Script = "scripts/entity/tactical/enemies/vampire"});
 test("stands by an archer when vampires come", {needs = ["map"]}, function (t) {
     yield guarding(t, 15, Vampires());
     t.probe("guard", S.seen);
@@ -146,6 +146,11 @@ test("keeps beside him", {needs = ["map"]}, function (t) {
     yield guarding(t, 13, Vampires());
     t.probe("guard", S.seen);
     t.eq(S.seen.guards, "stays", "beside the archer already");
+});
+test("hunts them when they are few", {needs = ["map"]}, function (t) {
+    yield guarding(t, 13, Vampires(2));
+    t.probe("guard", S.seen);
+    t.eq(S.seen.guards, S.seen.off, "the same tile");
 });
 test("goes for thugs as ever", {needs = ["map"]}, function (t) {
     yield guarding(t, 17, null);

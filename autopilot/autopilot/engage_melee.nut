@@ -735,16 +735,18 @@ local function logChoice(c, _tiles, t, w) {
 // The first to return true wins.
 Engage.Chosen <- [];
 local function isWeak(c, _bro) { return c.b.isRangedUnit(_bro) || _bro.getIdealRange() > 1; }
-local function someoneLeaps(c) {
+// Leapers outnumbered by our front are sooner hunted down
+local function enoughLeap(c) {
+    local n = 0;
     foreach (o in c.foes)
         if (!o.Actor.isNull() && o.Actor.getMoraleState() != ::Const.MoraleState.Fleeing
-            && o.Actor.getSkills().hasSkill("actives.darkflight")) return true;
-    return false;
+            && o.Actor.getSkills().hasSkill("actives.darkflight")) n++;
+    return n > 0 && n >= c.allies.filter(@(_, a) !isWeak(c, a)).len();
 }
 // Those who leap come by themselves, chasing them only bares our shooters and pikes
 Engage.Chosen.push(["guardBack", function (c, t, w) {
     if (w.attack || w.useSkill || c.inReach != 0 || c.reach != 1 || !c.melee
-        || isWeak(c, c.e) || !someoneLeaps(c)) return false;
+        || isWeak(c, c.e) || !enoughLeap(c)) return false;
     local spots = {};
     foreach (a in c.allies) {
         if (!isWeak(c, a)) continue;
