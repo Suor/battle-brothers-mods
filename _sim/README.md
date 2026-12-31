@@ -87,10 +87,11 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 
 ## New companies
 
-`men/mkstart.py tales OUT 28 42`, run the tales by bbtales, then `men/mkstart.py men DIR RUN_DIR...`
-writes what they logged into `DIR/start_men.nut`. The same with `men/mkgrow.py` for grown ones. Each
-number is a company of its own, 14-27 are in `men/check`. With other men the bank of even battles
-starts over.
+A start company comes from a career of 40 days fought by autopilot, with what it looted and bought,
+as it was on days 3, 10, 20 and 40; an item is written with its wear, `armor/gambeson@45`. Grown
+ones: `men/mkgrow.py tales OUT 28 42`, run the tales by bbtales, then
+`men/mkgrow.py men DIR RUN_DIR...`. Each number is a company of its own, those of `men/check` are
+others. With other men the bank of even battles starts over.
 
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.

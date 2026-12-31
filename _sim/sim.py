@@ -27,8 +27,8 @@ REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
 # as the series bal21 saw them, others are guesses
 KINDS = {
-    "start": {"BanditRoamers": (120, 170, 215), "BanditDefenders": (120, 170, 215),
-              "BanditRaiders": (120, 170, 215)},
+    "start": {"BanditRoamers": (120, 170, 215, 230),
+              "BanditDefenders": (120, 170, 215, 230), "BanditRaiders": (120, 170, 215, 230)},
     "bandits": {"BanditRaiders": (380, 530, 740), "BanditBoss": (380, 530, 740)},
     "barbarians": {"Barbarians": (440, 620, 785)},
     "orcs": {"OrcRaiders": (330, 460, 615)},
@@ -41,14 +41,14 @@ KINDS = {
 }
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
-DAYS = [3, 10, 20]  # what stands for a level of a start company
+DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
 levels_of = lambda kind: LEVELS if kind in KINDS and kind != "start" else DAYS
 COMPANIES = 14
 SIDES = ["ours", "theirs"]  # who came on whom on the world map
 # What the game itself makes of the first bandits: resources of the party of "Follow the Tracks",
 # "Drive off Brigands" and of roamers, and how our strength scales them by day on Expert
 OWN = {"BanditRaiders": 80, "BanditDefenders": 110, "BanditRoamers": 85}
-SCALED = {3: 0.86, 10: 1.20, 20: 1.70}
+SCALED = {3: 0.92, 10: 1.04, 20: 1.31, 40: 1.35}
 # "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
 # players lose it with 4 men and win with 6
 THUGS = [(4, 3), (6, 3), (8, 10)]

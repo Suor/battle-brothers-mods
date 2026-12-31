@@ -1,9 +1,9 @@
 // A company of a battle. A grown one is twelve by role: ::Men and ::Trees are what ::Grow made of
 // recruits.
-// One of the first weeks is ::StartMen, what ::Start hired and bought
+// One of the first weeks is ::StartMen, what careers of 40 days came to, in worn loot
 local Attributes = ["Hitpoints" "Bravery" "Stamina" "Initiative" "MeleeSkill"
     "RangedSkill" "MeleeDefense" "RangedDefense"];
-local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 2};
+local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 2, [40] = 3};
 ::SimMen <- {
     // [man of the company, his place]: seven in front, two polearms and three who
     // shoot or throw behind
@@ -37,12 +37,17 @@ local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 
         b.getSkills().update();
         b.setHitpoints(b.getHitpointsMax());
     }
-    // A "+" before what is in the bag
+    // A "+" before what is in the bag, "@45" after what is worn down to 45 % of its condition
     function wear(_bro, _items) {
         ::Grow.strip(_bro);
         foreach (i in _items) {
             if (i[0] == '+') _bro.getItems().addToBag(::new("scripts/items/" + i.slice(1)));
-            else ::Tales.equip(_bro, "scripts/items/" + i);
+            else {
+                local at = i.find("@"), path = at == null ? i : i.slice(0, at);
+                local item = ::Tales.equip(_bro, "scripts/items/" + path);
+                if (at != null) item.setCondition(
+                    ::Math.round(item.getConditionMax() * i.slice(at + 1).tointeger() / 100.0));
+            }
         }
     }
     function company(_b) {
@@ -50,7 +55,7 @@ local Levels = {[7] = 0, [11] = 1, [15] = 2}, Days = {[3] = 0, [10] = 1, [20] = 
         foreach (b in clone roster.getAll()) roster.remove(b);
         if (_b.level in Days) {
             local men = ::StartMen[_b.company % ::StartMen.len()][Days[_b.level]];
-            foreach (m in "men" in _b ? men.slice(0, _b.men) : men)
+            foreach (m in "men" in _b ? men.slice(0, ::Math.min(_b.men, men.len())) : men)
                 this.man(m, m, m.level, m.place);
             return;
         }
