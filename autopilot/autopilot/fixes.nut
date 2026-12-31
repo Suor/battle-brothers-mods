@@ -295,6 +295,7 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
         if (!::Autopilot.fixesAI(_entity)) return __original(_entity, _targets, _skills);
         local best = null, bestScore = 0.0, myTile = _entity.getTile();
         local ours = "_autopilot" in _entity.m;
+        local known = _skills.map(@(_) {hits = {}, values = {}});
         foreach (t in _targets) {
             if (!ours) {
                 local score = __original(_entity, [t], _skills);
@@ -303,9 +304,9 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
             }
             if (t.Actor.isNull() || !t.Actor.getTile().IsVisibleForEntity) continue;
             local tile = t.Actor.getTile();
-            foreach (s in _skills) {
+            foreach (i, s in _skills) {
                 if (!s.isInRange(tile) || !s.onVerifyTarget(myTile, tile)) continue;
-                local score = this.scoreRangedTarget(_entity, t.Actor, s);
+                local score = this.scoreRangedTarget(_entity, t.Actor, s, known[i]);
                 if (score > bestScore) { best = t; bestScore = score; }
             }
         }

@@ -67,15 +67,22 @@
     return _entity.isArmedWithRangedWeapon()
         && hasAmmoFor(_entity, _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand));
 }
-// Chances to hit _target and those a shot may go astray to, {hit, strays = [[actor, chance], ...]}
-::Autopilot.shotOdds <- function (_skill, _user, _target) {
+// Chances to hit _target and those a shot may go astray to, {hit, strays = [[actor, chance], ...]}.
+// _known keeps hit chances between calls, for one skill used from one tile.
+::Autopilot.shotOdds <- function (_skill, _user, _target, _known = null) {
+    if (_known == null) _known = {};
+    local function hitchance(_actor) {
+        local id = _actor.getID();
+        if (!(id in _known)) _known[id] <- _skill.getHitchance(_actor);
+        return _known[id];
+    }
     local C = ::Const.Combat, from = _user.getTile(), to = _target.getTile();
     local dist = from.getDistanceTo(to), props = _user.getCurrentProperties();
-    local hit = _skill.getHitchance(_target) / 100.0, blocked = 0.0, strays = [];
+    local hit = hitchance(_target) / 100.0, blocked = 0.0, strays = [];
     local function stray(_tile, _part) {
         if (!_tile.IsOccupiedByActor || _part <= 0) return;
         local actor = _tile.getEntity();
-        local chance = ::Math.max(5, _skill.getHitchance(actor) + props.HitChanceOnDiversion);
+        local chance = ::Math.max(5, hitchance(actor) + props.HitChanceOnDiversion);
         strays.push([actor, _part * chance / 100.0]);
     }
     if (dist > 1) {

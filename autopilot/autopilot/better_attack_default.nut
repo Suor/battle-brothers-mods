@@ -97,7 +97,7 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
     // q.queryBestRangedTarget = @() function(_entity, _skill, _targets, _maxRange = 0) {
     q.bad_queryBestRangedTarget <- function(_entity, _skill, _targets, _maxRange = 0) {
         local myTile = _entity.getTile();
-        local best = {Score = -9000.0, Target = null};
+        local best = {Score = -9000.0, Target = null}, known = {hits = {}, values = {}};
 
         foreach (target in _targets) {
             local targetTile = target.getTile();
@@ -111,29 +111,37 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
                 continue;
             }
 
-            local score = this.scoreRangedTarget(_entity, target, _skill);
+            local score = this.scoreRangedTarget(_entity, target, _skill, known);
             if (score > best.Score) best = {Score = score, Target = target};
         }
         return best;
     }
 
-    q.scoreRangedTarget <- function (_entity, _target, _skill) {
+    // _known keeps {hits, values} of targets between calls, for one skill used from one tile
+    q.scoreRangedTarget <- function (_entity, _target, _skill, _known = null) {
         // NOTE: using _skill.getAffectedTiles() and going through them the same way
         //       ai_attack_bow.selectBestTargetAndSkill() does will allow using this for AOE skills.
         //       Such skills will need to define .getAffectedTiles() though.
-        local score = this.queryTargetValue(_entity, _target, _skill);
-
         if ("_autopilot" in _entity.m) {
+            if (_known == null) _known = {hits = {}, values = {}};
+            local b = this, value = function (_actor) {
+                local id = _actor.getID();
+                if (!(id in _known.values))
+                    _known.values[id] <- b.queryTargetValue(_entity, _actor, _skill);
+                return _known.values[id];
+            }
+            local score = value(_target);
             local allyCost = 4.0 * (1.0 - this.getProperties().TargetPriorityHittingAlliesMult);
-            local odds = ::Autopilot.shotOdds(_skill, _entity, _target);
+            local odds = ::Autopilot.shotOdds(_skill, _entity, _target, _known.hits);
             score *= odds.hit;
             foreach (s in odds.strays) {
                 score += s[1] * (_entity.isAlliedWith(s[0])
                     ? -allyCost * s[0].getCurrentProperties().TargetAttractionMult
-                    : this.queryTargetValue(_entity, s[0], _skill));
+                    : value(s[0]));
             }
             return score;
         }
+        local score = this.queryTargetValue(_entity, _target, _skill);
 
         local myTile = _entity.getTile();
         local targetTile = _target.getTile();
