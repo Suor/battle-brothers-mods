@@ -64,6 +64,33 @@
             }
             return attacked.call(this, _attacker);
         };
+        local check = _e.checkMorale, causes = ["onDamageReceived", "onOtherActorDeath",
+            "onOtherActorFleeing", "onTurnStart", "onMovementFinish", "onNewTurn", "onUse",
+            "onCombatStarted"];
+        _e.checkMorale <- function (_change, _difficulty, _type = 0, _icon = "", _noLine = false) {
+            // A check may be set off by another one, the innermost cause is his own
+            local cause = "?";
+            for (local i = 2, s; i < 12 && (s = ::getstackinfos(i)) != null; i++) {
+                if (causes.find(s.func) == null) continue;
+                cause = s.func;
+                break;
+            }
+            local before = this.getMoraleState(), my = this.getTile(), friends = 0, foes = 0;
+            for (local i = 0; i < 6; i++) {
+                if (!my.hasNextTile(i) || !my.getNextTile(i).IsOccupiedByActor) continue;
+                local a = my.getNextTile(i).getEntity();
+                if (a.getMoraleState() == ::Const.MoraleState.Fleeing) continue;
+                if (a.isAlliedWith(this)) friends++;
+                else foes++;
+            }
+            local look = T.look(this), at = T.at(my), bravery = this.getBravery();
+            local ret = check.call(this, _change, _difficulty, _type, _icon, _noLine);
+            if (_change != 0 && this.isAlive())
+                T.line(["morale", ::Time.getRound(), this.getID(), at, look, ::Tales.join(";",
+                    [cause, _change, before, this.getMoraleState(), ::Math.round(_difficulty),
+                    bravery, friends, foes, _type])]);
+            return ret;
+        };
         local morale = _e.setMoraleState, die = _e.onDeath;
         _e.setMoraleState <- function (_m) {
             local flees = @(_e) _e.getMoraleState() == ::Const.MoraleState.Fleeing;

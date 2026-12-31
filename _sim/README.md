@@ -81,6 +81,8 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 - `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
   ranged and how many of its foes stand beside the target;
 - `roll`, for each one attacked: the skill, his id and the chance to hit him;
+- `morale`, for each check: what set it off, the change asked, morale before and after, the
+  difficulty, his resolve, friends and foes beside him, the type of the check;
 - `death`: the killer's id and skill.
 
 ## New companies
