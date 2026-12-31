@@ -574,8 +574,15 @@ Engage.walkTo <- function (c, t) {
     if (c.inReach != 0 && !w.path.IsComplete) return null;
     if (cautious(c) && c.quick && c.e.isAbleToWait() && !joined && !w.path.IsComplete
         && w.path.End.getDistanceTo(t.Tile) == 1 && w.path.Tiles > 1
-        && w.path.LastBeforeEnd.IsEmpty)
-        clip(c, w, c.tile.getDistanceTo(w.path.End) - 1);
+        && w.path.LastBeforeEnd.IsEmpty) {
+        local left = c.tile.getDistanceTo(w.path.End) - 1;
+        // A detour to the next tile, a step short of it is his own
+        if (left == 0) {
+            stop(w, c.tile);
+            return w;
+        }
+        clip(c, w, left);
+    }
 
     if (w.path.IsComplete && !t.IsTargetLocked && t.IsTargetLockable && t.LevelDifference >= 0
         && !t.Actor.getCurrentProperties().IsImmuneToZoneOfControl
