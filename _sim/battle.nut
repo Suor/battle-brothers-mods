@@ -52,8 +52,17 @@
             return die.call(this, _killer, _skill, _tile, _fatality);
         };
     },
+    // Vibe makes a shield of each kind to know its colors, once a launch: no draws of a battle
+    // should go to it
+    function seeShields() {
+        foreach (path in ::IO.enumerateFiles("scripts/items/shields/")) {
+            local shield = ::new(path);
+            if ("onPaintInCompanyColors" in shield) shield.getValue();
+        }
+    },
     function battle(t, _b) {
         this.setKnobs(this.Knobs);
+        this.seeShields();
         ::Math.seedRandom(_b.seed + 1);
         // Seeded by the clock otherwise, a mod may draw from it
         ::std.rng.reset(_b.seed + 1);

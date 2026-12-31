@@ -23,6 +23,7 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
 SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
+RULES = 2  # to raise when bbtales or the engine begins to fight the same battle otherwise
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
 # as the series bal21 saw them, others are guesses
@@ -117,7 +118,7 @@ def common(check=False):
     """The common mods, and the hash of all that is the same for every arm."""
     f = PINS / "mods.json"
     pins = json.loads(f.read_text()) if f.exists() else pin()
-    h = hashlib.sha1(json.dumps([pins, REFORGED], sort_keys=True).encode())
+    h = hashlib.sha1(json.dumps([pins, REFORGED, RULES], sort_keys=True).encode())
     for f in nuts(check=check):
         h.update(f.read_bytes())
     env = h.hexdigest()[:8]
