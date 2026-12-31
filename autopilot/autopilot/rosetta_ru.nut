@@ -273,6 +273,7 @@ local pairs = [
     // en = "actives.DS_round_swing"
     // en = "actives.DS_split_shield"
     // FILE: autopilot/hooks/player.nut
+    // en = "hit"
     // en = "<::std.Util.isKindOf(a, , , player)&&stayingPower(a)>=::Autopilot.CarefulBelow>"
     // FILE: autopilot/hooks/turn_sequence_bar.nut
     // en = "<::std.Util.isKindOf(_entity, , , player)&&!_entity.isGuest()&&!>_isIgnored<in_entity.m||!_entity.m._isIgnored&&::Autopilot.conf(player)||!_entity.getSkills().hasSkill(trait.player)>"

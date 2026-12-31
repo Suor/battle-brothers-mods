@@ -15,14 +15,27 @@ local def = ::Autopilot <- {
     quickSwitch = true
     // Staying power below which a bro doesn't approach enemies, 0 turns this off
     CarefulBelow = 0.35
-    // Parts of the engage AI by name: 0 is off, 0.5 - a half of what it adds.
-    // Read at each evaluation, a bro's own _autopilot.weights go over them
+    // How much things matter to bros: 0 is off, 0.5 - a half. By name of a part of the engage AI,
+    // by ID of a behavior, say Rally, or "hit" for the chances to hit they count on.
+    // Read each time a bro thinks
     Weights = {}
+    // A bro's own weights, they go over the common ones, asked as autopilot takes him
+    WeightsOf = @(_bro) null
     function weightsFor(_entity) {
-        if (!("_autopilot" in _entity.m && "weights" in _entity.m._autopilot)) return Weights;
+        local own = weightsOwn(_entity);
+        if (own == null) return Weights;
         local all = clone Weights;
-        foreach (name, w in _entity.m._autopilot.weights) all[name] <- w;
+        foreach (name, w in own) all[name] <- w;
         return all;
+    }
+    function weight(_entity, _name) {
+        local own = weightsOwn(_entity);
+        if (own != null && _name in own) return own[_name];
+        return _name in Weights ? Weights[_name] : 1;
+    }
+    function weightsOwn(_entity) {
+        if (!("_autopilot" in _entity.m && "weights" in _entity.m._autopilot)) return null;
+        return _entity.m._autopilot.weights;
     }
     // Log what decided each walk, by parts
     LogEngage = false

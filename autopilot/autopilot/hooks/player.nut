@@ -87,6 +87,8 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         local mode = m._autopilot <- {ranged = false, throwing = false};
         mode.ranged <- isArmedWithRangedWeapon();
         if (isWard(this)) mode.ward <- true;
+        local own = ::Autopilot.WeightsOf(this);
+        if (own != null) mode.weights <- own;
 
         // Check if throwing
         local weapon = m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -119,7 +121,10 @@ mod.hook("scripts/entity/tactical/player", function (q) {
         // Do not let onUpdate overwrite our weights permanently
         local onUpdate = agent.onUpdate;
         agent.onUpdate = function () {
-            if (!("autopilot_mults" in this)) this.autopilot_mults <- clone m.Properties.BehaviorMult;
+            if (!("autopilot_mults" in this)) {
+                this.autopilot_mults <- clone m.Properties.BehaviorMult;
+                this.autopilot_hit <- m.Properties.TargetPriorityHitchanceMult;
+            }
             m.Properties.BehaviorMult = array(m.Properties.BehaviorMult.len(), 1.0);
             onUpdate();
             for (local i = 0; i < this.autopilot_mults.len(); i++) {
@@ -155,6 +160,11 @@ mod.hook("scripts/entity/tactical/player", function (q) {
                 && (!(minstrel || mode.careful) || m.Actor.isArmedWithRangedWeapon()
                     || !lineHeld(m.Actor, m.KnownAllies)))
                 m.Properties.BehaviorMult[ID.KeepSafe] = 0.0;
+
+            local trust = ::Autopilot.weight(m.Actor, "hit");
+            m.Properties.TargetPriorityHitchanceMult = this.autopilot_hit * trust;
+            foreach (name, w in ::Autopilot.weightsFor(m.Actor))
+                if (name in ID) m.Properties.BehaviorMult[ID[name]] *= w;
         }
 
         // Make backrow more active

@@ -78,7 +78,8 @@
     }
     local C = ::Const.Combat, from = _user.getTile(), to = _target.getTile();
     local dist = from.getDistanceTo(to), props = _user.getCurrentProperties();
-    local hit = hitchance(_target) / 100.0, blocked = 0.0, strays = [];
+    local trust = ::Autopilot.weight(_user, "hit"), blocked = 0.0, strays = [];
+    local hit = ::Math.minf(1.0, hitchance(_target) / 100.0 * trust);
     local function stray(_tile, _part) {
         if (!_tile.IsOccupiedByActor || _part <= 0) return;
         local actor = _tile.getEntity();
