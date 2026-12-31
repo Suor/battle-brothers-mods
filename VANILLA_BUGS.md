@@ -290,3 +290,15 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   (`:29`) checks `getContainer() != null`, but that is a weak reference to nothing, not null.
 - Shows as: "the index 'getActor' does not exist" in the log, the stun is shaken off as it should
   be. Seen in a battle under Reforged, happens without mods as well.
+
+## V25. A path is counted without the fatigue multiplier, an archer too tired for it hangs
+
+- `actor.getFatigueCosts` and `getLevelFatigueCost` (`entity/tactical/actor.nut:334-354`) leave out
+  `FatigueEffectMult`, `onMovementStep` (`:2535`) applies it. `getCostForPath` then promises a step
+  the unit can't make. `ai_engage_ranged` (`ai/tactical/behaviors/ai_engage_ranged.nut:393-411`)
+  with all foes far off chooses such a path, `travel` refuses it, and it's chosen again for good.
+- Needs a multiplier above 1, vanilla has only 1 and 0. Reforged's Heat Stroke makes it 1.25, Worn
+  Down and Grieving Malaise raise it too. Seen under Reforged, in the engine and in the game; with
+  the multiplier forced the same archer doesn't hang in vanilla and Legends.
+- Shows as: the turn of a tired archer never ends, "No good tile in range" repeats in the log.
+- Worked around: Fixes (`fixes/fixes/walk_fatigue.nut`), test `fixes/tales/tale_walk_fatigue.nut`.
