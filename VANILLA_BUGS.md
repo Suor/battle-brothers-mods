@@ -301,4 +301,5 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   Down and Grieving Malaise raise it too. Seen under Reforged, in the engine and in the game; with
   the multiplier forced the same archer doesn't hang in vanilla and Legends.
 - Shows as: the turn of a tired archer never ends, "No good tile in range" repeats in the log.
-- Worked around: Fixes (`fixes/fixes/walk_fatigue.nut`), test `fixes/tales/tale_walk_fatigue.nut`.
+- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`), test
+  `autopilot/tales/tale_walk_fatigue.nut`.
