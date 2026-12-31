@@ -113,25 +113,27 @@ def pin():
     return pins
 
 
-def common():
+def common(check=False):
     """The common mods, and the hash of all that is the same for every arm."""
     f = PINS / "mods.json"
     pins = json.loads(f.read_text()) if f.exists() else pin()
     h = hashlib.sha1(json.dumps([pins, REFORGED], sort_keys=True).encode())
-    for f in nuts():
+    for f in nuts(check=check):
         h.update(f.read_bytes())
     env = h.hexdigest()[:8]
     if not nuts(env)[0].exists():
         nuts(env)[0].parent.mkdir(parents=True)
-        for f, copy in zip(nuts(), nuts(env)):
+        for f, copy in zip(nuts(check=check), nuts(env)):
             shutil.copy(f, copy)
     return pins, env
 
 
-def nuts(env=None):
-    """The stand's own scripts, or the copies a run takes: these may change as it waits."""
+def nuts(env=None, check=False):
+    """The stand's own scripts, or the copies a run takes: these may change as it waits.
+    The verdict is on men nobody tuned on."""
     men = ("grow", "men", "trees", "start_men", "company")
-    all = [PINS / "helpers.nut", *(HERE / "men" / f"{n}.nut" for n in men),
+    dir = lambda n: HERE / "men" / ("check" if check and n in men[1:4] else "")
+    all = [PINS / "helpers.nut", *(dir(n) / f"{n}.nut" for n in men),
            HERE / "battle.nut", HERE / "measure.nut"]
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
@@ -217,8 +219,8 @@ class Bank:
     """Battles everybody fights, chosen by tries of a base, never by the results compared.
     Several may add to it at once: what was said of a battle first holds."""
     def __init__(self, a):
-        men = hashlib.sha1(b"".join(f.read_bytes() for f in nuts()[1:6])).hexdigest()[:8]
-        self.path = WORK / f"bank-{men}.jsonl"
+        men = b"".join(f.read_bytes() for f in nuts(check=a.check)[1:6])
+        self.path = WORK / f"bank-{hashlib.sha1(men).hexdigest()[:8]}.jsonl"
         self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
         self.part = "own" if a.own else "check" if a.check else "tune"
@@ -659,7 +661,7 @@ def main():
         a.kinds = a.kinds if a.kinds == "thugs" else "start"
     if a.cmd == "pin":
         return print(pin())
-    pins, env = common()
+    pins, env = common(a.check)
     bank = Bank(a)
     if a.cmd == "strength":
         rows = [(bank.all[r["id"]], r) for r in load(RESULTS)

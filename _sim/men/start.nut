@@ -145,18 +145,6 @@ local Kinds = ["sword", "mace", "axe", "cleaver", "flail", "hammer", "spear", "d
             ::Tales.join(",", b.getPerkTree().m.PerkGroupIDs), ::Tales.join(",", items)]) + "|END");
     }
 };
-// The best card: its perk's worth for the role and its rolls over middle ones
-local Typical = [3.0, 3.0, 3.0, 4.0, 2.0, 3.0, 2.0, 3.0];
-local choose = @(_r, _weapon) function (_cards) {
-    local best = 0, top = null;
-    foreach (j, c in _cards) {
-        local value = c.perk == null ? 0.0 : ::Grow.perkValue(c.perk, _r, _weapon);
-        foreach (a in c.ups) value += c.rolls[a] / Typical[a]
-            * (_r.favor[a] == '+' ? 1.0 : _r.favor[a] == '-' ? 0.1 : 0.4);
-        if (top == null || value > top) { top = value; best = j; }
-    }
-    return best;
-};
 // A company from the first day to the last stage
 ::Start.grow <- function (_company) {
     local money = ::World.Assets.getMoney();
@@ -176,12 +164,8 @@ local choose = @(_r, _weapon) function (_cards) {
             local ups = level - b.getLevel() + b.m.LevelUps;
             if (ups == 0) continue;
             local role = ::Start.role(b);
-            local r = ::Grow.Roles[role[0]];
             b.m.Level = level;
-            b.m.LevelUps = ups; b.setPerkPoints(ups);
-            b.m.Attributes = []; b.fillAttributeLevelUpValues(ups);
-            b.getSkills().update();
-            ::Deal.raise(b, r.favor, ups, choose(r, role[1]));
+            ::Grow.raise(null, b, ::Grow.Roles[role[0]], role[1], ups, null);
         }
         ::Start.arrange();
         ::Start.dump(_company, n);

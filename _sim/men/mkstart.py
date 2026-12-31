@@ -1,5 +1,5 @@
 """mkstart.py tales OUT FROM TO: tales growing companies of the first weeks, each in its campaign
-mkstart.py men RUN_DIR...: what they logged into start_men.nut"""
+mkstart.py men OUT RUN_DIR...: what they logged into OUT/start_men.nut"""
 import json, re, sys
 from pathlib import Path
 
@@ -19,14 +19,14 @@ def tales(out, a, b):
             f"// mode: campaign seed=start-{c} origin=scenario.early_access fresh=1\n"
             f"// mods: {mods} mod_reforged==0.10.0 mod_reforged_assets==0.1.5\n"
             + "".join(f"// include: {HERE}/{n}.nut\n"
-                      for n in ("deal_tables", "deal", "grow", "start")) +
+                      for n in ("deal_tables", "deal", "grow", "raise", "start")) +
             "beforeCampaign(function () { foreach (k in "
             '["combatDifficulty", "economicDifficulty", "budgetDifficulty"]) '
             '::Tales.Campaign[k] <- 2; });\n'
             f'test("company {c}", function (t) {{ ::Start.grow({c}); }});\n')
 
 
-def men(*runs):
+def men(to, *runs):
     out = {}
     for log in (l for r in runs for l in Path(r).rglob("events.log")):
         for m in re.finditer(r"START\|(\d+)\|(\d+)\|(.*?)\|END", log.read_text(errors="replace")):
@@ -38,16 +38,16 @@ def men(*runs):
     show = {"role": json.dumps, "bg": json.dumps, "place": str, "level": str, 
             "stats": "[{}]".format, "stars": "[{}]".format,
             "rows": lambda x: "[" + ", ".join(map(strs, x.split("/"))) + "]"}
-    assert sorted(out) == list(range(len(out))) and all(len(c) == 3 for c in out.values()), \
+    assert all(len(c) == 3 for c in out.values()), \
         {c: len(s) for c, s in out.items()}
     man = lambda m: "{" + ",\n  ".join(f"{k} = {show.get(k, strs)(m[k])}" for k in COLUMNS) + "}"
-    (HERE / "start_men.nut").write_text(
+    (Path(to) / "start_men.nut").write_text(
         "// By company, then by stage; what start.nut hired and bought\n::StartMen <- [\n"
         + ",\n".join(
             "[" + ",\n".join("[" + ",\n ".join(man(m) for m in s.values()) + "]"
                             for _, s in sorted(c.items())) + "]"
             for _, c in sorted(out.items())) + "\n];\n")
-    print(len(out), "companies of", [len(s) for s in out[0].values()])
+    print(len(out), "companies of", [len(s) for s in next(iter(out.values())).values()])
 
 
 if __name__ == "__main__":

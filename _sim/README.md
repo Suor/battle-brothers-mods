@@ -48,7 +48,8 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 
 - `run` looks 4 times on the way and stops an arm that is surely better or worse (O'Brien-Fleming),
   or isn't likely to show a gain. `--full` doesn't.
-- `--check` takes other battles, kept aside, all of them. Don't tune on them.
+- `--check` takes other battles and other men, `men/check`, kept aside, all of them. Don't tune on
+  them.
 - The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and
   the margin, share of ours alive minus of theirs. The margin tells the most from few battles, so
   it is what stops an arm; what goes in is decided by odds and men lost.
@@ -73,11 +74,12 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
   ranged, the chance to hit and how many of ours stand beside the target;
 - `death`: the killer's id and skill.
 
-## New start companies
+## New companies
 
-`men/mkstart.py tales OUT 14 20`, run the tales by bbtales, then `men/mkstart.py men RUN_DIR...`
-puts what they logged into `start_men.nut`, all companies anew: give it the runs of the old ones
-too. The bank of even battles starts over with other men.
+`men/mkstart.py tales OUT 28 42`, run the tales by bbtales, then `men/mkstart.py men DIR RUN_DIR...`
+writes what they logged into `DIR/start_men.nut`. The same with `men/mkgrow.py` for grown ones. Each
+number is a company of its own, 14-27 are in `men/check`. With other men the bank of even battles
+starts over.
 
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
