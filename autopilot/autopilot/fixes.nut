@@ -335,6 +335,32 @@ mod.hook("scripts/ai/tactical/agent", function (q) {
     }
 })
 
+// How soon a foe gets to a tile takes a path search, and a shooter asks it of every foe for each
+// tile he weighs, the same ones again, over all the frames he thinks. The answers hold till someone
+// moves, dies or changes in what a path depends on.
+local soon = {At = -1, Checked = false, Field = null, Known = null};
+local function field(_entity) {
+    local ret = "" + _entity.getID();
+    foreach (e in ::Tactical.Entities.getAllInstancesAsArray()) {
+        if (!e.isPlacedOnMap()) continue;
+        local p = e.getCurrentProperties();
+        ret += " " + e.getID() + ":" + e.getTile().ID + ":" + e.getFaction()
+            + ":" + e.isExertingZoneOfControl() + ":" + e.m.IsExertingZoneOfOccupation
+            + ":" + e.getActionPointsMax() + ":" + p.MovementAPCostMult
+            + ":" + p.MovementAPCostAdditional + ":" + e.m.ActionPointCosts
+            + ":" + e.m.LevelActionPointCost;
+    }
+    return ret;
+}
+mod.hook("scripts/ai/tactical/agent", function (q) {
+    q.evaluate = @(__original) function (_entity) {
+        soon.At = ::Time.getFrame();
+        soon.Checked = false;
+        __original(_entity);
+        soon.At = -1;
+    }
+})
+
 mod.hook("scripts/ai/tactical/behavior", function (q) {
     q.queryTargetValue = @(__original) function (_entity, _target, _skill = null) {
         if (!Actor.isValidTarget(_target)) return 0;
@@ -347,7 +373,16 @@ mod.hook("scripts/ai/tactical/behavior", function (q) {
             InZonesOfControl = false
             InZonesOfOccupation = false
         }
-        return __original(_actor, _target, _entity)
+        if (soon.At != ::Time.getFrame()) return __original(_actor, _target, _entity);
+        if (!soon.Checked) {
+            local now = field(_entity);
+            if (now != soon.Field) soon.Known = {};
+            soon.Field = now;
+            soon.Checked = true;
+        }
+        local known = soon.Known, key = _actor.getID() + ":" + _target.ID;
+        if (!(key in known)) known[key] <- __original(_actor, _target, _entity);
+        return clone known[key];
     }
 })
 
