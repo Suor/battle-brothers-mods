@@ -47,9 +47,9 @@ part("targets", function (c, t) {
     if (area != null || skill == null) return;
     local level = 0, n = 0;
     foreach (f in c.b.m.ValidTargets) {
-        if (!skill.onVerifyTarget(t.Tile, f.Tile)) continue;
         local high = c.lineOfFire ? ::Math.max(0, t.Tile.Level - f.Tile.Level) : 0;
         if (f.Tile.getDistanceTo(t.Tile) > c.range + high
+            || !skill.onVerifyTarget(t.Tile, f.Tile)
             || c.lineOfFire && !t.Tile.hasLineOfSightTo(f.Tile, c.vision)) continue;
         level += f.Tile.Level;
         n++;
