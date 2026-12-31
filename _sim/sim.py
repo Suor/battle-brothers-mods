@@ -49,7 +49,7 @@ KINDS = {
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
 # Those a check against the original game failed on
-CLOSED = {"draugr", "geists"}
+CLOSED = {"draugr"}
 LANDS = ["plains", "forest", "hills", "swamp"]
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
