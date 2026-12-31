@@ -559,7 +559,17 @@ def compared(arm, base, battles, results):
     rows = lambda x, b, of: [r for i in range(SCREEN_REP) if (r := of[x.key].get((b["id"], i)))]
     pairs = lambda b: ((b, x, y) for of in results.values()
                        if (x := rows(arm, b, of)) and (y := rows(base, b, of)))
-    return [p for b in battles if (p := next(pairs(b), None))]
+    out = [p for b in battles if (p := next(pairs(b), None))]
+    same = [ended(p) == ended(q) for _, x, y in out for p in x for q in y if p["rep"] == q["rep"]]
+    # The base's tries the arm hasn't fought add noise if the arm mostly plays as the base does,
+    # else they take some away
+    if sum(same) * 3 < len(same) or not same:
+        return out
+    common = lambda x, y: [r for r in y if r["rep"] in {p["rep"] for p in x}]
+    return [(b, x, common(x, y)) for b, x, y in out if common(x, y)]
+
+
+ended = lambda r: (r["rounds"], r["end"])
 
 
 mean = lambda rs, f: sum(map(f, rs)) / len(rs)
