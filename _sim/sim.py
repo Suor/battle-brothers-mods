@@ -429,7 +429,7 @@ def trace(arms, bank, a, pins, env):
     if a.own:
         bank.calibrate(None, a.n, pins, env, a.j)
     bs = bank.even(a.n)
-    dir = WORK / "traces" / time.strftime("%m%d-%H%M%S")
+    dir = WORK / "traces" / f"{time.strftime('%m%d-%H%M%S')}-{os.getpid()}"
     known = by_arm(env)
     todo = [(arm, b, rep) for b in bs for rep in range(a.reps) for arm in arms]
     for r in fight(todo, pins, env, a.j, dir, a.env):
