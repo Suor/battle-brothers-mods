@@ -47,7 +47,7 @@ started again: fights are kept by blocks in `mods/_sim/_work/`, one for all work
 ## The verdict
 
 - `run` looks 4 times on the way and stops an arm that is surely better or worse (O'Brien-Fleming),
-  or isn't likely to show a gain. `--full` doesn't.
+  or isn't likely to show a gain. `--full` and `--own` don't.
 - `--check` takes other battles and other men, `men/check`, kept aside, all of them. Don't tune on
   them.
 - The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and

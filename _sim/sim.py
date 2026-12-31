@@ -608,8 +608,9 @@ def run(arms, bank, a, pins, env):
         if going or not others:
             fight(todo, pins, env, a.j)
         results = by_arm(env)
-        # The verdict on battles kept aside takes them all
-        for x in going if not (a.check or a.full) else ():
+        # The verdict on battles kept aside takes them all. Those of the game's own strength are
+        # often won by any arm, the first of them tell little
+        for x in going if not (a.check or a.full or a.own) else ():
             if v := verdict(compared(x, base, now, results), look):
                 stopped[x.name] = f"{v}, stopped at {len(now)} battles of {len(battles)}"
                 say(f"{x.name}: {stopped[x.name]}")
