@@ -188,7 +188,7 @@ def nuts(env=None, check=False):
     men = ("grow", "men", "trees", "start_men", "company")
     dir = lambda n: HERE / "men" / ("check" if check and n in men[1:4] else "")
     all = [PINS / "helpers.nut", *(dir(n) / f"{n}.nut" for n in men),
-           HERE / "battle.nut", HERE / "measure.nut"]
+           HERE / "battle.nut", HERE / "measure.nut", HERE / "men/seconds/sergeant.nut"]
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
 

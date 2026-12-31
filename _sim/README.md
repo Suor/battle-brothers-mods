@@ -97,5 +97,9 @@ ones: `men/mkgrow.py tales OUT 28 42`, run the tales by bbtales, then
 `men/mkgrow.py men DIR RUN_DIR...`. Each number is a company of its own, those of `men/check` are
 others. With other men the bank of even battles starts over.
 
+A man for the place of the second polearm, `Sim.Second=sergeant`, is grown by his role in
+`men/seconds_grow.nut`: `men/mkgrow.py tales OUT 0 28 sergeant`, then
+`men/mkgrow.py second sergeant RUN_DIR...`. These don't touch the bank.
+
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
