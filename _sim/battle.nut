@@ -83,14 +83,16 @@
             terrain = "tactical." + _b.land, seed = _b.seed,
             enemyAttacks = _b.by == "theirs",
             maxFrames = 200000, player = function () {
-                if (!::Tales.inBattle() || ::LoadingScreen.isVisible()) return;
-                // The same men, foes and map, other rolls
+                if (!::Tales.inBattle()) return;
+                // The same men, foes and map, other rolls. Not after the loading screen: it goes
+                // by real time, foes may act under it
                 if (!st.begun) {
                     st.begun = true;
                     ::Sim.Measure.begin();
                     if ("Trace" in ::Sim) ::Sim.Trace.begin(_b);
                     ::Math.seedRandom(_b.seed + 7919 * (1 + _b.rep));
                 }
+                if (::LoadingScreen.isVisible()) return;
                 if (::Time.getRound() != st.round) {
                     st.round = ::Time.getRound();
                     st.track.push(::Sim.sides());
