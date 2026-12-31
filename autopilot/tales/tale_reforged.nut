@@ -300,3 +300,27 @@ test("a thrower out of javelins draws a full bundle with foes a step away", func
     t.eq(picks[0].what, "ai_switchto_ranged", "his first AI action");
     t.eq(p.st.stuck, [], "no stuck turn");
 });
+
+// Reforged 0.10.0 cycles its hit chances by V
+test("V cancels AI, with nothing to cancel it is Reforged's", function (t) {
+    ::Tales.toughen(null, true);
+    local seen = t.state.seen <- {};
+    local p = ::APT.pilot({
+        before = function (_e, t) {
+            ::Tactical.State.onKeyInput(::APT.key(::APT.Keys.V));
+            t.state.seen.hitchance <- ::getModSetting("mod_reforged", "HitchanceDisplay_Mode").getValue();
+        }
+        each = function (_st, t) {
+            // Reforged leaves the key alone while the popup's entry is in the stack
+            if (::Tactical.State.m.MenuStack.hasBacksteps()) return;
+            local bar = ::Tactical.TurnSequenceBar;
+            if (!("onAI" in t.state.seen)) {
+                t.state.seen.onAI <- bar.m.IsOnAI;
+                ::Tactical.State.onKeyInput(::APT.key(::APT.Keys.V));
+                t.state.seen.cancelled <- bar.m.CancelPending || !bar.m.IsOnAI;
+            }
+            ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(3), player = p.fn, maxFrames = 30000});
+    t.eq(seen, {hitchance = "Overlay + Tooltip", onAI = true, cancelled = true});
+});

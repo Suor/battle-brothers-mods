@@ -61,6 +61,13 @@ mod.hook("scripts/ui/screens/tactical/modules/turn_sequence_bar/turn_sequence_ba
         this.initNextTurn();
     }
 
+    q.hasAutoActions <- function () {
+        return m.IsOnAI || m.IsSkippingRound || m.IsWaitingRound
+            || ::std.Array.any(m.AllEntities, @(e) ::Autopilot.isUnderAIControl(e)
+                || "_isIgnored" in e.m && e.m._isIgnored
+                || "autoSkills" in e.m && e.m.autoSkills.len() > 0);
+    }
+
     q.onCancelButtonPressed <- function () {
         if (m.IsLocked || !isHumanControlled()) m.CancelPending = true;
         else cancelAutoActions();

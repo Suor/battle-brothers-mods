@@ -18,6 +18,13 @@ mod.hook("scripts/states/tactical_state", function (q) {
     // {round, tiles = foes' tiles by ID, stay = none of them came closer since the round before}
     q.m.autopilot_FoesSeen <- null;
 
+    // Reforged takes V for its hit chances, it gets the key only when we have nothing to cancel
+    q.onKeyInput = @(__original) function (key) {
+        local ours = key.getKey() == 32 && !isInLoadingScreen()
+            && Tactical.TurnSequenceBar.hasAutoActions();
+        return ours ? helper_handleContextualKeyInput(key) : __original(key);
+    }
+
     q.helper_handleContextualKeyInput = @(__original) function (key) {
         if (helper_handleDeveloperKeyInput(key)) return true;
 
