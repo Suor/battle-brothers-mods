@@ -255,6 +255,7 @@ local pairs = [
     // Verbose-mode AI debug logs (snh_log), shown only with VerboseMode — not user-facing.
     // FILE: scripts/ai/autopilot_step_n_hit.nut
     // en = "step_n_hit: "
+    // en = "a step has failed this turn"
     // en = "no melee weapon"
     // en = "AP below auto-end threshold"
     // en = "no known opponent"
