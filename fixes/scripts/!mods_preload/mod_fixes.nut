@@ -122,5 +122,5 @@ foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "
     "camera_level", "shift_focus", "space_continues", "space_results", "esc_cancel", "log_key",
     "contract_parties", "offhand_split", "taunt_icon", "find_event", "legendary_places",
     "fast_skills", "fast_combat_end", "fast_allies", "fast_overlay", "fast_load", "fast_worldgen",
-    "fast_ambush_spots"])
+    "fast_ambush_spots", "fast_opportunity"])
     ::include("fixes/" + fix);
