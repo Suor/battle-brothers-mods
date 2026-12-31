@@ -15,6 +15,17 @@ local def = ::Autopilot <- {
     quickSwitch = true
     // Staying power below which a bro doesn't approach enemies, 0 turns this off
     CarefulBelow = 0.35
+    // Parts of the engage AI by name: 0 is off, 0.5 - a half of what it adds.
+    // Read at each evaluation, a bro's own _autopilot.weights go over them
+    Weights = {}
+    function weightsFor(_entity) {
+        if (!("_autopilot" in _entity.m && "weights" in _entity.m._autopilot)) return Weights;
+        local all = clone Weights;
+        foreach (name, w in _entity.m._autopilot.weights) all[name] <- w;
+        return all;
+    }
+    // Log what decided each walk, by parts
+    LogEngage = false
     // Rounds the company waits out of reach for foes to come under its first blow, 0 turns off
     // the care not to walk under theirs
     HoldRounds = 2
@@ -126,6 +137,12 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_legends", ">mod_sellswords", ">mod_
 })
 
 mod.queue(@() ::include("autopilot/can_equip"), ::Hooks.QueueBucket.First);
+// In place of vanilla's, so before other mods wrap it. Legends has an evaluation of its own.
+mod.queue(function () {
+    if (::Hooks.hasMod("mod_legends")) return;
+    ::include("autopilot/engage_melee");
+    ::include("autopilot/engage_ranged");
+}, ::Hooks.QueueBucket.Early);
 
 // Reforged keeps a bro from his bow while a melee foe can reach him within a turn,
 // and holding a sword the ranged agent neither walks up nor backs off: he idled to the end of battle.

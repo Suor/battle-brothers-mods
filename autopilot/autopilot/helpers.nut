@@ -145,3 +145,12 @@ local function getSkillBehaviors() {
     local id = _item.getID();
     return id == "weapon.lute" || id == "weapon.barbarian_drum";
 }
+
+// Surely over _turns of walking away from _tile, told without a path search:
+// each step costs at least the cheapest terrain
+::Autopilot.isOverTurnsAway <- function (_actor, _tile, _turns) {
+    if (!::std.Actor.isValidTarget(_actor)) return false;
+    local costs = _actor.getActionPointCosts(), min = costs[1];
+    for (local i = 2; i < costs.len(); i++) if (costs[i] < min) min = costs[i];
+    return (_actor.getTile().getDistanceTo(_tile) - 1) * min > _turns * _actor.getActionPointsMax();
+}

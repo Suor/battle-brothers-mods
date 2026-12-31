@@ -276,5 +276,24 @@ local pairs = [
     // en = "<::std.Util.isKindOf(a, , , player)&&stayingPower(a)>=::Autopilot.CarefulBelow>"
     // FILE: autopilot/hooks/turn_sequence_bar.nut
     // en = "<::std.Util.isKindOf(_entity, , , player)&&!_entity.isGuest()&&!>_isIgnored<in_entity.m||!_entity.m._isIgnored&&::Autopilot.conf(player)||!_entity.getSkills().hasSkill(trait.player)>"
+    // FILE: autopilot/engage_melee.nut
+    // en = "skill"
+    // en = "range"
+    // en = "taken"
+    // en = "lock"
+    // en = "height"
+    // en = "outnumbered"
+    // en = "spearwall"
+    // en = "line"
+    // en = "ground"
+    // en = "effect"
+    // en = "formation"
+    // en = "cover"
+    // en = "nobody"
+    // FILE: autopilot/engage_ranged.nut
+    // en = "polearms"
+    // en = "targets"
+    // en = "Miasma"
+    // en = "Horror"
 ]
 ::Rosetta.add(rosetta, pairs);
