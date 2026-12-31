@@ -8,14 +8,18 @@
         Ghosts = "Zombies", UndeadArmy = "Undead",
         Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
         Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
-        NomadRaiders = "OrientalBandits", BanditCamp = "Bandits"},
-    // Who sits in a camp to be stormed, as in the contract to drive brigands away
-    Camps = {BanditCamp = "BanditDefenders"},
-    // As the game has it for a bandits' camp on the world map
-    function camp(_p) {
-        local place = clone ::Const.Tactical.LocationTemplate;
-        place.Template = ["tactical.human_camp", null];
-        place.Fortification = ::Const.Tactical.FortificationType.Palisade;
+        NomadRaiders = "OrientalBandits", BanditCamp = "Bandits", BanditRuins = "Bandits",
+        BanditHideout = "Bandits"},
+    // As bandits' lairs of the world map have it: what is built there, its walls
+    Camps = {
+        BanditCamp = [["tactical.human_camp", null], "Palisade"],
+        BanditRuins = [["tactical.ruins", "tactical.human_camp"], "WallsAndPalisade"],
+        BanditHideout = [["tactical.human_camp", null], "None"]
+    },
+    function camp(_p, _party) {
+        local lair = this.Camps[_party], place = clone ::Const.Tactical.LocationTemplate;
+        place.Template = clone lair[0];
+        place.Fortification = ::Const.Tactical.FortificationType[lair[1]];
         place.CutDownTrees = true;
         place.OwnedByFaction = _p.Entities[0].Faction;
         _p.LocationTemplate = place;
@@ -27,7 +31,8 @@
         if (_b.party == "Thugs") return ::Tales.thugs(_b.res);
         ::Math.seedRandom(_b.seed);
         local type = ::Const.FactionType[this.Factions[_b.party]];
-        local list = _b.party in this.Camps ? this.Camps[_b.party] : _b.party;
+        // Who sits in any lair in the contract to drive brigands away
+        local list = _b.party in this.Camps ? "BanditDefenders" : _b.party;
         local faction = ::World.FactionManager.getFactionOfType(type).getID();
         for (local i = 0; i < 100; i++) {
             local into = [];
@@ -105,7 +110,8 @@
         t.state.sim.restore <- ::Tales.catchErrors(t.state.sim.errors);
         local wait = t.battle({entities = units, faction = this.Factions[_b.party],
             terrain = "tactical." + _b.land, seed = _b.seed,
-            enemyAttacks = _b.by == "theirs", setup = _b.party in this.Camps ? this.camp : null,
+            enemyAttacks = _b.by == "theirs",
+            setup = _b.party in this.Camps ? @(_p) ::Sim.camp(_p, _b.party) : null,
             maxFrames = 200000, player = function () {
                 if (!::Tales.inBattle()) return;
                 // The same men, foes and map, other rolls. Not after the loading screen: it goes
