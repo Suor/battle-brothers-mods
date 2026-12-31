@@ -19,7 +19,8 @@ local function row(_len) {
         }
     throw "no clear row";
 }
-local placed = @(_e, t) t.state.spots
+// One killed before he lands crashes the game, and his tile is the new one already in flight
+local placed = @(_e, t) !::Tactical.getNavigator().IsTravelling && t.state.spots
     .filter(@(_, s) s[0].getTile().ID != s[1].ID).len() == 0;
 local function sturdy(_foe) {
     _foe.getBaseProperties().Hitpoints += 1000;
