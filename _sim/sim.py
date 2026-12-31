@@ -300,12 +300,15 @@ class Bank:
             self.read()
             yield
 
+    def suits(self, b):
+        """Whether it's one of those asked for, of any kind"""
+        return (b["part"] == self.part and b["land"] in self.lands and b["level"] in self.levels
+                and (not self.parties or b["party"] in self.parties))
+
     def even(self, n=None):
         """The first n even battles of each kind, by each side alike, all kinds in turn."""
         out = [[b for b in self.all.values()
-                if b.get("even") and b["part"] == self.part and (b["kind"], b["by"]) == (k, by)
-                and b["land"] in self.lands and b["level"] in self.levels
-                and (not self.parties or b["party"] in self.parties)
+                if b.get("even") and self.suits(b) and (b["kind"], b["by"]) == (k, by)
                 and b["id"] not in self.skip][:share(n, k)]
                for k in self.kinds for by in sides_of(k)]
         return [b for bs in itertools.zip_longest(*out) for b in bs if b]
@@ -387,8 +390,7 @@ class Bank:
             w, tried = strengths(all + known), self.tries(arm)
             known_of = collections.Counter((b["kind"], b["by"]) for b, _ in all + known)
             going = [b for b in self.all.values()
-                     if "even" not in b and b["part"] == self.part
-                     and (b["kind"], b["by"]) in short]
+                     if "even" not in b and self.suits(b) and (b["kind"], b["by"]) in short]
             for k, m in short.items():
                 # About a fifth turns out even
                 waits = sum((b["kind"], b["by"]) == k for b in going)
