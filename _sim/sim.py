@@ -23,7 +23,6 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
 SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
-RULES = 2  # to raise when bbtales or the engine begins to fight the same battle otherwise
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
 # as the series bal21 saw them, others are guesses
@@ -97,8 +96,44 @@ def snapshot(source, sub, parts, repo=MODS):
     return out
 
 
+def runner():
+    """A copy of bbtales as committed with the engine it has built: battles don't change when those
+    do. Work dirs and the store of mods stay common."""
+    live = BBM / "bbtales"
+    ask = "import config as c; print(c.engine_bin('bbtales')); print(c.ENGINE)"
+    said = subprocess.run([sys.executable, "-c", ask], cwd=live, capture_output=True, text=True)
+    if said.returncode:
+        sys.exit(f"bbtales can't build the engine: {said.stderr}")
+    bin, engine = map(Path, said.stdout.split("\n")[-3:-1])
+    tmp = WORK / f"tmp{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    tar = subprocess.run(["git", "-C", live, "archive", "HEAD", ":!mods", ":!tales"],
+                         capture_output=True, check=True)
+    with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as t:
+        t.extractall(tmp, filter="data")
+    # slot.py knows launches by this dir's name
+    for f, to in [(bin, "release"), (engine / "bb-engine/src/harness.rs", "src/bb-engine/src"),
+                  (engine / "bb-engine/tests/testdata/scripted_player.nut",
+                   "src/bb-engine/tests/testdata")]:
+        (tmp / to).mkdir(parents=True)
+        shutil.copy2(f, tmp / to)
+    out = WORK / "runners" / tree_hash(tmp)
+    if out.exists():
+        shutil.rmtree(tmp)
+        return out
+    config = [l for l in (live / "bbtales.toml").read_text().splitlines()
+              if not re.match(r"(engine|bin)\s*=", l)]
+    (tmp / "bbtales.toml").write_text("\n".join(
+        [f'engine = "{out}/src"', f'bin = "{out}/release"', *config]) + "\n")
+    for shared in ["work", "mods"]:
+        (tmp / shared).symlink_to(live / shared)
+    out.parent.mkdir(exist_ok=True)
+    return tmp.rename(out)
+
+
 def pin():
-    """The mods common to all arms, by their last commits."""
+    """The mods common to all arms, by their last commits, and what runs the battles."""
     PINS.mkdir(parents=True, exist_ok=True)
     pins = {}
     for id, repo, sub, parts in [
@@ -107,6 +142,7 @@ def pin():
             ("mod_fixes", MODS, "fixes", ["fixes", "scripts", "gfx", "ui"]),
             ("stdlib", BBM / "stdlib", "", ["stdlib", "scripts", "gfx", "ui"])]:
         pins[id] = snapshot("HEAD", sub, parts, repo).name
+    pins["runner"] = runner().name
     (PINS / "mods.json").write_text(json.dumps(pins, indent=1))
     helpers = subprocess.run(["git", "-C", MODS, "show", "master:autopilot/tales/lib/helpers.nut"],
                              capture_output=True, check=True).stdout
@@ -118,7 +154,7 @@ def common(check=False):
     """The common mods, and the hash of all that is the same for every arm."""
     f = PINS / "mods.json"
     pins = json.loads(f.read_text()) if f.exists() else pin()
-    h = hashlib.sha1(json.dumps([pins, REFORGED, RULES], sort_keys=True).encode())
+    h = hashlib.sha1(json.dumps([pins, REFORGED], sort_keys=True).encode())
     for f in nuts(check=check):
         h.update(f.read_bytes())
     env = h.hexdigest()[:8]
@@ -382,24 +418,25 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
         return
     dir = WORK / "runs" / f"{time.strftime('%m%d-%H%M%S')}-{os.getpid()}-{len(todo)}"
     dir.mkdir(parents=True)
+    at = WORK / "runners" / pins["runner"]
     byarm = collections.defaultdict(list)
     for arm, b, rep in todo:
         byarm[arm].append({**b, "rep": rep})
     for i, (arm, bs) in enumerate(byarm.items()):
-        mods = " ".join(f"{id}@{WORK}/mods/{h}" for id, h in pins.items())
+        mods = " ".join(f"{id}@{WORK}/mods/{h}" for id, h in pins.items() if id != "runner")
         knobs = "".join(f"::Sim.Knobs[{json.dumps(k)}] <- {knob(v)};\n"
                         for k, v in arm.knobs.items())
         scripts = nuts(env) + [HERE / "trace.nut"] * bool(trace)
         (dir / f"tale_{i}.nut").write_text(
             f"// mode: campaign seed=bbtest-battle fresh=1 launch={i}\n"
             f"// mods: {mods} mod_autopilot_new@{arm.dir} "
-            f"mod_fast_battle@{BBM}/bbtales/bench/mod_fast_battle {REFORGED}\n"
+            f"mod_fast_battle@{at}/bench/mod_fast_battle {REFORGED}\n"
             + "".join(f"// include: {f}\n" for f in scripts) + knobs
             + "".join(f'test("{b["id"]} {b["rep"]}", function (t) {{ local b = {nut(b)}; '
                       "yield ::Sim.battle(t, b); ::Sim.report(t, b); });\n"
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
-        bbtales = [sys.executable, BBM / "bbtales/bbtales.py", "--env", where,
+        bbtales = [sys.executable, at / "bbtales.py", "--env", where,
                    "-j", 1 if jobs == "short" else jobs]
         command = [sys.executable, SLOTS, jobs, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
