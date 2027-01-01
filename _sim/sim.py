@@ -33,6 +33,7 @@ KINDS = {
     "start": {"BanditRoamers": (120, 170, 215, 230),
               "BanditDefenders": (120, 170, 215, 230), "BanditRaiders": (120, 170, 215, 230)},
     "bandits": {"BanditRaiders": (380, 530, 740), "BanditBoss": (380, 530, 740)},
+    "open": {"BanditRaiders": (380, 530, 740), "BanditBoss": (380, 530, 740)},
     "camp": dict.fromkeys(["BanditCamp", "BanditRuins", "BanditHideout"],
                           (350, 490, 680, 110, 155, 200, 215)),
     "barbarians": {"Barbarians": (440, 620, 785)},
@@ -58,7 +59,8 @@ WITHOUT = {"goblins": "goblin_shaman"}
 MANY = {"crowd": 30}  # foes at least, the game has so many at the last level alone
 LANDS = ["plains", "forest", "hills", "swamp"]
 LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"],
-            "barbarians": ["tundra", "hills_tundra", "snow", "hills_snow"]}
+            "barbarians": ["tundra", "hills_tundra", "snow", "hills_snow"],
+            "open": ["steppe", "tundra", "snow", "desert"]}
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
 levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else LEVELS[-1:] if kind in MANY else
@@ -76,6 +78,7 @@ CONTRACTS = {"BanditRaiders": 100, "BanditBoss": 110, "BanditCamp": 110, "Bandit
              "NomadRaiders": 110, "Zombies": 100, "ZombiesAndGhosts": 100, "Necromancer": 115,
              "UndeadArmy": 120, "Vampires": 80, "Ghouls": 110, "Unhold": 100, "Direwolves": 110,
              "Alps": 100, "Noble": 120}
+HARD = 1.33  # resources of hard battles to those of even ones
 SKULLS = {(0.7, 0.85): 30, (0.95, 1.05): 50, (1.15, 1.35): 20}
 # "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
 # players lose it with 4 men and win with 6
@@ -308,7 +311,8 @@ class Bank:
         self.kinds = a.kinds.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
         self.parties = a.party.split(",") if getattr(a, "party", None) else None
-        self.part = "own" if a.own else "check" if a.check else "tune"
+        hard = getattr(a, "hard", False)
+        self.part = "own" if a.own else "hard" if hard else "check" if a.check else "tune"
         self.skip = set(Path(a.skip).read_text().split()) if getattr(a, "skip", None) else set()
         self.only = Path(a.only).read_text().split() if getattr(a, "only", None) else None
         self.read()
@@ -366,6 +370,14 @@ class Bank:
             return self._propose(*args)
 
     def _propose(self, kind, by, n, w):
+        if self.part == "hard":
+            new = [{**b, "id": f"hard-{b['id']}", "part": "hard", "res": round(b["res"] * HARD)}
+                   for b in self.all.values() if b["part"] == "tune" and b.get("even")
+                   and self.suits({**b, "part": "hard"}) and (b["kind"], b["by"]) == (kind, by)
+                   and f"hard-{b['id']}" not in self.all][:n]
+            append(self.path, new)
+            self.all.update((b["id"], b) for b in new)
+            return new
         new, have = [], sum((b["kind"], b["by"], b["part"]) == (kind, by, self.part)
                             for b in self.all.values())
         for i in range(have, have + n):
@@ -419,7 +431,7 @@ class Bank:
             have = collections.Counter((b["kind"], b["by"]) for b in self.even())
             short = {(k, by): share(n, k) - have[k, by] for k in self.kinds for by in sides_of(k)
                      if have[k, by] < share(n, k)}
-            if self.part == "own":
+            if self.part in ("own", "hard"):
                 for k, m in short.items():
                     self.propose(*k, m, {})
                 return
@@ -564,7 +576,7 @@ def write_down(out, arms, dir):
 
 def trace(arms, bank, a, pins, env):
     """Fights the battles writing them down; a fight known already must end as it did."""
-    if a.own:
+    if a.own or a.hard:
         bank.calibrate(None, a.n, pins, env, a.j)
     bs = bank.even(a.n)
     dir = WORK / "traces" / f"{time.strftime('%m%d-%H%M%S')}-{os.getpid()}"
@@ -812,8 +824,8 @@ def run(arms, bank, a, pins, env):
             fight(todo, pins, env, a.j)
         results = by_arm(env)
         # The verdict on battles kept aside takes them all. Those of the game's own strength are
-        # often won by any arm, the first of them tell little
-        for x in going if not (a.check or a.full or a.own) else ():
+        # often won by any arm and hard ones lost, the first of them tell little
+        for x in going if not (a.check or a.full or a.own or a.hard) else ():
             if v := verdict(compared(x, base, now, results), look):
                 stopped[x.name] = f"{v}, stopped at {len(now)} battles of {len(battles)}"
                 say(f"{x.name}: {stopped[x.name]}")
@@ -861,6 +873,8 @@ def main():
     ap.add_argument("--only", metavar="FILE", help="just these battles, their ids")
     ap.add_argument("--own", action="store_true",
                     help="against parties as strong as the game makes them")
+    ap.add_argument("--hard", action="store_true",
+                    help=f"even battles against foes ×{HARD} as strong")
     ap.add_argument("--full", action="store_true", help="don't stop early")
     ap.add_argument("--log", help="what is tried: a row for it in log.md")
     ap.add_argument("--track", default="-")
