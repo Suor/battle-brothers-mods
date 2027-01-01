@@ -181,6 +181,14 @@ mod.hook("scripts/ai/tactical/behaviors/ai_attack_bow", function (q) {
         "actives.sniper_rifle_shot"
         "actives.sniper_rifle_headshot"
     ]);
+    q.onExecute = @(__original) function (_entity) {
+        if (!m.IsFirstExecuted && m.TargetTile != null
+            && ::Autopilot.canTakeAim(_entity, m.SelectedSkill)
+            && ::Const.Tactical.Common.getBlockedTiles(
+                _entity.getTile(), m.TargetTile, _entity.getFaction()).len() > 0)
+            _entity.getSkills().getSkillByID("actives.rf_take_aim").use(_entity.getTile());
+        return __original(_entity);
+    }
 })
 mod.hook("scripts/ai/tactical/behaviors/ai_reload", function (q) {
     q.m.PossibleSkills.push("actives.sniper_rifle_reload"); // Time-Crossing Commando
