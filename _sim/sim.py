@@ -666,10 +666,11 @@ COSTS = [
     ("dead", lambda r: r["size"] - r["down"] - r["alive"]),
     # Each of them gets a permanent injury
     ("struck down", lambda r: r["down"]),
-    ("injuries", lambda r: r["cost"][2]),
-    ("injuries a man", lambda r: r["cost"][2] / max(1, r["alive"])),
+    # Of one living: the more are left the more injuries they have
+    ("injuries a man", lambda r: r["cost"][2] / r["alive"] if r["alive"] else None),
     # Results of older versions of the stand have none
-    ("days to heal", lambda r: r["cost"][3] if len(r["cost"]) > 3 else None),
+    ("days to heal a man",
+     lambda r: r["cost"][3] / r["alive"] if r["cost"][3:] and r["alive"] else None),
     ("hitpoints", lambda r: r["cost"][0]),
     ("armor", lambda r: r["cost"][1]),
     ("risk", lambda r: r["risk"][0]),
@@ -684,7 +685,8 @@ def costs(name, pairs):
         return f"{name:16} n{len(pairs)}, too few"
     out = [f"{name:16} n{len(pairs):<4}"]
     for _, f in COSTS:
-        known = [p for p in pairs if all(f(r) is not None for rs in p[1:] for r in rs)]
+        known = [(b, *([r for r in rs if f(r) is not None] for rs in p)) for b, *p in pairs]
+        known = [p for p in known if p[1] and p[2]]
         if len(known) < 2:
             out.append("-")
             continue
