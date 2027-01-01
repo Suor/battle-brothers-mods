@@ -70,6 +70,22 @@
         for (local i = 0; i < this.Dogs; i++)
             ::Tales.equip(men[i], "scripts/items/accessory/" + this.Dog + "_item");
     },
+    // So many of those behind have a tamed beast, one of Accessory Companions' TypeList, grown to a
+    // level. Its own quirks are rolled, so they go by the battle's seed
+    Beasts = 0, Beast = "Spider", BeastLevel = 5,
+    function beasts() {
+        if (this.Beasts == 0) return;
+        ::APT.setting("dogsMode", this.DogsMode);
+        local men = ::World.getPlayerRoster().getAll();
+        men = men.slice(::Math.max(0, men.len() - 5));
+        for (local i = 0; i < this.Beasts; i++) {
+            local item = ::new("scripts/items/accessory/wardog_item");
+            item.setType(::Const.Companions.TypeList[this.Beast]);
+            item.setXP(::Const.LevelXP[this.BeastLevel - 1]);
+            item.updateLevel();
+            ::Tales.equip(men[i], item);
+        }
+    },
     // So many have a whip in the bag: one-handed too, so no blow or shield is lost to it. Each
     // company has both men
     Whips = 0,
@@ -128,6 +144,7 @@
         local units = this.party(_b);
         // After the foes: a dog draws rolls as it's made
         this.dogs();
+        this.beasts();
         this.whips();
         local st = {track = [], late = false, round = 0, end = null, begun = false};
         local pilot = ::APT.pilot({});

@@ -222,6 +222,11 @@ class Arm:
         self.knobs = dict(k.split("=", 1) for k in knobs.split("&") if k)
         set = "&".join(f"{k}={v}" for k, v in sorted(self.knobs.items()))
         self.key = f"{self.dir.name}?{set}"
+        # Accessory Companions, for those with beasts alone: it takes over everybody's dogs
+        self.mods = ""
+        if "Sim.Beasts" in self.knobs:
+            ac = snapshot("master", "AC", ["scripts", "gfx", "ui"])
+            self.mods, self.key = f"mod_AC@{ac} ", f"{self.key}&AC={ac.name}"
 
 
 # ---- battles
@@ -483,7 +488,7 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
         scripts = nuts(env) + [HERE / "trace.nut"] * bool(trace)
         (dir / f"tale_{i}.nut").write_text(
             f"// mode: campaign seed=bbtest-battle fresh=1 launch={i}\n"
-            f"// mods: {mods} mod_autopilot_new@{arm.dir} "
+            f"// mods: {mods} mod_autopilot_new@{arm.dir} {arm.mods}"
             f"mod_fast_battle@{at}/bench/mod_fast_battle {REFORGED}\n"
             + "".join(f"// include: {f}\n" for f in scripts) + knobs
             + "".join(f'test("{b["id"]} {b["rep"]}", function (t) {{ local b = {nut(b)}; '

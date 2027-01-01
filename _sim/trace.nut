@@ -121,6 +121,27 @@
             return before.call(this, _skill, _tile, _target, _forFree);
         };
     },
+    // What a beast of ours weighs each time it picks: scores, then skills it may use now, how many
+    // foes each may be used on
+    function think(_e) {
+        if (_e.ClassName.find("companions_") != 0) return;
+        local T = this, agent = _e.getAIAgent(), pick = agent.pickBehavior;
+        agent.pickBehavior <- function () {
+            local e = this.getActor(), scores = [], can = [];
+            foreach (b in this.m.SortedBehaviors)
+                if (b.getScore() > 0) scores.push(b.getName() + "=" + ::Math.round(b.getScore()));
+            foreach (s in e.getSkills().queryActives()) {
+                local n = 0;
+                foreach (all in ::Tactical.Entities.getAllInstances()) foreach (o in all)
+                    if (o.isAlive() && o.isPlacedOnMap() && !o.isAlliedWith(e) && s.isUsable()
+                        && s.isAffordable() && s.isUsableOn(o.getTile())) n++;
+                can.push(s.ClassName + "=" + n);
+            }
+            T.write("think", e, ::Tales.join(";", [::Tales.join(",", scores),
+                ::Tales.join(",", can), ::Math.round(100 * e.getFatiguePct())]));
+            return pick.call(this);
+        };
+    },
     function man(_e) {
         local items = _e.getItems(), held = function (_slot) {
             local i = items.getItemAtSlot(::Const.ItemSlot[_slot]);
@@ -157,6 +178,7 @@
             known[id] <- true;
             T.New[id] <- true;
             T.wrap(_actor);
+            T.think(_actor);
         };
     }
 };
