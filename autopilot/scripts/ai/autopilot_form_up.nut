@@ -12,8 +12,10 @@ this.autopilot_form_up <- this.inherit("scripts/ai/tactical/behavior", {
     function onEvaluate( _entity ) {
         this.m.TargetTile = null;
         local tile = ::Autopilot.placeOf(_entity);
-        // Who waits where he started and steps aside for a throw or a song isn't to go back first
+        // Who steps aside for a throw or a song isn't to go back first. Nor does he walk twice:
+        // with others in the way a path may lead there and back
         if (tile == null || ::Tactical.State.m.autopilot_Order.stays
+            || ::std.Table.get(_entity.m._autopilot, "stepped") == ::Time.getRound()
             || tile.ID == _entity.getTile().ID
             || _entity.getCurrentProperties().IsRooted
             || _entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
@@ -40,6 +42,7 @@ this.autopilot_form_up <- this.inherit("scripts/ai/tactical/behavior", {
                 _entity.getFatigueMax() - _entity.getFatigue())
             || nav.isTravelling(_entity)) return false;
         this.m.TargetTile = null;
+        _entity.m._autopilot.stepped <- ::Time.getRound();
         return true;
     }
 })

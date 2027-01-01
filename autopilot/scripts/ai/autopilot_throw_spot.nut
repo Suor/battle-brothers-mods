@@ -112,8 +112,7 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
         local worth = this.getScoreAt(_entity, skill, myTile) * (throws || 0.5)
             / (1 + danger * this.m.DangerMult);
         // Foes the company waits for come within his throw by themselves
-        local waits = ::Autopilot.placeOf(_entity) != null
-            && ::Tactical.State.m.autopilot_Order.stays;
+        local waits = ::Autopilot.placeOf(_entity) != null;
         yield null;
 
         local best = null, bestScore = 0, bestWorth = worth * this.m.MinGain;

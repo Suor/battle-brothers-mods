@@ -268,6 +268,7 @@ this.autopilot_play_song <- this.inherit("scripts/ai/tactical/behaviors/ai_boost
         if (::Tactical.getNavigator().travel(_entity, _entity.getActionPoints(),
             _entity.getFatigueMax() - _entity.getFatigue())) return false;
         this.m.TargetTile = null;
+        _entity.m._autopilot.stepped <- ::Time.getRound();
         return true;
     }
 });
