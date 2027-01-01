@@ -40,6 +40,7 @@ Wins %, ± is about 6 at 275-336 battles a setup.
 | 12-31 | bal21, men with their own trees and stars, strength rolled by fight | Vibe men, 11 and 15 | 288 | 44 | horn hybrid 44 (without the horn 45), lute 46, thrower 42, horn thrower 49, horn swordsman 44-47, pike 40, shield 44; lute over pike +6±4 by seeds, horn to a thrower +7±7, to a hybrid -1±4 |
 | 12-31 | bal21, all 33 seeds | the same, by seeds | 792 | - | lute over pike +4±3, horn to a hybrid +5±3 (none in the last series), to a thrower +3±3, horn thrower over pike +4±3; horn swordsman over shield -1±3; never walking to melee +2±3 |
 | 12-31 | bal21, foes attack, seeds 6000-6001 | the same, pike only | 48 | - | 41 battles the same to the last number as when we attack; 7 differ, all with bandits, nomads or barbarians, the same winner and as many of ours alive in each: no series of it |
+| 01-01 | stand `_sim`, geists, 64 even battles x2 | Vibe men, 7, 11 and 15 | 128 | - | lute and Rousing 43, pike 39, a sergeant with a standard and Rally 74; men alive over the pike +0.8±0.9 and +3.4±1.1 |
 
 Everything above was fought before bbtales 5780de4 and the engine afc7dc6 of 12-31: the same seeds give
 other battles since, so don't compare new runs with these, fight the base again.

@@ -23,8 +23,8 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 # {version: [older ones]} whose fights are as good, though a few go other ways
 LIKE = PINS / "like.json"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
-SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
-X1 = SLOTS.with_name("x1.py")
+SLOTS = BBM / "tools" / "slots.py"
+X1 = LOG.with_name("x1.py")
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
@@ -132,7 +132,7 @@ def runner():
                          capture_output=True, check=True)
     with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as t:
         t.extractall(tmp, filter="data")
-    # slot.py knows launches by this dir's name
+    # slots.py knows launches by this dir's name
     for f, to in [(bin, "release"), (engine / "bb-engine/src/harness.rs", "src/bb-engine/src"),
                   (engine / "bb-engine/tests/testdata/scripted_player.nut",
                    "src/bb-engine/tests/testdata")]:
@@ -510,7 +510,7 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
         want = jobs if jobs in ("short", "x1") or int(jobs) <= 4 else f"4-{jobs}"
-        # slot.py puts the number of threads it took in place of SLOTS
+        # slots.py puts the number of threads it took in place of SLOTS
         bbtales = [sys.executable, at / "bbtales.py", "--env", where, "-j", "SLOTS"]
         command = [sys.executable, SLOTS, want, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
