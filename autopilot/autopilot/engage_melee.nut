@@ -829,14 +829,16 @@ Engage.evaluate <- function (_b, _entity) {
         }
     }
 
-    local tiles = [];
+    // The lines have met once half of those he may stand behind are engaged.
     // The strategy's IsEngaged won't do: the game never counts it for the player's side
+    local tiles = [];
+    local front = c.allies.filter(@(_, a) !_b.isRangedUnit(a) && a.getIdealRange() != 2);
+    local met = front.filter(@(_, a) ::Autopilot.isEngaged(a)).len() * 2 >= front.len();
     if (c.reach == 2 && c.melee && p.PreferCarefulEngage && !p.IgnoreTargetValueOnEngage
-        && c.best == null && !::std.Array.any(c.allies, @(a) ::Autopilot.isEngaged(a))
+        && c.best == null && !met
         && !("behindAllies" in c.weights && c.weights.behindAllies == 0)) {
-        foreach (a in c.allies) {
-            if (_b.isRangedUnit(a) || a.getIdealRange() == 2
-                || a.getID() == _entity.getID()) continue;
+        foreach (a in front) {
+            if (a.getID() == _entity.getID()) continue;
             if (_b.isAllottedTimeReached(time)) {
                 yield null;
                 time = ::Time.getExactTime();
