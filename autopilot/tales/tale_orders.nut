@@ -31,7 +31,8 @@ local function battle(t, _foes, _opts) {
     ::Autopilot.Orders.Against = clone Against;
     S.order = S.seen = null;
     local p = t.state.p <- ::APT.pilot(_opts);
-    return t.battle({entities = _foes, player = p.fn, maxFrames = 30000, seed = 7,
+    return t.battle({entities = _foes, player = p.fn, maxFrames = 30000,
+        seed = ::std.Table.get(_opts, "seed", 7),
         terrain = "land" in _opts ? _opts.land : "tactical.plains",
         enemyAttacks = !("setup" in _opts),
         setup = ::std.Table.get(_opts, "setup")});
@@ -67,6 +68,48 @@ test("falls back before ancient dead and meets them in a line", {needs = ["map"]
     t.eq(t.state.p.st.stuck, [], "no stuck turn");
     t.eq(t.state.back.map(@(d) d > 0), [true, true, true], "places further from foes");
     t.eq(S.seen, [1, 1, 1], "shoulder to shoulder as the lines meet");
+});
+
+test("who steps off his place for a throw isn't led back before it", {needs = ["map"]},
+function (t) {
+    S.home = null;
+    S.far = 0;
+    yield battle(t, dead(3), {seed = 2,
+        before = function (_e, t) {
+            ::Tales.equip(company()[0], "scripts/items/weapons/javelin");
+        },
+        each = function (_st, t) {
+            local him = company()[0], place = ::Autopilot.placeOf(him), round = ::Time.getRound();
+            // [the round he left his place in, javelins he had then]
+            if (S.home != null && round > S.home[0]) {
+                S.seen = S.home[1] - him.getMainhandItem().getAmmo();
+                return ::Tales.killAll();
+            }
+            if (place == null) return ::Tales.killAll();
+            local off = him.getTile().getDistanceTo(place);
+            if (off == 0) S.far = 1;
+            else if (S.far == 1 && S.home == null)
+                S.home = [round, him.getMainhandItem().getAmmo()];
+        }});
+    t.eq(S.seen, 1, "javelins thrown in the turn he left his place");
+});
+
+test("who falls back doesn't leave his place for a throw of the next turn", {needs = ["map"]},
+function (t) {
+    S.far = 0;
+    S.home = null;
+    yield battle(t, dead(3), {seed = 2, land = "tactical.hills",
+        before = function (_e, t) {
+            ::Tales.equip(company()[0], "scripts/items/weapons/javelin");
+        },
+        each = function (_st, t) {
+            local him = company()[0], place = ::Autopilot.placeOf(him);
+            if (place == null || ::Time.getRound() > 2) return ::Tales.killAll();
+            local off = him.getTile().getDistanceTo(place);
+            if (off == 0) S.home = place;
+            if (S.home != null) S.far = ::Math.max(S.far, off);
+        }});
+    t.eq([S.home != null, S.far], [true, 0], "he gets to his place, tiles off it then");
 });
 
 test("falls back when most foes are ancient dead", {needs = ["map"]}, function (t) {

@@ -12,8 +12,9 @@ this.autopilot_form_up <- this.inherit("scripts/ai/tactical/behavior", {
     function onEvaluate( _entity ) {
         this.m.TargetTile = null;
         local tile = ::Autopilot.placeOf(_entity);
-        // Who waits where he started and steps aside for a throw or a song isn't to go back first
+        // Who steps aside for a throw or a song isn't to go back first
         if (tile == null || ::Tactical.State.m.autopilot_Order.stays
+            || ::std.Table.get(_entity.m._autopilot, "stepped") == ::Time.getRound()
             || tile.ID == _entity.getTile().ID
             || _entity.getCurrentProperties().IsRooted
             || _entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
