@@ -12,7 +12,7 @@
     back = {favor = "+00-+-0-", arms = "Pole"}
     bow = {favor = "+00--+00", arms = "Bow", hands = "Shooters"}
     xbow = {favor = "+00--+00", arms = "Xbow", hands = "Shooters"}
-    thrower = {favor = "+00-++0-", arms = "Throw"}
+    thrower = {favor = "0---++0-", arms = "Throw"}
 };
 // The best of Hires is taken, his main skill counts for Main others. A point of it is worth the
 // same be it melee or ranged, though the latter grows faster
