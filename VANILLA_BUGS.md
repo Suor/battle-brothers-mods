@@ -289,7 +289,11 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   (`skills/effects/stunned_effect.nut:61-74`), and it's out of its container by then. `setTurns`
   (`:29`) checks `getContainer() != null`, but that is a weak reference to nothing, not null.
 - Shows as: "the index 'getActor' does not exist" in the log, the stun is shaken off as it should
-  be. Seen in a battle under Reforged, happens without mods as well.
+  be. Seen in a battle under Reforged, happens without mods as well. The blow is left unfinished:
+  AI strikes the same one again, as long as it has AP, with no new choice. No turn is lost, no
+  hang. Legends has a check of its own.
+- Worked around: Autopilot (`../autopilot/autopilot/fixes.nut`), test
+  `../autopilot/tales/tale_strike_down.nut`.
 
 ## V25. A path is counted without the fatigue multiplier, an archer too tired for it hangs
 
