@@ -13,6 +13,8 @@ local function same(t, _foes) {
     recruit("farmhand_background", "pitchfork", 11);
     recruit("hunter_background", "short_bow", 12, "quiver_of_arrows");
     recruit("daytaler_background", "bludgeon", 5);
+    // Vanilla has no order to wait for bandits
+    ::Autopilot.Orders.Against.bandit <- null;
     ::APSame.on = true;
     yield t.battle({entities = ::Tales.thugs(_foes), player = ::APT.pilot({}).fn, seed = 5,
         maxFrames = 60000});

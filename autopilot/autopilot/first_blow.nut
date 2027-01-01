@@ -41,14 +41,13 @@ local function betterThanWalk(_entity, _to, _range) {
     local state = ::Tactical.State.m, round = ::Time.getRound();
     if (state.autopilot_HeldSince != null
         && round - state.autopilot_HeldSince >= ::Autopilot.HoldRounds) return null;
-    local shooters = 0;
-    foreach (f in foes) if (f.isArmedWithRangedWeapon()) shooters++;
+    local mates = [];
     foreach (a in _entity.getAIAgent().getKnownAllies()) {
         if (!a.isPlacedOnMap()) continue;
         if (::Autopilot.isEngaged(a)) return null;
-        if (a.isArmedWithRangedWeapon()) shooters--;
+        mates.push(a);
     }
-    if (shooters > 0) return null;
+    if (::Autopilot.isOutshot(mates, foes)) return null;
     if (!::Autopilot.foesCome()) return null;
     if (state.autopilot_HeldSince == null) state.autopilot_HeldSince = round;
 

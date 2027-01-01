@@ -1,13 +1,28 @@
-// The whole company as one: falls back before foes who come and meets them in a line
+local mod = ::Hooks.getMod("mod_autopilot_new");
+
+// The whole company as one: waits for foes who come, so they spend their turns on the walk
 ::Autopilot.Orders <- {
+    // What to do when most foes are of a kind, null - nothing.
+    // form: "line" - fall back and form up, "stay" - wait where the battle starts
+    // patience: rounds in a row foes don't come before the order is off
+    // outshot: "heads" - not before foes with more shooters, null - before them too
+    // land: where, null - everywhere
     // With Legends nothing holds men on their places, it has an evaluation of walks of its own
-    Form = "EngageMelee" in ::Autopilot ? "line" : null  // null - no orders
-    Against = "skeleton"  // most foes are to be of this class, null - whoever they are
+    Against = "EngageMelee" in ::Autopilot ? {
+        skeleton = {form = "line", patience = 2, outshot = "heads", land = null}
+        bandit = {form = "stay", patience = 0, outshot = null,
+            land = ["tactical.plains" "tactical.swamp"]}
+        orc = null
+    } : {}
     Back = 2              // tiles to fall back
     Radius = 2            // how far from there to look for a better place
     MaxRounds = 6
-    Patience = 2          // rounds in a row foes don't come before the order is off
+    Hold = 1              // rounds those who stay keep their places once the lines met
+    Step = 1              // how far they go from there for a blow
+    Spear = true          // they raise a spearwall while waiting
 }
+// Kinds with no class of their own, by what its classes' names hold
+local Kinds = {orc = "orc_", bandit = "bandit_"};
 
 // In tiles, neighbours are 1 apart. Tile.Pos won't do: it is flattened and moved by the level
 local function pos(_tile) {
@@ -119,14 +134,27 @@ local function findPlaces() {
     return places;
 }
 
-local function isAgainst(_foes) {
-    local kind = ::Autopilot.Orders.Against;
-    return kind == null
-        || _foes.filter(@(_, f) ::std.Util.isKindOf(f, kind)).len() * 2 > _foes.len();
+local function rowFor(_foes) {
+    local land = ::Tactical.State.getStrategicProperties().TerrainTemplate;
+    foreach (kind, row in ::Autopilot.Orders.Against) {
+        if (row == null || row.land != null && row.land.find(land) == null) continue;
+        local isOne = kind in Kinds ? @(_, f) f.ClassName.find(Kinds[kind]) != null
+            : @(_, f) ::std.Util.isKindOf(f, kind);
+        if (_foes.filter(isOne).len() * 2 > _foes.len()) return row;
+    }
+    return null;
 }
-local function isOutshot(_foes) {
+local function startPlaces() {
+    local places = {};
+    foreach (b in ours()) places[b.getID()] <- b.getTile();
+    return places;
+}
+// Foes with more shooters aren't waited for, unless the order is to wait for such too
+::Autopilot.isOutshot <- function (_ours, _foes) {
+    local order = ::std.Table.get(::Tactical.State.m, "autopilot_Order");
+    if (order != null && order.row != null && order.row.outshot == null) return false;
     local shooters = @(_list) _list.filter(@(_, e) e.isArmedWithRangedWeapon()).len();
-    return shooters(_foes) > shooters(ours());
+    return shooters(_foes) > shooters(_ours);
 }
 // Foes who attacked us come, though their strategy says otherwise till their first turn
 local function foesCome(_foes) {
@@ -145,22 +173,27 @@ local function isWaitBad(_foes) {
     local O = ::Autopilot.Orders, state = ::Tactical.State.m, round = ::Time.getRound();
     local bros = ours();
     // No order to a part of the company while the player leads the rest
-    local led = O.Form != null && !::std.Array.any(bros,
+    local led = O.Against.len() > 0 && !::std.Array.any(bros,
         @(b) ::std.Util.isKindOf(b, "player") && !::Autopilot.isUnderAIControl(b));
     if (!("autopilot_Order" in state)) {
         if (!led) return null;
         local foes = ::Tactical.Entities.getAllHostilesAsArray();
-        local places = isAgainst(foes) ? findPlaces() : null;
-        state.autopilot_Order <- {
-            active = places != null, places = places, since = round, came = round};
+        local row = rowFor(foes), form = row == null ? null : row.form;
+        local places = form == "line" ? findPlaces() : form == "stay" ? startPlaces() : null;
+        state.autopilot_Order <- {active = places != null, stays = form == "stay", row = row,
+            places = places, since = round, came = round, met = null};
     }
     local order = state.autopilot_Order;
     if (!order.active) return null;
     local foes = ::Tactical.Entities.getAllHostilesAsArray();
-    if (foesCome(foes)) order.came = round;
-    order.active = led && !::std.Array.any(bros, @(b) ::Autopilot.isEngaged(b))
-        && round - order.since < O.MaxRounds && round - order.came < O.Patience
-        && !isOutshot(foes) && !isWaitBad(foes);
+    local come = foesCome(foes);
+    if (come) order.came = round;
+    if (order.met == null && ::std.Array.any(bros, @(b) ::Autopilot.isEngaged(b)))
+        order.met = round;
+    order.active = led && round - order.since < O.MaxRounds && (order.met != null
+        ? order.stays && round - order.met < O.Hold
+        : (come || round - order.came < order.row.patience)
+            && !::Autopilot.isOutshot(bros, foes) && !isWaitBad(foes));
     return order.active && _bro.getID() in order.places ? order.places[_bro.getID()] : null;
 }
 ::Autopilot.cancelOrder <- function () {
@@ -169,16 +202,35 @@ local function isWaitBad(_foes) {
 
 // He goes nowhere but to his place, a walk to strike from it stays
 if ("EngageMelee" in ::Autopilot) ::Autopilot.EngageMelee.Chosen.push(["order", function (c, t, w) {
-    if (w.useSkill || w.waitBefore || ::Autopilot.isEngaged(c.e)) return false;
+    if (w.useSkill || w.waitBefore) return false;
     local place = ::Autopilot.placeOf(c.e), end = w.path.End;
     if (place == null) return false;
     local swing = ::Autopilot.cheapestSwing(c.e);
-    if (place.ID == end.ID && swing != null && c.ap - w.path.ActionPointsRequired >= swing
+    local step = ::Tactical.State.m.autopilot_Order.stays ? ::Autopilot.Orders.Step : 0;
+    if (place.getDistanceTo(end) <= step
+        && swing != null && c.ap - w.path.ActionPointsRequired >= swing
         && ::std.Array.any(c.foes, @(o) !o.Actor.isNull() && o.Actor.isAlive()
             && o.Actor.isPlacedOnMap() && o.Actor.getTile().getDistanceTo(end) <= c.reach))
         return false;
-    if (c.e.isAbleToWait() && ::Tactical.TurnSequenceBar.isOpponentStillToAct(c.e))
+    if (c.e.isAbleToWait() && !::Autopilot.isEngaged(c.e)
+        && ::Tactical.TurnSequenceBar.isOpponentStillToAct(c.e))
         w.waitBefore = true;
     else w.off = true;
     return true;
 }]);
+
+// The game's AI raises a wall only when it defends
+mod.hook("scripts/ai/tactical/behaviors/ai_defend_spearwall", function (q) {
+    q.onEvaluate = @(__original) function (_entity) {
+        local order = ::std.Table.get(::Tactical.State.m, "autopilot_Order");
+        if (!::Autopilot.Orders.Spear || order == null || !order.stays
+            || !("_autopilot" in _entity.m)) return __original(_entity);
+        local engage = this.getAgent().getBehavior(::Const.AI.Behavior.ID.EngageMelee);
+        if (engage != null && engage.getScore() > 0 && !engage.m.IsWaitingBeforeMove) return 0;
+        local strategy = this.getStrategy(), was = strategy.m.IsDefending;
+        strategy.m.IsDefending = true;
+        local score = __original(_entity);
+        strategy.m.IsDefending = was;
+        return score;
+    }
+});

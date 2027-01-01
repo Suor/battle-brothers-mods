@@ -2,13 +2,18 @@
 // mods: mod_autopilot_new@dev mod_ap_probe stdlib@dev
 // include: lib/helpers.nut
 
-// The company falls back before foes who come and meets them in a line.
+// The company waits for foes who come: falls back and forms up before ancient dead, stays where it
+// starts before bandits on level ground.
 
-local S = {order = null, seen = null};
+local S = {order = null, seen = null, home = null, far = 0, lasts = true};
+// Other tales of a launch may have changed it
+local Against = clone ::Autopilot.Orders.Against;
 local company = @() ["Bertel", "Torkel", "Wendel"].map(@(n) ::Tales.byName(n));
 local order = @() ::std.Table.get(::Tactical.State.m, "autopilot_Order");
 local toFoes = @(_tile) ::Tales.hostiles().map(@(f) f.getTile().getDistanceTo(_tile))
     .reduce(@(a, b) ::Math.min(a, b));
+local archers = @(_n) array(_n).map(@(_)
+    ::Tales.unit("BanditMarksman", "enemies/bandit_marksman", 2));
 local dead = @(_n) array(_n).map(@(_) ::Tales.unit("SkeletonLight", "enemies/skeleton_light", 2));
 
 // Raises the tiles we start on, or none, over the rest
@@ -22,10 +27,12 @@ local function level(_up) {
 local function battle(t, _foes, _opts) {
     if (!("before" in _opts)) _opts.before <- @(_e, t) level(false);
     ::Tales.toughen(null, true);
+    ::Autopilot.Orders.Against = clone Against;
     S.order = S.seen = null;
     local p = t.state.p <- ::APT.pilot(_opts);
     return t.battle({entities = _foes, player = p.fn, maxFrames = 30000, seed = 7,
-        terrain = "tactical.plains", enemyAttacks = !("setup" in _opts),
+        terrain = "land" in _opts ? _opts.land : "tactical.plains",
+        enemyAttacks = !("setup" in _opts),
         setup = ::std.Table.get(_opts, "setup")});
 }
 // Stops at the order: whether it is given and how far back it sends each
@@ -75,6 +82,46 @@ test("has no order when half the foes are others", {needs = ["map"]}, function (
     t.eq(S.order.active, false, "the order is given");
 });
 
+test("waits for bandits where it starts till a round after the lines met", {needs = ["map"]},
+function (t) {
+    S.home = null;
+    S.far = 0;
+    S.lasts = true;
+    yield battle(t, ::Tales.thugs(3), {
+        before = function (_e, t) {
+            level(false);
+            S.home = company().map(@(b) b.getTile());
+        },
+        each = function (_st, t) {
+            local now = order(), round = ::Time.getRound();
+            if (now == null) return;
+            if (now.met == null || round == now.met) {
+                S.lasts = S.lasts && now.active;
+                foreach (i, b in company())
+                    S.far = ::Math.max(S.far, b.getTile().getDistanceTo(S.home[i]));
+            } else {
+                S.seen = company().map(@(b) ::Autopilot.placeOf(b));
+                ::Tales.killAll();
+            }
+        }});
+    t.eq(t.state.p.st.stuck, [], "no stuck turn");
+    t.eq(S.lasts, true, "the order lasts while the lines meet");
+    t.eq(S.far <= 1, true, "a step from their places at most");
+    t.eq(S.seen, [null, null, null], "places a round later");
+});
+
+test("waits for bandits who shoot more", {needs = ["map"]}, function (t) {
+    local foes = ::Tales.thugs(3);
+    foes.extend(archers(2));
+    yield given(t, foes);
+    t.eq([S.order.active, S.order.stays], [true, true], "the order is given, to stay");
+});
+
+test("doesn't wait for bandits in hills", {needs = ["map"]}, function (t) {
+    yield given(t, ::Tales.thugs(3), {land = "tactical.hills"});
+    t.eq(S.order.active, false, "the order is given");
+});
+
 test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (t) {
     local foes = dead(2);
     foes.push(::Tales.unit("Necromancer", "enemies/necromancer", 2));
@@ -84,8 +131,7 @@ test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (
 
 test("doesn't wait for foes who shoot more", {needs = ["map"]}, function (t) {
     local foes = dead(3);
-    foes.extend(array(2).map(@(_)
-        ::Tales.unit("BanditMarksman", "enemies/bandit_marksman", 2)));
+    foes.extend(archers(2));
     yield given(t, foes);
     t.eq(S.order.active, false, "the order is given");
 });
@@ -108,16 +154,21 @@ test("waits on the height it starts on", {needs = ["map"]}, function (t) {
     t.eq(S.seen, [[0, 1], [0, 1], [0, 1]], "steps back and the level of places");
 });
 
-test("one man on autopilot isn't ordered about", {needs = ["map"]}, function (t) {
-    yield battle(t, dead(3), {press = false,
-        before = @(_e, t) ::Tactical.TurnSequenceBar.onAIOneButtonPressed(),
-        each = function (_st, t) {
-            if (S.seen != null || ::Time.getRound() < 2) return;
-            S.seen = [company().filter(@(_, b) ::Autopilot.isUnderAIControl(b)).len(), order()];
-            ::Tales.killAll();
-        }});
-    t.eq(S.seen, [1, null], "men on autopilot, the order");
-});
+foreach (kind, foes in {["ancient dead"] = dead, ["bandits"] = ::Tales.thugs}) {
+    local foes = foes;
+    test("one man on autopilot isn't ordered about before " + kind, {needs = ["map"]},
+    function (t) {
+        yield battle(t, foes(3), {press = false,
+            before = @(_e, t) ::Tactical.TurnSequenceBar.onAIOneButtonPressed(),
+            each = function (_st, t) {
+                if (S.seen != null || ::Time.getRound() < 2) return;
+                S.seen = [company().filter(@(_, b) ::Autopilot.isUnderAIControl(b)).len(),
+                    order()];
+                ::Tales.killAll();
+            }});
+        t.eq(S.seen, [1, null], "men on autopilot, the order");
+    });
+}
 
 test("the order doesn't come back after autopilot is canceled", {needs = ["map"]}, function (t) {
     yield battle(t, dead(3), {each = function (_st, t) {
