@@ -197,14 +197,18 @@ local function isWaitBad(_foes) {
     if (come) order.came = round;
     if (order.met == null && ::std.Array.any(bros, @(b) ::Autopilot.isEngaged(b)))
         order.met = round;
-    order.active = led && round - order.since < O.MaxRounds && (order.met != null
-        ? order.stays && round - order.met < O.Hold
-        : (come || round - order.came < order.row.patience)
-            && !::Autopilot.isOutshot(bros, foes) && !isWaitBad(foes));
+    order.off <- !led ? "the player leads" : round - order.since >= O.MaxRounds ? "late"
+        : order.met != null ? (order.stays && round - order.met < O.Hold ? null : "met")
+        : !come && round - order.came >= order.row.patience ? "foes stay"
+        : ::Autopilot.isOutshot(bros, foes) ? "outshot"
+        : isWaitBad(foes) ? "waiting is bad" : null;
+    order.active = order.off == null;
     return order.active && _bro.getID() in order.places ? order.places[_bro.getID()] : null;
 }
 ::Autopilot.cancelOrder <- function () {
-    if ("autopilot_Order" in ::Tactical.State.m) ::Tactical.State.m.autopilot_Order.active = false;
+    if (!("autopilot_Order" in ::Tactical.State.m)) return;
+    ::Tactical.State.m.autopilot_Order.active = false;
+    ::Tactical.State.m.autopilot_Order.off <- "cancelled";
 }
 
 // He goes nowhere but to his place, a walk to strike from it stays
