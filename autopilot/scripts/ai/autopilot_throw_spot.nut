@@ -99,6 +99,9 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
         // A throw next turn is worth a half of the one now
         local worth = this.getScoreAt(_entity, skill, myTile) * (throws || 0.5)
             / (1 + danger * this.m.DangerMult);
+        // Foes the company waits for come within his throw by themselves
+        local waits = ::Autopilot.placeOf(_entity) != null
+            && ::Tactical.State.m.autopilot_Order.stays;
         yield null;
 
         local best = null, bestScore = 0, bestWorth = worth * this.m.MinGain;
@@ -119,7 +122,7 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
                 local cost = ::Autopilot.walkCost(_entity, tile);
                 if (cost == null || !cost.IsComplete) continue;
                 local left = this.countThrows(_entity, skill, cost);
-                if (left == 0 && worth > 0) continue;
+                if (left == 0 && (worth > 0 || waits)) continue;
                 local spotWorth = score * (left || 0.5);
                 if (spotWorth <= bestWorth) continue;
                 local spotDanger = this.getDanger(foes, tile, _entity);

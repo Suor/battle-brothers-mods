@@ -126,6 +126,22 @@ foreach (land, waits in {steppe = true, hills = false}) {
     });
 }
 
+// It takes all his turn in a swamp
+test("a thrower doesn't walk ahead for a throw of the next turn", {needs = ["map"]}, function (t) {
+    yield battle(t, ::Tales.thugs(3), {land = "tactical.swamp",
+        before = function (_e, t) {
+            level(false);
+            ::Tales.equip(company()[0], "scripts/items/weapons/javelin");
+            S.home = company()[0].getTile();
+        },
+        each = function (_st, t) {
+            if (S.seen != null || ::Time.getRound() < 2) return;
+            S.seen = company()[0].getTile().getDistanceTo(S.home);
+            ::Tales.killAll();
+        }});
+    t.eq(S.seen, 0, "tiles from his place after round 1");
+});
+
 test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (t) {
     local foes = dead(2);
     foes.push(::Tales.unit("Necromancer", "enemies/necromancer", 2));
