@@ -57,7 +57,8 @@ WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it
 WITHOUT = {"goblins": "goblin_shaman"}
 MANY = {"crowd": 30}  # foes at least, the game has so many at the last level alone
 LANDS = ["plains", "forest", "hills", "swamp"]
-LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"]}
+LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"],
+            "barbarians": ["tundra", "hills_tundra", "snow", "hills_snow"]}
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
 levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else LEVELS[-1:] if kind in MANY else
@@ -491,7 +492,8 @@ def collect(out, arms, env):
                          "party": f[11].replace('\\"', '"'), "deaths": f[12].split(),
                          "size": int(f[13]), "risk": [float(x) for x in f[14].split(",")],
                          "cost": [int(x) for x in f[15].split(",") if x], "down": int(f[16]),
-                         "error": errors[0] if errors else f[17], "date": now,
+                         "lives": [float(x) for x in f[17].split(",") if x],
+                         "error": errors[0] if errors else f[18], "date": now,
                          "commit": arm.commit})
     return rows
 
@@ -661,11 +663,13 @@ def line(name, pairs):
     return " | ".join(out)
 
 
+# Of those struck down, by chances each had to live. Older versions of the stand know the roll alone
+maimed = lambda r: sum(r["lives"]) if "lives" in r else r["down"]
+
 # What a battle cost, less is better but for theirs
 COSTS = [
-    ("dead", lambda r: r["size"] - r["down"] - r["alive"]),
-    # Each of them gets a permanent injury
-    ("struck down", lambda r: r["down"]),
+    ("dead", lambda r: r["size"] - r["alive"] - maimed(r)),
+    ("maimed", maimed),
     # Of one living: the more are left the more injuries they have
     ("injuries a man", lambda r: r["cost"][2] / r["alive"] if r["alive"] else None),
     # Results of older versions of the stand have none
@@ -673,8 +677,9 @@ COSTS = [
      lambda r: r["cost"][3] / r["alive"] if r["cost"][3:] and r["alive"] else None),
     ("hitpoints", lambda r: r["cost"][0]),
     ("armor", lambda r: r["cost"][1]),
-    ("risk", lambda r: r["risk"][0]),
-    ("risk of theirs", lambda r: r["risk"][1]),
+    ("risk to fall", lambda r: r["risk"][0]),
+    ("risk to die", lambda r: r["risk"][2] if r["risk"][2:] else None),
+    ("theirs to fall", lambda r: r["risk"][1]),
 ]
 
 

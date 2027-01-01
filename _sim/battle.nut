@@ -282,6 +282,7 @@
             "cost" in s.st ? ::Tales.join(",", s.st.cost) : "",
             // Fell but lived, with a permanent injury
             ::World.getPlayerRoster().getSize() - live.player,
+            ::Tales.join(",", ::Sim.Measure.Lives.map(@(x) ::format("%.2f", x))),
             first.slice(0, ::Math.min(150, first.len()))]));
     }
 };

@@ -62,10 +62,12 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
 - The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and
   the margin, share of ours alive minus of theirs. Men fallen tell the most from few battles, even
   ones too, so they are what stops an arm; what goes in is decided by odds and men lost.
-- The second table is what a battle cost us: dead, struck down but living (each has a permanent
-  injury), injuries of one living and days these heal, hitpoints and armor lost, and **risk**,
-  chances to be killed summed over all blows, those missed too. On the average it is the number of
-  the fallen with less luck in it. Battles cut as too long have none.
+- The second table is what a battle cost us: dead and maimed (struck down, but lived with a
+  permanent injury), injuries of one living and days these heal, hitpoints and armor lost, and
+  **risk**. Dead and maimed aren't as rolled but by the chance each of the struck down had to live:
+  33 %, 61 with Nine Lives, 89 with Survivor, 0 after a fatality. Risk is chances to be struck down,
+  or killed for good, summed over all blows, those missed too. On the average it is the number of
+  these with less luck in it. Battles cut as too long have none.
 - Then the same by conditions: who attacked, day or level, party, kind, landscape. They tell where
   to switch a move on, but rows are many and one in 20 is off zero by chance (those of under 8
   battles get no mark): check such a one on battles of its own, `--kinds`, `--levels`, `--land`,
