@@ -70,6 +70,20 @@ test("+ and - change the camera level while an enemy acts", function (t) {
     t.eq(::CameraLevels, [2, 1]);
 });
 
+local isShown = @() ::Settings.getTempGameplaySettings().HighlightBlockedTiles;
+
+test("B shows blocked tiles while an enemy acts, once more hides them", function (t) {
+    ::Tales.toughen();
+    ::Shown <- [isShown()];
+    yield t.battle(onEnemyTurn(@() null, function () {
+        foreach (_ in [1, 2]) {
+            level(12);
+            ::Shown.push(isShown());
+        }
+    }));
+    t.eq(::Shown, [false, true, false]);
+});
+
 test("a slow frame doesn't make the wheel's step bigger", function (t) {
     ::Tales.toughen();
     ::GetDelta <- ::Time.getDelta;
