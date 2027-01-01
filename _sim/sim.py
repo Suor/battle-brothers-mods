@@ -68,7 +68,14 @@ sides_of = lambda kind: ["ours"] if kind == "camp" else SIDES
 # What the game itself makes of the first bandits: resources of the party of "Follow the Tracks",
 # "Drive off Brigands" and of roamers, and how our strength scales them by day on Expert
 OWN = {"BanditRaiders": 80, "BanditDefenders": 110, "BanditRoamers": 85}
-SCALED = {3: 0.92, 10: 1.04, 20: 1.30, 40: 1.36}
+SCALED = {3: 0.92, 10: 1.04, 20: 1.30, 40: 1.36, 7: 2.21, 11: 2.81, 15: 3.38}
+# The same for a grown company: what most contracts against them have, and chances of 1, 2, 3 skulls
+CONTRACTS = {"BanditRaiders": 100, "BanditBoss": 110, "BanditCamp": 110, "BanditRuins": 110,
+             "BanditHideout": 110, "Barbarians": 110, "OrcRaiders": 110, "GoblinRaiders": 110,
+             "NomadRaiders": 110, "Zombies": 100, "ZombiesAndGhosts": 100, "Necromancer": 115,
+             "UndeadArmy": 120, "Vampires": 80, "Ghouls": 110, "Unhold": 100, "Direwolves": 110,
+             "Alps": 100, "Noble": 120}
+SKULLS = {(0.7, 0.85): 30, (0.95, 1.05): 50, (1.15, 1.35): 20}
 # "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
 # players lose it with 4 men and win with 6
 THUGS = [(4, 3), (6, 3), (8, 10)]
@@ -377,6 +384,10 @@ class Bank:
             if kind == "thugs":
                 men, day = THUGS[i % len(THUGS)]
                 b.update(party="Thugs", res=7, men=men, level=day, even=True)
+            elif self.part == "own" and b["level"] in LEVELS:
+                skulls = rnd.uniform(*rnd.choices(list(SKULLS), SKULLS.values())[0])
+                b["res"] = round(CONTRACTS[b["party"]] * SCALED[b["level"]] * skulls)
+                b["even"] = True
             elif self.part == "own":
                 skulls = rnd.choice([rnd.uniform(0.7, 0.85), rnd.uniform(0.95, 1.05)])
                 b["res"] = round(OWN[b["party"]] * SCALED[b["level"]] * skulls)
@@ -653,8 +664,12 @@ def line(name, pairs):
 # What a battle cost, less is better but for theirs
 COSTS = [
     ("dead", lambda r: r["size"] - r["down"] - r["alive"]),
+    # Each of them gets a permanent injury
     ("struck down", lambda r: r["down"]),
     ("injuries", lambda r: r["cost"][2]),
+    ("injuries a man", lambda r: r["cost"][2] / max(1, r["alive"])),
+    # Results of older versions of the stand have none
+    ("days to heal", lambda r: r["cost"][3] if len(r["cost"]) > 3 else None),
     ("hitpoints", lambda r: r["cost"][0]),
     ("armor", lambda r: r["cost"][1]),
     ("risk", lambda r: r["risk"][0]),
@@ -669,7 +684,11 @@ def costs(name, pairs):
         return f"{name:16} n{len(pairs)}, too few"
     out = [f"{name:16} n{len(pairs):<4}"]
     for _, f in COSTS:
-        m, e = differ(pairs, f)
+        known = [p for p in pairs if all(f(r) is not None for rs in p[1:] for r in rs)]
+        if len(known) < 2:
+            out.append("-")
+            continue
+        m, e = differ(known, f)
         d = 0 if e >= 10 else 2
         star = "*" if abs(m) > e and len(pairs) >= FEW else " "
         out.append(f"{m:+.{d}f} ± {e:.{d}f}{star}")
@@ -820,7 +839,7 @@ def main():
     ap.add_argument("cmd", choices=["run", "table", "trace", "calibrate", "strength", "pin"])
     ap.add_argument("arms", nargs="*")
     ap.add_argument("-n", type=int, default=16, help="even battles a kind")
-    ap.add_argument("--kinds", default="start,bandits", help="of " + ", ".join(KINDS) + ", or all")
+    ap.add_argument("--kinds", help="of " + ", ".join(KINDS) + ", or all")
     ap.add_argument("--land", help=f"of {LANDS}, of nomads {LANDS_OF['nomads']}")
     ap.add_argument("--levels", help=f"of {LEVELS}, days {DAYS} for a start company")
     ap.add_argument("--party", help="of a kind's ones in KINDS, all by default")
@@ -834,7 +853,7 @@ def main():
                     help="battles to leave out, their ids: a verdict is told by those not seen yet")
     ap.add_argument("--only", metavar="FILE", help="just these battles, their ids")
     ap.add_argument("--own", action="store_true",
-                    help="a start company against parties as strong as the game makes them")
+                    help="against parties as strong as the game makes them")
     ap.add_argument("--full", action="store_true", help="don't stop early")
     ap.add_argument("--log", help="what is tried: a row for it in log.md")
     ap.add_argument("--track", default="-")
@@ -846,9 +865,8 @@ def main():
     a = ap.parse_args()
     if a.j == "x1" and a.env == "game":
         ap.error("no original game on x1")
+    a.kinds = a.kinds or ("start" if a.own else "start,bandits")
     a.kinds = ",".join(KINDS) if a.kinds == "all" else a.kinds
-    if a.own:
-        a.kinds = a.kinds if a.kinds == "thugs" else "start"
     if a.cmd == "pin":
         return print(pin())
     pins, env = common(a.check)

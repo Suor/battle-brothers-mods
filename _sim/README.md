@@ -31,7 +31,9 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
 - The rest: 12 grown men of levels 7, 11 and 15, by the game's cards, `men/grow.nut`.
 - Half of the battles begin with our attack, half with theirs: on whom we came may defend, one who
   came on us hardly ever does.
-- `--own`: the start company against parties as strong as the game makes them, any, not even ones.
+- `--own`: parties as strong as the game makes them, any, not even ones: for the start company, and
+  for grown ones by `--kinds` what contracts of 1-3 skulls have against twelve of these levels on
+  Expert. Most are won, so they are judged by the cost.
   `--own --kinds thugs`: 7 thugs against 4, 6 and 8 of ours, where Expert players' results are
   known, `../_docs/autopilot_ai/experts_early.md`.
 
@@ -60,9 +62,10 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
 - The table has odds of a win, men alive, their health (hitpoints and armor, the dead have none) and
   the margin, share of ours alive minus of theirs. Men fallen tell the most from few battles, even
   ones too, so they are what stops an arm; what goes in is decided by odds and men lost.
-- The second table is what a battle cost us: dead, struck down but living, injuries, hitpoints and
-  armor lost, and **risk**, chances to be killed summed over all blows, those missed too. On the
-  average it is the number of the fallen with less luck in it. Battles cut as too long have none.
+- The second table is what a battle cost us: dead, struck down but living (each has a permanent
+  injury), injuries and days these heal, hitpoints and armor lost, and **risk**, chances to be
+  killed summed over all blows, those missed too. On the average it is the number of the fallen with
+  less luck in it. Battles cut as too long have none.
 - Then the same by conditions: who attacked, day or level, party, kind, landscape. They tell where
   to switch a move on, but rows are many and one in 20 is off zero by chance (those of under 8
   battles get no mark): check such a one on battles of its own, `--kinds`, `--levels`, `--land`,

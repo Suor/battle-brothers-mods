@@ -75,15 +75,21 @@
         }
         return killed / (n * n).tofloat();
     },
-    // [hitpoints and armor ours lost, the dead all of it; fresh injuries of the living]
+    // [hitpoints and armor ours lost, the dead all of it; fresh injuries of the living, days these
+    // heal on the average]
     function cost() {
-        local ret = [0, 0, 0];
+        local ret = [0, 0, 0, 0];
         foreach (m in this.Men) {
             local lives = m.b != null && m.b.isAlive();
             ret[0] += m.hp - (lives ? ::Math.min(m.hp, m.b.getHitpoints()) : 0);
             ret[1] += m.armor - (lives ? ::Math.min(m.armor, this.armor(m.b)) : 0);
-            if (lives) ret[2] += m.b.getSkills().query(::Const.SkillType.TemporaryInjury).len();
+            if (!lives) continue;
+            foreach (s in m.b.getSkills().query(::Const.SkillType.TemporaryInjury)) {
+                ret[2]++;
+                ret[3] += (s.m.HealingTimeMin + s.m.HealingTimeMax) / 2.0;
+            }
         }
+        ret[3] = ::Math.round(ret[3]);
         return ret;
     }
 };
