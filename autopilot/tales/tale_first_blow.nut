@@ -30,6 +30,8 @@ local function sturdy(_foe) {
 // Bertel alone against thugs in a row, the first _dist tiles away, _then(foe) before the start.
 // One thug would hold his ground, three come.
 local function duel(t, _dist, _foes, _rounds, _then = @(_f) null) {
+    // Waiting for bandits he goes a step at most, here two are needed
+    ::Autopilot.Orders.Against.bandit <- null;
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/weapons/arming_sword");

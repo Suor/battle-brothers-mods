@@ -41,6 +41,8 @@ local function sprintNoSwingTile(_e) {
 local function sprintBattle(_t, _opts = {}) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
+    // Waiting for bandits he doesn't sprint up to them
+    ::Autopilot.Orders.Against.bandit <- null;
     local seen = _t.state.seen <- {};
     local p = ::APT.pilot({before = [function (_e, t) {
         t.state.seen.bro <- _e.getName();

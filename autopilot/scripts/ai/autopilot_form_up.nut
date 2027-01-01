@@ -1,4 +1,4 @@
-// Goes to his place in the company's line
+// Goes to his place in the company's order
 this.autopilot_form_up <- this.inherit("scripts/ai/tactical/behavior", {
     m = {
         TargetTile = null
@@ -12,7 +12,9 @@ this.autopilot_form_up <- this.inherit("scripts/ai/tactical/behavior", {
     function onEvaluate( _entity ) {
         this.m.TargetTile = null;
         local tile = ::Autopilot.placeOf(_entity);
-        if (tile == null || tile.ID == _entity.getTile().ID
+        // Who waits where he started and steps aside for a throw or a song isn't to go back first
+        if (tile == null || ::Tactical.State.m.autopilot_Order.stays
+            || tile.ID == _entity.getTile().ID
             || _entity.getCurrentProperties().IsRooted
             || _entity.getMoraleState() == ::Const.MoraleState.Fleeing) return 0;
         // Whoever stands there and has nowhere to go stays

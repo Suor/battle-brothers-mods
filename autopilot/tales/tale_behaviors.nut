@@ -61,6 +61,8 @@ test("throw nets: a net in the bag is taken out and thrown", function (t) {
     wendel.getItems().unequip(wendel.getItems().getItemAtSlot(::Const.ItemSlot.Offhand));
     ::APT.clearBag(wendel);
     ::APT.bag(wendel, "scripts/items/tools/throwing_net");
+    // Waiting for bandits he raises a spearwall before the net
+    ::Autopilot.Orders.Against.bandit <- null;
     local p = ::APT.pilot({before = thugTwoOff()});
     yield aiBattle(t, p, 1);
     t.eq(::APT.autoBehaviors("Wendel").filter(@(_, b) b.round == 1).map(@(b) b.what),
@@ -457,6 +459,8 @@ test("lute: the minstrel stays back, a club bro engages", {needs = ["map"]}, fun
     ::APT.probeReset();
     ::Tales.equip(::Tales.byName("Bertel"), "scripts/items/weapons/lute");
     ::Tales.equip(::Tales.byName("Wendel"), "scripts/items/weapons/wooden_stick");
+    // Waiting for bandits the club bro stays back too
+    ::Autopilot.Orders.Against.bandit <- null;
     local p = ::APT.pilot();
     yield aiBattle(t, p);
     t.probe("Bertel's uses", ::Tales.uniq(::APT.autoUses("Bertel").map(@(u) u.what), true));
