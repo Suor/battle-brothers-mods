@@ -1,4 +1,5 @@
 local mod = ::ImmortalWarriors, Text = ::std.Text, Player = ::std.Player, Str = ::std.Str;
+local _ = "Rosetta" in getroottable() ? ::Rosetta._ : @(s) s;
 
 this.immortal_soul_jar <- this.inherit("scripts/items/item", {
     m = {
@@ -27,7 +28,7 @@ this.immortal_soul_jar <- this.inherit("scripts/items/item", {
         local info = mod.getImmortalInfo(this.m.immortal_Index);
         if (!info.Name) return this.m.Description;
 
-        local name = info.Title == "" ? info.Name : info.Name + " " + info.Title;
+        local name = info.Title == "" ? _(info.Name) : _(info.Name) + " " + _(info.Title);
         local desc = "This jar contains the soul of " + Text.ally(name)
             + ", who fought numerous battles and slained countless enemies over the ages.";
         if (info.Kills == 0) {
