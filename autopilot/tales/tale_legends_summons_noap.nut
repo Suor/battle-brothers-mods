@@ -7,6 +7,7 @@
 
 // Control for tale_legends_summons.nut: the same quick-switch input on a Legends summon without Autopilot
 // (Legends 19.4 has quickly_swap_items integrated, with its own swapToItem).
+// `-r mod_autopilot_new@...` adds Autopilot here too, and all of these pass: XPASS.
 
 local function endBattle(_st) {
     if (!("killed" in _st)) { _st.killed <- true; ::Tales.killAll(); }
