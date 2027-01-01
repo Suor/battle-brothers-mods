@@ -120,6 +120,6 @@ mod.queue(">mod_msu", function () {
 foreach (fix in ["ammo_short", "new_campaign", "tab_keys", "despawn_homeless", "armor_fatigue",
     "arena_collar", "free_perks", "restore_dropped", "no_camps", "event_leavers", "camera_focus",
     "camera_level", "shift_focus", "space_continues", "space_results", "esc_cancel", "log_key",
-    "contract_parties", "offhand_split", "taunt_icon", "find_event", "fast_skills",
-    "fast_combat_end", "fast_allies", "fast_overlay", "fast_load"])
+    "contract_parties", "offhand_split", "taunt_icon", "find_event", "legendary_places",
+    "fast_skills", "fast_combat_end", "fast_allies", "fast_overlay", "fast_load"])
     ::include("fixes/" + fix);
