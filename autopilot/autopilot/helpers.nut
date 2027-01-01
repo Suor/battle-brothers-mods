@@ -67,6 +67,16 @@
     return _entity.isArmedWithRangedWeapon()
         && hasAmmoFor(_entity, _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand));
 }
+// Whether he may use Take Aim of Reforged and still shoot: nothing in the way matters then, no miss
+// goes astray. For a handgonne it widens the blast instead
+::Autopilot.canTakeAim <- function (_entity, _shot) {
+    local aim = _entity.getSkills().getSkillByID("actives.rf_take_aim");
+    return aim != null && ::Autopilot.isUnderAIControl(_entity) && aim.isUsable()
+        && _shot.getID() != "actives.fire_handgonne" && ::Autopilot.weight(_entity, "aim") != 0
+        && aim.getActionPointCost() + _shot.getActionPointCost() <= _entity.getActionPoints()
+        && aim.getFatigueCost() + _shot.getFatigueCost()
+            <= _entity.getFatigueMax() - _entity.getFatigue();
+}
 // Chances to hit _target and those a shot may go astray to, {hit, strays = [[actor, chance], ...]}.
 // _known keeps hit chances between calls, for one skill used from one tile.
 ::Autopilot.shotOdds <- function (_skill, _user, _target, _known = null) {
@@ -90,6 +100,8 @@
         local tiles = ::Const.Tactical.Common.getBlockedTiles(from, to, _user.getFaction());
         if (tiles.len() > 0)
             blocked = C.RangedAttackBlockedChance * props.RangedAttackBlockedChanceMult;
+        if (blocked > 0 && ::Autopilot.canTakeAim(_user, _skill))
+            return {hit = ::Math.minf(0.95, hit / (1.0 - blocked)), strays = []};
         foreach (tile in tiles) stray(tile, blocked / tiles.len());
     }
     if (dist > 2) {
