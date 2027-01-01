@@ -7,6 +7,9 @@
 }
 // Cost of walking to within _range of _tile this turn, null if there is no way
 ::Autopilot.walkCost <- function (_entity, _tile, _range = 0) {
+    // The game's search goes through a mate on _tile and back around him with no end
+    if (_range > 0 && _tile.IsOccupiedByActor && _tile.getDistanceTo(_entity.getTile()) <= 1
+        && _tile.getEntity().isAlliedWith(_entity)) return null;
     local nav = ::Tactical.getNavigator(), s = nav.createSettings();
     s.ActionPointCosts = _entity.getActionPointCosts();
     s.FatigueCosts = _entity.getFatigueCosts();

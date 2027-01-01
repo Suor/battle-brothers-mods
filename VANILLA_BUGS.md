@@ -334,3 +334,15 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   and without Fixes; none of 24 on that map without mods.
 - Fixed: Fixes (`fixes/fixes/legendary_places.nut`), test
   `fixes/tales/tale_legendary_places.nut`. Legends places them by its own function.
+
+## V28. A path to within a few tiles of a mate never ends when the way leads through him
+
+- `navigator.findPath(from, to, settings, within)` is native. It keeps the goal it found in the
+  node of the tile `to` itself, even when it stops short of it, and it may pass a tile an ally
+  stands on. One beside that ally, with no cheaper way around, goes through `to`: its node becomes
+  its own parent, and the path is put together for good, taking memory all the while.
+- Shows as: the game freezes, then may die of `std::bad_alloc`, its log ends with nothing said.
+  modern-bb-engine cuts such a path at the number of tiles of the map.
+- The game's own AI mostly asks from farther off than `within`, or for a foe, whom one can't pass.
+- Worked around: Autopilot New (`walkCost` in `autopilot/autopilot/helpers.nut`), test
+  `autopilot/tales/tale_walk_beside.nut`.
