@@ -830,8 +830,9 @@ Engage.evaluate <- function (_b, _entity) {
     }
 
     local tiles = [];
+    // The strategy's IsEngaged won't do: the game never counts it for the player's side
     if (c.reach == 2 && c.melee && p.PreferCarefulEngage && !p.IgnoreTargetValueOnEngage
-        && !c.strategy.getStats().IsEngaged && c.best == null
+        && c.best == null && !::std.Array.any(c.allies, @(a) ::Autopilot.isEngaged(a))
         && !("behindAllies" in c.weights && c.weights.behindAllies == 0)) {
         foreach (a in c.allies) {
             if (_b.isRangedUnit(a) || a.getIdealRange() == 2

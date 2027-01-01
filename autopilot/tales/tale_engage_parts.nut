@@ -15,6 +15,8 @@ local function same(t, _foes) {
     recruit("daytaler_background", "bludgeon", 5);
     // Vanilla has no order to wait for bandits
     ::Autopilot.Orders.Against.bandit <- null;
+    // Nor does it see that our men are engaged
+    ::Autopilot.isEngaged <- @(_) false;
     ::APSame.on = true;
     yield t.battle({entities = ::Tales.thugs(_foes), player = ::APT.pilot({}).fn, seed = 5,
         maxFrames = 60000});
