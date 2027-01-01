@@ -299,7 +299,6 @@ local pairs = [
     // en = "Horror"
     // FILE: autopilot/orders.nut
     // en = "skeleton"
-    // en = "heads"
     // en = "stay"
     // en = "orc"
     // en = "order"

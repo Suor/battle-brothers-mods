@@ -117,10 +117,14 @@ test("waits for bandits who shoot more", {needs = ["map"]}, function (t) {
     t.eq([S.order.active, S.order.stays], [true, true], "the order is given, to stay");
 });
 
-test("doesn't wait for bandits in hills", {needs = ["map"]}, function (t) {
-    yield given(t, ::Tales.thugs(3), {land = "tactical.hills"});
-    t.eq(S.order.active, false, "the order is given");
-});
+foreach (land, waits in {steppe = true, hills = false}) {
+    local land = land, waits = waits;
+    test((waits ? "waits" : "doesn't wait") + " for bandits in " + land, {needs = ["map"]},
+    function (t) {
+        yield given(t, ::Tales.thugs(3), {land = "tactical." + land});
+        t.eq(S.order.active, waits, "the order is given");
+    });
+}
 
 test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (t) {
     local foes = dead(2);
@@ -152,6 +156,15 @@ test("doesn't wait for foes in a camp", {needs = ["map"]}, function (t) {
 test("waits on the height it starts on", {needs = ["map"]}, function (t) {
     yield given(t, dead(3), {before = @(_e, t) level(true)});
     t.eq(S.seen, [[0, 1], [0, 1], [0, 1]], "steps back and the level of places");
+});
+
+test("has no order when autopilot takes over amid a fight", {needs = ["map"]}, function (t) {
+    yield given(t, ::Tales.thugs(3), {before = [function (_e, t) {
+        level(false);
+        local free = ::std.Tile.listAdjacent(company()[0].getTile()).filter(@(_, a) a.IsEmpty);
+        ::Tactical.getNavigator().teleport(::Tales.hostiles()[0], free[0], null, null, false);
+    }, @(_e, t) ::Autopilot.isEngaged(company()[0])]});
+    t.eq(S.order.active, false, "the order is given");
 });
 
 foreach (kind, foes in {["ancient dead"] = dead, ["bandits"] = ::Tales.thugs}) {

@@ -1,17 +1,21 @@
 local mod = ::Hooks.getMod("mod_autopilot_new");
 
+// Where neither heights nor woods stand between us and foes
+local Level = ["tactical.plains" "tactical.swamp" "tactical.steppe" "tactical.tundra"
+    "tactical.snow" "tactical.desert" "tactical.oasis"];
+
 // The whole company as one: waits for foes who come, so they spend their turns on the walk
 ::Autopilot.Orders <- {
     // What to do when most foes are of a kind, null - nothing.
     // form: "line" - fall back and form up, "stay" - wait where the battle starts
     // patience: rounds in a row foes don't come before the order is off
-    // outshot: "heads" - not before foes with more shooters, null - before them too
+    // outshot: is it for foes with more shooters than us too
     // land: where, null - everywhere
     // With Legends nothing holds men on their places, it has an evaluation of walks of its own
     Against = "EngageMelee" in ::Autopilot ? {
-        skeleton = {form = "line", patience = 2, outshot = "heads", land = null}
-        bandit = {form = "stay", patience = 0, outshot = null,
-            land = ["tactical.plains" "tactical.swamp"]}
+        skeleton = {form = "line", patience = 2, outshot = false, land = null}
+        bandit = {form = "stay", patience = 0, outshot = true,
+            land = Level}
         orc = null
     } : {}
     Back = 2              // tiles to fall back
@@ -152,7 +156,7 @@ local function startPlaces() {
 // Foes with more shooters aren't waited for, unless the order is to wait for such too
 ::Autopilot.isOutshot <- function (_ours, _foes) {
     local order = ::std.Table.get(::Tactical.State.m, "autopilot_Order");
-    if (order != null && order.row != null && order.row.outshot == null) return false;
+    if (order != null && order.row != null && order.row.outshot) return false;
     local shooters = @(_list) _list.filter(@(_, e) e.isArmedWithRangedWeapon()).len();
     return shooters(_foes) > shooters(_ours);
 }
@@ -178,7 +182,9 @@ local function isWaitBad(_foes) {
     if (!("autopilot_Order" in state)) {
         if (!led) return null;
         local foes = ::Tactical.Entities.getAllHostilesAsArray();
-        local row = rowFor(foes), form = row == null ? null : row.form;
+        // Autopilot may take over amid a fight, who stands idle then leaves others alone in it
+        local row = ::std.Array.any(bros, @(b) ::Autopilot.isEngaged(b)) ? null : rowFor(foes);
+        local form = row == null ? null : row.form;
         local places = form == "line" ? findPlaces() : form == "stay" ? startPlaces() : null;
         state.autopilot_Order <- {active = places != null, stays = form == "stay", row = row,
             places = places, since = round, came = round, met = null};
