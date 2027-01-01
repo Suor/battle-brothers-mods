@@ -108,6 +108,74 @@
         man.items.extend(this.Hands[this.Second]);
         ::Men[c][n].back12 = ::Trees[c + "|back12"] = man;
     },
+    // Another make-up of a grown company, a letter is big for the first: S 4 shooters or 2,
+    // P 4 polearms or 2, D heavy armor to 3 shields and a two-hander or to 1 and 3, T the two
+    // toughest at the ends of the front or amid it, F shooters at the ends of the second row or
+    // amid it. The front is the rest of twelve, heavy sets are always 4
+    Mix = "",
+    function mixed(_letter) {
+        return this.Mix.find(_letter) != null;
+    },
+    function mix(_b) {
+        local n = [7, 11, 15].find(_b.level);
+        if (this.Mix == "" || n == null) return;
+        local c = _b.company % ::Men.len(), next = (c + 1) % ::Men.len();
+        // Company has too few of these
+        foreach (role in ["twohand2", "nimble6"]) {
+            ::Men[c][n]["next_" + role] <- ::Men[next][n][role];
+            ::Trees[c + "|next_" + role] <- ::Trees[next + "|" + role];
+        }
+        local back = ["bow14", "xbow17"], poles = ["back11", "back12"];
+        if (this.mixed("S")) back.extend(["bow16", "thrower10"]);
+        if (this.mixed("P")) poles.extend(["back13", "back15"]);
+        local front = this.mixed("D") ? ["shield1", "twohand2", "shield3", "shield8"]
+            : ["shield1", "twohand2", "twohand5", "next_twohand2"];
+        front.extend(["nimble6", "nimble7", "dodge4", "next_nimble6"]
+            .slice(0, 8 - back.len() - poles.len()));
+        // Polearms side by side or as many on both sides: pikes and billhooks go by turns
+        local half = back.len() / 2, row = [], from = (9 - back.len() - poles.len()) / 2;
+        if (this.mixed("F")) {
+            from = 0;
+            row.extend(back.slice(0, half));
+            row.resize((9 - poles.len()) / 2);
+            row.extend(poles);
+            row.resize(9 - half);
+            row.extend(back.slice(half));
+        } else {
+            row.extend(poles.slice(0, poles.len() / 2));
+            row.extend(back);
+            row.extend(poles.slice(poles.len() / 2));
+        }
+        local line = [];
+        foreach (i, who in front) line.push([who, (9 - front.len()) / 2 + i]);
+        foreach (i, who in row) if (who != null) line.push([who, 9 + from + i]);
+        ::SimMen.Line = line;
+    },
+    // Average blows to fell him, by hitpoints and armor alone
+    function toughness(_b) {
+        local P = ::Const.BodyPart, chance = 65 - _b.getCurrentProperties().getMeleeDefense();
+        return (_b.getHitpointsMax() + 0.25 * _b.getArmorMax(P.Head)
+            + 0.75 * _b.getArmorMax(P.Body)) / ::Math.maxf(5, ::Math.minf(95, chance));
+    },
+    function placeTough() {
+        if (this.Mix == "") return;
+        local front = ::World.getPlayerRoster().getAll()
+            .filter(@(_, b) b.getPlaceInFormation() < 9);
+        local from = (9 - front.len()) / 2, tough = clone front;
+        tough.sort(@(a, b) ::Sim.toughness(b) <=> ::Sim.toughness(a));
+        local two = tough.slice(0, 2), rest = front.filter(@(_, b) two.find(b) == null);
+        local half = rest.len() / 2, row = [];
+        if (this.mixed("T")) {
+            row.push(two[0]);
+            row.extend(rest);
+            row.push(two[1]);
+        } else {
+            row.extend(rest.slice(0, half));
+            row.extend(two);
+            row.extend(rest.slice(half));
+        }
+        foreach (i, b in row) b.setPlaceInFormation(from + i);
+    },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
     function sides() {
         local ours = [0, 0, 0], theirs = [0, 0, 0], P = ::Const.BodyPart;
@@ -140,7 +208,9 @@
         // Seeded by the clock otherwise, a mod may draw from it
         ::std.rng.reset(_b.seed + 1);
         this.second(_b);
+        this.mix(_b);
         ::SimMen.company(_b);
+        this.placeTough();
         this.Deaths = [];
         foreach (b in ::World.getPlayerRoster().getAll()) this.watch(b);
         local units = this.party(_b);

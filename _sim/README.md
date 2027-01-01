@@ -109,5 +109,8 @@ A man for the place of the second polearm, `Sim.Second=sergeant` or `bard`, is g
 `men/mkgrow.py second sergeant RUN_DIR...`. These don't touch the bank. An arm with a bard alone has
 Proper Bard at master.
 
+`Sim.Mix=SpdTf` is another make-up of a grown company in the same armor, letters are told in
+`battle.nut`. It doesn't touch the bank either.
+
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
