@@ -82,6 +82,18 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
         }
     }
 
+    // Does his walk to melee end where a foe free to come gets him? Shooters needn't come
+    function isWalkRisky(_entity, _foes) {
+        local walk = this.getAgent().getBehavior(::Const.AI.Behavior.ID.EngageMelee);
+        if (walk == null || walk.getScore() == 0 || walk.m.IsWaitingBeforeMove
+            || walk.m.TargetTile == null || !::Autopilot.foesCome()) return false;
+        local cost = ::Autopilot.walkCost(_entity, walk.m.TargetTile, walk.m.TargetDistance);
+        // A blow landing late might have killed one
+        local foes = _foes.filter(@(_, foe) ::std.Actor.isValidTarget(foe)
+            && !foe.isArmedWithRangedWeapon());
+        return cost != null && this.getDanger(foes, cost.End, _entity) > this.m.MaxDanger;
+    }
+
     function onEvaluate(_entity) {
         // Function is a generator.
         this.m.TargetTile = null;
@@ -138,6 +150,13 @@ this.autopilot_throw_spot <- this.inherit("scripts/ai/autopilot_play_song", {
         if (best != null || canThrow
             || _entity.m._autopilot.behindLine && this.isFoeNear(_entity))
             this.silence(["EngageMelee", "AP_MoveEngage"]);
+        else if (_entity.m._autopilot.behindLine && this.isWalkRisky(_entity, foes)) {
+            this.silence(["AP_MoveEngage"]);
+            // Others might have met the foes by then
+            if (_entity.isAbleToWait()) this.getAgent().getBehavior(
+                ::Const.AI.Behavior.ID.EngageMelee).m.IsWaitingBeforeMove = true;
+            else this.silence(["EngageMelee"]);
+        }
         if (best != null || canThrow) this.silence(["SwitchToMelee"]);
         // Nor does he walk for a song of the next turn, unless to safety
         local song = this.getSong(_entity);
