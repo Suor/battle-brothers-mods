@@ -81,7 +81,7 @@ mh.queue(">stdlib", ">mod_msu", ">mod_legends", ">mod_vibe", function () {
             q.fillTalentValues = @(__original) function (_num, _force = false) {
                 __original(_num, _force); // Move Math.rand() seed ...
                 if (!starting) {
-                    local opts = {force = _force || mod.conf("talentsRandomStart")};
+                    local opts = {force = _force || mod.conf("talentsRandomStart") == "reroll"};
                     mod.fillTalentValues(this, rollTalentsNum(), opts);
                 }
             }
@@ -146,7 +146,7 @@ mh.queue(">stdlib", ">mod_msu", ">mod_legends", ">mod_vibe", function () {
             foreach (bro in roster) {
                 // Need to reroll talents here because some scenarios assign them by hand
                 // after the player.setStartValuesEx() call
-                if (mod.conf("talentsRandomStart")) mod.fillTalentValues(bro, rollTalentsNum());
+                mod.setStartingTalents(bro, rollTalentsNum());
                 mod.addTraits(bro, mod.conf("traitsNum"));
                 onLevels(bro, 1);
             }

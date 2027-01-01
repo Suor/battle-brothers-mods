@@ -110,3 +110,41 @@ test("attrsVeteran 15 gives full rolls up to 15", function (t) {
     t.eq(full.slice(14), [false, false], "levels 16-17 veteran");
     t.eq(full.slice(10, 14).find(true) != null, true, "levels 12-15 got full rolls");
 });
+
+// Anatomists' talents, [attribute, stars], as the origin gives them
+local A = ::Const.Attributes, given = [
+    [[A.Bravery, 1], [A.MeleeSkill, 2], [A.RangedSkill, 2]],
+    [[A.Hitpoints, 2], [A.Initiative, 3], [A.MeleeSkill, 1]]
+];
+local set = function (_values) {
+    foreach (id, value in _values) ::BST.setting(id).set(value, false, false);
+}
+// What the same attributes have now
+local now = @(_roster) [0 1].map(@(j)
+    given[j].map(@(g) [g[0], _roster[j].m.Talents[g[0]]]));
+
+test("starting talents are fit by default", function (t) {
+    t.eq(::BST.setting("talentsRandomStart").getValue(), "fit");
+});
+
+foreach (row in [["keep", 3], ["fit", 5], ["reroll", 5]]) {
+    local how = row[0], num = row[1];
+    test("starting talents: " + how, function (t) {
+        set({talentsRandomStart = how, talentsMin = 5, talentsMax = 5});
+        yield t.newCampaign({origin = "scenario.anatomists", seed = "bbtest-" + how});
+        t.eq(t.roster().map(::Tales.talentCount), [num, num, num]);
+        if (how == "reroll") t.eq(::std.Util.deepEq(now(t.roster()), given), false);
+        else t.eq(now(t.roster()), given);
+        set({talentsRandomStart = "fit", talentsMin = 3, talentsMax = 3});
+    });
+}
+
+test("the checkbox saved as on or off becomes a choice", function (t) {
+    local setting = ::BST.setting("talentsRandomStart"), got = [];
+    foreach (value in [true, false]) {
+        setting.set(value, false, false);
+        got.push(setting.getValue());
+    }
+    setting.set("fit", false, false);
+    t.eq(got, ["reroll", "keep"]);
+});

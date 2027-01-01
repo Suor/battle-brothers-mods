@@ -27,10 +27,18 @@ page.add(::MSU.Class.BooleanSetting("talentsWeighted", false, "Weighted Talents"
     "Plus higher chance to get 2 or 3 stars in those attributes too.\n\n" +
     "The attributes not favored by background get talents rarer and " +
     "have lower chance for 2 or 3 stars."));
-page.add(::MSU.Class.BooleanSetting("talentsRandomStart", false,
-    "Randomize Starting Talents",
-    "Some company origins have preset bros. " +
-    "If this is checked those will be rolled by Studio instead."));
+local start = page.add(::MSU.Class.EnumSetting("talentsRandomStart", "fit",
+    ["keep" "fit" "reroll"],
+    "Starting Talents",
+    "What to do with talents of bros a company origin starts with:\n\n" +
+    Text.negative("keep") + " - leave as they are,\n" +
+    Text.negative("fit") + " - build upon them, so that their number and stars " +
+        "go by the settings above,\n" +
+    Text.negative("reroll") + " - replace with ones rolled by Studio."));
+// Settings saved when it was a checkbox
+start.addAfterChangeCallback(function (_) {
+    if (typeof Value == "bool") Value = Value ? "reroll" : "keep";
+});
 
 // Attributes
 page.add(::MSU.Class.SettingsDivider("attrsDiv"));
@@ -59,13 +67,22 @@ mod.fillTalentValues <- function (_player, _num, _opts = null) {
     _opts = Util.extend({
         weighted = mod.conf("talentsWeighted")
         excluded = mod.conf("talentsExcluded")
-        force = mod.conf("talentsRandomStart")
+        force = mod.conf("talentsRandomStart") == "reroll"
     }, _opts || {})
 
     local bg = _player.getBackground();
     if (!_opts.force && bg != null && isBackgroundUntalented(bg)) return;
 
     Player.rerollTalents(_player, _num, _opts);
+}
+
+mod.setStartingTalents <- function (_player, _num) {
+    local how = mod.conf("talentsRandomStart"), bg = _player.getBackground();
+    if (how == "reroll") mod.fillTalentValues(_player, _num);
+    else if (how == "fit" && (bg == null || !isBackgroundUntalented(bg)))
+        Player.fitTalents(_player, mod.conf("talentsMin"), mod.conf("talentsMax"),
+            mod.conf("talentsChance") / 100.0,
+            {weighted = mod.conf("talentsWeighted"), excluded = mod.conf("talentsExcluded")});
 }
 
 mod.addAttributeLevelUpValues <- function (_player) {

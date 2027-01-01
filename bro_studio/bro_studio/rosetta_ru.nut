@@ -73,13 +73,30 @@ local pairs = [
         ru = "Больше шансов получить талант в характеристиках, подходящих предыстории. И выше шанс получить там 2 или 3 звезды.\n\nВ неподходящих характеристиках таланты встречаются реже, а шанс на 2 или 3 звезды ниже."
     }
     {
-        en = "Randomize Starting Talents"
-        ru = "Случайные стартовые таланты"
+        en = "keep"
+        ru = "оставить"
     }
     {
-        // "Some company origins have preset bros. " +
-        en = "Some company origins have preset bros. If this is checked those will be rolled by Studio instead."
-        ru = "У некоторых истоков отряда бойцы заданы заранее. Если включено, Studio перебросит их сама."
+        en = "fit"
+        ru = "подогнать"
+    }
+    {
+        en = "reroll"
+        ru = "перебросить"
+    }
+    {
+        en = "Starting Talents"
+        ru = "Стартовые таланты"
+    }
+    {
+        // "What to do with talents of bros a company origin starts with:\n\n" +
+        // Text.negative("keep") + " - leave as they are,\n" +
+        // Text.negative("fit") + " - build upon them, so that their number and stars " +
+        //     "go by the settings above,\n" +
+        // Text.negative("reroll") + " - replace with ones rolled by Studio."));
+        mode = "pattern"
+        en = "What to do with talents of bros a company origin starts with:\n\n<o1:tag>keep<c1:tag> - leave as they are,\n<o2:tag>fit<c2:tag> - build upon them, so that their number and stars go by the settings above,\n<o3:tag>reroll<c3:tag> - replace with ones rolled by Studio."
+        ru = "Что делать с талантами бойцов, с которыми отряд начинает кампанию:\n\n<o1>оставить<c1> - не трогать,\n<o2>подогнать<c2> - взять за основу, а число и звёзды привести к настройкам выше,\n<o3>перебросить<c3> - заменить теми, что выбросит Studio."
     }
     {
         en = "Attributes"
