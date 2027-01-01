@@ -39,10 +39,15 @@
             local into = [];
             ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[list], _b.res,
                 faction);
-            if (!("with" in _b)) return into;
-            foreach (u in into) if (u.Script.find(_b["with"]) != null) return into;
+            local has = function (_who) {
+                foreach (u in into) if (u.Script.find(_who) != null) return true;
+                return false;
+            };
+            if ("with" in _b && !has(_b["with"])) continue;
+            if ("without" in _b && has(_b["without"])) continue;
+            return into;
         }
-        throw "no " + _b["with"] + " in " + _b.party + " of " + _b.res;
+        throw "no such party: " + _b.id + " of " + _b.res;
     },
     // Knobs are paths from the root: "Autopilot.HoldRounds" = 0
     function setKnobs(_knobs) {
@@ -65,6 +70,22 @@
         for (local i = 0; i < this.Dogs; i++)
             ::Tales.equip(men[i], "scripts/items/accessory/" + this.Dog + "_item");
     },
+    // So many of those behind have a tamed beast, one of Accessory Companions' TypeList, grown to a
+    // level. Its own quirks are rolled, so they go by the battle's seed
+    Beasts = 0, Beast = "Spider", BeastLevel = 5,
+    function beasts() {
+        if (this.Beasts == 0) return;
+        ::APT.setting("dogsMode", this.DogsMode);
+        local men = ::World.getPlayerRoster().getAll();
+        men = men.slice(::Math.max(0, men.len() - 5));
+        for (local i = 0; i < this.Beasts; i++) {
+            local item = ::new("scripts/items/accessory/wardog_item");
+            item.setType(::Const.Companions.TypeList[this.Beast]);
+            item.setXP(::Const.LevelXP[this.BeastLevel - 1]);
+            item.updateLevel();
+            ::Tales.equip(men[i], item);
+        }
+    },
     // So many have a whip in the bag: one-handed too, so no blow or shield is lost to it. Each
     // company has both men
     Whips = 0,
@@ -75,14 +96,16 @@
                 b.getItems().addToBag(::new("scripts/items/weapons/battle_whip"));
         }
     },
-    // Who of ::Seconds a grown company has in place of its second polearm: "sergeant"
-    Second = "", Hands = {sergeant = "tools/player_banner"},
+    // Who of ::Seconds a grown company has in place of its second polearm: "sergeant", "bard"
+    Second = "", Hands = {sergeant = ["tools/player_banner"],
+        bard = ["weapons/lute", "+weapons/arming_sword"]},
     function second(_b) {
         local n = [7, 11, 15].find(_b.level);
         if (this.Second == "" || n == null) return;
         local c = _b.company % ::Men.len(), aside = _b.part == "check" ? ::Men.len() : 0;
         local man = ::Seconds[this.Second][c + aside][n], worn = ::Grow.Worn.light[n];
-        man.items <- ["armor/" + worn[0], "helmets/" + worn[1], this.Hands[this.Second]];
+        man.items <- ["armor/" + worn[0], "helmets/" + worn[1]];
+        man.items.extend(this.Hands[this.Second]);
         ::Men[c][n].back12 = ::Trees[c + "|back12"] = man;
     },
     // [men, sums of their hitpoints and of their armor in %] of ours, then of theirs
@@ -123,6 +146,7 @@
         local units = this.party(_b);
         // After the foes: a dog draws rolls as it's made
         this.dogs();
+        this.beasts();
         this.whips();
         local st = {track = [], late = false, round = 0, end = null, begun = false};
         local pilot = ::APT.pilot({});

@@ -55,6 +55,9 @@ local function leaveTown() {
 local function define(_end, _reload) {
     local name = "arena collar " + (_end == "removed" ? "taken off" : "gone after the fight") + (_reload ? ", a load between" : "");
     test(name, function (t) {
+        // Legends' own event of the start, the UI may still show it: the town won't open under it
+        yield t.until(@() !::World.State.getEventScreen().isVisible() && !::World.State.getEventScreen().isAnimating(),
+            600, "no event shown");
         ::Tales.Autoplay = false;
         while (!::World.getTime().IsDaytime) yield t.days(0.1, {quiet = true});
         local town = arenaTown(), townID = town.getID();

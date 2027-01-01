@@ -43,6 +43,7 @@ test("a taunt shows on the taunter, then falls on the taunted, once", function (
     }});
     local icons = t.state.icons.slice(0, 2);
     t.eq(icons.map(@(i) i.slice(0, 3)), t.state.want);
-    t.ok(icons[1][3] - icons[0][3] >= 0.4, "the second one after the first");
+    // The difference of the clock's floats falls a bit short of 0.4
+    t.ok(icons[1][3] - icons[0][3] >= 0.399, "the second one after the first");
     t.eq(t.state.icons.filter(@(_, i) i[1].find("perk_38") == 0).len(), 2, "no more of them");
 });

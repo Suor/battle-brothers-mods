@@ -327,6 +327,8 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   dagger in hand, the old weapon in the bag, 4 AP paid, no error: pass engine and game.
   `legends_bugs::Legends: Legends' quick-switch input swaps a bro's bag item…` (a bro, key and click) passes too.
   Without Autopilot (`tale_legends_summons_noap.nut`) Legends still throws: Legends' bug to report upstream.
+  With `-r mod_autopilot_new@…` that tale is XPASS, Autopilot gets into its launches too: run it
+  without.
 
 ### KB9. Turn stuck on an unarmed bro: `isTurnDone` does not exist in `ai_engage_melee` (Legends) — fixed (2026-11-17)
 - Source: Nexus bug https://www.nexusmods.com/battlebrothers/mods/675?tab=bugs&issue_id=886381 (Needs more info;

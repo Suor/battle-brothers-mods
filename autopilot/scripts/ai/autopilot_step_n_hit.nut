@@ -19,7 +19,8 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
         TargetTile = null,    // destination tile to step onto
         TargetActor = null,   // opponent to attack after the step
         Skill = null,         // attack skill chosen at evaluate time
-        IsMoving = false
+        IsMoving = false,
+        HasFailed = false     // no way where one was planned, no more steps this turn
     },
 
     function create() {
@@ -33,6 +34,7 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
         this.m.TargetActor = null;
         this.m.Skill = null;
         this.m.IsMoving = false;
+        this.m.HasFailed = false;
     }
 
     function snh_log(_entity, _msg) {
@@ -56,6 +58,7 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
         if (_entity.m._autopilot.ranged) return 0;
         if (_entity.getIdealRange() != 2) return 0;
 
+        if (this.m.HasFailed) return snh_bail(_entity, "a step has failed this turn");
         if (!_entity.isArmedWithMeleeWeapon()) return snh_bail(_entity, "no melee weapon");
         if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP) return snh_bail(_entity, "AP below auto-end threshold");
         if (!this.getAgent().hasKnownOpponent()) return snh_bail(_entity, "no known opponent");
@@ -75,7 +78,6 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
         local fullFat = _entity.getFatigueMax() - _entity.getFatigue();
 
         local navigator = this.Tactical.getNavigator();
-        local settings = this.snh_buildSettings(_entity, navigator);
         local myDanger = this.snh_isTileInDanger(_entity, myTile);
 
         local candidates = [];
@@ -115,6 +117,8 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
                     rejDanger++; continue;
                 }
 
+                // The navigator has one settings object, a look for danger fills it for a foe
+                local settings = this.snh_buildSettings(_entity, navigator);
                 if (!navigator.findPath(myTile, destTile, settings, 0)) { rejNoPath++; continue; }
                 local cost = navigator.getCostForPath(_entity, settings, fullAP, fullFat);
                 if (!cost.IsComplete) { rejCostIncomplete++; continue; }
@@ -173,6 +177,7 @@ this.autopilot_step_n_hit <- ::inherit("scripts/ai/tactical/behaviors/ai_attack_
             local settings = this.snh_buildSettings(_entity, navigator);
             if (!navigator.findPath(_entity.getTile(), this.m.TargetTile, settings, 0)) {
                 ::logWarning("step_n_hit[" + _entity.getName() + "]: failed to plan path, skipping");
+                this.m.HasFailed = true;
                 this.m.TargetTile = null;
                 this.m.TargetActor = null;
                 this.m.Skill = null;

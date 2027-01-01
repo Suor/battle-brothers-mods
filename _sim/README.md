@@ -85,9 +85,16 @@ with 4 free. A stopped run goes on where it was if started again: fights are kep
 - `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
   ranged and how many of its foes stand beside the target;
 - `roll`, for each one attacked: the skill, his id and the chance to hit him;
+- `hurt`, for each blow or wound that lands: who did it and by what, hitpoints and armor lost;
 - `morale`, for each check: what set it off, the change asked, morale before and after, the
   difficulty, his resolve, friends and foes beside him, the type of the check;
 - `death`: the killer's id and skill.
+- `think`, each time a beast of Accessory Companions picks what to do: scores of its behaviors, its
+  skills with how many foes each may be used on now, its fatigue in %, foes a snake has in range of
+  its drag and what is in the way, `may` if nothing.
+
+`Sim.Beasts=3&Sim.Beast=Snake&Sim.BeastLevel=5` gives beasts to men behind, names are of AC's
+`TypeList`; an arm with `Sim.Beasts`, 0 too, has Accessory Companions at master.
 
 ## New companies
 
@@ -97,9 +104,10 @@ ones: `men/mkgrow.py tales OUT 28 42`, run the tales by bbtales, then
 `men/mkgrow.py men DIR RUN_DIR...`. Each number is a company of its own, those of `men/check` are
 others. With other men the bank of even battles starts over.
 
-A man for the place of the second polearm, `Sim.Second=sergeant`, is grown by his role in
+A man for the place of the second polearm, `Sim.Second=sergeant` or `bard`, is grown by his role in
 `men/seconds_grow.nut`: `men/mkgrow.py tales OUT 0 28 sergeant`, then
-`men/mkgrow.py second sergeant RUN_DIR...`. These don't touch the bank.
+`men/mkgrow.py second sergeant RUN_DIR...`. These don't touch the bank. An arm with a bard alone has
+Proper Bard at master.
 
 Vibe's level-up cards are dealt without the page, `men/deal.nut`. Its weights come from JS of the
 pinned mods: after `sim.py pin` run `men/mktables.py RANDOM_PERK_DIR VIBE_DIR`.
