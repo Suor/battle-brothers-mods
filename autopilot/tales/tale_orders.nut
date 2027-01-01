@@ -3,7 +3,7 @@
 // include: lib/helpers.nut
 
 // The company waits for foes who come: falls back and forms up before ancient dead, stays where it
-// starts before bandits on level ground.
+// starts before bandits on level ground and before orcs anywhere.
 
 local S = {order = null, seen = null, home = null, far = 0, lasts = true};
 // Other tales of a launch may have changed it
@@ -14,6 +14,7 @@ local toFoes = @(_tile) ::Tales.hostiles().map(@(f) f.getTile().getDistanceTo(_t
     .reduce(@(a, b) ::Math.min(a, b));
 local archers = @(_n) array(_n).map(@(_)
     ::Tales.unit("BanditMarksman", "enemies/bandit_marksman", 2));
+local orcs = @(_n) array(_n).map(@(_) ::Tales.unit("OrcYoung", "enemies/orc_young", 2));
 local dead = @(_n) array(_n).map(@(_) ::Tales.unit("SkeletonLight", "enemies/skeleton_light", 2));
 
 // Raises the tiles we start on, or none, over the rest
@@ -140,6 +141,19 @@ test("a thrower doesn't walk ahead for a throw of the next turn", {needs = ["map
             ::Tales.killAll();
         }});
     t.eq(S.seen, 0, "tiles from his place after round 1");
+});
+
+test("waits for orcs in hills where it starts", {needs = ["map"]}, function (t) {
+    yield given(t, orcs(3), {land = "tactical.hills"});
+    t.eq([S.order.active, S.order.stays], [true, true], "the order is given, to stay");
+});
+
+test("doesn't wait for orcs whose goblins shoot more", {needs = ["map"]}, function (t) {
+    local foes = orcs(3);
+    foes.extend(array(2).map(@(_)
+        ::Tales.unit("GoblinAmbusher", "enemies/goblin_ambusher", 2)));
+    yield given(t, foes);
+    t.eq(S.order.active, false, "the order is given");
 });
 
 test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (t) {

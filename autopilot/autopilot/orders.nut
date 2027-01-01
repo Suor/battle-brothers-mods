@@ -16,7 +16,7 @@ local Level = ["tactical.plains" "tactical.swamp" "tactical.steppe" "tactical.tu
         skeleton = {form = "line", patience = 2, outshot = false, land = null}
         bandit = {form = "stay", patience = 0, outshot = true,
             land = Level}
-        orc = null
+        orc = {form = "stay", patience = 2, outshot = false, land = null}
     } : {}
     Back = 2              // tiles to fall back
     Radius = 2            // how far from there to look for a better place
@@ -25,8 +25,8 @@ local Level = ["tactical.plains" "tactical.swamp" "tactical.steppe" "tactical.tu
     Step = 1              // how far they go from there for a blow
     Spear = true          // they raise a spearwall while waiting
 }
-// Kinds with no class of their own, by what its classes' names hold
-local Kinds = {orc = "orc_", bandit = "bandit_"};
+// Kinds with no class of their own, by how its classes' names begin: rf_zombie_orc_* aren't orcs
+local Kinds = {orc = ["orc_"], bandit = ["bandit_" "rf_bandit_"]};
 
 // In tiles, neighbours are 1 apart. Tile.Pos won't do: it is flattened and moved by the level
 local function pos(_tile) {
@@ -142,7 +142,8 @@ local function rowFor(_foes) {
     local land = ::Tactical.State.getStrategicProperties().TerrainTemplate;
     foreach (kind, row in ::Autopilot.Orders.Against) {
         if (row == null || row.land != null && row.land.find(land) == null) continue;
-        local isOne = kind in Kinds ? @(_, f) f.ClassName.find(Kinds[kind]) != null
+        local isOne = kind in Kinds
+            ? @(_, f) ::std.Array.any(Kinds[kind], @(name) f.ClassName.find(name) == 0)
             : @(_, f) ::std.Util.isKindOf(f, kind);
         if (_foes.filter(isOne).len() * 2 > _foes.len()) return row;
     }
