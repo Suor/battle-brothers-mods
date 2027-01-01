@@ -78,7 +78,7 @@ CONTRACTS = {"BanditRaiders": 100, "BanditBoss": 110, "BanditCamp": 110, "Bandit
              "NomadRaiders": 110, "Zombies": 100, "ZombiesAndGhosts": 100, "Necromancer": 115,
              "UndeadArmy": 120, "Vampires": 80, "Ghouls": 110, "Unhold": 100, "Direwolves": 110,
              "Alps": 100, "Noble": 120}
-HARD = 1.33  # resources of hard battles to those of even ones
+HARD = 1.08  # resources of hard battles to those of even ones
 SKULLS = {(0.7, 0.85): 30, (0.95, 1.05): 50, (1.15, 1.35): 20}
 # "Follow the Tracks" of the first days, 7 thugs, by our men and the day we have so many. Expert
 # players lose it with 4 men and win with 6

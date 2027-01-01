@@ -34,8 +34,8 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
 - `--own`: parties as strong as the game makes them, any, not even ones: for the start company, and
   for grown ones by `--kinds` what contracts of 1-3 skulls have against twelve of these levels on
   Expert. Most are won, so they are judged by the cost.
-- `--hard`: even battles with foes a third stronger. Few are won, they are judged by the margin and
-  the risk.
+- `--hard`: even battles with foes 1.08 times as strong, the base wins some 3 of 10. They are judged
+  by the margin and the risk.
   `--own --kinds thugs`: 7 thugs against 4, 6 and 8 of ours, where Expert players' results are
   known, `../_docs/autopilot_ai/experts_early.md`.
 
