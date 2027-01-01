@@ -70,6 +70,15 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
   33 %, 61 with Nine Lives, 89 with Survivor, 0 after a fatality. Risk is chances to be struck down,
   or killed for good, summed over all blows, those missed too. On the average it is the number of
   these with less luck in it. Battles cut as too long have none.
+- **Meant and done**, `intent.nut`: of walks to strike, shoot or play, of waits for foes, steps to
+  safety and places of an order, how many a fight and how many came true by the end of his next
+  turn, why others didn't. Then what is foolish by itself: there and back with nothing done between,
+  a turn ended idle with a foe in reach. Counted from the behaviors picked, so for older versions of
+  Autopilot New too; why an order is off it says itself, `order.off`. An order that ended by its own
+  rule before the lines met is told apart from one not kept.
+- **UNFOLLOWED** beside a verdict: the arm did what it is about in too small a part, so its "no use"
+  tells nothing of the idea. At best it may save what it saved at best divided by that part, over
+  half a man: a rough guess, as if the gain grew with the share. Under 2/3 done is told in any case.
 - Then the same by conditions: who attacked, day or level, party, kind, landscape. They tell where
   to switch a move on, but rows are many and one in 20 is off zero by chance (those of under 8
   battles get no mark): check such a one on battles of its own, `--kinds`, `--levels`, `--land`,
@@ -86,6 +95,8 @@ by blocks in `mods/_sim/_work/`, one for all worktrees.
 
 `event|round|id|column,row,height|nearest foe,foes beside,hitpoints %,armor %,AP|more`
 
+- `meant`: an intention come to its end: kind, `done` or why not, the round it began, tiles walked
+  there and back;
 - `man`: side (`ours`, `ally` as a dog let loose, `foe`), class, name, main and off hand, as the
   battle starts or as he comes into it;
 - `start`, `end` of a turn, `wait`, `flee`, `rally`; `end` says `holds` when his side defends;

@@ -207,7 +207,8 @@ def nuts(env=None, check=False):
     dir = lambda n: HERE / "men" / ("check" if check and n in men[1:4] else "")
     all = [PINS / "helpers.nut", *(dir(n) / f"{n}.nut" for n in men),
            HERE / "battle.nut", HERE / "measure.nut",
-           *(HERE / f"men/seconds/{n}.nut" for n in ("sergeant", "bard"))]
+           *(HERE / f"men/seconds/{n}.nut" for n in ("sergeant", "bard")),
+           HERE / "intent.nut"]
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
 
@@ -505,9 +506,20 @@ def collect(out, arms, env):
                          "size": int(f[13]), "risk": [float(x) for x in f[14].split(",")],
                          "cost": [int(x) for x in f[15].split(",") if x], "down": int(f[16]),
                          "lives": [float(x) for x in f[17].split(",") if x],
-                         "error": errors[0] if errors else f[18], "date": now,
+                         "meant": meant(f[18]),
+                         "error": errors[0] if errors else f[19], "date": now,
                          "commit": arm.commit})
     return rows
+
+
+def meant(cell):
+    """{kind: [meant, done, {why not: times}]}, see intent.nut"""
+    ret = {}
+    for c in filter(None, cell.split(";")):
+        kind, n, done, why = c.split(":")
+        why = dict(w.rsplit("=", 1) for w in why.split(",") if w)
+        ret[kind] = [int(n), int(done), {w: int(x) for w, x in why.items()}]
+    return ret
 
 
 def fight(todo, pins, env, jobs, trace=None, where="engine"):
@@ -714,6 +726,81 @@ def costs(name, pairs):
     return " | ".join(out)
 
 
+# Counts of what is foolish by itself: nothing was meant, so there's no share
+FOOLISH = {"back": "there and back", "back later": "there, back the next turn",
+           "no blow": "idle with a blow", "no shot": "idle with a shot"}
+
+
+def intentions(rows):
+    """{kind: [meant, done, {why not: times}]} of fights together, those with no cell are skipped"""
+    ret = {}
+    for r in rows:
+        for kind, (n, done, why) in r.get("meant", {}).items():
+            t = ret.setdefault(kind, [0, 0, collections.Counter()])
+            t[0] += n
+            t[1] += done
+            t[2].update(why)
+    return ret
+
+
+def show_meant(name, rows):
+    rows = [r for r in rows if r.get("meant")]
+    if not rows:
+        return print(f"{name}: not recorded")
+    told = intentions(rows)
+    print(f"{name}, {len(rows)} fights")
+    for kind, (n, done, why) in sorted(told.items(), key=lambda x: (x[0] in FOOLISH, -x[1][0])):
+        if kind == "turns":
+            continue
+        share = "" if kind in FOOLISH else f"{100 * done / n:4.0f} %"
+        why = ", ".join(f"{w} {100 * x / n:.0f} %" for w, x in why.most_common(5))
+        print(f"  {FOOLISH.get(kind, kind):26}{n / len(rows):6.2f} {share:6} {why}")
+
+
+DONE = 2 / 3  # orders that held had 94 % and more within a tile, those known broken 53 % at most
+ENDED = 1 / 3  # orders off before the lines met
+ENOUGH = 20  # intentions to tell a share by
+
+
+def unfollowed(arm, base, pairs):
+    """What to say of an arm whose AI didn't do as it meant. Told by kinds the arm changed"""
+    mine, old = (intentions([r for p in pairs for r in p[i]]) for i in (1, 2))
+    fights = [sum(bool(r.get("meant")) for p in pairs for r in p[i]) for i in (1, 2)]
+    if not all(fights):
+        return []
+    out = []
+    share = lambda t: t[1] / t[0]
+    n, held, why = mine.get("order", (0, 0, {}))
+    if n >= ENOUGH / 2 and held / n < 1 - ENDED:
+        out.append(f"{arm.name}: the order ended by itself before the lines met in "
+                   f"{100 * (1 - held / n):.0f} % of battles, look at its condition first: "
+                   + ", ".join(f"{w} {x}" for w, x in why.most_common(3)))
+    told = []
+    for kind, t in mine.items():
+        if kind in FOOLISH or kind in ("turns", "order", "on tile") or t[0] < ENOUGH:
+            continue
+        was = old.get(kind)
+        # Of more or fewer of these, or done less often: that's what the arm is about
+        if not was or abs(t[0] / fights[0] - was[0] / fights[1]) > 0.1 * was[0] / fights[1] \
+                or share(t) < share(was) - 0.1:
+            told.append((share(t), share(t) / share(was) if was and was[1] else share(t), kind, t))
+    for s, _, kind, (n, _, why) in sorted(told, key=lambda x: x[0]):
+        if s < DONE:
+            out.append(f"{arm.name}: {kind} done in {100 * s:.0f} % only: "
+                       + ", ".join(f"{w} {100 * x / n:.0f} %" for w, x in why.most_common(3)))
+    if not told:
+        return out
+    m, e = differ(pairs, fallen)
+    _, part, kind, _ = min(told, key=lambda x: x[1])
+    best = (e - m) / part if part else math.inf
+    # Done nearly as often as in the base, it's the move that gave nothing
+    if part < 0.9 and e - m < SAVED <= best:
+        out.append(f"{arm.name}: UNFOLLOWED, not NO: {kind} done by {100 * part:.0f} % saves "
+                   f"{e - m:.2f} men at best, done by all maybe {best:.2f}, a rough guess: as if "
+                   "the gain grew with the share")
+    return out
+
+
 # What a move may be switched by, each a block of rows
 CONDITIONS = [
     lambda b: {"ours": "we attack", "theirs": "they attack"}[b["by"]],
@@ -756,6 +843,16 @@ def table(arms, battles, results):
         print("\n".join(line(*row) for row in rows))
         print("\nA battle's cost: " + " | ".join(name for name, _ in COSTS))
         print("\n".join(costs(*row) for row in rows))
+    by = {b["id"] for b in battles}
+    print("\nMeant and done, a fight")
+    for a in arms:
+        fought = {}
+        for of in results.values():
+            fought = {**of[a.key], **fought}
+        show_meant(a.name, [r for (i, rep), r in fought.items() if i in by and rep < SCREEN_REP])
+    for a in others:
+        for warning in unfollowed(a, base, compared(a, base, battles, results)):
+            print("!", warning)
 
 
 # ---- series
@@ -835,6 +932,8 @@ def run(arms, bank, a, pins, env):
         pairs = compared(x, base, battles, results)
         if x.name not in stopped and len(pairs) > 1:
             stopped[x.name] = lacking(pairs)
+        for warning in unfollowed(x, base, pairs) if x.name in stopped else ():
+            stopped[x.name] += "; " + warning.removeprefix(f"{x.name}: ")
     for name, why in stopped.items():
         print(f"\n{name}: {why}")
     if a.log:
