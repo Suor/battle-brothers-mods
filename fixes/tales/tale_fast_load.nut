@@ -40,3 +40,25 @@ test("and need no update more", function (t) {
     foreach (man in men()) man.getSkills().update();
     t.eq(men().map(numbers), was);
 });
+
+test("men of a load broken by an error are updated after it", function (t) {
+    local load = ::World.load, man = null, was = null, mid = null;
+    ::World.load = function (_name) {
+        man = ::World.getTemporaryRoster().create("scripts/entity/tactical/player");
+        was = man.getCurrentProperties().MeleeSkill;
+        man.getBaseProperties().MeleeSkill = 77;
+        man.getSkills().update();
+        mid = man.getCurrentProperties().MeleeSkill;
+        throw "broken";
+    }
+    ::World.State.m.CampaignLoadTime = -10.0;
+    local error = null;
+    try { ::World.State.loadCampaign("men"); } catch (e) { error = e; }
+    ::World.load = load;
+    t.eq(error, "broken");
+    t.eq(mid, was, "put off while loading");
+
+    yield t.frames(1);
+    man.getSkills().update();
+    t.eq(man.getCurrentProperties().MeleeSkill, 77);
+});
