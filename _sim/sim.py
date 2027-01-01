@@ -275,7 +275,8 @@ def strengths(rows):
                 p = 1 / (1 + math.exp(-SLOPE * (sum(w[f] for f in fs) - x)))
                 g += SLOPE * (y - p)
                 h += SLOPE ** 2 * p * (1 - p)
-            w[k] += g / h
+            # A whole step overshoots where wins are all but certain, each next one further
+            w[k] += max(-0.2, min(0.2, g / h))
     return w
 
 
