@@ -39,10 +39,15 @@
             local into = [];
             ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[list], _b.res,
                 faction);
-            if (!("with" in _b)) return into;
-            foreach (u in into) if (u.Script.find(_b["with"]) != null) return into;
+            local has = function (_who) {
+                foreach (u in into) if (u.Script.find(_who) != null) return true;
+                return false;
+            };
+            if ("with" in _b && !has(_b["with"])) continue;
+            if ("without" in _b && has(_b["without"])) continue;
+            return into;
         }
-        throw "no " + _b["with"] + " in " + _b.party + " of " + _b.res;
+        throw "no such party: " + _b.id + " of " + _b.res;
     },
     // Knobs are paths from the root: "Autopilot.HoldRounds" = 0
     function setKnobs(_knobs) {

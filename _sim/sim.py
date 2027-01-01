@@ -51,7 +51,9 @@ KINDS = {
     "wolves": {"Direwolves": (370, 510, 650)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
+WITHOUT = {"goblins": "goblin_shaman"}
 LANDS = ["plains", "forest", "hills", "swamp"]
+LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"]}
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
 levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else
@@ -281,7 +283,7 @@ class Bank:
     def __init__(self, a):
         self.args, self.men = a, men_of(nuts(check=a.check))
         self.path = WORK / f"bank-{self.men}.jsonl"
-        self.kinds, self.lands = a.kinds.split(","), a.land.split(",")
+        self.kinds = a.kinds.split(",")
         self.levels = [int(l) for l in a.levels.split(",")] if a.levels else LEVELS + DAYS
         self.parties = a.party.split(",") if getattr(a, "party", None) else None
         self.part = "own" if a.own else "check" if a.check else "tune"
@@ -301,10 +303,14 @@ class Bank:
             self.read()
             yield
 
+    def lands(self, kind):
+        all = LANDS_OF.get(kind, LANDS)
+        return [l for l in all if l in self.args.land.split(",")] if self.args.land else all
+
     def suits(self, b):
         """Whether it's one of those asked for, of any kind"""
-        return (b["part"] == self.part and b["land"] in self.lands and b["level"] in self.levels
-                and (not self.parties or b["party"] in self.parties))
+        return (b["part"] == self.part and b["land"] in self.lands(b["kind"])
+                and b["level"] in self.levels and (not self.parties or b["party"] in self.parties))
 
     def even(self, n=None):
         """The first n even battles of each kind, by each side alike, all kinds in turn."""
@@ -342,11 +348,13 @@ class Bank:
             b = {"id": f"{self.part}-{kind}-{by}-{i}", "part": self.part, "kind": kind, "by": by,
                  "party": rnd.choice([p for p in KINDS.get(kind, "?")
                                       if not self.parties or p in self.parties]),
-                 "land": rnd.choice(self.lands),
+                 "land": rnd.choice(self.lands(kind)),
                  "level": rnd.choice([l for l in levels_of(kind) if l in self.levels]),
                  "company": rnd.randrange(COMPANIES), "seed": rnd.randrange(10 ** 6, 10 ** 9)}
             if kind in WITH:
                 b["with"] = WITH[kind]
+            if kind in WITHOUT:
+                b["without"] = WITHOUT[kind]
             if kind == "thugs":
                 men, day = THUGS[i % len(THUGS)]
                 b.update(party="Thugs", res=7, men=men, level=day, even=True)
@@ -794,7 +802,7 @@ def main():
     ap.add_argument("arms", nargs="*")
     ap.add_argument("-n", type=int, default=16, help="even battles a kind")
     ap.add_argument("--kinds", default="start,bandits", help="of " + ", ".join(KINDS) + ", or all")
-    ap.add_argument("--land", default=",".join(LANDS))
+    ap.add_argument("--land", help=f"of {LANDS}, of nomads {LANDS_OF['nomads']}")
     ap.add_argument("--levels", help=f"of {LEVELS}, days {DAYS} for a start company")
     ap.add_argument("--party", help="of a kind's ones in KINDS, all by default")
     ap.add_argument("--reps", type=int, default=1, help="fights of a battle, other rolls each")
