@@ -23,8 +23,8 @@ RESULTS, PINS = WORK / "results.jsonl", WORK / "pins"
 # {version: [older ones]} whose fights are as good, though a few go other ways
 LIKE = PINS / "like.json"
 LOG = MODS / "_docs" / "autopilot_ai" / "log.md"
-SLOTS = MODS / "_docs" / "autopilot_ai" / "slot.py"
-X1 = SLOTS.with_name("x1.py")
+SLOTS = BBM / "tools" / "slots.py"
+X1 = LOG.with_name("x1.py")
 REFORGED = "mod_reforged==0.10.0 mod_reforged_assets==0.1.5"
 
 # Resources for a half of wins at LEVELS or DAYS, only a start for strengths(): levels 11 and 15 are
@@ -49,14 +49,18 @@ KINDS = {
     "vampires": {"Vampires": (310, 430, 575)},
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
     "wolves": {"Direwolves": (370, 510, 650)},
+    "alps": {"Alps": (330, 460, 615)},
+    "nobles": {"Noble": (300, 420, 560)},
+    "crowd": {"Zombies": (645,), "GoblinRaiders": (615,)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
 WITHOUT = {"goblins": "goblin_shaman"}
+MANY = {"crowd": 30}  # foes at least, the game has so many at the last level alone
 LANDS = ["plains", "forest", "hills", "swamp"]
 LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"]}
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
-levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else
+levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else LEVELS[-1:] if kind in MANY else
                           LEVELS if kind in KINDS and kind != "start" else DAYS)
 COMPANIES = 14
 SIDES = ["ours", "theirs"]  # who came on whom on the world map
@@ -128,7 +132,7 @@ def runner():
                          capture_output=True, check=True)
     with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as t:
         t.extractall(tmp, filter="data")
-    # slot.py knows launches by this dir's name
+    # slots.py knows launches by this dir's name
     for f, to in [(bin, "release"), (engine / "bb-engine/src/harness.rs", "src/bb-engine/src"),
                   (engine / "bb-engine/tests/testdata/scripted_player.nut",
                    "src/bb-engine/tests/testdata")]:
@@ -275,7 +279,8 @@ def strengths(rows):
                 p = 1 / (1 + math.exp(-SLOPE * (sum(w[f] for f in fs) - x)))
                 g += SLOPE * (y - p)
                 h += SLOPE ** 2 * p * (1 - p)
-            w[k] += g / h
+            # A whole step overshoots where wins are all but certain, each next one further
+            w[k] += max(-0.2, min(0.2, g / h))
     return w
 
 
@@ -367,6 +372,8 @@ class Bank:
                 b["with"] = WITH[kind]
             if kind in WITHOUT:
                 b["without"] = WITHOUT[kind]
+            if kind in MANY:
+                b["many"] = MANY[kind]
             if kind == "thugs":
                 men, day = THUGS[i % len(THUGS)]
                 b.update(party="Thugs", res=7, men=men, level=day, even=True)
@@ -503,7 +510,7 @@ def fight(todo, pins, env, jobs, trace=None, where="engine"):
                       for b in bs))
     with open(dir / "out.txt", "w") as out:
         want = jobs if jobs in ("short", "x1") or int(jobs) <= 4 else f"4-{jobs}"
-        # slot.py puts the number of threads it took in place of SLOTS
+        # slots.py puts the number of threads it took in place of SLOTS
         bbtales = [sys.executable, at / "bbtales.py", "--env", where, "-j", "SLOTS"]
         command = [sys.executable, SLOTS, want, "nice", "-n", "10", *bbtales,
                    "--timeout", "7200", "--no-cache", dir]
