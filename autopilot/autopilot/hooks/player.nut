@@ -82,6 +82,12 @@ local function isCareful(_bro, _allies) {
 }
 
 mod.hook("scripts/entity/tactical/player", function (q) {
+    // ai_gruesome_feast asks for it, a recruited nachzehrer keeps it in his background
+    q.getSize <- function () {
+        local background = getBackground();
+        return ::std.Util.isIn("getSize", background) ? background.getSize() : 1;
+    }
+
     q.enableAIControl <- function() {
         m._oldAgent <- getAIAgent();
         local mode = m._autopilot <- {ranged = false, throwing = false};

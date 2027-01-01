@@ -672,7 +672,10 @@ Autopilot), shared body `lib/ui_page_body.nut`; in jsdom under Node (`--env jsdo
   their behaviors is 1 as in vanilla's `schrat_agent`, `unhold_agent`.
   Test: `tale_nonhuman.nut`, "… on AI hits a lone foe".
 - Fixed 2026-12-22: a skill none of his behaviors lists brings those that do (`addSkillBehaviors`),
-  an Alp puts foes to sleep. A Ghoul gets his feast's one, not seen used in a battle.
+  an Alp puts foes to sleep. A Nachzehrer gets his feast's one.
+- Fixed 2027-01-01: that one hung each turn of a recruited Nachzehrer, "the index 'getSize' does not
+  exist", as his size is in his background. He feasts only where he stands: the recruit's skill is
+  usable only on a corpse, so the behavior never leads him to one.
   Tests: `tale_skill_behaviors.nut`, `tale_nonhuman.nut`.
 - The same fixed NgGH's Alp: with his Auto-Teleportation on he fades away when he or another alp is
   hit, by `ai_alp_teleport` of his agent, which AI control replaces. Test: `tale_nggh.nut`.
