@@ -14,13 +14,13 @@ local perkValue = ::Grow.perkValue;
     local name = _id.slice(5);
     return name in _r.wants ? _r.wants[name] : perkValue(_id, _r, _weapon);
 };
-// The best for the role of the first three who can learn it
+// The best for the role of the first ::Grow.Hires who can learn it
 ::Grow.recruit <- function (_role, _place) {
     local r = ::Grow.Roles[_role], roster = ::World.getPlayerRoster(), best = null, top = null;
     foreach (b in clone roster.getAll()) roster.remove(b);
     ::Math.seedRandom(::Grow.Company * 1009 + _place * 17 + 5);
     local seen = 0;
-    for (local fit = 0; fit < 3; seen++) {
+    for (local fit = 0; fit < ::Grow.Hires; seen++) {
         if (seen > 5000) throw "nobody can be a " + _role;
         local b = roster.create("scripts/entity/tactical/player"), score = 0.0;
         b.setStartValuesEx([r.hired[::Math.rand(0, r.hired.len() - 1)] + "_background"]);
@@ -32,9 +32,10 @@ local perkValue = ::Grow.perkValue;
         }
         fit++;
         foreach (j, a in ::Grow.Attributes) {
-            local mult = r.favor[j] == '+' ? 1.0 : r.favor[j] == '-' ? 0.1 : 0.4;
-            score += mult * (p[a] / [3.0, 3.0, 3.0, 4.0, 2.0, 3.0, 2.0, 3.0][j]
-                + 14 * b.getTalents()[j] * 0.12);
+            local mult = j == ::Grow.mainOf(_role) ? ::Grow.Main
+                : r.favor[j] == '+' ? 1.0 : r.favor[j] == '-' ? 0.1 : 0.4;
+            score += mult * (p[a] + 7.0 * b.getTalents()[j])
+                / (j == ::Grow.mainOf(_role) ? 2.0 : [3.0, 3.0, 3.0, 4.0, 2.0, 3.0, 2.0, 3.0][j]);
         }
         if (best == null || score > top) {
             if (best != null) roster.remove(best);

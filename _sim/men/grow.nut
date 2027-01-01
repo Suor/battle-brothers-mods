@@ -10,17 +10,23 @@
     nimble = {favor = "+00-+-+-", arms = "One", shield = true}
     dodge = {favor = "000++-+-", arms = "One"}
     back = {favor = "+00-+-0-", arms = "Pole"}
-    bow = {favor = "+00--+0+", arms = "Bow", hands = "Shooters"}
-    xbow = {favor = "+00--+0+", arms = "Xbow", hands = "Shooters"}
-    thrower = {favor = "000-++0-", arms = "Throw"}
+    bow = {favor = "+00--+00", arms = "Bow", hands = "Shooters"}
+    xbow = {favor = "+00--+00", arms = "Xbow", hands = "Shooters"}
+    thrower = {favor = "+00-++0-", arms = "Throw"}
 };
+// The best of Hires is taken, his main skill counts for Main others. A point of it is worth the
+// same be it melee or ranged, though the latter grows faster
+::Grow.Hires <- 8;
+::Grow.Main <- 3.0;
+::Grow.mainOf <- @(_role) ["bow", "xbow", "thrower"].find(_role) != null ? 5
+    : _role == "sergeant" ? 1 : 4;
 ::Grow.Hands <- ["sellsword", "farmhand", "militia", "squire", "brawler", "retired_soldier", "caravan_hand",
     "lumberjack", "wildman", "bastard", "raider", "mason", "butcher", "miner", "hunter"];
 ::Grow.Shooters <- ["hunter", "poacher", "bowyer", "witchhunter", "militia", "beast_hunter", "sellsword"];
 local good = {
     ["colossus"] = 2.5, ["gifted"] = 2.5, ["underdog"] = 2, ["killing_frenzy"] = 2, ["berserk"] = 2.5,
     ["fast_adaption"] = 1.5, ["pathfinder"] = 1.2, ["indomitable"] = 1.5, ["backstabber"] = 1.2, ["crippling_strikes"] = 1,
-    ["fortified_mind"] = 1.2, ["steel_brow"] = 1, ["nine_lives"] = 1, ["hold_out"] = 0.8, ["overwhelm"] = 1.8,
+    ["fortified_mind"] = 1.2, ["steel_brow"] = 1, ["nine_lives"] = 2.3, ["hold_out"] = 0.8, ["overwhelm"] = 1.8,
     ["rf_survival_instinct"] = 1.5, ["rf_vigilant"] = 1, ["rf_fresh_and_furious"] = 1.5, ["battle_flow"] = 1.5, ["rf_double_strike"] = 1.5,
     ["rf_battle_fervor"] = 1.2, ["rf_vanquisher"] = 1, ["rf_small_target"] = 1, ["head_hunter"] = 1, ["coup_de_grace"] = 1
 };
@@ -29,7 +35,7 @@ local light = {["nimble"] = 3.5, ["dodge"] = 2.5, ["relentless"] = 1.5, ["rf_poi
 local shield = {["shield_expert"] = 2.5, ["rf_phalanx"] = 1.5, ["rf_exploit_opening"] = 1, ["rf_rebuke"] = 1, ["rf_line_breaker"] = 1};
 local free = {["duelist"] = 2.5};
 local thrown = {["rf_hybridization"] = 3, ["bullseye"] = 1, ["quick_hands"] = 1};
-local shoots = {["bullseye"] = 2.5, ["rf_target_practice"] = 1.5, ["rf_eyes_up"] = 1.5, ["rf_marksmanship"] = 2, ["overwhelm"] = 2};
+local shoots = {["bullseye"] = 2.5, ["rf_target_practice"] = 1.5, ["rf_marksmanship"] = 2, ["overwhelm"] = 2};
 
 ::Grow.perkValue <- function (_id, _r, _weapon) {
     local name = _id.slice(5), ret = name in good ? good[name] : 0.3;
@@ -86,9 +92,9 @@ local Typical = [3.0, 3.0, 3.0, 4.0, 2.0, 3.0, 2.0, 3.0];  // middle rolls
     local r = ::Grow.Roles[_role], roster = ::World.getPlayerRoster(), best = null, top = null, bw = null;
     foreach (b in clone roster.getAll()) roster.remove(b);
     ::Math.seedRandom(::Grow.Company * 1009 + _place * 17 + 3);
-    for (local i = 0; i < 40; i++) {
+    for (local i = 0; i < 200; i++) {
         local b = roster.create("scripts/entity/tactical/player");
-        local from = ::Grow["hands" in r ? r.hands : "Hands"];
+        local from = ::Grow[::Grow.mainOf(_role) == 5 ? "Shooters" : "Hands"];
         b.setStartValuesEx([from[::Math.rand(0, from.len() - 1)] + "_background"]);
         local w = null, options = [];
         {
@@ -97,21 +103,23 @@ local Typical = [3.0, 3.0, 3.0, 4.0, 2.0, 3.0, 2.0, 3.0];  // middle rolls
             else all.push({Pole = "polearm", Throw = "throwing", Bow = "bow", Xbow = "crossbow"}[r.arms]);
             all.sort(@(a, b) a <=> b);
             foreach (k in all) if (b.getPerkTree().hasPerk("perk.mastery." + k)) options.push(k);
-            if (options.len() == 0 && i < 36) { roster.remove(b); continue; }
+            if (options.len() == 0 && i < 196) { roster.remove(b); continue; }
             w = options.len() ? options[::Math.rand(0, options.len() - 1)] : all[0];
         }
         local p = b.getBaseProperties(), score = 0.0;
+        // A star is half a point a level more, for 14 levels
         foreach (j, a in Attributes) {
-            local mult = r.favor[j] == '+' ? 1.0 : r.favor[j] == '-' ? 0.1 : 0.4;
+            local mult = j == ::Grow.mainOf(_role) ? ::Grow.Main
+                : r.favor[j] == '+' ? 1.0 : r.favor[j] == '-' ? 0.1 : 0.4;
             local star = b.getTalents()[j];
-            score += mult * (p[a] / Typical[j] + 14 * star * 0.12);
+            score += mult * (p[a] + 7.0 * star) / (j == ::Grow.mainOf(_role) ? 2.0 : Typical[j]);
         }
         if (best == null || score > top) {
             if (best != null) roster.remove(best);
             best = b; top = score; bw = w;
         } else roster.remove(b);
         ::Grow.Seen <- "Seen" in ::Grow ? ::Grow.Seen + 1 : 1;
-        if (++::Grow.Fit >= 3) break;
+        if (++::Grow.Fit >= ::Grow.Hires) break;
     }
     return {b = best, w = bw};
 };

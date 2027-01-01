@@ -99,16 +99,18 @@
                 b.getItems().addToBag(::new("scripts/items/weapons/battle_whip"));
         }
     },
-    // Who of ::Seconds a grown company has in place of its second polearm: "sergeant", "bard"
+    // Who of ::Seconds a grown company has in place of its second polearm: "sergeant", "bard" or
+    // "none". By default a sergeant from level 11 on
     Second = "", Hands = {sergeant = ["tools/player_banner"],
         bard = ["weapons/lute", "+weapons/arming_sword"]},
     function second(_b) {
         local n = [7, 11, 15].find(_b.level);
-        if (this.Second == "" || n == null) return;
+        local who = this.Second != "" ? this.Second : _b.level >= 11 ? "sergeant" : "none";
+        if (who == "none" || n == null) return;
         local c = _b.company % ::Men.len(), aside = _b.part == "check" ? ::Men.len() : 0;
-        local man = ::Seconds[this.Second][c + aside][n], worn = ::Grow.Worn.light[n];
+        local man = ::Seconds[who][c + aside][n], worn = ::Grow.Worn.light[n];
         man.items <- ["armor/" + worn[0], "helmets/" + worn[1]];
-        man.items.extend(this.Hands[this.Second]);
+        man.items.extend(this.Hands[who]);
         ::Men[c][n].back12 = ::Trees[c + "|back12"] = man;
     },
     // Another make-up of a grown company, a letter is big for the first: S 4 shooters or 2,
