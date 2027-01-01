@@ -297,6 +297,7 @@ class Bank:
         self.parties = a.party.split(",") if getattr(a, "party", None) else None
         self.part = "own" if a.own else "check" if a.check else "tune"
         self.skip = set(Path(a.skip).read_text().split()) if getattr(a, "skip", None) else set()
+        self.only = Path(a.only).read_text().split() if getattr(a, "only", None) else None
         self.read()
 
     def read(self):
@@ -323,6 +324,8 @@ class Bank:
 
     def even(self, n=None):
         """The first n even battles of each kind, by each side alike, all kinds in turn."""
+        if self.only:
+            return [self.all[id] for id in self.only]
         out = [[b for b in self.all.values()
                 if b.get("even") and self.suits(b) and (b["kind"], b["by"]) == (k, by)
                 and b["id"] not in self.skip][:share(n, k)]
@@ -757,7 +760,7 @@ def mixed(battles, w):
 
 def run(arms, bank, a, pins, env):
     base, *others = arms
-    if len(bank.even(a.n)) < a.n * len(bank.kinds):
+    if not bank.only and len(bank.even(a.n)) < a.n * len(bank.kinds):
         bank.calibrate(base, a.n, pins, env, a.j)
     battles, stopped = mixed(bank.even(a.n), strengths(bank.fought())), {}
     for look in range(1, LOOKS + 1):
@@ -822,6 +825,7 @@ def main():
                     help="the battles kept aside: the verdict on what was tuned on the usual ones")
     ap.add_argument("--skip", metavar="FILE",
                     help="battles to leave out, their ids: a verdict is told by those not seen yet")
+    ap.add_argument("--only", metavar="FILE", help="just these battles, their ids")
     ap.add_argument("--own", action="store_true",
                     help="a start company against parties as strong as the game makes them")
     ap.add_argument("--full", action="store_true", help="don't stop early")
