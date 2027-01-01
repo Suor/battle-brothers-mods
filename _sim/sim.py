@@ -49,14 +49,18 @@ KINDS = {
     "vampires": {"Vampires": (310, 430, 575)},
     "beasts": {"Ghouls": (370, 510, 590), "Unhold": (440, 610, 800)},
     "wolves": {"Direwolves": (370, 510, 650)},
+    "alps": {"Alps": (330, 460, 615)},
+    "nobles": {"Noble": (300, 420, 560)},
+    "crowd": {"Zombies": (645,), "GoblinRaiders": (615,)},
 }
 WITH = {"shaman": "goblin_shaman"}  # whom a party of the kind is rolled till it has
 WITHOUT = {"goblins": "goblin_shaman"}
+MANY = {"crowd": 30}  # foes at least, the game has so many at the last level alone
 LANDS = ["plains", "forest", "hills", "swamp"]
 LANDS_OF = {"nomads": ["desert", "steppe", "hills_desert"]}
 LEVELS = [7, 11, 15]
 DAYS = [3, 10, 20, 40]  # what stands for a level of a start company
-levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else
+levels_of = lambda kind: (LEVELS + DAYS if kind == "camp" else LEVELS[-1:] if kind in MANY else
                           LEVELS if kind in KINDS and kind != "start" else DAYS)
 COMPANIES = 14
 SIDES = ["ours", "theirs"]  # who came on whom on the world map
@@ -368,6 +372,8 @@ class Bank:
                 b["with"] = WITH[kind]
             if kind in WITHOUT:
                 b["without"] = WITHOUT[kind]
+            if kind in MANY:
+                b["many"] = MANY[kind]
             if kind == "thugs":
                 men, day = THUGS[i % len(THUGS)]
                 b.update(party="Thugs", res=7, men=men, level=day, even=True)

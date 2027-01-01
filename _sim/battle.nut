@@ -10,7 +10,7 @@
         Vampires = "Undead", RF_DraugrBarrows = "Undead", Direwolves = "Beasts", Unhold = "Beasts",
         Spiders = "Beasts", Ghouls = "Beasts", Alps = "Beasts", Schrats = "Beasts",
         NomadRaiders = "OrientalBandits", BanditCamp = "Bandits", BanditRuins = "Bandits",
-        BanditHideout = "Bandits"},
+        BanditHideout = "Bandits", Noble = "NobleHouse"},
     // As bandits' lairs of the world map have it: what is built there, its walls
     Camps = {
         BanditCamp = [["tactical.human_camp", null], "Palisade"],
@@ -34,7 +34,9 @@
         local type = ::Const.FactionType[this.Factions[_b.party]];
         // Who sits in any lair in the contract to drive brigands away
         local list = _b.party in this.Camps ? "BanditDefenders" : _b.party;
-        local faction = ::World.FactionManager.getFactionOfType(type).getID();
+        local owner = ::World.FactionManager.getFactionOfType(type), faction = owner.getID();
+        // Nobles are friends of a new company
+        if (_b.party == "Noble") owner.setIsTemporaryEnemy(true);
         for (local i = 0; i < 100; i++) {
             local into = [];
             ::Const.World.Common.addUnitsToCombat(into, ::Const.World.Spawn[list], _b.res,
@@ -45,6 +47,7 @@
             };
             if ("with" in _b && !has(_b["with"])) continue;
             if ("without" in _b && has(_b["without"])) continue;
+            if ("many" in _b && into.len() < _b.many) continue;
             return into;
         }
         throw "no such party: " + _b.id + " of " + _b.res;
@@ -157,8 +160,8 @@
         return (_b.getHitpointsMax() + 0.25 * _b.getArmorMax(P.Head)
             + 0.75 * _b.getArmorMax(P.Body)) / ::Math.maxf(5, ::Math.minf(95, chance));
     },
-    function placeTough() {
-        if (this.Mix == "") return;
+    function placeTough(_b) {
+        if (this.Mix == "" || [7, 11, 15].find(_b.level) == null) return;
         local front = ::World.getPlayerRoster().getAll()
             .filter(@(_, b) b.getPlaceInFormation() < 9);
         local from = (9 - front.len()) / 2, tough = clone front;
@@ -210,7 +213,7 @@
         this.second(_b);
         this.mix(_b);
         ::SimMen.company(_b);
-        this.placeTough();
+        this.placeTough(_b);
         this.Deaths = [];
         foreach (b in ::World.getPlayerRoster().getAll()) this.watch(b);
         local units = this.party(_b);
