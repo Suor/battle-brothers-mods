@@ -73,6 +73,19 @@
             }
             return attacked.call(this, _attacker);
         };
+        local hurt = _e.onDamageReceived;
+        _e.onDamageReceived <- function (_attacker, _skill, _hitInfo) {
+            T.meet(this);
+            local P = ::Const.BodyPart, at = this.isPlacedOnMap() ? T.at(this.getTile()) : "";
+            local armor = @(_e) _e.getArmor(P.Head) + _e.getArmor(P.Body);
+            local hp = this.getHitpoints(), had = armor(this);
+            local ret = hurt.call(this, _attacker, _skill, _hitInfo);
+            local by = _attacker == null ? "-" : _attacker.getID();
+            T.line(["hurt", ::Time.getRound(), this.getID(), at, "", ::Tales.join(";", [
+                by, _skill == null ? "-" : _skill.ClassName,
+                hp - ::Math.max(0, this.getHitpoints()), had - armor(this)])]);
+            return ret;
+        };
         local check = _e.checkMorale, causes = ["onDamageReceived", "onOtherActorDeath",
             "onOtherActorFleeing", "onTurnStart", "onMovementFinish", "onNewTurn", "onUse",
             "onCombatStarted"];
@@ -121,6 +134,22 @@
             return before.call(this, _skill, _tile, _target, _forFree);
         };
     },
+    // Foes within the skill's range and what is in its way for each of them
+    function reach(_e, _id) {
+        local skill = _e.getSkills().getSkillByID(_id), my = _e.getTile(), ret = [];
+        if (skill == null) return ret;
+        foreach (all in ::Tactical.Entities.getAllInstances()) foreach (o in all) {
+            if (!o.isAlive() || !o.isPlacedOnMap() || o.isAlliedWith(_e)) continue;
+            local tile = o.getTile(), p = o.getCurrentProperties();
+            if (my.getDistanceTo(tile) > skill.getMaxRange()) continue;
+            ret.push(o.getID() + ":" + (!tile.IsVisibleForEntity ? "unseen"
+                : p.IsImmuneToKnockBackAndGrab ? "immune" : p.IsRooted ? "rooted"
+                : skill.getPulledToTile(my, tile) == null ? "no tile"
+                : !skill.isUsable() || !skill.isAffordable() ? "no AP"
+                : skill.isUsableOn(tile) ? "may" : "other"));
+        }
+        return ret;
+    },
     // What a beast of ours weighs each time it picks: scores, then skills it may use now, how many
     // foes each may be used on
     function think(_e) {
@@ -138,7 +167,8 @@
                 can.push(s.ClassName + "=" + n);
             }
             T.write("think", e, ::Tales.join(";", [::Tales.join(",", scores),
-                ::Tales.join(",", can), ::Math.round(100 * e.getFatiguePct())]));
+                ::Tales.join(",", can), ::Math.round(100 * e.getFatiguePct()),
+                ::Tales.join(",", T.reach(e, "actives.serpent_hook"))]));
             return pick.call(this);
         };
     },

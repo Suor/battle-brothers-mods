@@ -85,11 +85,13 @@ with 4 free. A stopped run goes on where it was if started again: fights are kep
 - `skill`, before it is used: its name and tile, then for an attack the target's id, melee or
   ranged and how many of its foes stand beside the target;
 - `roll`, for each one attacked: the skill, his id and the chance to hit him;
+- `hurt`, for each blow or wound that lands: who did it and by what, hitpoints and armor lost;
 - `morale`, for each check: what set it off, the change asked, morale before and after, the
   difficulty, his resolve, friends and foes beside him, the type of the check;
 - `death`: the killer's id and skill.
 - `think`, each time a beast of Accessory Companions picks what to do: scores of its behaviors, its
-  skills with how many foes each may be used on now, its fatigue in %.
+  skills with how many foes each may be used on now, its fatigue in %, foes a snake has in range of
+  its drag and what is in the way, `may` if nothing.
 
 `Sim.Beasts=3&Sim.Beast=Snake&Sim.BeastLevel=5` gives beasts to men behind, names are of AC's
 `TypeList`; an arm with `Sim.Beasts`, 0 too, has Accessory Companions at master.
