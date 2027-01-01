@@ -79,7 +79,8 @@ def install_all():
     others = sorted(p.parent.parent for p in mod.ROOT.glob("3rdparty/*/scripts/!mods_preload"))
     # Of several patched variants of a mod, as English and Russian, the installed one stays
     variants = {f"mod_{d.name.removeprefix('mod_')}_TMP.zip" for d in others}
-    siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console")]
+    siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console",
+                                       os.environ.get("AUTOPILOT", "autopilot"))]
     for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings, *others]:
         if not dir.exists():
             continue
@@ -124,7 +125,7 @@ def health():
     """load my last campaign with all the mods as install would leave them, the game isn't touched
 
     In both the engine and the original game. The mods are those of the data dir, ours built anew,
-    run in a worktree of mods/ from it.
+    run in a worktree of mods/ or Autopilot from it.
     HEALTH_FROM=<host> in .env takes the mods and the campaign from there by ssh.
     """
     HEALTH.mkdir(parents=True, exist_ok=True)
@@ -133,14 +134,17 @@ def health():
     data = HEALTH / "data"
     _fetch_played(data)
     shutil.rmtree(HEALTH / "replaced_mods", ignore_errors=True)
-    print(f"The mods are of {MODS}", flush=True)
+    autopilot = mod.DIR if mod.DIR.name.startswith("autopilot_wt_") else mod.ROOT / "autopilot"
+    of = f"{MODS} and {autopilot}"
+    print(f"The mods are of {of}", flush=True)
     # A build of another worktree may be newer than the files here
     built_of = HEALTH / "built_of"
-    same = built_of.exists() and built_of.read_text() == str(MODS)
+    same = built_of.exists() and built_of.read_text() == of
     built_of.unlink(missing_ok=True)
     run(sys.executable, mod.ROOT / "bb.py", "-d", MODS, "install", stdin=subprocess.DEVNULL,
-        env=os.environ | {"DATA_DIR": str(data)} | ({} if same else {"REBUILD": "1"}))
-    built_of.write_text(str(MODS))
+        env=os.environ | {"DATA_DIR": str(data), "AUTOPILOT": str(autopilot)}
+        | ({} if same else {"REBUILD": "1"}))
+    built_of.write_text(of)
     tale = [sys.executable, mod.ROOT / "bbtales/bbtales.py", "--data", data,
             SCRIPTS / "tale_health.nut", "--env"]
     print("Loading the campaign, the original game may take a couple of minutes")

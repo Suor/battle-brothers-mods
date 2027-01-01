@@ -31,7 +31,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 
 - `ai/tactical/behavior.nut`, `getFatigueScoreMult`: `fatigue / (max - current)` divides by zero at full fatigue.
   Vanilla's `getFatigueMax()` is a float (NaN, score 0, no error); a mod making it an integer turns it into a crash.
-- Shows as: Autopilot KB31 with Hardened (`autopilot/tales/BUGS.md`).
+- Shows as: Autopilot KB31 with Hardened (`../autopilot/tales/BUGS.md`).
 
 ## V4. Esc in a character screen popup closes the whole screen
 
@@ -51,9 +51,9 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - `ai/tactical/behaviors/ai_switchto_melee.nut:242` (`ai_switchto_ranged.nut:230` alike): drawing a two-hander from
   a full bag with a shield on, the check passes, the shield takes the freed slot and `addToBag(oldWeapon)` (`:257`)
   fails: the old weapon is gone. `ui/screens/character/character_screen.nut:1287` makes the same check.
-- Shows as: Autopilot KB37 (`autopilot/tales/BUGS.md`), enemies lose the weapon too.
-- Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`, only unlocked slots counted); test
-  `autopilot/tales/tale_bag_swap.nut`, KB37.
+- Shows as: Autopilot KB37 (`../autopilot/tales/BUGS.md`), enemies lose the weapon too.
+- Fixed: Autopilot New (`../autopilot/autopilot/fixes.nut`, only unlocked slots counted); test
+  `../autopilot/tales/tale_bag_swap.nut`, KB37.
 
 ## V6. A page polling a closed localhost port drops the battlefield's sounds — engine, seen under Proton
 
@@ -122,8 +122,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   for the enemy (`:352`). `:290`, `:720` count a fleeing ally as cover too, and `:85` waits for his turn.
 - Shows as: a polearm or banner bro idles behind a routed ally far from the fight, turn after turn. Seen on x1,
   2026-12-15, an autopiloted bannerman (Reforged).
-- Fixed: Autopilot (`autopilot/autopilot/better_behavior.nut`, a fleeing ally reads as reach 2 while the engage is
-  evaluated); test `autopilot/tales/tale_fleeing_front.nut`.
+- Fixed: Autopilot (`../autopilot/autopilot/better_behavior.nut`, a fleeing ally reads as reach 2 while the engage is
+  evaluated); test `../autopilot/tales/tale_fleeing_front.nut`.
 
 ## V13. A bro who dies of his own Wait is added to the turn bar twice
 
@@ -136,14 +136,14 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Worse in Autopilot before its fix: Verbose AI made an idle bro wait as a non-player one, his death skipped
   `World.getPlayerRoster().remove` (`entity/tactical/actor.nut:3511-3521`), the game kept the corpse on the map and
   the turn bar, and the battle hung on "Failed to query entity data" when his slot came up; test
-  `autopilot/tales/tale_edge.nut`, "verbose AI: a bro bleeding to death while idle …".
+  `../autopilot/tales/tale_edge.nut`, "verbose AI: a bro bleeding to death while idle …".
 - Such a dead bro left on the roster: `world_state.onCombatFinished` runs his `player.onCombatFinished`
   (`entity/tactical/player.nut:778-801`), which sets him alive and errors on his items (no actor), and a save counts him
   but writes no record of his native entity `die()` destroyed (`entity/tactical/actor.nut:3565`): the game can't load
   it, as after a `die()` of a live bro on the world map, while unhooking a bro's items alone saves fine. No Squirrel call
   tells a destroyed entity; kill() unhooks the items in the same branch as `die()`, the items' actor a `WeakTableRef`
   to null that compares `!= null`. Autopilot drops him by it at the battle's end and before a save
-  (`autopilot/autopilot/hooks/world_state.nut`); test `autopilot/tales/tale_dead_bro.nut`.
+  (`../autopilot/autopilot/hooks/world_state.nut`); test `../autopilot/tales/tale_dead_bro.nut`.
 
 ## V14. A bow or crossbow AI picks its target without the target's value: taunt doesn't pull a shooter
 
@@ -151,7 +151,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   ×1000 from `behavior.nut:335` included, goes into each skill's `s.Score` (`:182`), while targets are compared by
   `score` (`:160`, `:238`), which only gets bystanders and danger. With no bystanders, the first target in range wins.
   `s.Score` counts only in the behavior's own score (`:290`). Reforged keeps it.
-- Shows as: a taunted marksman shoots a bro other than the taunter; test `autopilot/tales/tale_taunt.nut`,
+- Shows as: a taunted marksman shoots a bro other than the taunter; test `../autopilot/tales/tale_taunt.nut`,
   "taunt: a ranged foe shooting at a weaker ally".
 - Fixed by Hardened, which rewrites the function, and by Autopilot New: it scores the targets one by one, for enemies
   under its "Fix enemy AI bugs" setting.
@@ -183,8 +183,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Legends since 20.0.5 replaces `insertEntity` against dog freezes, with 0 for an owner whose turn
   isn't started; `onTurnEnd` clears that flag first (`actor.nut:1358`), so this case hangs all the
   same (seen on 20.0.10). On a wait it doesn't hang.
-- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`): the dog is next in the queue
-  as in the page; test `autopilot/tales/tale_dog_owner_dies.nut`. Without it the
+- Worked around: Autopilot (`../autopilot/autopilot/fixes.nut`): the dog is next in the queue
+  as in the page; test `../autopilot/tales/tale_dog_owner_dies.nut`. Without it the
   game hangs on a turn's end with and without Reforged, Legends 19 and 20, on a wait seen with
   Reforged and Legends 19. Without mods: `bbtales/tales/tale_dog_owner_dies.nut`.
 
@@ -233,8 +233,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   `hasNegativeTileEffect` if the AI ignores spearwalls), then "resuming dead generator" for good,
   the turn never ends.
 - Legends skips such a goal in its own `ai_engage_melee` ("Illegal path after clipping" in the log).
-- Worked around: Autopilot, one under it waits, then walks (`autopilot/autopilot/engage_melee.nut`),
-  so does a foe, but the error is still logged once (`fixes.nut`); test `autopilot/tales/tale_engage_own_tile.nut`. Without mods:
+- Worked around: Autopilot, one under it waits, then walks (`../autopilot/autopilot/engage_melee.nut`),
+  so does a foe, but the error is still logged once (`fixes.nut`); test `../autopilot/tales/tale_engage_own_tile.nut`. Without mods:
   `bbtales/tales/tale_engage_own_tile.nut`, same in the game and in modern-bb-engine.
 
 ## V20. Quitting with the character screen open raises an error — harmless
@@ -278,8 +278,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   then, and his AI agent still holds `IsFinished` of the last round: his turn ends at once.
 - Shows as: a man or a foe skips his turn with all his action points. A player hardly waits that
   fast, foes do and so do bros under autopilot: seen in 3 of 4 big battles under Reforged.
-- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`): the late report of one who waits
-  unlocks nothing; test `autopilot/tales/tale_lost_turn.nut`, `--env ui` or `game`: without the
+- Worked around: Autopilot (`../autopilot/autopilot/fixes.nut`): the late report of one who waits
+  unlocks nothing; test `../autopilot/tales/tale_lost_turn.nut`, `--env ui` or `game`: without the
   page the turns aren't lost.
 
 ## V24. Strike Down raises an error when the target shakes the stun off
@@ -301,8 +301,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   Down and Grieving Malaise raise it too. Seen under Reforged, in the engine and in the game; with
   the multiplier forced the same archer doesn't hang in vanilla and Legends.
 - Shows as: the turn of a tired archer never ends, "No good tile in range" repeats in the log.
-- Worked around: Autopilot (`autopilot/autopilot/fixes.nut`), test
-  `autopilot/tales/tale_walk_fatigue.nut`.
+- Worked around: Autopilot (`../autopilot/autopilot/fixes.nut`), test
+  `../autopilot/tales/tale_walk_fatigue.nut`.
 
 ## V26. One rising from the dead isn't known to AI, and others act before he is up
 
@@ -318,7 +318,7 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Off the screen a rise ends only when the camera gets there, `onRender` ends it: he can't be
   attacked till then.
 - Shows as: one whose turn begins then doesn't go for the raised that turn.
-- Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`), test `autopilot/tales/tale_raised.nut`.
+- Fixed: Autopilot New (`../autopilot/autopilot/fixes.nut`), test `../autopilot/tales/tale_raised.nut`.
 
 ## V27. A legendary place with no room for it leaves the world without camps
 
@@ -344,5 +344,5 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - Shows as: the game freezes, then may die of `std::bad_alloc`, its log ends with nothing said.
   modern-bb-engine cuts such a path at the number of tiles of the map.
 - The game's own AI mostly asks from farther off than `within`, or for a foe, whom one can't pass.
-- Worked around: Autopilot New (`walkCost` in `autopilot/autopilot/helpers.nut`), test
-  `autopilot/tales/tale_walk_beside.nut`.
+- Worked around: Autopilot New (`walkCost` in `../autopilot/autopilot/helpers.nut`), test
+  `../autopilot/tales/tale_walk_beside.nut`.

@@ -33,7 +33,7 @@ A collection of mods to make Battle Brothers more fun and comfy. Written by me o
 
 | Name | Description |
 ---|---
-**[Autopilot New](autopilot)** | Automate repeating orders or turn BB into Autobattler.
+**[Autopilot New](https://www.nexusmods.com/battlebrothers/mods/675)** | Automate repeating orders or turn BB into Autobattler.
 [Bro Renamer](renamer) | Autochange each bro title to his profession + roman number.
 [Cook and Blacksmith Fix](heal_repair_fix) | Fixes Cook and Blacksmith speeding up healing and repairing.
 [Events and Ambitions Delayed Fix](events_delayed_fix) | Removes unpredicatably long delays before events and ambitions are fired.
