@@ -302,5 +302,10 @@ local pairs = [
     // en = "stay"
     // en = "orc"
     // en = "order"
+    // en = "met"
+    // en = "foes stay"
+    // en = "outshot"
+    // en = "waiting is bad"
+    // en = "cancelled"
 ]
 ::Rosetta.add(rosetta, pairs);

@@ -230,14 +230,14 @@ test("doesn't wait for foes led by a necromancer", {needs = ["map"]}, function (
     local foes = dead(2);
     foes.push(::Tales.unit("Necromancer", "enemies/necromancer", 2));
     yield given(t, foes);
-    t.eq(S.order.active, false, "the order is given");
+    t.eq([S.order.active, S.order.off], [false, "waiting is bad"], "the order and why it is off");
 });
 
 test("doesn't wait for foes who shoot more", {needs = ["map"]}, function (t) {
     local foes = dead(3);
     foes.extend(archers(2));
     yield given(t, foes);
-    t.eq(S.order.active, false, "the order is given");
+    t.eq([S.order.active, S.order.off], [false, "outshot"], "the order and why it is off");
 });
 
 test("doesn't wait for foes in a camp", {needs = ["map"]}, function (t) {
@@ -250,7 +250,7 @@ test("doesn't wait for foes in a camp", {needs = ["map"]}, function (t) {
         _p.IsAttackingLocation = true;
         _p.CombatID = "LocationBattle";
     }});
-    t.eq(S.order.active, false, "the order is given");
+    t.eq([S.order.active, S.order.off], [false, "waiting is bad"], "the order and why it is off");
 });
 
 test("waits on the height it starts on", {needs = ["map"]}, function (t) {
