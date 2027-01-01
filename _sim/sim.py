@@ -191,7 +191,8 @@ def nuts(env=None, check=False):
     men = ("grow", "men", "trees", "start_men", "company")
     dir = lambda n: HERE / "men" / ("check" if check and n in men[1:4] else "")
     all = [PINS / "helpers.nut", *(dir(n) / f"{n}.nut" for n in men),
-           HERE / "battle.nut", HERE / "measure.nut", HERE / "men/seconds/sergeant.nut"]
+           HERE / "battle.nut", HERE / "measure.nut",
+           *(HERE / f"men/seconds/{n}.nut" for n in ("sergeant", "bard"))]
     return [WORK / "nuts" / env / f.name for f in all] if env else all
 
 
@@ -222,11 +223,14 @@ class Arm:
         self.knobs = dict(k.split("=", 1) for k in knobs.split("&") if k)
         set = "&".join(f"{k}={v}" for k, v in sorted(self.knobs.items()))
         self.key = f"{self.dir.name}?{set}"
-        # Accessory Companions, for those with beasts alone: it takes over everybody's dogs
+        # Those who need them alone have these: Accessory Companions takes over everybody's dogs
         self.mods = ""
-        if "Sim.Beasts" in self.knobs:
-            ac = snapshot("master", "AC", ["scripts", "gfx", "ui"])
-            self.mods, self.key = f"mod_AC@{ac} ", f"{self.key}&AC={ac.name}"
+        for wanted, id, sub in [("Sim.Beasts" in self.knobs, "mod_AC", "AC"),
+                                (self.knobs.get("Sim.Second") == "bard", "mod_bard", "bard")]:
+            if wanted:
+                mod = snapshot("master", sub, [sub, "scripts", "gfx", "ui", "sounds"])
+                self.mods += f"{id}@{mod} "
+                self.key += f"&{sub}={mod.name}"
 
 
 # ---- battles

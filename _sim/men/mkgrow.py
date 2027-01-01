@@ -11,6 +11,7 @@ PINS = HERE.parents[2] / "mods/_sim/_work"
 MEN = [("shield", 1), ("twohand", 2), ("shield", 3), ("dodge", 4), ("twohand", 5), ("nimble", 6),
        ("nimble", 7), ("shield", 8), ("back", 11), ("back", 12), ("back", 13), ("back", 15),
        ("bow", 14), ("bow", 16), ("xbow", 17), ("thrower", 10)]
+WITH = {"bard": "mod_bard@dev"}  # a mod the role is of
 SPENT = ("6", "10", "14")  # perks at levels 7, 11, 15
 
 
@@ -19,6 +20,8 @@ def tales(out, a, b, second=None):
     out.mkdir(parents=True, exist_ok=True)
     pins = json.loads((PINS / "pins/mods.json").read_text())
     mods = " ".join(f"{id}@{PINS}/mods/{h}" for id, h in pins.items() if id != "runner")
+    if second in WITH:
+        mods += f" {WITH[second]}"
     for c in range(int(a), int(b)):
         # Vibe rolls traits and talents by std.rng, seeded by the clock
         grow = "".join(f'    ::std.rng.reset({c * 1009 + p * 17 + 4}); '
