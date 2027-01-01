@@ -5,8 +5,8 @@
 // Torkel with javelins and a line before him. Spots are [x, y] on a clear patch made level,
 // the foes to the east.
 
-local Width = 8, Height = 5;
-local function patch() {
+local Height = 5;
+local function patch(Width) {
     for (local y = 4; y < 26 - Height; y++)
         for (local x = 4; x < 28 - Width; x += 2) {
             local tiles = [];
@@ -22,7 +22,7 @@ local function patch() {
 // _spots: who stands where, _foes: where the foes do; they and Bertel with Wendel stay put.
 // _free: the foes may walk
 local function throwing(t, _spots, _foes, _rounds, _bag = [], _free = false,
-    _then = @() null) {
+    _then = @() null, _width = 8, _foe = null) {
     ::Tales.toughen(null, true);
     ::APT.probeReset();
     local torkel = ::Tales.byName("Torkel");
@@ -32,7 +32,7 @@ local function throwing(t, _spots, _foes, _rounds, _bag = [], _free = false,
     foreach (name in ["Bertel", "Wendel"]) ::APT.noWalk(::Tales.byName(name));
     local p = t.state.p <- ::APT.pilot({
         before = [function (_e, t) {
-            local at = patch(), who = [], tiles = [];
+            local at = patch(_width), who = [], tiles = [];
             foreach (name, spot in _spots) {
                 who.push(::Tales.byName(name));
                 tiles.push(at(spot));
@@ -49,7 +49,7 @@ local function throwing(t, _spots, _foes, _rounds, _bag = [], _free = false,
             local nav = ::Tactical.getNavigator();
             foreach (i, a in who) nav.teleport(a, tiles[i], null, null, false);
             _then();
-            t.state.placed <- [who, tiles.map(@(tile) tile.ID)];
+            t.state.placed <- [who, tiles.map(@(tile) tile.ID), at(_spots.Torkel)];
         }, function (_e, t) {
             local who = t.state.placed[0], ids = t.state.placed[1];
             return who.filter(@(i, a) a.getTile().ID != ids[i]).len() == 0;
@@ -57,8 +57,8 @@ local function throwing(t, _spots, _foes, _rounds, _bag = [], _free = false,
         each = function (_st, t) {
             if (::Time.getRound() > _rounds) ::Tales.killAll();
         }});
-    return t.battle({entities = ::Tales.thugs(_foes.len()), player = p.fn, maxFrames = 30000,
-        terrain = "tactical.plains"});
+    return t.battle({entities = _foe ? _foes.map(@(_) _foe) : ::Tales.thugs(_foes.len()),
+        player = p.fn, maxFrames = 30000, terrain = "tactical.plains"});
 }
 local function picks(t) {
     local ret = ::APT.autoBehaviors("Torkel");
@@ -77,6 +77,43 @@ test("with a foe free to come doesn't step out of the line", {needs = ["map"]}, 
     ::APT.noWalk(::Tales.byName("Torkel"));
     yield throwing(t, {Torkel = [0, 2], Bertel = [1, 1], Wendel = [1, 3]}, [[7, 2]], 1, [], true);
     t.eq(picks(t)[0], "ai_idle", "stays");
+});
+
+// t.state.free: could the thrall get to Torkel as his turn starts, by round
+local function watchReach(_t, _tool) {
+    local free = _t.state.free <- [];
+    return function () {
+        local torkel = ::Tales.byName("Torkel"), foe = ::Tales.hostiles()[0];
+        if (_tool != null) ::Tales.equip(torkel, _tool);
+        local keepSafe = ::new("scripts/ai/tactical/behaviors/ai_keep_safe");
+        local onTurn = foe.onTurnStart;
+        foe.onTurnStart = function () {
+            local d = keepSafe.queryActorTurnsNearTarget(foe, torkel.getTile(), torkel);
+            free.push(d.Turns <= 1.0 && d.InZonesOfControl == 0);
+            onTurn.call(this);
+        };
+    };
+}
+// Out in front alone he's all the foes' target. No order of the company is for barbarians
+local Thrall = ::Tales.unit("BarbarianThrall", "humans/barbarian_thrall");
+foreach (what, tool in {["a thrower"] = null, ["a bard"] = "scripts/items/tools/bard_horn"}) {
+    local tool = tool;
+    test(what + " lets a far foe come, then throws", {needs = ["map"]}, function (t) {
+        yield throwing(t, {Torkel = [0, 2], Bertel = [1, 1], Wendel = [1, 3]}, [[9, 2]], 4, [],
+            true, watchReach(t, tool), 10, Thrall);
+        picks(t);
+        local uses = ::APT.autoUses("Torkel").filter(@(_, u) u.what == "actives.throw_javelin");
+        t.probe("free", t.state.free);
+        t.eq([t.state.free[0], uses.len() > 0], [false, true], "in the foe's reach first, threw");
+    });
+}
+
+test("walks up to a far foe who doesn't come, throws", {needs = ["map"]}, function (t) {
+    yield throwing(t, {Torkel = [0, 2], Bertel = [1, 1], Wendel = [1, 3]}, [[9, 2]], 6, [],
+        false, @() null, 10, Thrall);
+    picks(t);
+    t.ok(::APT.autoUses("Torkel").filter(@(_, u) u.what == "actives.throw_javelin").len() > 0,
+         "threw");
 });
 
 test("throws first, fights with the sword from the bag once out of javelins", function (t) {

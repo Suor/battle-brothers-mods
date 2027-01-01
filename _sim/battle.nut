@@ -242,6 +242,8 @@
                 // by real time, foes may act under it
                 if (!st.begun) {
                     st.begun = true;
+                    // First: Measure looks for the attack a few frames up
+                    ::Sim.Intent.begin();
                     ::Sim.Measure.begin();
                     if ("Trace" in ::Sim) ::Sim.Trace.begin(_b);
                     ::Math.seedRandom(_b.seed + 7919 * (1 + _b.rep));
@@ -285,6 +287,7 @@
             // Fell but lived, with a permanent injury
             ::World.getPlayerRoster().getSize() - live.player,
             ::Tales.join(",", ::Sim.Measure.Lives.map(@(x) ::format("%.2f", x))),
+            ::Sim.Intent.row(),
             first.slice(0, ::Math.min(150, first.len()))]));
     }
 };

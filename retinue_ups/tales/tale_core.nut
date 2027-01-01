@@ -119,6 +119,12 @@ test("RU-KB3: replace a non-promotable follower", function (t) {
 
 // RU-KB2: a promotion survives a save/load (here within the session: the engine can't restart).
 test("RU-KB2: promotion survives save and load", function (t) {
+    if (::Tales.factor("legends")) {
+        // Legends' event dismisses a follower whose requirements the company doesn't meet
+        ::World.Statistics.getFlags().set("TradeGoodsSold", 25);
+        ::World.getPlayerRoster().create("scripts/entity/tactical/player")
+            .setStartValuesEx(["caravan_hand_background"]);
+    }
     local f = hire(0, "follower.trader"), plain = state(f);
     R().ru_promote(f);
     t.save("ru_kb2");

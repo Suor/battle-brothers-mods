@@ -23,7 +23,7 @@ local function fights(_t, _background) {
     return b;
 }
 
-foreach (kind in ["unhold", "orc_young", "orc_warrior", "orc_berserker"]) {
+foreach (kind in ["unhold", "orc_young", "orc_warrior", "orc_berserker", "nachzehrer"]) {
     local background = "nhr_" + kind + "_background";
     test(kind + " on AI fights, no stuck turn", function (t) { yield fights(t, background); });
 }
@@ -77,3 +77,25 @@ foreach (kind, attack in {unhold = "actives.sweep", schrat = "actives.uproot"}) 
         t.eq(p.st.stuck, [], "no stuck turn");
     });
 }
+
+// His size is kept in his background, the game's feast asks him for it
+test("a nachzehrer on AI feasts on the corpse he stands on", function (t) {
+    ::APT.probeReset();
+    ::Tales.toughen(null, true);
+    ::Tales.hireTough("nhr_nachzehrer_background", 4, "Dorr");
+    foreach (bro in t.roster()) if (bro.getName() != "Dorr") bro.m._isIgnored <- true;
+    local p = ::APT.pilot({
+        before = function (_e, t) {
+            ::Tales.hostiles()[0].kill();
+            ::Tactical.getNavigator().teleport(::Tales.byName("Dorr"),
+                ::Tactical.Entities.getCorpses()[0], null, null, false);
+        },
+        each = function (_st, t) {
+            if (::Time.getRound() > 3) ::Tales.killAll();
+        }});
+    yield t.battle({entities = ::Tales.thugs(2), player = p.fn, maxFrames = 30000});
+    t.probe("picks", ::APT.autoBehaviors("Dorr").map(@(b) [b.round, b.what, b.scores]));
+    t.ok(::APT.autoUses("Dorr").filter(@(_, u) u.what == "actives.gruesome_feast").len() > 0,
+         "feast used");
+    t.eq(p.st.stuck, [], "no stuck turn");
+});
