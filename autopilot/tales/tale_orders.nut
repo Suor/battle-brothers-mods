@@ -112,6 +112,33 @@ function (t) {
     t.eq([S.home != null, S.far], [true, 0], "he gets to his place, tiles off it then");
 });
 
+// Those at the ends swap their places, so they are in each other's way
+test("who goes to his place doesn't come back in the same turn", {needs = ["map"]}, function (t) {
+    S.home = null;
+    yield battle(t, dead(3), {before = @(_e, t) S.seen = [], each = function (_st, t) {
+        local now = order(), all = company();
+        if (now == null) return;
+        if (!now.active || ::Time.getRound() > 3) return ::Tales.killAll();
+        if (S.home == null) {
+            S.home = {};
+            local ids = all.map(@(b) b.getID()), places = now.places;
+            ids.sort(@(a, b) places[a].SquareCoords.Y <=> places[b].SquareCoords.Y);
+            local first = places[ids[0]];
+            places[ids[0]] = places[ids[2]];
+            places[ids[2]] = first;
+        }
+        foreach (b in all) {
+            local turn = ::Time.getRound() + " " + b.getName(), tile = b.getTile().ID;
+            if (!(turn in S.home)) S.home[turn] <- [tile];
+            local path = S.home[turn];
+            if (path.top() == tile) continue;
+            if (path.find(tile) != null) S.seen.push(turn);
+            path.push(tile);
+        }
+    }});
+    t.eq(S.seen, [], "turns with a tile come back to");
+});
+
 test("falls back when most foes are ancient dead", {needs = ["map"]}, function (t) {
     local foes = dead(2);
     foes.extend(::Tales.thugs(1));
