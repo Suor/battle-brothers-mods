@@ -231,7 +231,8 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   every frame. Any error in a threaded behavior's `onEvaluate` hangs the same way.
 - Shows as: "the index 'hasNextTile' does not exist" in `querySpearwallValueForTile` ('Properties' in
   `hasNegativeTileEffect` if the AI ignores spearwalls), then "resuming dead generator" for good,
-  the turn never ends.
+  the turn never ends. With Autopilot a foe's is "the index 'IsEmpty' does not exist" in
+  `ai_engage_melee`, his turn goes on.
 - Legends skips such a goal in its own `ai_engage_melee` ("Illegal path after clipping" in the log).
 - Worked around: Autopilot, one under it waits, then walks (`../autopilot/autopilot/engage_melee.nut`),
   so does a foe, but the error is still logged once (`fixes.nut`); test `../autopilot/tales/tale_engage_own_tile.nut`. Without mods:
