@@ -319,3 +319,18 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
   attacked till then.
 - Shows as: one whose turn begins then doesn't go for the raised that turn.
 - Fixed: Autopilot New (`autopilot/autopilot/fixes.nut`), test `autopilot/tales/tale_raised.nut`.
+
+## V27. A legendary place with no room for it leaves the world without camps
+
+- `factions/actions/build_unique_locations_action.nut:150-640` builds one place a run, the next only
+  once the previous one is built: a chain of `else if`. Its score is 10000 (`onUpdate`) against 2
+  of a camp. When the Sunken Library (`:484`: desert, 18 tiles off towns, 15 off any other place)
+  finds no tile, the action is run again in all 2000 cycles of `faction_manager.runSimulation`.
+- Bandits, goblins, orcs, undead and zombies have it in their decks, so they get no camps, and the
+  places after the library, the three holy sites and the golems', are missing too. Camps of other
+  factions, laid in the same cycles, take the desert meanwhile.
+- Shows as: a new campaign starts long (51 s more in the game) in a world with 0-1 camps of these
+  factions. Seen with the user's mods on the map of WSXQAZCDEV, by 5 of 24 draws for the camps, with
+  and without Fixes; none of 24 on that map without mods.
+- Fixed: Fixes (`fixes/fixes/legendary_places.nut`), test
+  `fixes/tales/tale_legendary_places.nut`. Legends places them by its own function.
