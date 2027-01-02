@@ -46,3 +46,19 @@ mh.hook("scripts/skills/special/rf_direct_damage_limiter", function (q) {
         }
     }
 });
+
+// It glues the text to the picture already there, pairs have the text alone
+mh.hook("scripts/events/events/location/rf_draugr_location_enter_event", function (q) {
+    q.create = @(__original) function () {
+        __original();
+        foreach (screen in m.Screens) {
+            local start = screen.start;
+            screen.start = function (_event) {
+                local picture = Text;
+                Text = "";
+                start.call(this, _event);
+                Text = picture + _(Text);
+            }
+        }
+    }
+});

@@ -110,6 +110,18 @@ test("screens of events and contracts are Russian", function (t) {
     });
 });
 
+// The event glues its picture and one of two random texts together when opened
+test("draugr locations are entered in Russian", function (t) {
+    local script = "scripts/events/events/location/rf_draugr_location_enter_event", ret = [];
+    foreach (place in ["barrows", "crypt", "fane"]) for (local i = 0; i < 10; i++) {
+        local event = ::new(script);
+        event.m.LocationID = "location.rf_draugr_" + place;
+        event.setScreen(event.getScreen("A"));
+        ret.push(event.getUIContent()[0].text);
+    }
+    t.eq(english(ret), []);
+});
+
 test("names of entities and factions are Russian", function (t) {
     local strs = [];
     foreach (key in ["EntityName", "EntityNamePlural", "FactionName"])
