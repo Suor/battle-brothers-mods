@@ -25,7 +25,9 @@ mod.queue(function () {
             if (!isPlain(this.m.Tiles[Land], "tile_plains")
                 || !isPlain(this.m.Tiles[Ocean], "tile_ocean")) return __original(_rect);
 
-            local W = _rect.W, H = _rect.H, rand = ::Math.rand, tiles = this.m.WorldTiles;
+            // The game looks for the overload on `this`
+            local W = _rect.W, H = _rect.H, rand = ::Math.rand.bindenv(::Math);
+            local tiles = this.m.WorldTiles;
             local left, right, top, bottom;
             do {
                 left = rand(0, 1) == 1;
@@ -92,7 +94,7 @@ mod.queue(function () {
         });
 
         replace("buildElevation", @(__original) function (_rect) {
-            local W = _rect.W, H = _rect.H, rand = ::Math.rand;
+            local W = _rect.W, H = _rect.H, rand = ::Math.rand.bindenv(::Math);
             local tiles = this.m.WorldTiles, templates = this.m.Tiles;
             local Mountains = Type.Mountains, Hills = Type.Hills;
             local function spread(_x, _y, _from, _odds, _type) {
@@ -122,7 +124,7 @@ mod.queue(function () {
         });
 
         replace("buildTerrainDLC", @(__original) function (_rect) {
-            local W = _rect.W, H = _rect.H, rand = ::Math.rand;
+            local W = _rect.W, H = _rect.H, rand = ::Math.rand.bindenv(::Math);
             local tiles = this.m.WorldTiles, templates = this.m.Tiles;
             local Steppe = Type.Steppe, Desert = Type.Desert, Swamp = Type.Swamp;
             local Snow = Type.Snow, Tundra = Type.Tundra;
