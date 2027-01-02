@@ -64,8 +64,8 @@ def install():
 def install_all():
     """reinstall the _TMP zips in the game whose sources changed, all with FORCE=1
 
-    A mod not installed stays so. A release we patch in 3rdparty/ gives way to our build, unless
-    it's newer than the patched one.
+    A mod not installed stays so. A release of ours or one we patch in 3rdparty/ gives way to
+    our build, unless it's newer than the sources.
     """
     done, fresh, busy = [], 0, 0
 
@@ -89,7 +89,7 @@ def install_all():
         find = lambda: next(iter(installed("mod_" + mod.MOD_NAME) or installed(mod.MOD_NAME)), None)
         path = find()
         copies = [p for p in base.copies() if p != path]
-        if not path and not (dir in others and is_patched()
+        if not path and not ((dir not in others or is_patched())
                              and any(is_known(p) for p in copies if p.name not in variants)):
             continue
         if packs := [p.name for p in copies if base.is_pack(p)]:
