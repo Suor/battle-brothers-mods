@@ -80,6 +80,7 @@ def install_all():
     # Of several patched variants of a mod, as English and Russian, the installed one stays
     variants = {f"mod_{d.name.removeprefix('mod_')}_TMP.zip" for d in others}
     siblings = [mod.ROOT / d for d in ("stdlib", "rosetta", "xbe", "vibe", "cpack", "live_console",
+                                       "bb-translations",
                                        os.environ.get("AUTOPILOT", "autopilot"))]
     for dir in [*sorted(p.parent for p in MODS.glob("*/Makefile")), *siblings, *others]:
         if not dir.exists():

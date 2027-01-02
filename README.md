@@ -38,7 +38,7 @@ A collection of mods to make Battle Brothers more fun and comfy. Written by me o
 [Cook and Blacksmith Fix](heal_repair_fix) | Fixes Cook and Blacksmith speeding up healing and repairing.
 [Events and Ambitions Delayed Fix](events_delayed_fix) | Removes unpredicatably long delays before events and ambitions are fired.
 **[Fun Facts](fun_facts)** | Collects and shows some fun facts about your bros.
-[Hackflow's Translations](translations) | Russian translations for a handful of third-party mods, works via [Rosetta][rosetta].
+[Hackflow's Translations](https://github.com/Suor/bb-translations) | Russian translations for a handful of third-party mods, works via [Rosetta][rosetta].
 [More Blood](more_blood) | Makes it more Tarantino style. A compatible variant of older [More Blood][more-blood-old] mod.
 
 <!-- renamer -->
