@@ -8500,12 +8500,7 @@ local pairs = [
         en = "Performs an additional attack for every 75 [Initiative|Concept.Initiative] higher than the target"
         ru = "Наносит дополнительную атаку за каждые 75 [инициативы|Concept.Initiative] сверх инициативы цели"
     }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(count + "x " + ::Reforged.NestedTooltips.getNestedSkillName(this, "entityId:" + this.getContainer().getActor().getID()))
-        mode = "pattern"
-        en = "<n:int>x <skill:tag>"
-        ru = "<n>x <skill>"
-    }
+    // en = "<count>x <::Reforged.NestedTooltips.getNestedSkillName(this, entityId: + this.getContainer().getActor().getID())>"
     // FILE: mod_reforged/hooks/skills/actives/possess_undead_skill.nut
     {
         en = "Concentrate on one of your wiedergangers to grant him great boons!"
@@ -10083,27 +10078,27 @@ local pairs = [
         en = "Press <k:str> to toggle comparison with equipped item"
         ru = "Нажмите <k>, чтобы включить или выключить сравнение с надетым предметом"
     }
-    {
+    {  // noqa: no-word (takes links to skills alone)
         // text = format("%s with %s", ::MSU.Text.colorPositive(entry.ToHit + "%"), ::Reforged.NestedTooltips.getNestedSkillName(entry.ToHitSkill.get(), subjectExtraData));
         mode = "pattern"
-        en = "<v:val_tag> with <skill:tag>"
-        ru = "<v> умением <skill>"
+        en = "<v:val_tag> with [<s:str>|Skill+<id:str>]"
+        ru = "<v> умением [<s>|Skill+<id>]"
     }
     {  // noqa: unmatched
         // text += format("%s with %s%s", ::MSU.Text.colorNegative(entry.ToBeHit + "%"), ::Reforged.NestedTooltips.getNestedSkillName(entry.ToBeHitSkill.get(), "entityId:" + enemy.getID()), overlay.getNextTurnSuffix(enemy));
         mode = "pattern"
-        en = "<v:val_tag> with <skill:tag> (next turn)"
-        ru = "<v> умением <skill> (в следующий ход)"
+        en = "<v:val_tag> with [<s:str>|Skill+<id:str>] (next turn)"
+        ru = "<v> умением [<s>|Skill+<id>] (в следующий ход)"
+    }
+    {  // noqa: unmatched, no-word (takes links to skills alone)
+        mode = "pattern"
+        en = "<v:val_tag> with [<s:str>|Skill+<id:str>], <v2:val_tag> with [<s2:str>|Skill+<id2:str>]"
+        ru = "<v> умением [<s>|Skill+<id>], <v2> умением [<s2>|Skill+<id2>]"
     }
     {  // noqa: unmatched
         mode = "pattern"
-        en = "<v:val_tag> with <skill:tag>, <v2:val_tag> with <skill2:tag>"
-        ru = "<v> умением <skill>, <v2> умением <skill2>"
-    }
-    {  // noqa: unmatched
-        mode = "pattern"
-        en = "<v:val_tag> with <skill:tag>, <v2:val_tag> with <skill2:tag> (next turn)"
-        ru = "<v> умением <skill>, <v2> умением <skill2> (в следующий ход)"
+        en = "<v:val_tag> with [<s:str>|Skill+<id:str>], <v2:val_tag> with [<s2:str>|Skill+<id2:str>] (next turn)"
+        ru = "<v> умением [<s>|Skill+<id>], <v2> умением [<s2>|Skill+<id2>] (в следующий ход)"
     }
     // en = "<::MSU.Text.colorNegative(entry.ToBeHit + %)> with <::Reforged.NestedTooltips.getNestedSkillName(entry.ToBeHitSkill.get(), entityId: + enemy.getID())><overlay.getNextTurnSuffix(enemy)>"
     {
@@ -12846,12 +12841,12 @@ local pairs = [
         en = "<who:str_tag> uses Command"
         ru = "<who> использует умение 'Приказ'"
     }
-    {
-        // logText += " on " + ::Const.UI.getColorizedEntityName(target);
+    {  // noqa: unmatched
         mode = "pattern"
-        en = " on <who:str_tag>"
-        ru = " союзнику <who>"
+        en = "<who:str_tag> uses Command on <ally:str_tag>"
+        ru = "<who> использует умение 'Приказ' на союзнике <ally>"
     }
+    // en = " on <::Const.UI.getColorizedEntityName(target)>"
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " recovers " + ::MSU.Text.colorPositive(recoveredActionPoints) + " Action Point(s)");
         mode = "pattern"

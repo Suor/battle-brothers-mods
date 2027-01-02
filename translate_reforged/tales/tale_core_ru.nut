@@ -92,6 +92,32 @@ test("a line of Whirling Death in the battle log doesn't take other ones", funct
         [bro + "под эффектом 'Вихрь смерти'" bro + "has Foo"]);
 });
 
+test("the battle log tells whom a command is given to", function (t) {
+    local name = @(_s) "[color=#1e468f]" + _s + "[/color]";
+    t.eq(::Rosetta._(name("Бруно") + " uses Command on " + name("Ханс")),
+        name("Бруно") + " использует умение 'Приказ' на союзнике " + name("Ханс"));
+});
+
+test("chances at a tile name the skills in Russian", function (t) {
+    local link = @(_s) ::Reforged.NestedTooltips.getNestedSkillName(
+        ::new("scripts/skills/actives/" + _s), "entityId:7");
+    local hit = ::MSU.Text.colorPositive("45%"), blow = ::MSU.Text.colorNegative("30%");
+    local slash = link("slash"), stab = link("stab");
+    t.eq([
+        hit + " with " + slash
+        blow + " with " + stab + " (next turn)"
+        hit + " with " + slash + ", " + blow + " with " + stab
+        hit + " with " + slash + ", " + blow + " with " + stab + " (next turn)"
+        hit + " with [swords|Concept.Reach]"
+    ].map(::Rosetta._), [
+        hit + " умением " + slash
+        blow + " умением " + stab + " (в следующий ход)"
+        hit + " умением " + slash + ", " + blow + " умением " + stab
+        hit + " умением " + slash + ", " + blow + " умением " + stab + " (в следующий ход)"
+        hit + " with [swords|Concept.Reach]"
+    ]);
+});
+
 test("the last visit to a town is Russian, with news and without", function (t) {
     local town = ::World.EntityManager.getSettlements()[0];
     local today = ::World.getTime().Days;
