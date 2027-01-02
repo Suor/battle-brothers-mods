@@ -351,3 +351,16 @@ show. Paths are under `~/projects/bbm/base/data_001/scripts/`.
 - The game's own AI mostly asks from farther off than `within`, or for a foe, whom one can't pass.
 - Worked around: Autopilot New (`walkCost` in `../autopilot/autopilot/helpers.nut`), test
   `../autopilot/tales/tale_walk_beside.nut`.
+
+## V29. The last aimed shot of a worn out bow, or stone of a sling, is lost
+
+- `weapon.lowerCondition` (`items/weapons/weapon.nut:554`) drops a broken weapon 300 ms after the
+  shot has been paid for. An aimed arrow leaves the bow 1000 ms after that
+  (`skills/actives/aimed_shot.nut:41`), a stone the sling 500 (`sling_stone_skill.nut:44`): their
+  skill has no container by then, `onPerformAttack` throws. A quick shot is out in 100 ms.
+- Shows as: "the index 'setBusy' does not exist" in `onPerformAttack`, the arrow and AP are spent,
+  nobody is shot at. The man's skills stay busy till the end of the battle: his turn doesn't end by
+  itself when he is out of AP.
+- Only the player's men wear their weapons out by shooting.
+- Not worked around; test `bbtales/tales/tale_bow_breaks_shooting.nut`, same in the game and in
+  modern-bb-engine.
