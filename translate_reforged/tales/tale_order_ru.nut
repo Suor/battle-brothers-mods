@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_translate_reforged@dev mod_hackflows_translations@dev mod_rosetta@dev stdlib@dev
-//       mod_reforged[default]==0.10.0 mod_hooks
+//       mod_reforged[default]==0.10.1 mod_hooks
 //       mod_compact_combat_log@../../../3rdparty/mod_compact_combat_log
 //       blazing_deserts_plus@../../../3rdparty/blazing_deserts_plus
 // langs: ru

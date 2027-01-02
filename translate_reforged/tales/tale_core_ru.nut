@@ -1,6 +1,6 @@
 // mode: campaign seed=bbtest-battle fresh=1
 // mods: mod_translate_reforged@dev mod_hackflows_translations@dev mod_rosetta@dev stdlib@dev
-//       mod_reforged[default]==0.10.0
+//       mod_reforged[default]==0.10.1
 // langs: ru
 // needs: worldgen
 
@@ -133,4 +133,31 @@ test("the last visit to a town is Russian, with news and without", function (t) 
     t.eq(days.map(@(d) visit(d, [])), ru.map(@(s) "Вы были там " + s));
     local news = [::new("scripts/entity/world/settlements/situations/well_supplied_situation")];
     t.eq(days.map(@(d) visit(d, news)), ru.map(@(s) "Вы были там " + s + " и заметили"));
+});
+
+test("rows Reforged glues for monsters' skills are Russian", function (t) {
+    local latin = regexp("[A-Za-z][A-Za-z]");
+    foreach (script in ["actives/throw_golem_skill", "actives/merge_golem_skill",
+            "actives/kraken_devour_skill", "actives/corpse_explosion_skill",
+            "actives/tail_slam_skill", "actives/miasma_skill", "actives/horror_skill",
+            "actives/shieldwall", "effects/gruesome_feast_effect",
+            "effects/rf_between_the_eyes_effect"]) {
+        // As links in Reforged's tooltips show them
+        local s = ::new("scripts/skills/" + script);
+        s.setContainer(::MSU.getDummyPlayer().getSkills());
+        local rows = texts(::Rosetta.translateTooltip(s.getTooltip()));
+        t.eq(rows.filter(@(_, r) latin.search(::std.Re.replace(r, "\\[[^\\]]*\\]", "")) != null), [],
+            script);
+    }
+    // The dummy has no size
+    local type = ::Const.EntityType.SandGolem;
+    local one = ::Const.Strings.EntityName[type], many = ::Const.Strings.EntityNamePlural[type];
+    local spawn = "Will reduce your size and spawn one ";
+    t.eq([
+        spawn + "medium and two small " + many + " adjacent to you"
+        spawn + "small " + one + " adjacent to you"
+    ].map(::Rosetta._), [
+        "Уменьшает размер персонажа и порождает рядом одного среднего и двух маленьких ифритов"
+        "Уменьшает размер персонажа и порождает рядом одного маленького: Ифрит"
+    ]);
 });

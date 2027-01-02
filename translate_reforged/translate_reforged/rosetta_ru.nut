@@ -1,5 +1,5 @@
 local rosetta = {
-    mod = {id = "mod_reforged", version = "0.10.0"}
+    mod = {id = "mod_reforged", version = "0.10.1"}
     author = "hackflow"
     lang = "ru"
     min_rosetta = "0.7.0"
@@ -3471,30 +3471,12 @@ local pairs = [
         ru = "невероятное"
     }
     {
-        en = "{I keep hearing talk | Some traveller mentioned something | Some pilgrim mentioned something} about a %legendaryLocationAdjective% {place | location} {%direction% from here | %distance% from here %terrain% }"
-        ru = "{Я постоянно слышу разговоры | Какой-то путник упоминал | Один паломник рассказывал}, что {к %direction% отсюда | %distance% отсюда, %terrain%} находится %legendaryLocationAdjective% место."
-    }
-    {
-        en = "{An explorer | A cartographer} just recently came by, said he found {a | some} %legendaryLocationAdjective% {place | location} %distance% from here {that he | } {called | named} %location%. If only some more details slipped out of his mouth..."
-        ru = "Проходивший недавно {исследователь | картограф} упоминал, что обнаружил %legendaryLocationAdjective% место, %distance% отсюда, {он называл его | оно, кажется, называется} %location%. Если бы только из его уст прозвучало больше подробностей..."
-    }
-    {
         en = "{Some guy from %randomtown% | %randomname%} told me 'bout %location% the other day. He said it was {%direction% | %wrongDirection% | %wrongDirection%} from here. {But he was drunk so I wouldn't trust his word | I'm probably remembering it wrong}."
         ru = "{Какой-то парень из %randomtown% | %randomname%} на днях рассказал мне о %location%. Говорил, что оно к {%direction% | %wrongDirection% | %wrongDirection%} отсюда. {Но он был пьян, так что я бы не стал доверять его словам | Но я мог неправильно всё запомнить}."
     }
     {
         en = "There is an {urban | old} {tale | legend | story} about a {place | location} called %location%. {Some | Some folk} {say | insist} it's {%distance% from here %terrain% while others estimate it %wrongDistance% from here %wrongTerrain% | %wrongDistance% from here %wrongTerrain% while others estimate it %distance% from here %terrain%}."
         ru = "Существует {городская | старая} {сказка | легенда | история} о {месте | местечке} под названием %location%. {Некоторые люди| Здешние парни} {рассказывают | утверждают}, что оно {%distance% отсюда, %terrain%, а другие считают, что на самом деле оно %wrongDistance% отсюда, %wrongTerrain% | %wrongDistance% отсюда, %wrongTerrain%, а другие считают, что на самом деле оно %distance% отсюда, %terrain%}."
-    }
-    {
-        en = "Just {the other day | yesterday | this morning} a drunk guy {was talking | came up} to me, said he {discovered | found | stumbled upon} {a | some} {place | location} called %location% on one of his adventures. First he claimed it was {%direction%, then he corrected himself saying it was %wrongDirection% | %wrongDirection%, then he corrected himself saying it was %direction%}. In the end he {insisted | swore} on it being {%direction% | %wrongDirection%}"
-        ru = "{На днях | Вчера | Утром} ко мне подошёл пьяный парень и рассказал, что во время одной из пьянок он {открыл | нашёл | наткнулся на} место под названием %location%. Сначала он уверял, что оно {к %direction% отсюда, потом вдруг сказал, что на самом деле оно к %wrongDirection% | к %wrongDirection% отсюда, потом вдруг сказал, что на самом деле оно к %direction%}. В конце концов он {настаивал | клялся}, что это всё же {к %direction% отсюда | к %wrongDirection% отсюда}."
-    }
-    {
-        // "{Some | %randomname%s} kid told me {this | a} story {the other day | yesterday | this morning}. It was about {a | some} {place | location} {he calls | called} %location%. He told me it\'s supposed to be {%distance% | %wrongDistance%} to the {%direction% | %wrongDirection%} from here, {%terrain% | %wrongTerrain%}. You {know, I think that story is | believe any of this? Me neither, it\'s} a load of {horse | horse | horse | horse | unhold} shit."
-        mode = "pattern"
-        en = "{Some | %randomname%s} kid told me {this | a} story {the other day | yesterday | this morning}. It was about {a | some} {place | location} {he calls | called} %location%. He told me it's supposed to be {%distance% | %wrongDistance%} to the {%direction% | %wrongDirection%} from here, {%terrain% | %wrongTerrain%}. You {know, I think that story is | believe any of this? Me neither, it's} a load of {horse | horse | horse | horse | unhold} shit."
-        ru = "{Какой-то мальчишка рассказал мне | %randomname%, сирота, рассказал мне} {на днях | вчера | сегодня утром} историю. Он говорил про место, {под названием | что называется} %location%. А ещё сказал, что оно расположено {%distance% отсюда | %wrongDistance% отсюда}, к {%direction% | %wrongDirection%}, {%terrain% | %wrongTerrain%}. {Знаешь, я думаю, что эта история | Веришь? Думаю это} просто {лошадиное | ослиное | собачье | ведьминское | троллье} дерьмо."
     }
     // FILE: mod_reforged/hooks/config/strings.nut
     {
@@ -4377,12 +4359,6 @@ local pairs = [
         fins = "молотом"
     }
     {
-        // "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict " + ::MSU.Text.colorPositive("33%") + " more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect.",
-        mode = "pattern"
-        en = "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict <v:val_tag> more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect."
-        ru = "Умения [Пробить броню|Skill+crush_armor] и [Расколоть броню|Skill+demolish_armor_skill] теперь наносят на <v> больше урона броне и накладывают эффект [помятая броня|Skill+rf_dented_armor_effect]."
-    }
-    {
         // "[$ $|Skill+shatter_skill] gains " + ::MSU.Text.colorPositive("+5%") + " chance to hit.",
         mode = "pattern"
         en = "[$ $|Skill+shatter_skill] gains <v:val_tag> chance to hit."
@@ -4831,10 +4807,6 @@ local pairs = [
         ru = "Всё закончится в мгновение ока!"
     }
     {
-        en = "Unlocks the [$ $|Skill+rf_blitzkrieg_skill] skill which allows you and the rest of your company to gain the [$ $|Skill+adrenaline_effect] effect."
-        ru = "Становится доступным умение [Быстрое наступление|Skill+rf_blitzkrieg_skill], которое даёт эффект [Адреналин|Skill+adrenaline_effect] персонажу и другим членам отряда."
-    }
-    {
         en = "When surrounded by carnage, you feel revitalized and right at home!"
         ru = "В гуще резни персонаж чувствует себя как дома!"
     }
@@ -4861,10 +4833,6 @@ local pairs = [
     {
         en = "'You shall do it!'"
         ru = "'Ты справишься!'"
-    }
-    {
-        en = "Unlocks the [$ $|Skill+rf_command_skill] skill which allows you move allies forward in the turn order."
-        ru = "Становится доступным умение [Приказ|Skill+rf_command_skill], который позволяет сдвигать ход союзников в начало очерёдности действий."
     }
     {
         en = "Take your time and strike true!"
@@ -4925,7 +4893,7 @@ local pairs = [
         ru = "Дробящая атака с булавой"
     }
     {
-        // "Attacks that do at least " + ::MSU.Text.colorNegative(5) + " damage to [Hitpoints|Concept.Hitpoints] and apply a valid [status effect|Concept.StatusEffect] or are against characters with a valid [status effect|Concept.StatusEffect] have a chance to inflict an [injury|Concept.Injury]. This chance is " + ::MSU.Text.colorPositive("100%") + " for two-handed maces and " + ::MSU.Text.colorPositive("50%") + " for one-handed maces.",
+        // "Attacks that do at least " + ::MSU.Text.colorNegative(::Const.Combat.MinDamageToApplyBleeding) + " damage to [Hitpoints|Concept.Hitpoints] and apply a valid [status effect|Concept.StatusEffect] or are against characters with a valid [status effect|Concept.StatusEffect] have a chance to inflict an [injury|Concept.Injury]. This chance is " + ::MSU.Text.colorPositive("100%") + " for two-handed maces and " + ::MSU.Text.colorPositive("50%") + " for one-handed maces.",
         mode = "pattern"
         en = "Attacks that do at least <v:val_tag> damage to [Hitpoints|Concept.Hitpoints] and apply a valid [status effect|Concept.StatusEffect] or are against characters with a valid [status effect|Concept.StatusEffect] have a chance to inflict an [injury|Concept.Injury]. This chance is <v2:val_tag> for two-handed maces and <v3:val_tag> for one-handed maces."
         ru = "Атаки, наносящие <v> и более урона по [ОЗ|Concept.Hitpoints] и накладывающие на цель определённые [эффекты|Concept.StatusEffect] или направленные против целей, которые уже имеют эти [эффекты|Concept.StatusEffect], могут с некоторым шансом нанести [травму|Concept.Injury]. Для двуручных булав шанс составляет <v2>, для одноручных булав шанс составляет <v3>."
@@ -5057,12 +5025,6 @@ local pairs = [
         ru = "Режущий урон"
     }
     {
-        // "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a " + ::MSU.Text.colorNegative("33%") + " reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary]., the attacks inflict additional [$ $|Skill+bleeding_effect].",
-        mode = "pattern"
-        en = "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a <v:val_tag> reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary]., the attacks inflict additional [$ $|Skill+bleeding_effect]."
-        ru = "Во время [хода|Concept.Turn] персонажа после успешной атаки по цели, все последующие удары имеют сниженный на <v> [порог|Concept.InjuryThreshold] нанесения [травм|Concept.InjuryTemporary] и наносят эффект [Кровотечение|Skill+bleeding_effect]. Если любая из атак нанесла противнику [травму|Concept.InjuryTemporary], то последующие атаки наносят дополнительное [Кровотечение|Skill+bleeding_effect]."
-    }
-    {
         en = "The effect expires upon switching your target, moving, swapping an item, waiting or ending a [turn|Concept.Turn], or using any skill except a cutting attack."
         ru = "Действие эффекта заканчивается при использовании любых умений, кроме атаки по одной цели, промахе, при перемещении, смене любого предмета, после [ожидания|Concept.Wait] или завершения [хода|Concept.Turn]."
     }
@@ -5085,12 +5047,6 @@ local pairs = [
     {
         en = "Blunt Damage"
         ru = "Дробящий урон"
-    }
-    {
-        // "Successful attacks have a " + ::MSU.Text.colorPositive("66%") + " chance to apply the [$ $|Skill+rf_dented_armor_effect] effect."
-        mode = "pattern"
-        en = "Successful attacks have a <v:val_tag> chance to apply the [$ $|Skill+rf_dented_armor_effect] effect."
-        ru = "Успешные атаки с шансом <v> накладывают эффект [Помятая броня|Skill+rf_dented_armor_effect]."
     }
     {
         en = "You don't know where it came from, but you've suddenly started excelling at everything you do!"
@@ -5320,10 +5276,6 @@ local pairs = [
         ru = "Когда твой приятель бьёт врага - бей его тоже!"
     }
     {
-        en = "Unlocks the [$ $|Skill+rf_follow_up_skill] skill which allows you to attack enemies who are hit by your allies during your allies' [turn|Concept.Turn]."
-        ru = "Становится доступным умение [На подхвате|Skill+rf_follow_up_skill], позволяющее нанести удар врагу, которого успешно атаковал союзник во время своего [хода|Concept.Turn]"
-    }
-    {
         en = "Make them think twice about getting close!"
         ru = "Заставьте врага дважды подумать, прежде чем приблизиться!"
     }
@@ -5342,12 +5294,6 @@ local pairs = [
     {
         en = "The period of vigor at the beginning of the fight is when you do the most damage!"
         ru = "Вы полны энергии в начале боя - это возможность нанести наибольший урон!"
-    }
-    {
-        // "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds " + ::MSU.Text.colorPositive("half") + " of its [Action Point|Concept.ActionPoint] cost.",
-        mode = "pattern"
-        en = "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds <o:tag>half<c:tag> of its [Action Point|Concept.ActionPoint] cost."
-        ru = "Если персонаж не использовал [ожидание|Concept.Wait] в текущем [раунде|Concept.Round], то первое использование умения, затрачивающего [ОД|Concept.ActionPoints] вернёт <o>половину<c> затраченных [ОД|Concept.ActionPoint]."
     }
     {
         // "The effect becomes disabled if you start a [turn|Concept.Turn] with " + ::MSU.Text.colorNegative("30%") + " or more [Fatigue|Concept.Fatigue] built and remains disabled until you use [$ $|Skill+recover_skill]."
@@ -5390,12 +5336,6 @@ local pairs = [
     {
         en = "When the number of adjacent allies is greater than or equal to the number of adjacent enemies, you may ignore [Zone of Control|Concept.ZoneOfControl] for your next movement action."
         ru = "Если число союзников рядом с персонажем больше или равно количества врагов рядом с ним, он может игнорировать их [зоны контроля|Concept.ZoneOfControl] при следующем передвижении."
-    }
-    {
-        // "When wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals " + ::MSU.Text.colorPositive("25%") + " more damage and " + ::MSU.Text.colorPositive("+20%") + " damage ignoring armor. This bonus expires upon taking any action other than an attack."
-        mode = "pattern"
-        en = "When wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals <v:val_tag> more damage and <v2:val_tag> damage ignoring armor. This bonus expires upon taking any action other than an attack."
-        ru = "Если оружие ближнего боя с [досягаемостью|Concept.Reach] не больше 4 и персонаж закончил перемещение рядом с [окружённым|Concept.Surrounding] врагом, то следующая атака по этому врагу наносит на <v> больше урона и <v2> урона, игнорирующего броню. Бонус пропадает при любом действии, кроме атаки."
     }
     {
         en = "'Who's this chunk of meat?'"
@@ -5680,12 +5620,6 @@ local pairs = [
         ru = "Атака дальнего боя"
     }
     {
-        // "Gain " + ::MSU.Text.colorPositive("+25%") + " chance to hit the head at a distance of 2 tiles. For every tile beyond that, this bonus is reduced by " + ::MSU.Text.colorNegative("-5%") + ".",
-        mode = "pattern"
-        en = "Gain <v:val_tag> chance to hit the head at a distance of 2 tiles. For every tile beyond that, this bonus is reduced by <v2:val_tag>."
-        ru = "<v> к шансу попасть в голову на расстоянии 2 клеток. За каждую следующую клетку этот бонус меняется на <v2>."
-    }
-    {
         // "The penalty to hitchance from obstructed line of sight is reduced by " + ::MSU.Text.colorPositive("50%") + " at a distance of 2 tiles."
         mode = "pattern"
         en = "The penalty to hitchance from obstructed line of sight is reduced by <v:val_tag> at a distance of 2 tiles."
@@ -5734,14 +5668,6 @@ local pairs = [
     {
         en = "Practiced footwork allows you to dance around your opponents!"
         ru = "Умелая работа ног позволит вам танцевать вокруг противников!!"
-    }
-    {
-        en = "Unlocks the [$ $|Skill+rf_passing_step_skill] skill which, immediately after a successful attack, allows you to move one tile ignoring [Zone of Control|Concept.ZoneOfControl] with reduced [Action Point|Concept.ActionPoints] cost and [Fatigue|Concept.Fatigue] cost of movement."
-        ru = "Становится доступным умение [Шаги ката|Skill+rf_passing_step_skill], позволяющее персонажу сразу после успешной атаки переместиться на одну клетку, игнорируя [зоны контроля|Concept.ZoneOfControl] с уменьшенными затратами [ОД|Concept.ActionPoints] и [выносливости|Concept.Fatigue]."
-    }
-    {
-        en = "Only works with Two-Handed swords or with One-Handed swords with the offhand free."
-        ru = "Требуется двуручный меч или одноручный меч со свободной левой рукой."
     }
     {
         en = "Your experience in battle has led to you being able to quickly adapt to an opponent's fighting style!"
@@ -5982,12 +5908,6 @@ local pairs = [
     {
         en = "Hold your ground and take your time to line up a more accurate shot."
         ru = "Укрепиться на позиции и выровнять дыхание, чтобы сделать более точный выстрел."
-    }
-    {
-        // "If you have not moved from your position during your [turn|Concept.Turn], ranged attacks from crossbows have " + ::MSU.Text.colorPositive("+10%") + " armor penetration and those from firearms have " + ::MSU.Text.colorPositive("+10%") + " chance to hit."
-        mode = "pattern"
-        en = "If you have not moved from your position during your [turn|Concept.Turn], ranged attacks from crossbows have <v:val_tag> armor penetration and those from firearms have <v2:val_tag> chance to hit."
-        ru = "Если персонаж не двигался с места во время своего [хода|Concept.Turn], то дальнобойные атаки из арбалетов получат <v> к урону, проходящему сквозь броню, а пищали <v2> к шансу на попадание."
     }
     {
         en = "'Yeah, skill doesn't mean so much when you're surrounded by 10 angry townsfolk with sharp pitchforks!'"
@@ -6232,12 +6152,6 @@ local pairs = [
         ru = "'Мои снаряды сами находят дорогу'."
     }
     {
-        // "Ranged attacks have a " + ::MSU.Text.colorPositive("50%") + " reduced chance to inflict friendly fire."
-        mode = "pattern"
-        en = "Ranged attacks have a <v:val_tag> reduced chance to inflict friendly fire."
-        ru = "У атак дальнего боя на <v> снижен шанс попасть по союзникам."
-    }
-    {
         en = "Learn to shoot hot and fast!"
         ru = "Научись быстро и метко стрелять!"
     }
@@ -6276,10 +6190,6 @@ local pairs = [
         ru = "Каждый уровень эффекта увеличивает [ОД|Concept.ActionPoints] на <v> и [инициативу|Concept.Initiative] на <v2>."
     }
     {
-        en = "All stacks are lost if you end your [turn|Concept.Turn] with more than half of your [Action Points|Concept.ActionPoints] remaining, use [Wait|Concept.Wait] or [$ $|Skill+recover_skill], or get [$ $|Skill+stunned_effect], rooted or [$ $|Skill+staggered_effect]."
-        ru = "Все уровни эффекта теряются, если персонаж заканчивает свой [ход|Concept.Turn] более чем с половиной [ОД|Concept.ActionPoints], после [ожидания|Concept.Wait] или умения [Передышка|Skill+recover_skill], после [оглушения|Skill+stunned_effect], [обездвиживания|Skill+rooted_effect] или [ошеломления|Skill+staggered_effect]"
-    }
-    {
         en = "Who's next?"
         ru = "Кто следующий?"
     }
@@ -6310,12 +6220,6 @@ local pairs = [
     {
         en = "They shall pay for this!"
         ru = "Они заплатят за это!"
-    }
-    {
-        // "Whenever an ally dies adjacent to you, gain a stacking " + ::MSU.Text.colorPositive("5%") + " increased damage for the remainder of the combat."
-        mode = "pattern"
-        en = "Whenever an ally dies adjacent to you, gain a stacking <v:val_tag> increased damage for the remainder of the combat."
-        ru = "Персонаж получает суммирующееся увеличение наносимого урона <v> до конца боя при смерти союзника рядом."
     }
     {
         en = "'On the battlefield, you must always be ready to defend at a moment's notice, or strike at a narrow opportunity!'"
@@ -6360,10 +6264,6 @@ local pairs = [
     {
         en = "Overwhelm your foes with metal and meat!"
         ru = "Захлестните врагов волной закованных в железо воинов!"
-    }
-    {
-        en = "Successful attacks apply the [$ $|Skill+rf_worn_down_effect] effect on the target."
-        ru = "Успешные атаки накладывают на цель эффект [Измотан|Skill+rf_worn_down_effect]."
     }
     {
         // "Gain a stacking " + ::MSU.Text.colorPositive("20%") + " chance that an enemy requires two successful rolls to hit you per negative status effect affecting the enemy. Valid status effects include: [$ $|Skill+rf_worn_down_effect], [$ $|Skill+stunned_effect], [$ $|Skill+dazed_effect], [$ $|Skill+rf_rattled_effect], [$ $|Skill+net_effect], [$ $|Skill+sleeping_effect], [$ $|Skill+staggered_effect], [$ $|Skill+rooted_effect], [$ $|Skill+web_effect]."
@@ -7846,14 +7746,6 @@ local pairs = [
         ru = "Не подвержен влиянию и не может получать [временные травмы|Concept.InjuryTemporary]"
     }
     // FILE: mod_reforged/hooks/items/ammo/legendary/quiver_of_coated_arrows.nut
-    {
-        // entry.text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorDamage(this.m.BleedDamage / 5) + " + stacks of [$ $|Skill+bleeding_effect]")
-        plural = "v"
-        en = "Inflicts <v:val_tag> + stacks of [$ $|Skill+bleeding_effect]"
-        n1 = "Накладывает <v> уровень эффекта [Кровотечение|Skill+bleeding_effect]"
-        n2 = "Накладывает <v> уровня эффекта [Кровотечение|Skill+bleeding_effect]"
-        n5 = "Накладывает <v> уровней эффекта [Кровотечение|Skill+bleeding_effect]"
-    }
     // FILE: mod_reforged/hooks/items/armor/footman_armor.nut
     {
         en = "A transitional armor consisting of a long mail shirt and a riveted leather gambeson."
@@ -8019,10 +7911,6 @@ local pairs = [
     // en = "get<attributeName>Max"
     // en = "get<attributeName>"
     // FILE: mod_reforged/hooks/retinue/followers/blacksmith_follower.nut
-    {
-        en = ", weapons"
-        ru = ", оружие"
-    }
     // FILE: mod_reforged/hooks/retinue/followers/drill_sergeant_follower.nut
     {
         en = "Makes your men gain 40% more experience at level 1, with 4% less at each further level"
@@ -8135,10 +8023,6 @@ local pairs = [
         ru = "Вызывает суммирующийся эффект [Кровотечение|Skill+bleeding_effect], наносящий дополнительный урон"
     }
     // FILE: mod_reforged/hooks/skills/actives/corpse_explosion_skill.nut
-    {
-        en = "Detonate a corpse or Flesh Cradle, destroying it in a gruesome explosion. The blast deals damage to any target standing on the corpse and all adjacent enemies and leaves a lingering miasma on all affected tiles."
-        ru = "Уничтожить труп или колыбель плоти с ужасающим взрывом. Взрыв наносит урон любой цели, стоящей на трупе, и всем рядом стоящим врагам, а также оставляет облако миазм на всех затронутых клетках."
-    }
     // FILE: mod_reforged/hooks/skills/actives/corpse_hurl_skill.nut
     {
         en = "Throw a decayed mass at a target tile, dealing damage on impact to all adjacent characters and leaving behind a corpse at the target location."
@@ -8185,6 +8069,7 @@ local pairs = [
     }
     // FILE: mod_reforged/hooks/skills/actives/fire_handgonne_skill.nut
     {
+        // text = takeAim == null ? "Can hit up to 6 targets" : "Can hit up to 9 targets at a distance of 2 tiles, or up to 6 targets at a greater distance"
         en = "Can hit up to 6 targets"
         ru = "Может задеть до 6 целей"
     }
@@ -8220,7 +8105,7 @@ local pairs = [
         ru = "Помечает целевую клетку и окружающие её клетки местом удара, который произойдёт на следующий [ход|Concept.Turn] этого персонажа. При ударе персонажи, находящиеся на клетках, получают урон и могут быть [контужены|Skill+shellshocked_effect]"
     }
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Can only be used once every " + ::MSU.Text.colorNegative(this.m.Cooldown) + " [turns|Concept.Turn]")
+        // text = ::Reforged.Mod.Tooltips.parseString("Can only be used once every " + ::MSU.Text.colorNegative(2) + " [turns|Concept.Turn]")
         plural = "v"
         en = "Can only be used once every <v:val_tag> [turns|Concept.Turn]"
         n1 = "Можно использовать только раз в <v> [ход|Concept.Turn]"
@@ -8394,25 +8279,13 @@ local pairs = [
         en = "Trigger your targets' deepest fears, causing them to freeze with fright!"
         ru = "Вызовите самые глубокие страхи ваших целей, заставив их замереть от ужаса!"
     }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("The target receives a negative mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-15) + " penalty to [Resolve|Concept.Bravery]")
-        mode = "pattern"
-        en = "The target receives a negative mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]"
-        ru = "Цель проходит ментальную [проверку на уменьшение боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]"
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("The target receives an additional mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-5) + " penalty to [Resolve|Concept.Bravery]. If this [morale check|Concept.MoraleCheck] succeeds, the target gains the [$ $|Skill+horrified_effect] effect")
-        mode = "pattern"
-        en = "The target receives an additional mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]. If this [morale check|Concept.MoraleCheck] succeeds, the target gains the [$ $|Skill+horrified_effect] effect"
-        ru = "Цель проходит дополнительную ментальную [проверку боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]. Если эта [проверка боевого духа|Concept.MoraleCheck] успешна, то цель получает эффект [Охвачен ужасом|Skill+horrified_effect]"
-    }
     // FILE: mod_reforged/hooks/skills/actives/hyena_bite_skill.nut
     {
         en = "An attack adept at piercing through armor to get to the flesh beneath!"
         ru = "Укус, способный пробить броню и добраться до плоти под ней!"
     }
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Inflicts [$ $|Skill+bleeding_effect] when dealing at least " + ::MSU.Text.colorNegative(::Const.Combat.MinDamageToApplyBleeding) + " damage to [Hitpoints|Concept.Hitpoints]")
+        // entry.text = ::Reforged.Mod.Tooltips.parseString("Inflicts [$ $|Skill+bleeding_effect] when dealing at least " + ::MSU.Text.colorDamage(::Const.Combat.MinDamageToApplyBleeding) + " damage to [Hitpoints|Concept.Hitpoints]")
         mode = "pattern"
         en = "Inflicts [$ $|Skill+bleeding_effect] when dealing at least <v:val_tag> damage to [Hitpoints|Concept.Hitpoints]"
         ru = "Накладывает на цель эффект [Кровотечение|Skill+bleeding_effect], если нанесено <v> и более урона по [ОЗ|Concept.Hitpoints]"
@@ -8435,10 +8308,6 @@ local pairs = [
     {
         en = "Eat them alive!"
         ru = "Пожрать их заживо!"
-    }
-    {
-        en = "Kills the target"
-        ru = "Убивает цель"
     }
     // FILE: mod_reforged/hooks/skills/actives/kraken_ensnare_skill.nut
     {
@@ -8464,10 +8333,6 @@ local pairs = [
         ru = "Перемещает щупальце с одного места на другое."
     }
     // FILE: mod_reforged/hooks/skills/actives/lesser_flesh_golem_attack_skill.nut
-    {
-        en = "A blunt melee attack that [$ $|Skill+dazed_effect] the target on hit if they are not immune to being [$ $|Skill+stunned_effect]."
-        ru = "Тупая дробящая ближнего боя, которая [выбивает дух|Skill+dazed_effect] из цели при попадании, если у неё нет невосприимчивости к [оглушению|Skill+stunned_effect]."
-    }
     // FILE: mod_reforged/hooks/skills/actives/line_breaker.nut
     {
         en = "Shove them out of your way and move forward, breaking their ranks."
@@ -8534,12 +8399,6 @@ local pairs = [
         n1 = "На указанных клетках появляются миазмы на <v> [ход боя|Concept.Round]"
         n2 = "На указанных клетках появляются миазмы на <v> [хода боя|Concept.Round]"
         n5 = "На указанных клетках появляются миазмы на <v> [ходов боя|Concept.Round]"
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("All characters except the undead receive " + ::MSU.Text.colorNegative(5) + " - " + ::MSU.Text.colorNegative(10) + " damage when they end their [turn|Concept.Turn] in the miasma")
-        mode = "pattern"
-        en = "All characters except the undead receive <v:val_tag> - <v2:val_tag> damage when they end their [turn|Concept.Turn] in the miasma"
-        ru = "Все персонажи, кроме нежити, получают <v> - <v2> урона, когда заканчивают свой [ход|Concept.Turn] в облаке миазм"
     }
     {
         en = "Blows away existing tile effects like Fire or Smoke"
@@ -8689,12 +8548,6 @@ local pairs = [
         ru = "Цель получает ментальную [проверку боевого духа|Concept.Morale] с тем большим штрафом к [решимости|Concept.Bravery], чем ближе она к персонажу. Если проверка успешна, то цель [засыпает|Skill+sleeping_effect]"
     }
     // FILE: mod_reforged/hooks/skills/actives/sling_stone_skill.nut
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Has a " + ::MSU.Text.colorNegative("100%") + " chance to [$ $|Skill+dazed_effect] the target on a hit to the head")
-        mode = "pattern"
-        en = "Has a <v:val_tag> chance to [$ $|Skill+dazed_effect] the target on a hit to the head"
-        ru = "Имеет <v> шанс [выбить дух|Skill+dazed_effect] при попадании в голову цели"
-    }
     // FILE: mod_reforged/hooks/skills/actives/spearwall.nut
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("Attacks do not suffer from %s when it is not your [turn|Concept.Turn]", ::Reforged.NestedTooltips.getNestedSkillName(crowded)))
@@ -8708,10 +8561,6 @@ local pairs = [
         ru = "Поражает врага клыками, впрыскивая яд в его жилы!"
     }
     // FILE: mod_reforged/hooks/skills/actives/spike_skill.nut
-    {
-        en = "A powerful piercing melee attack that strikes up to three enemies in a line."
-        ru = "Мощная колющая атака ближнего боя, поражающая до трёх врагов в линию."
-    }
     // FILE: mod_reforged/hooks/skills/actives/split_shield.nut
     {
         // text = "Inflicts " + ::MSU.Text.colorDamage(this.getContainer().getActor().getMainhandItem().getShieldDamage()) + " damage to shields"
@@ -8800,10 +8649,6 @@ local pairs = [
         ru = "Случайным образом либо [выбьет дух|Skill+dazed_effect], либо [оглушит|Skill+stunned_effect], либо [отбросит|Skill+knock_back] цель"
     }
     // FILE: mod_reforged/hooks/skills/actives/tail_slam_skill.nut
-    {
-        en = "Slam your tail from above with full force to smash the target to bits."
-        ru = "Удар хвостом с размаха, использующий всю силу для размазывания цели в месиво."
-    }
     // FILE: mod_reforged/hooks/skills/actives/tail_slam_split_skill.nut
     {
         en = "Tail Split"
@@ -8889,18 +8734,12 @@ local pairs = [
         ru = "Порождает рядом с целью: <who:t?>"
     }
     {  // noqa: unmatched
-        // text = format("Will spawn %s%s adjacent to the target", ::Const.Strings.getArticle(::Const.Strings.EntityName[entityType]), ::Const.Strings.EntityName[entityType])
+        // text = format("Will spawn %s%s adjacent to the target", ::Const.Strings.getArticle(name), name)
         mode = "pattern"
         en = "Will spawn <who:str> adjacent to the target"
         ru = "Порождает рядом с целью: <who:t?>"
     }
     // en = "Will spawn <::Const.Strings.getArticle(::Const.Strings.EntityName[entityType])><::Const.Strings.EntityName[entityType]> adjacent to the target"
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Will reduce your size and spawn two " + ::Const.Strings.EntityNamePlural[entityType] + " of this size adjacent to you")
-        mode = "pattern"
-        en = "Will reduce your size and spawn two <who:str> of this size adjacent to you"
-        ru = "Уменьшает размер персонажа и порождает рядом двоих того же размера: <who:t?>"
-    }
     // FILE: mod_reforged/hooks/skills/actives/throw_javelin.nut
     {
         // text = "Has " + ::MSU.Text.colorPositive(ammo) + " javelins left"
@@ -8993,10 +8832,6 @@ local pairs = [
     {
         en = "The target becomes [$ $|Skill+staggered_effect] and [$ $|Skill+rooted_effect] on a hit"
         ru = "Цель становится [ошеломленной|Skill+staggered_effect] и [обездвиженной|Skill+rooted_effect] при попадании"
-    }
-    {
-        en = "Will [$ $|Skill+rooted_effect] the target upon a successful [attack of opportunity|Concept.ZoneOfControl]"
-        ru = "При успешной атаке в [зоне контроля|Concept.ZoneOfControl] цель получает эффект [обездвижен|Skill+rooted_effect]"
     }
     // FILE: mod_reforged/hooks/skills/actives/warcry.nut
     {
@@ -9493,17 +9328,9 @@ local pairs = [
         ru = "Следующая колющая атака копьём потратит <v> [ОД|Concept.ActionPoints] и на <v2> меньше [выносливости|Concept.Fatigue]"
     }
     {
-        // text = "Will expire upon switching your weapon or moving" + (maxTilesAllowed == 0 ? "" : "more than " + maxTilesAllowed + " tile(s)")
+        // text = "Will expire upon switching your weapon or moving" + (maxTilesAllowed == 0 ? "" : " more than " + maxTilesAllowed + " tile(s)")
         en = "Will expire upon switching your weapon or moving"
-        ru = "Действие эффекта заканчивается при смене оружия или перемещения на "
-    }
-    {
-        // text = "Will expire upon switching your weapon or moving" + (maxTilesAllowed == 0 ? "" : "more than " + maxTilesAllowed + " tile(s)")
-        plural = "n"
-        en = "Will expire upon switching your weapon or movingmore than <n:int> tile(s)"
-        n1 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетку"
-        n2 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетки"
-        n5 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клеток"
+        ru = "Пропадёт при смене оружия или перемещении"
     }
     // FILE: mod_reforged/hooks/skills/perks/perk_mastery_throwing.nut
     {
@@ -9568,12 +9395,6 @@ local pairs = [
         ru = "Действует слабее, если шлем и доспех вместе весят больше <n> (сейчас: <n2>)"
     }
     // FILE: mod_reforged/hooks/skills/perks/perk_nine_lives.nut
-    {
-        // return ::Reforged.Mod.Tooltips.parseString("Upon receiving the next killing blow, this character will survive with " + ::MSU.Text.colorPositive(this.m.MinHP + "-" + this.m.MaxHP) + " [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Skill|Concept.MeleeSkill], [Melee Defense|Concept.MeleeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn].");
-        mode = "pattern"
-        en = "Upon receiving the next killing blow, this character will survive with <v:str_tag> [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Skill|Concept.MeleeSkill], [Melee Defense|Concept.MeleeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn]."
-        ru = "Получив следующий добивающий удар, этот персонаж выживет с <v> [ОЗ|Concept.Hitpoints]. Все отрицательные [эффекты|Concept.StatusEffect] при этом излечиваются, а его [навык ближнего боя|Concept.MeleeSkill], [защита в ближнем бою|Concept.MeleeDefense], [решимость|Concept.Bravery] и [инициатива|Concept.Initiative] увеличиваются до начала следующего [хода|Concept.Turn] персонажа."
-    }
     // FILE: mod_reforged/hooks/skills/racial/alp_racial.nut
     {
         // text = ::MSU.Text.colorNegative("50%") + " less melee piercing damage received"
@@ -9836,7 +9657,7 @@ local pairs = [
         ru = "<n:t?> в броне"
     }
     {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " had some of his bleeding wounds close");
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " had some of his bleeding wounds close");
         mode = "pattern"
         en = "<who:str_tag> had some of his bleeding wounds close"
         ru = "<who> излечивает несколько кровоточащих ран"
@@ -9983,12 +9804,6 @@ local pairs = [
         ru = "Эффект [Кровотечение|Skill+bleeding_effect] увеличен <o>вдвое<c>"
     }
     // FILE: mod_reforged/hooks/skills/traits/brute_trait.nut
-    {
-        // entry.text = "Deal " + ::MSU.Text.colorPositive("15%") + " more Melee Damage on a hit to the head";
-        mode = "pattern"
-        en = "Deal <v:val_tag> more Melee Damage on a hit to the head"
-        ru = "Наносит на <v> больше урона в ближнем бою при попадании в голову"
-    }
     // FILE: mod_reforged/hooks/skills/traits/disloyal_trait.nut
     {
         // text = ::MSU.Text.colorNegative("100%") + " more chance to desert on low mood"
@@ -10401,10 +10216,6 @@ local pairs = [
         ru = "Автоматические переговоры"
     }
     {
-        en = "When clicking on contracts in settlements, auto-negotiate them this many times for more payment. This process will stop as soon as the employer rejects a negotiation attempt (i.e. did not increase his offer), or the negotiations fail."
-        ru = "При открытии контракта в поселении, автоматически вести переговоры с позиции повышения выплат. Процесс остановится, когда заказчик откажется от очередного предложения (то есть не примет очередное повышение цены), либо при провале переговоров."
-    }
-    {
         en = "Tooltips"
         ru = "Подсказки"
     }
@@ -10627,10 +10438,6 @@ local pairs = [
     {
         en = "Tooltip Collapse Threshold"
         ru = "Порог сворачивания в подсказке"
-    }
-    {
-        en = "In the tooltip during movement preview, opponents with a predicted hit chance equal to this or less are collapsed into a single tooltip entry."
-        ru = "Противники с таким или меньшим шансом попадания сворачиваются в подсказке при предпросмотре перемещения в одну строку."
     }
     {
         en = "Hit-Chance Overlay Labels"
@@ -10904,12 +10711,6 @@ local pairs = [
         mode = "pattern"
         en = "If the damage received to [Hitpoints|Concept.Hitpoints] is at least <v:val_tag> and is greater than a certain percentage of the maximum [Hitpoints|Concept.Hitpoints], the character receives an [injury|Concept.InjuryTemporary]. This percentage can be modified by certain [perks|Concept.Perk] or traits of both the attacker and the target.\n\nCertain [injuries|Concept.InjuryTemporary] require this percentage to be at least a certain value before they can be inflicted, with heavier [injuries|Concept.InjuryTemporary] requiring a higher percentage.\n\nFor example the threshold for [$ $|Skill+cut_arm_injury] is <v2:val_tag> and that of [$ $|Skill+split_hand_injury] is <v3:val_tag>."
         ru = "Если урон, полученный по [ОЗ|Concept.Hitpoints], составляет не менее <v> и превышает определённый процент от текущего [ОЗ|Concept.Hitpoints], персонаж получает [травму|Concept.InjuryTemporary]. Этот процент может быть изменён определёнными [навыками|Concept.Perk] или чертами как атакующего, так и цели.\n\nНекоторые [травмы|Concept.InjuryTemporary] для нанесения требуют превышения полученным уроном определённого процента ОЗ, чем тяжелее [травма|Concept.InjuryTemporary], тем больший процент требуется.\n\nНапример, порог для [пореза руки|Skill+cut_arm_injury] составляет <v2> от ОЗ, а для [разрубленной руки|Skill+split_hand_injury] - <v3>."
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Reach is a depiction of how far a character\'s attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at " + ::Reforged.Reach.BonusPerReach + " and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target\'s [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker waits or ends their turn.\n\nShields can negate some or all of the target\'s [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach.")
-        mode = "pattern"
-        en = "Reach is a depiction of how far a character's attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at <n:int> and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target's [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker waits or ends their turn.\n\nShields can negate some or all of the target's [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach."
-        ru = "Досягаемость показывает, насколько далеко персонаж достаёт атаками: в ближнем бою легче сражаться с тем, у кого она меньше.\n\n[Навык ближнего боя|Concept.MeleeSkill] увеличивается при атаке противников с меньшей досягаемостью и уменьшается при атаке противников с большей. Каждое следующее очко разницы даёт меньше предыдущего: первое <n>, дальше на 1 меньше, вплоть до 1. Учитывается только при атаке цели на соседней клетке или в 2 клетках, если между ней и персонажем ничего нет.\n\nПосле успешного попадания цель теряет [преимущество досягаемости|Concept.ReachAdvantage], пока атакующий не выберет ожидание или не закончит ход.\n\nЩиты могут свести на нет часть или всё [преимущество досягаемости|Concept.ReachAdvantage] цели. У обездвиженных персонажей досягаемость вдвое меньше. Без атаки ближнего боя нет и досягаемости."
     }
     {
         en = "Offensive Reach Ignore"
@@ -11252,10 +11053,6 @@ local pairs = [
         ru = "Курганы предстают перед глазами, как старые шрамы на земле, их камни сложены с заботой, говорящей скорее о благоговении, чем о спешке. Иней цепляется за всё, и даже ветер, кажется, не решается веять над могилами. Ваши люди замедляют шаг, разглядывая то один курган, то другой, словно ожидая, что вот-вот что-то случится.\n\nРаздавшийся голос подтверждает их тревоги. Он доносится из-за камней, низкий и монотонный, повторяя слова, источённые веками использования. Одинокая фигура стоит на страже могил, застывшая и покрытая инеем, поющая непрестанно и монотонно. С каждым стихом земля дрожит, руки прорывают почву, за ними следуют шлемы, кольчуги и мёртвые глаза, устремленные на живых.\n\nПоднявшиеся курганники движутся на вас, притянутые пением, их присутствие подавляет храбрость. Ни один человек здесь не почувствует желания кричать или хвастаться. Есть лишь необходимость крепиться и выстоять. Голос певца связывает их, ровный и непреклонный, словно сами курганы отвечают вашему вторжению.\n\n%randombrother% шепчет, что эти курганы должны хранить нечто большее, чем кости, что никто не стал бы так долго охранять пустые могилы. Вы взвешиваете обещание погребённого богатства против уверенности в том, что, как только мечи будут обнажены, пение станет только громче, а мёртвых - больше."
     }
     {
-        en = "The barrows give way to stonework as you approach the crypt, its entrance cut deep into the earth and sealed with slabs etched in symbols worn nearly smooth. This was no common grave. The air around it is colder still, heavy with the weight of time and remembrance, and your men fall quiet as if instinct demands it.\n\nFrom within comes the chant, steady and unbroken, echoing through stone corridors meant to carry it, rising and falling in a cadence that feels practiced beyond memory. The voice sends a dreadful chill down your spine, gnawing at any courage you thought you might have had. Momentarily, the ground around the crypt stirs, and the dead answer, rising from their cold slumber.\n\nThen you feel it: a presence deeper within. This place was built for one who mattered, a forgotten hero whose name once carried weight enough to warrant stone walls and sealed doors. %randombrother% mutters that men are not laid in crypts like this unless they earned it in blood and battle. If the stories are even half true, the place will be full of of arms and treasure worth killing for. The question is, are they worth dying for?"
-        ru = "Курганы уступают место каменной кладке, когда вы приближаетесь к крипте. Её вход уходит глубоко в землю, он запечатан плитами с вырезанными, почти стёршимися символами. Это не простая могила. Воздух вокруг стал ещё холоднее и тяжелее от груза времени и памяти, и ваши люди замолкают, словно инстинкт требует этого.\n\nИзнутри доносится пение, ровное и не прерывающееся, эхом отражающееся от каменных коридоров, созданных, чтобы его разносить, поднимающееся и падающее в ритме, который кажется отточенным за пределами памяти. Голос посылает ужасный холод по вашему позвоночнику, подтачивая любую храбрость, которую, как вы думали, вы имели. На мгновение земля вокруг крипты шевелится, и мёртвые отвечают, поднимаясь из своего холодного сна.\n\nЗатем вы чувствуете нечто иное: присутствие кого-то ещё, кто погребён ещё глубже. Это место было построено для того, кто имел значение, забытого героя, чье имя когда-то имело достаточно веса, чтобы оправдать каменные стены и запертые двери. %randombrother% бормочет, что людей не кладут в такие крипты, если они не заслужили это кровью и битвами. Если истории хотя бы наполовину правдивы, внутри будет полно оружия и сокровищ, за которые стоит сражаться. Вопрос в том, стоят ли они того, чтобы умереть?"
-    }
-    {
         en = "The crypt rises from the frost like a clenched fist of stone, its entrance marked by carvings of warriors long since stripped of name and meaning. Snow lies undisturbed before it, but the stillness feels forced, held in place by something watching from within. Your breath fogs as the cold deepens, seeping through mail and fur alike.\n\nA chant echoes from the dark beyond the doorway, its rhythm measured and patient, as if time itself bends around it. The voice carries through soil and stone as the earth answers. Barrowkin rise, clad in armor that speaks of deliberate honor rather than mass burial.\n\nSomewhere behind those walls, you sense a heavier tread waiting. This crypt was raised to hold a hero, a figure venerated enough to be sealed away with weapons and relics meant to follow them into whatever came after. The dead outside do not wander. They hold ground, as though guarding the moment yet to come.\n\n%randombrother% says this place reeks of old glory and old mistakes, and that crypts like these are never empty-handed. You know he's thinking of famed steel and grave-goods untouched by living hands, but first you'll have to silence the chant that keeps raising the dead."
         ru = "Крипта поднимается из замерзшей земли, словно сжатый каменный кулак, её вход отмечен титулами воинов, давно лишённых имени и смысла. Снег лежит нетронутым перед ней, но неподвижность кажется вынужденной, созданной чем-то, наблюдающим изнутри. Ваше дыхание сдавливает, когда холод усиливается, проникая сквозь кольчугу и меха.\n\nПение эхом разносится из темноты за дверным проёмом, его ритм размеренный и терпеливый, словно само время изгибается вокруг него. Голос проникает сквозь почву и камень, когда земля отвечает. Курганники поднимаются, одетые в доспехи, которые говорят о намеренной чести, а не о массовом захоронении.\n\nГде-то за этими стенами вы чувствуете более тяжёлую поступь, ожидающую своего часа. Эта крипта была воздвигнута, чтобы вместить героя, фигуру, почитаемую настолько, что её запечатали с оружием и реликвиями, которые должны были последовать за ними в иной мир. Мёртвые снаружи не просто бродят. Они держат позицию, словно охраняя момент, который ещё не наступил.\n\n%randombrother% говорит, что это место пропитано старой славой и старыми ошибками, и что такие крипты никогда не пустуют. Вы знаете, он думает о прославленной стали и погребальных дарах, не тронутых живыми руками, но сначала вам придется заставить замолчать пение, которое продолжает поднимать мёртвых."
     }
@@ -11325,14 +11122,6 @@ local pairs = [
     {
         en = "Origin Description"
         ru = "Описание происхождения"
-    }
-    {
-        // this.Text = "%OOC%How this origin works:%OOC_OFF%\n- It\'s all about teaching your students. The game will end if you spend " + avatarEffect.m.DaysWithoutRecruitsMax + " days in total without at least " + (avatarEffect.m.NumRecruitsRequired - 1) + " other recruits.\n- Recruits gain the \'Swordmaster\'s Training\' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a " + recruitEffect.m.FreePerkChancePerLevel + "% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the \'Swordmaster\'s Training\' or \'Swordmaster\'s Finesse\' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to " + origin.m.BrothersMax + " total characters and maximum " + origin.m.BrothersMaxInCombat + " in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
-        plural = "d"
-        en = "%OOC%How this origin works:%OOC_OFF%\n- It's all about teaching your students. The game will end if you spend <d:int> days in total without at least <n:int> other recruits.\n- Recruits gain the 'Swordmaster's Training' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a <p:int>% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the 'Swordmaster's Training' or 'Swordmaster's Finesse' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to <m:int> total characters and maximum <k:int> in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
-        n1 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> день, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
-        n2 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дня, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
-        n5 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дней, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
     }
     {
         en = "The Last Lesson"
@@ -11499,10 +11288,6 @@ local pairs = [
         ru = "Терпение приносит сладкие плоды... твоё время придёт, %champion%!"
     }
     {
-        en = "[img]gfx/ui/events/event_64.png[/img]{%champion%/'s lip curls upwards into a disgusted snarl, his eyes narrowing. His right leg rising into the air, abruptly stomping down like a child throwing a tantrum rather than a distinguished student. He even clenches his fist and seems poised to go into a rage, a tear welling up in the corner of his eye. Just as you think he is about to scream, his mouth opens and %champion% speaks - a quiver in his voice, turning his chin towards the heavens.%SPEECH_ON%I… will prove you wrong. I shall not be insulted in such a way. By my own master, my own -idol- even! I shall go. I- I shall slay this wretched hasbeen! And show you I can do this!%SPEECH_OFF%He sniffles and turns before you can even form a response to such an audacious display of immaturity from one of your own students. He immediately storms off and begins to gather his things, grasping his blade and donning his armor with speed you've never seen before. Tightening his boot laces and rising back up, standing tall as he can.%SPEECH_ON%Follow me if you'd like, I care not. You will witness greatness! I shall fell this knave in a single stroke of my blade. Not because of what you have taught me, master, but because I have outgrown your limitations! Mark. My. Words.%SPEECH_OFF%Without another word, he storms out of the camp, in the direction of %townname%. Your students give wary glances towards you, mixed emotions amongst them as some murmur in surprise, balk at such brazen disrespect, or subtly make bets with one another on the outcome. In an attempt to salvage the situation, you point towards a couple of your students, ordering them to accompany %champion% and make sure he doesn't do anything stupid. They oblige immediately, turning and jogging after him.}"
-        ru = "[img]gfx/ui/events/event_64.png[/img]{%champion% сводит губы в отвратительную гримасу, сузив глаза. Он поднимает правую ногу и резко опускает её вниз, словно это капризный ребёнок закатывает истерику, а не выдающийся ученик. Он сжимает свои кулаки и выглядит так, словно готовится впасть в ярость, слёзы наворачиваются на краю глаз. Только вы подумали, что он вот-вот завопит, %champion% открывает рот и изрекает с дрожью в голосе, закинув свою голову назад и направив свой подбородок в сторону неба.%SPEECH_ON%Я... докажу, что вы ошибаетесь. Я не потерплю унижения даже от собственного учителя, моего кумира! Я обязан идти. Я... я должен сразить этого жалкого старика! И я докажу всем, что могу это сделать!%SPEECH_OFF%Он фыркает и тот час же отворачивается от вас ещё до того, как вы успеваете как-либо среагировать на это представление, на это дерзкое проявление незрелости от одного из ваших собственных учеников. Он тут же срывается с места и начинает собирать своё снаряжение, схватив меч и напялив на себя доспехи с невиданной ранее скоростью. Затянув шнурки на ботинках, он вытягивается настолько высоко, насколько он способен в этот момент.%SPEECH_ON%Последуете за мной или нет, - меня это не заботит. Вы всё равно будете свидетелями моего триумфа! Я сражу этого выскочку одним взмахом своего клинка. Не потому, что вы меня так меня попросили, учитель, а потому, что я перерос установленные вами ограничения! Помяните. Мои. Слова.%SPEECH_OFF%Более не произнеся ни единого слова, он выбегает из лагеря, направившись в сторону города %townname%. Ваши ученики одаряют вас настороженными взглядами, смешанные эмоции испытывает каждый из них, они удивленно бормочут по поводу столь явно проявленного неуважения и перешёптываясь между собой делают ставки друг с другом на исход сего события. Пытаясь спасти ситуацию, вы приказывая паре учеников составить компанию этому беглецу и убедиться, что %champion% не натворит глупостей. Они реагируют незамедлительно, помчавшись трусцой вслед за ним.}"
-    }
-    {
         en = "Spurned Onwards"
         ru = "Отвергнутые перспективы"
     }
@@ -11561,7 +11346,7 @@ local pairs = [
         ru = "[img]gfx/ui/events/event_124.png[/img]{Время идёт медленно в ожидании, пока вернётся %champion%. Вы и многие из ваших встревоженных учеников с надеждой ждёте его возвращения. Несколько учеников расхаживают, ёрзая и глядя вдаль, ожидая в любой момент увидеть торжествующее трио. Такое нарушение порядка вызывает у вас лёгкое беспокойство, но вы осознаёте, что это, скорее всего, оправдано в данных обстоятельствах. Даже вы время от времени смотрите на горизонт, выискивая любые признаки возвращения ваших учеников, моля богов о хороших новостях и победном исходе.\n\nЗа палаткой уже вырыта могила, - мрачное напоминание о том, что влечёт за собой неудача. Вы даже поймали ученика, копающегося в личных вещах поединщика, и на ваш вопрос он заявил, что если %champion% мёртв, то всё это ему уже не понадобится.\n\nКогда солнце начинает садиться... две фигуры поднимаются на вершину холма, держа на щите третью. Заметив их, %partner% издаёт вопль отчаяния. Замешательство охватывает лагерь, пока все полностью не осознают реальность ситуации... да вы и сами с трудом можете в это поверить.\n\nКогда они входят в лагерь, %champion% кажется странно умиротворенным. Быстрая смерть, один решающий удар, положивший конец схватке. По крайней мере, лёгкая смерть. Не слишком много страданий от одного взмаха лезвия. Это то, с чем вы хорошо знакомы.\n\nЕго опускают в могилу довольно бесцеремонно, хотя и с любовью и уважением, а %randombro% подходит с маленьким молитвенником, глаза его блестят от слез. Он зачитывает несколько успокаивающих слов и проводит последние обряды... перед тем, как похоронить его. В землю вбивают деревянный тотем с грубо вырезанным на нём именем. Гораздо менее благородное место упокоения, чем заслуживал такой храбрец.}"
     }
     {
-        // Text = "I need you to avenge us, " + bro.getName() + ".",
+        // Text = "I need you to avenge us, " + candidate.getName() + ".",
         mode = "pattern"
         en = "I need you to avenge us, <who:str>."
         ru = "Мне нужно, чтобы ты отомстил за нас, <who>."
@@ -11583,7 +11368,7 @@ local pairs = [
         ru = "<old:t?> Под вашим руководством %name% стал настоящим мастером меча и доказал это, победив в поединке прославленного мастера по имени <foe>!"
     }
     {
-        // text = this.m.Champion.getName() + " is now a " + this.m.Champion.getBackground().m.Name + "."
+        // text = this.m.Champion.getName() + " is now a " + this.m.Champion.getBackground().getNameOnly() + "."
         mode = "pattern"
         en = "<who:str> is now a <b:str>."
         ru = "<who> теперь <b:t?>."
@@ -12719,10 +12504,6 @@ local pairs = [
         ru = "Стрела в колене"
     }
     {
-        en = "A debilitating shot aimed at the knees of your target to cripple their ability to move and defend themselves. Can only be used against targets who can receive leg [injuries|Concept.InjuryTemporary]."
-        ru = "Выстрелить в колено цели, чтобы ослабить её, обездвижить и лишить возможности защищаться. Можно использовать только против целей, которые могут получить [травму|Concept.InjuryTemporary]."
-    }
-    {
         en = "Will apply [$ $|Skill+rf_arrow_to_the_knee_debuff_effect] effect to the target on a hit"
         ru = "Накладывает на цель эффект [Стрела в колене|Skill+rf_arrow_to_the_knee_debuff_effect] при попадании"
     }
@@ -12822,12 +12603,6 @@ local pairs = [
     {
         en = "Order your men to attack as fast as possible!"
         ru = "Приказать соратникам атаковать как можно скорее!"
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("You and allies of your faction within " + ::MSU.Text.colorPositive("4") + " tiles who have at least " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue] remaining gain the [$ $|Skill+adrenaline_effect] effect and build " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue]")
-        mode = "pattern"
-        en = "You and allies of your faction within <v:val_tag> tiles who have at least <v2:val_tag> [Fatigue|Concept.Fatigue] remaining gain the [$ $|Skill+adrenaline_effect] effect and build <v3:val_tag> [Fatigue|Concept.Fatigue]"
-        ru = "В пределах <v> клеток члены и союзники отряда, у которых осталось не менее <v2> [выносливости|Concept.Fatigue] получают эффект [Адреналин|Skill+adrenaline_effect] и накапливают <v3> [усталости|Concept.Fatigue]"
     }
     {
         en = "Does not affect allies who are [fleeing|Concept.Morale], [$ $|Skill+stunned_effect], or [$ $|Skill+sleeping_effect]"
@@ -13148,10 +12923,6 @@ local pairs = [
         ru = "Стрела с горючим зарядом, наносящая дополнительный урон огнём и поджигающая целевую плитку, но громоздкая в процессе стрельбы."
     }
     {
-        en = "Will trigger a negative [morale check|Concept.MoraleCheck] for the character hit and all adjacent enemies"
-        ru = "Вызывает отрицательную [проверку боевого духа|Concept.MoraleCheck] для персонажа, в которого попали, и всех рядом стоящих врагов"
-    }
-    {
         // text = ::Reforged.Mod.Tooltips.parseString("If a target is hit, will light the tile on fire for " + ::MSU.Text.colorNegative(2) + " [rounds|Concept.Round]")
         plural = "v"
         en = "If a target is hit, will light the tile on fire for <v:val_tag> [rounds|Concept.Round]"
@@ -13161,20 +12932,10 @@ local pairs = [
     }
     // FILE: scripts/skills/actives/rf_follow_up_skill.nut
     {
-        en = "Prepare to attack any target in your attack range who gets hit by an ally."
-        ru = "Приготовиться ударить цель на которую нападёт союзник. В пределах досягаемости оружия персонажа."
-    }
-    {
         // text = "The damage dealt is reduced by " + ::MSU.Text.colorNegative("30%") + " and by an additional " + ::MSU.Text.colorNegative("10%") + " for every next attack up to a maximum of " + ::MSU.Text.colorNegative("90%")
         mode = "pattern"
         en = "The damage dealt is reduced by <v:val_tag> and by an additional <v2:val_tag> for every next attack up to a maximum of <v3:val_tag>"
         ru = "Наносимый урон снижается на <v> и дополнительно на <v2> за каждую следующую атаку до максимума в <v3>"
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used while [engaged|Concept.ZoneOfControl] in melee"))
-        mode = "pattern"
-        en = "<o:tag>Cannot be used while [engaged|Concept.ZoneOfControl] in melee<c:tag>"
-        ru = "<o>Нельзя использовать, если персонаж [вовлечён|Concept.ZoneOfControl] в ближний бой<c>"
     }
     {
         // text = ::MSU.Text.colorNegative("Only usable with Two-Handed Melee weapons")
@@ -13315,10 +13076,6 @@ local pairs = [
     {
         en = "Removes [$ $|Skill+shieldwall_effect] from the target. Otherwise applies the [$ $|Skill+rf_hooked_shield_effect] effect"
         ru = "Снимает с цели [Стену щитов|Skill+shieldwall_effect]. В противном случае применяет эффект [Отдёрнут щит|Skill+rf_hooked_shield_effect]"
-    }
-    {
-        en = "Once per [turn|Concept.Turn], the second successful use against the same target refunds all of its [Action Point|Concept.ActionPoints] cost"
-        ru = "Один раз за [ход|Concept.Turn], второе успешное применение против той же цели возвращает все [ОД|Concept.ActionPoints], затраченные на это умение"
     }
     {
         en = "Ignores the bonus to [Melee Defense|Concept.MeleeDefense] granted by shields and [$ $|Skill+shieldwall_effect]"
@@ -13517,12 +13274,6 @@ local pairs = [
     {
         en = "[Staggers|Skill+staggered_effect] the target on a hit"
         ru = "Накладывает на цель эффект [$ $|Skill+staggered_effect] при попадании"
-    }
-    {
-        // text = ::MSU.Text.colorNegative("Cannot be used while Rooted")
-        mode = "pattern"
-        en = "<o:tag>Cannot be used while Rooted<c:tag>"
-        ru = "<o>Нельзя использовать, пока персонаж обездвижен<c>"
     }
     // FILE: scripts/skills/actives/rf_sanguine_curse_skill.nut
     {
@@ -13815,12 +13566,12 @@ local pairs = [
         ru = "<o>Убирает<c> все умения меча в руках и <o2>добавляет<c2> умения [$ $|Skill+bash] и [$ $|Skill+knock_out] для одноручного меча или [$ $|Skill+cudgel_skill] и [$ $|Skill+strike_down_skill] для двуручного"
     }
     {
-        // local skillsString = this.getContainer().getActor().getMainhandItem().isItemType(::Const.Items.ItemType.TwoHanded) ? "[$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill]" : "[$ $|Skill+bash] and [$ $|Skill+knock_out]";
+        // local skillsString = weapon.isItemType(::Const.Items.ItemType.TwoHanded) ? "[$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill]" : "[$ $|Skill+bash] and [$ $|Skill+knock_out]";
         en = "[$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill]"
         ru = "[Месиво|Skill+cudgel_skill] и [Оглушение|Skill+strike_down_skill]"
     }
     {
-        // local skillsString = this.getContainer().getActor().getMainhandItem().isItemType(::Const.Items.ItemType.TwoHanded) ? "[$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill]" : "[$ $|Skill+bash] and [$ $|Skill+knock_out]";
+        // local skillsString = weapon.isItemType(::Const.Items.ItemType.TwoHanded) ? "[$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill]" : "[$ $|Skill+bash] and [$ $|Skill+knock_out]";
         en = "[$ $|Skill+bash] and [$ $|Skill+knock_out]"
         ru = "[Удар|Skill+bash] и [Оглушение|Skill+knock_out]"
     }
@@ -13917,7 +13668,7 @@ local pairs = [
         ru = "Истерзан"
     }
     {
-        // text = "Has " + ::MSU.Text.colorizeValue(this.m.ChanceToHitHeadAdd, {AddSign = true}) + " chance to hit the head"
+        // text = "Has " + ::MSU.Text.colorizeValue(this.m.ChanceToHitHeadAdd, {AddSign = true, AddPercent = true}) + " chance to hit the head"
         mode = "pattern"
         en = "Has <v:val_tag> chance to hit the head"
         ru = "<v> шанс на попадание в голову"
@@ -13972,12 +13723,6 @@ local pairs = [
         ru = "Этот персонаж отвечает сотрясающим ударом на все промахи противников по нему в ближнем бою."
     }
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Any adjacent attacker who misses a melee attack against this character has a " + ::MSU.Text.colorPositive(this.m.StunChance + "%") + " chance to be [$ $|Skill+stunned_effect], " + ::MSU.Text.colorPositive(this.m.DazeChance + "%") + " chance to be [$ $|Skill+dazed_effect] and " + ::MSU.Text.colorPositive(this.m.StaggerChance + "%") + " chance to be [$ $|Skill+staggered_effect]")
-        mode = "pattern"
-        en = "Any adjacent attacker who misses a melee attack against this character has a <v:val_tag> chance to be [$ $|Skill+stunned_effect], <v2:val_tag> chance to be [$ $|Skill+dazed_effect] and <v3:val_tag> chance to be [$ $|Skill+staggered_effect]"
-        ru = "Любой враг, стоящий рядом с персонажем и промахнувшийся по нему в ближнем бою, имеет <v> шанс получить эффект [Оглушён|Skill+stunned_effect], <v2> [Выбит дух|Skill+dazed_effect] и <v3> [Ошеломлён|Skill+staggered_effect]"
-    }
-    {
         // text = ::MSU.Text.colorNegative("Requires being unarmed or armed with a melee weapon")
         mode = "pattern"
         en = "<o:tag>Requires being unarmed or armed with a melee weapon<c:tag>"
@@ -14005,10 +13750,6 @@ local pairs = [
     {
         en = "Took an Arrow to the Knee"
         ru = "Стрела в колене"
-    }
-    {
-        en = "This character used to move around freely like you, but then he took arrow to the knee."
-        ru = "Раньше этот персонаж порхал по полю боя, но потом получил стрелу в колено."
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative(this.m.MovementAPCostAdditional) + " additional [Action Points|Concept.ActionPoints] per tile moved")
@@ -14139,17 +13880,6 @@ local pairs = [
     }
     // en = "chance equal to <::MSU.Text.colorizePct(this.m.MeleeSkillToHeadshotChancePct)> of [Melee Skill|Concept.MeleeSkill]"
     // en = "<::MSU.Text.colorizeValue(this.getHeadshotChanceAdd(), {AddSign=true, AddPercent=true})> chance"
-    {  // noqa: unmatched
-        // text = ::Reforged.Mod.Tooltips.parseString("The next melee attack has a " + chanceStr + " to hit the head and deals " + ::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult) + " damage on a such a hit")
-        mode = "pattern"
-        en = "The next melee attack has a <v:val_tag> chance to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
-        ru = "У следующей атаки ближнего боя <v> к шансу попасть в голову, такое попадание наносит на <v2> <w:t?> урона"
-    }
-    {  // noqa: unmatched
-        mode = "pattern"
-        en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
-        ru = "У следующей атаки ближнего боя шанс попасть в голову равен <p> от [навыка ближнего боя|Concept.MeleeSkill], такое попадание наносит на <v2> <w:t?> урона"
-    }
     // en = "The next melee attack has a <chanceStr> to hit the head and deals <::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult)> damage on a such a hit"
     {
         en = "Will expire upon [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
@@ -14398,17 +14128,7 @@ local pairs = [
         en = "This character has gained a heightened understanding of the battlefield thanks to a friendly falcon."
         ru = "Этот персонаж получил повышенное понимание поля боя благодаря дружественному соколу."
     }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.InitiativeModifier, {AddSign = true}) + " [Initiative|Concept.Initiative] until the start of the your [turn|Concept.Turn] in the next [round|Concept.Round]")
-        mode = "pattern"
-        en = "<v:val_tag> [Initiative|Concept.Initiative] until the start of the your [turn|Concept.Turn] in the next [round|Concept.Round]"
-        ru = "<v> к [инициативе|Concept.Initiative] до начала [хода|Concept.Turn] персонажа в следующем [раунде|Concept.Round]"
-    }
     // FILE: scripts/skills/effects/rf_follow_up_effect.nut
-    {
-        en = "Every time an enemy gets hit in this character's attack range by an ally, this character perform a free attack against that enemy with reduced damage."
-        ru = "Каждый раз, когда союзник попадает по врагу в пределах досягаемости этого персонажа, тот бесплатно атакует этого врага с уменьшенным уроном."
-    }
     {
         // text = "Currently " + ::MSU.Text.colorNegative(this.getCurrentMalus() + "%") + " less damage inflicted"
         mode = "pattern"
@@ -14686,12 +14406,6 @@ local pairs = [
         en = "<v:val_tag> [Maximum Fatigue|Concept.Fatigue]"
         ru = "<v> к [выносливости|Concept.Fatigue]"
     }
-    {
-        // text = "The campaign will end if a total of " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruitsMax) + " days pass with fewer than " + ::MSU.Text.colorNegative(this.m.NumRecruitsRequired) + " recruits in your company. Currently " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruits) + " such days have passed"
-        mode = "pattern"
-        en = "The campaign will end if a total of <v:val_tag> days pass with fewer than <v2:val_tag> recruits in your company. Currently <v3:val_tag> such days have passed"
-        ru = "Кампания завершится, если дней, когда в отряде меньше новобранцев, чем <v2>, наберётся <v>. Сейчас таких дней: <v3>"
-    }
     // FILE: scripts/skills/effects/rf_old_swordmaster_scenario_exhausted_effect.nut
     {
         en = "Exhausted"
@@ -14926,10 +14640,6 @@ local pairs = [
     }
     // en = "Characters ending their [turn|Concept.Turn] adjacent to you receive a mental [morale check|Concept.Morale]<difficultyText>"
     // FILE: scripts/skills/effects/rf_warmth_potion_effect.nut
-    {
-        en = "Energy radiates from the within this character thanks to having ingested a fiery concoction."
-        ru = "Благодаря приёму огненного снадобья этот персонаж полон энергии."
-    }
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.ActionPointsAdd, {AddSign = true}) + " [Action Points|Concept.ActionPoints]")
         mode = "pattern"
@@ -15200,12 +14910,6 @@ local pairs = [
         ru = "Этот персонаж готов использовать уязвимости в стойке врагов, что промахнулись по нему."
     }
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("+" + this.m.HitChanceIncrease) + " [Melee Skill|Concept.MeleeSkill] or ignore shield defense when attacking:")
-        mode = "pattern"
-        en = "<v:val_tag> [Melee Skill|Concept.MeleeSkill] or ignore shield defense when attacking:"
-        ru = "<v> к [навыку ближнего боя|Concept.MeleeSkill] или игнорирование защиты от щита при атаке:"
-    }
-    {
         en = "Will expire upon your next attack or [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
         ru = "Эффект пропадёт при следующей атаке персонажа, использовании [ожидания|Concept.Wait] или окончания [хода|Concept.Turn]"
     }
@@ -15295,10 +14999,6 @@ local pairs = [
         mode = "pattern"
         en = "<v:val_tag> more damage and <v2:val_tag> damage ignoring armor against:"
         ru = "+<v> к наносимому урону и <v2> к урону, игнорирующему броню, против:"
-    }
-    {
-        en = "The damage bonus will be lost upon swapping an item or [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
-        ru = "Бонус к урону будет потерян при смене любого предмета, после [ожидания|Concept.Wait] или завершения [хода|Concept.Turn]"
     }
     // FILE: scripts/skills/perks/perk_rf_hybridization.nut
     {
@@ -15598,21 +15298,21 @@ local pairs = [
         ru = "Инстинкты этого персонажа обостряются, когда он сталкивается лицом к лицу со смертельной опасностью."
     }
     {  // noqa: unmatched
-        // name += "(x" + this.m.HitStacks + " hits, x" + this.m.MissStacks + " misses)";
+        // name += " (x" + this.m.HitStacks + " hits, x" + this.m.MissStacks + " misses)";
         mode = "pattern"
         en = "<n:str> (x<h:int> hits, x<m:int> misses)"
         ru = "<n:t?> (попаданий: <h>, промахов: <m>)"
     }
     // en = "(x<this.m.HitStacks> hits, x<this.m.MissStacks> misses)"
     {  // noqa: unmatched
-        // name += "(x" + this.m.HitStacks + " hits)";
+        // name += " (x" + this.m.HitStacks + " hits)";
         mode = "pattern"
         en = "<n:str> (x<h:int> hits)"
         ru = "<n:t?> (попаданий: <h>)"
     }
     // en = "(x<this.m.HitStacks> hits)"
     {  // noqa: unmatched
-        // name += "(x" + this.m.MissStacks + " misses)";
+        // name += " (x" + this.m.MissStacks + " misses)";
         mode = "pattern"
         en = "<n:str> (x<m:int> misses)"
         ru = "<n:t?> (промахов: <m>)"
@@ -15742,12 +15442,6 @@ local pairs = [
     {
         en = "This character is like a boulder rolling down a hill. Unstoppable!"
         ru = "Этот персонаж подобен валуну, скатывающемуся по склону, его не остановить!"
-    }
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect] or ending the [turn|Concept.Turn] with more than " + ::Math.floor(this.getContainer().getActor().getActionPointsMax() / 2) + " [Action Points|Concept.ActionPoints] remaining")
-        mode = "pattern"
-        en = "Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect] or ending the [turn|Concept.Turn] with more than <n:int> [Action Points|Concept.ActionPoints] remaining"
-        ru = "Пропадёт при выборе [ожидания|Concept.Wait] или умения [$ $|Skill+recover_skill], от эффектов [$ $|Skill+stunned_effect] и [$ $|Skill+staggered_effect], при обездвиживании или если к концу [хода|Concept.Turn] осталось больше <n> [ОД|Concept.ActionPoints]"
     }
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Will cause you to lose all stacks of " + ::Reforged.NestedTooltips.getNestedPerkName(this))
@@ -16036,6 +15730,760 @@ local pairs = [
     // en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
 ]
 ::Rosetta.add(rosetta, pairs);
+::Rosetta.add(rosetta, ">=0.10.1", [
+    // en = "UnitBlock.RF.NorthernSlave"
+    {
+        en = "{I keep hearing talk | Some traveller mentioned something | Some pilgrim mentioned something} about %legendaryLocationAdjectiveWithArticle% {place | location} {%direction% from here | %distance% from here %terrain%}."
+        ru = "{Я постоянно слышу разговоры | Какой-то путник упоминал | Один паломник рассказывал}, что {к %direction% отсюда | %distance% отсюда, %terrain%} находится %legendaryLocationAdjective% место."
+    }
+    {
+        en = "{An explorer | A cartographer} just recently came by, said he found {%legendaryLocationAdjectiveWithArticle% | some %legendaryLocationAdjective%} {place | location} %distance% from here {that he | } {called | named} %location%. If only some more details slipped out of his mouth..."
+        ru = "Проходивший недавно {исследователь | картограф} упоминал, что обнаружил %legendaryLocationAdjective% место, %distance% отсюда, {он называл его | оно, кажется, называется} %location%. Если бы только из его уст прозвучало больше подробностей..."
+    }
+    {
+        en = "Just {the other day | yesterday | this morning} a drunk guy {was talking | came up} to me, said he {discovered | found | stumbled upon} {a | some} {place | location} called %location% on one of his adventures. First he claimed it was {%direction%, then he corrected himself saying it was %wrongDirection% | %wrongDirection%, then he corrected himself saying it was %direction%}. In the end he {insisted | swore} on it being {%direction% | %wrongDirection%}."
+        ru = "{На днях | Вчера | Утром} ко мне подошёл пьяный парень и рассказал, что во время одной из пьянок он {открыл | нашёл | наткнулся на} место под названием %location%. Сначала он уверял, что оно {к %direction% отсюда, потом вдруг сказал, что на самом деле оно к %wrongDirection% | к %wrongDirection% отсюда, потом вдруг сказал, что на самом деле оно к %direction%}. В конце концов он {настаивал | клялся}, что это всё же {к %direction% отсюда | к %wrongDirection% отсюда}."
+    }
+    {
+        en = "{Some | %randomname%'s} kid told me {this | a} story {the other day | yesterday | this morning}. It was about {a | some} {place | location} {he calls | called} %location%. He told me it's supposed to be {%distance% | %wrongDistance%} to the {%direction% | %wrongDirection%} from here, {%terrain% | %wrongTerrain%}. You {know, I think that story is | believe any of this? Me neither, it's} a load of {horse | horse | horse | horse | unhold} shit."
+        ru = "{Какой-то мальчишка рассказал мне | %randomname%, сирота, рассказал мне} {на днях | вчера | сегодня утром} историю. Он говорил про место, {под названием | что называется} %location%. А ещё сказал, что оно расположено {%distance% отсюда | %wrongDistance% отсюда}, к {%direction% | %wrongDirection%}, {%terrain% | %wrongTerrain%}. {Знаешь, я думаю, что эта история | Веришь? Думаю это} просто {лошадиное | ослиное | собачье | ведьминское | троллье} дерьмо."
+    }
+    {
+        // "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict " + ::MSU.Text.colorPositive("33%") + " more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect on hitting an armor piece with at least " + ::MSU.Text.colorNegative("210") + " maximum durability.",
+        mode = "pattern"
+        en = "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict <v:val_tag> more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect on hitting an armor piece with at least <d:val_tag> maximum durability."
+        ru = "Умения [Пробить броню|Skill+crush_armor] и [Расколоть броню|Skill+demolish_armor_skill] наносят на <v> больше урона броне и накладывают эффект [Помятая броня|Skill+rf_dented_armor_effect], если у поражённой брони или шлема максимальная прочность не меньше <d>."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_blitzkrieg_skill] skill which allows you and members of your company to gain the [$ $|Skill+adrenaline_effect] effect."
+        ru = "Становится доступным умение [Быстрое наступление|Skill+rf_blitzkrieg_skill], которое даёт эффект [Адреналин|Skill+adrenaline_effect] персонажу и членам отряда."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_command_skill] skill which allows you to move allies forward in the turn order."
+        ru = "Становится доступным умение [Приказ|Skill+rf_command_skill], которое позволяет сдвигать ход союзников к началу очерёдности."
+    }
+    {
+        // "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a " + ::MSU.Text.colorNegative("33%") + " reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary], the attacks inflict additional [$ $|Skill+bleeding_effect].",
+        mode = "pattern"
+        en = "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a <v:val_tag> reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary], the attacks inflict additional [$ $|Skill+bleeding_effect]."
+        ru = "Во время [хода|Concept.Turn] персонажа после успешной атаки по цели, все последующие удары имеют сниженный на <v> [порог|Concept.InjuryThreshold] нанесения [травм|Concept.InjuryTemporary] и наносят эффект [Кровотечение|Skill+bleeding_effect]. Если любая из атак нанесла противнику [травму|Concept.InjuryTemporary], то последующие атаки наносят дополнительное [Кровотечение|Skill+bleeding_effect]."
+    }
+    {
+        // "Successful attacks have a " + ::MSU.Text.colorPositive("66%") + " chance to apply the [$ $|Skill+rf_dented_armor_effect] effect on hitting an armor piece with at least " + ::MSU.Text.colorNegative("210") + " maximum durability."
+        mode = "pattern"
+        en = "Successful attacks have a <v:val_tag> chance to apply the [$ $|Skill+rf_dented_armor_effect] effect on hitting an armor piece with at least <d:val_tag> maximum durability."
+        ru = "Успешные атаки с шансом <v> накладывают эффект [Помятая броня|Skill+rf_dented_armor_effect], если у поражённой брони или шлема максимальная прочность не меньше <d>."
+    }
+    {
+        en = "Two-Handed Melee Weapon"
+        ru = "Двуручное оружие ближнего боя"
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_follow_up_skill] skill which allows you to attack enemies who are hit by your allies' melee attacks during your allies' [turn|Concept.Turn]."
+        ru = "Становится доступным умение [На подхвате|Skill+rf_follow_up_skill], позволяющее нанести удар врагу, по которому союзник попал в ближнем бою во время своего [хода|Concept.Turn]."
+    }
+    {
+        // "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds " + ::MSU.Text.colorPositive("half") + " of its [Action Point|Concept.ActionPoints] cost, rounded down.",
+        mode = "pattern"
+        en = "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds <o:tag>half<c:tag> of its [Action Point|Concept.ActionPoints] cost, rounded down."
+        ru = "Если персонаж не использовал [ожидание|Concept.Wait] в текущем [раунде|Concept.Round], то первое использование умения, затрачивающего [ОД|Concept.ActionPoints], вернёт <o>половину<c> затраченных [ОД|Concept.ActionPoints] с округлением вниз."
+    }
+    {
+        // "When unarmed or wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals " + ::MSU.Text.colorPositive("25%") + " more damage and " + ::MSU.Text.colorPositive("+20%") + " damage ignoring armor. This bonus expires upon taking any action other than an attack."
+        mode = "pattern"
+        en = "When unarmed or wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals <v:val_tag> more damage and <v2:val_tag> damage ignoring armor. This bonus expires upon taking any action other than an attack."
+        ru = "Если персонаж безоружен или держит оружие ближнего боя с [досягаемостью|Concept.Reach] не больше 4 и закончил перемещение рядом с [окружённым|Concept.Surrounding] врагом, то следующая атака по этому врагу наносит на <v> больше урона и <v2> урона, игнорирующего броню. Бонус пропадает при любом действии, кроме атаки."
+    }
+    {
+        // "Gain " + ::MSU.Text.colorPositive("+25%") + " chance to hit the head at a distance of up to 2 tiles. For every tile beyond that, this bonus is reduced by " + ::MSU.Text.colorNegative("-5%") + ".",
+        mode = "pattern"
+        en = "Gain <v:val_tag> chance to hit the head at a distance of up to 2 tiles. For every tile beyond that, this bonus is reduced by <v2:val_tag>."
+        ru = "<v> к шансу попасть в голову на расстоянии до 2 клеток. За каждую следующую клетку этот бонус меняется на <v2>."
+    }
+    {
+        // "If you have not moved from your position or swapped an item during your [turn|Concept.Turn], ranged attacks from crossbows have " + ::MSU.Text.colorPositive("+10%") + " armor penetration and those from firearms have " + ::MSU.Text.colorPositive("+10%") + " chance to hit."
+        mode = "pattern"
+        en = "If you have not moved from your position or swapped an item during your [turn|Concept.Turn], ranged attacks from crossbows have <v:val_tag> armor penetration and those from firearms have <v2:val_tag> chance to hit."
+        ru = "Если персонаж не двигался с места и не менял предметы во время своего [хода|Concept.Turn], то атаки из арбалетов получат <v> к урону, проходящему сквозь броню, а из пищалей <v2> к шансу на попадание."
+    }
+    {
+        // "Your [Ranged Skill|Concept.RangeSkill] counts as " + ::MSU.Text.colorPositive("halved") + " for attacks against allies, reducing the chance of friendly fire."
+        mode = "pattern"
+        en = "Your [Ranged Skill|Concept.RangeSkill] counts as <o:tag>halved<c:tag> for attacks against allies, reducing the chance of friendly fire."
+        ru = "При атаках по союзникам [навык дальнего боя|Concept.RangeSkill] персонажа считается <o>вдвое<c> меньшим, и шанс попасть по своим ниже."
+    }
+    {
+        en = "All stacks are lost if you end your [turn|Concept.Turn] with more than half of your [Action Points|Concept.ActionPoints] remaining, use [Wait|Concept.Wait] or [$ $|Skill+recover_skill], get [$ $|Skill+stunned_effect], rooted or [$ $|Skill+staggered_effect], or start [fleeing|Concept.Morale]."
+        ru = "Все уровни эффекта теряются, если персонаж заканчивает свой [ход|Concept.Turn] более чем с половиной [ОД|Concept.ActionPoints], после [ожидания|Concept.Wait] или умения [Передышка|Skill+recover_skill], после [оглушения|Skill+stunned_effect], [обездвиживания|Skill+rooted_effect] или [ошеломления|Skill+staggered_effect], а также при [бегстве|Concept.Morale]."
+    }
+    {
+        // "Whenever a member of your company dies adjacent to you, gain a stacking " + ::MSU.Text.colorPositive("5%") + " increased damage for the remainder of the combat."
+        mode = "pattern"
+        en = "Whenever a member of your company dies adjacent to you, gain a stacking <v:val_tag> increased damage for the remainder of the combat."
+        ru = "Персонаж получает суммирующееся увеличение наносимого урона <v> до конца боя, когда рядом с ним погибает член отряда."
+    }
+    {
+        en = "Only works for weapon [perk|Concept.Perk] groups that are in your [perk|Concept.Perk] tree."
+        ru = "Действует только для тех групп [навыков|Concept.Perk] оружия, которые есть в дереве [навыков|Concept.Perk] персонажа."
+    }
+    {
+        en = "Successful melee attacks apply the [$ $|Skill+rf_worn_down_effect] effect on the target."
+        ru = "Успешные атаки ближнего боя накладывают на цель эффект [Измотан|Skill+rf_worn_down_effect]."
+    }
+    // en = "<prefix>Not scheduling due to navigator already traveling -- Caller: <info.Skill.ClassName>.<info.Func> (<info.Src> : <info.Line>), Callback: <info.Callback>"
+    // en = "<prefix>Not scheduling due to navigator already traveling -- Caller: <split(info.Src, /).top()>.<info.Func> (<info.Src> : <info.Line>), Callback: <info.Callback>"
+    {
+        // entry.text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorDamage(this.m.BleedDamage / 5) + " stacks of [$ $|Skill+bleeding_effect]")
+        plural = "v"
+        en = "Inflicts <v:val_tag> stacks of [$ $|Skill+bleeding_effect]"
+        n1 = "Накладывает <v> уровень эффекта [Кровотечение|Skill+bleeding_effect]"
+        n2 = "Накладывает <v> уровня эффекта [Кровотечение|Skill+bleeding_effect]"
+        n5 = "Накладывает <v> уровней эффекта [Кровотечение|Skill+bleeding_effect]"
+    }
+    {
+        // text = "Chance to hit head " + ::MSU.Text.colorNegative(this.m.ChanceToHitHead + "%")
+        mode = "pattern"
+        en = "Chance to hit head <v:val_tag>"
+        ru = "Шанс попасть в голову <v>"
+    }
+    {
+        en = "Recovers armor, helmets and shields of your men even if they are broken"
+        ru = "Чинит броню, шлемы и щиты ваших людей, даже если они сломаны"
+    }
+    {
+        en = "Detonate a corpse or Flesh Cradle, destroying it in a gruesome explosion. The blast deals damage to any character standing on the corpse or on adjacent tiles, friend and foe alike, and leaves a lingering miasma on all affected tiles."
+        ru = "Уничтожить труп или колыбель плоти с ужасающим взрывом. Взрыв наносит урон всем, кто стоит на трупе и на соседних клетках, и врагам, и союзникам, а также оставляет облако миазм на всех затронутых клетках."
+    }
+    // en = "ui/icons/special.png"
+    // en = "<::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillImage(takeAim, entityId: + this.getContainer().getActor().getID()))>"
+    {
+        // text = takeAim == null ? "Can hit up to 6 targets" : "Can hit up to 9 targets at a distance of 2 tiles, or up to 6 targets at a greater distance"
+        en = "Can hit up to 9 targets at a distance of 2 tiles, or up to 6 targets at a greater distance"
+        ru = "Может задеть до 9 целей на расстоянии 2 клеток или до 6 целей на большем расстоянии"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Every enemy on the target tile and adjacent tiles receives a negative mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-15) + " penalty to [Resolve|Concept.Bravery]")
+        mode = "pattern"
+        en = "Every enemy on the target tile and adjacent tiles receives a negative mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]"
+        ru = "Каждый враг на выбранной и соседних клетках проходит ментальную [проверку на уменьшение боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Every affected enemy receives an additional mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-5) + " penalty to [Resolve|Concept.Bravery]. Failing the [morale check|Concept.Morale], the target gains the [$ $|Skill+horrified_effect] effect")
+        mode = "pattern"
+        en = "Every affected enemy receives an additional mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]. Failing the [morale check|Concept.Morale], the target gains the [$ $|Skill+horrified_effect] effect"
+        ru = "Каждый из них проходит дополнительную ментальную [проверку боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]. При провале [проверки|Concept.Morale] цель получает эффект [Охвачен ужасом|Skill+horrified_effect]"
+    }
+    {
+        en = "Kills every adjacent enemy"
+        ru = "Убивает всех врагов на соседних клетках"
+    }
+    {
+        en = "A blunt melee attack that [dazes|Skill+dazed_effect] the target on hit if they are not immune to being [$ $|Skill+stunned_effect]."
+        ru = "Дробящая атака ближнего боя, которая [выбивает дух|Skill+dazed_effect] из цели при попадании, если у неё нет невосприимчивости к [оглушению|Skill+stunned_effect]."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("All characters except the undead and those immune to poison receive " + ::MSU.Text.colorNegative(5) + " - " + ::MSU.Text.colorNegative(10) + " damage when they end their [turn|Concept.Turn] in the miasma")
+        mode = "pattern"
+        en = "All characters except the undead and those immune to poison receive <v:val_tag> - <v2:val_tag> damage when they end their [turn|Concept.Turn] in the miasma"
+        ru = "Все персонажи, кроме нежити и невосприимчивых к яду, получают <v> - <v2> урона, когда заканчивают свой [ход|Concept.Turn] в облаке миазм"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorDamage(25) + " - " + ::MSU.Text.colorDamage(30) + " damage that ignores armor, reduced by " + ::MSU.Text.colorDamage(1) + " for every " + ::MSU.Text.colorDamage(4) + " [Resolve|Concept.Bravery] of the target, down to a minimum of " + ::MSU.Text.colorDamage(5) + " - " + ::MSU.Text.colorDamage(10))
+        mode = "pattern"
+        en = "Inflicts <a:val_tag> - <b:val_tag> damage that ignores armor, reduced by <c:val_tag> for every <d:val_tag> [Resolve|Concept.Bravery] of the target, down to a minimum of <e:val_tag> - <f:val_tag>"
+        ru = "Наносит <a> - <b> урона, игнорирующего броню: на <c> меньше за каждые <d> [решимости|Concept.Bravery] цели, но не меньше <e> - <f>"
+    }
+    {
+        en = "Grants additional [Melee Defense|Concept.MeleeDefense] equal to that of the equipped shield for one [turn|Concept.Turn]"
+        ru = "Даёт на один [ход|Concept.Turn] дополнительную [защиту в ближнем бою|Concept.MeleeDefense], равную такой же защите от щита"
+    }
+    {
+        en = "Grants additional [Ranged Defense|Concept.RangeDefense] equal to that of the equipped shield for one [turn|Concept.Turn]"
+        ru = "Даёт на один [ход|Concept.Turn] дополнительную [защиту в дальнем бою|Concept.RangeDefense], равную такой же защите от щита"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Grants another " + ::MSU.Text.colorPositive("+5") + " [Melee Defense|Concept.MeleeDefense] and [Ranged Defense|Concept.RangeDefense] for each adjacent ally also using Shieldwall, up to " + ::MSU.Text.colorPositive("+" + (5 * ::Const.Combat.ShieldWallMaxAllies)))
+        mode = "pattern"
+        en = "Grants another <v:val_tag> [Melee Defense|Concept.MeleeDefense] and [Ranged Defense|Concept.RangeDefense] for each adjacent ally also using Shieldwall, up to <m:val_tag>"
+        ru = "Даёт ещё <v> к [защите в ближнем бою|Concept.MeleeDefense] и [защите в дальнем бою|Concept.RangeDefense] за каждого стоящего рядом союзника, также использующего 'Стену щитов', но не больше <m>"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Has a " + ::MSU.Text.colorNegative("100%") + " chance to [daze|Skill+dazed_effect] the target on a hit to the head")
+        mode = "pattern"
+        en = "Has a <v:val_tag> chance to [daze|Skill+dazed_effect] the target on a hit to the head"
+        ru = "Имеет <v> шанс [выбить дух|Skill+dazed_effect] при попадании в голову цели"
+    }
+    {
+        en = "A powerful piercing melee attack that strikes up to three targets in a line, friend and foe alike."
+        ru = "Мощная колющая атака ближнего боя, поражающая до трёх целей в линию, и врагов, и союзников."
+    }
+    {
+        en = "Slam your tail in a wide arc across three tiles, hitting friend and foe alike."
+        ru = "Ударить хвостом по широкой дуге, накрыв три клетки: достанется и врагам, и союзникам."
+    }
+    {
+        en = "Will randomly either [daze|Skill+dazed_effect], [stun|Skill+stunned_effect] or knock back each target hit"
+        ru = "Каждой поражённой цели случайным образом либо [выбьет дух|Skill+dazed_effect], либо [оглушит|Skill+stunned_effect] её, либо отбросит"
+    }
+    // en = "one medium and two small <namePlural> adjacent to you"
+    // en = "one small <name> adjacent to you"
+    // en = "smaller <namePlural> adjacent to you: one medium and two small if you are large, one small if you are medium"
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "Will reduce your size and spawn one medium and two small <who:str> adjacent to you"
+        ru = "Уменьшает размер персонажа и порождает рядом одного среднего и двух маленьких <who:t?>"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "Will reduce your size and spawn one small <who:str> adjacent to you"
+        ru = "Уменьшает размер персонажа и порождает рядом одного маленького: <who:t?>"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "Will reduce your size and spawn smaller <who:str> adjacent to you: one medium and two small if you are large, one small if you are medium"
+        ru = "Уменьшает размер персонажа и порождает рядом <who:t?> поменьше: большой персонаж - одного среднего и двух маленьких, средний - одного маленького"
+    }
+    // en = "Will spawn <::Const.Strings.getArticle(name)><name> adjacent to the target"
+    // en = "Will reduce your size and spawn <splitText>"
+    {
+        en = "Will [root|Skill+rooted_effect] the target upon a successful [attack of opportunity|Concept.ZoneOfControl]"
+        ru = "При успешной атаке в [зоне контроля|Concept.ZoneOfControl] цель получает эффект [обездвижен|Skill+rooted_effect]"
+    }
+    {
+        en = "After growing once / twice:"
+        ru = "После первого / второго увеличения:"
+    }
+    // en = "[Hitpoints|Concept.Hitpoints]"
+    // en = "[Melee Skill|Concept.MeleeSkill]"
+    // en = "[Melee Defense|Concept.MeleeDefense]"
+    // en = "[Ranged Defense|Concept.RangeDefense]"
+    // en = "Minimum Damage"
+    // en = "Maximum Damage"
+    // en = "[Initiative|Concept.Initiative]"
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Hitpoints|Concept.Hitpoints]"
+        ru = "<a> / <b> к [ОЗ|Concept.Hitpoints]"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Melee Skill|Concept.MeleeSkill]"
+        ru = "<a> / <b> к [навыку ближнего боя|Concept.MeleeSkill]"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Melee Defense|Concept.MeleeDefense]"
+        ru = "<a> / <b> к [защите в ближнем бою|Concept.MeleeDefense]"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Ranged Defense|Concept.RangeDefense]"
+        ru = "<a> / <b> к [защите в дальнем бою|Concept.RangeDefense]"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Resolve|Concept.Bravery]"
+        ru = "<a> / <b> к [решимости|Concept.Bravery]"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> Minimum Damage"
+        ru = "<a> / <b> к минимальному урону"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> Maximum Damage"
+        ru = "<a> / <b> к максимальному урону"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "<a:val_tag> / <b:val_tag> [Initiative|Concept.Initiative]"
+        ru = "<a> / <b> к [инициативе|Concept.Initiative]"
+    }
+    {
+        en = "Gain additional [Melee Defense|Concept.MeleeDefense] equal to that of the equipped shield"
+        ru = "Даёт дополнительную [защиту в ближнем бою|Concept.MeleeDefense], равную такой же защите от щита"
+    }
+    {
+        en = "Gain additional [Ranged Defense|Concept.RangeDefense] equal to that of the equipped shield"
+        ru = "Даёт дополнительную [защиту в дальнем бою|Concept.RangeDefense], равную такой же защите от щита"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Gain another " + ::MSU.Text.colorPositive("+5") + " [Melee Defense|Concept.MeleeDefense] and [Ranged Defense|Concept.RangeDefense] for each adjacent ally also using Shieldwall, up to " + ::MSU.Text.colorPositive("+" + (5 * ::Const.Combat.ShieldWallMaxAllies)))
+        mode = "pattern"
+        en = "Gain another <v:val_tag> [Melee Defense|Concept.MeleeDefense] and [Ranged Defense|Concept.RangeDefense] for each adjacent ally also using Shieldwall, up to <m:val_tag>"
+        ru = "Ещё <v> к [защите в ближнем бою|Concept.MeleeDefense] и [защите в дальнем бою|Concept.RangeDefense] за каждого стоящего рядом союзника, также использующего 'Стену щитов', но не больше <m>"
+    }
+    // en = "Will expire upon switching your weapon or moving more than <maxTilesAllowed> tile(s)"
+    {
+        // text = "Will expire upon switching your weapon or moving" + (maxTilesAllowed == 0 ? "" : " more than " + maxTilesAllowed + " tile(s)")
+        plural = "n"
+        en = "Will expire upon switching your weapon or moving more than <n:int> tile(s)"
+        n1 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетку"
+        n2 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетки"
+        n5 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клеток"
+    }
+    {
+        // return ::Reforged.Mod.Tooltips.parseString("Upon receiving the next killing blow, this character will survive with " + ::MSU.Text.colorPositive(this.m.MinHP + "-" + this.m.MaxHP) + " [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Defense|Concept.MeleeDefense], [Ranged Defense|Concept.RangeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn].");
+        mode = "pattern"
+        en = "Upon receiving the next killing blow, this character will survive with <v:str_tag> [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Defense|Concept.MeleeDefense], [Ranged Defense|Concept.RangeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn]."
+        ru = "Получив следующий добивающий удар, этот персонаж выживет с <v> [ОЗ|Concept.Hitpoints]. Все [эффекты|Concept.StatusEffect], наносящие урон со временем, при этом пропадут, а его [защита в ближнем бою|Concept.MeleeDefense], [защита в дальнем бою|Concept.RangeDefense], [решимость|Concept.Bravery] и [инициатива|Concept.Initiative] увеличатся до начала следующего [хода|Concept.Turn] персонажа."
+    }
+    {
+        // entry.text = "Deal " + ::MSU.Text.colorPositive("+15%") + " Melee Damage on a hit to the head";
+        mode = "pattern"
+        en = "Deal <v:val_tag> Melee Damage on a hit to the head"
+        ru = "<v> к урону в ближнем бою при попадании в голову"
+    }
+    {
+        en = "When you reach the negotiation screen of a contract in a settlement, auto-negotiate it this many times for more payment. This process will stop as soon as the employer rejects a negotiation attempt (i.e. did not increase his offer), or the negotiations fail."
+        ru = "При открытии переговоров по контракту в поселении автоматически торговаться столько раз ради большей оплаты. Процесс остановится, как только заказчик откажет (то есть не повысит цену) или переговоры провалятся."
+    }
+    {
+        en = "In the tooltip during movement preview, opponents that your character cannot attack and whose predicted chance to hit him is equal to this or less are collapsed into a single tooltip entry."
+        ru = "Противники, которых персонаж не может атаковать и чей шанс попасть по нему не больше этого, сворачиваются в подсказке при предпросмотре перемещения в одну строку."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Reach is a depiction of how far a character\'s attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at " + ::Reforged.Reach.BonusPerReach + " and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target\'s [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker misses, swaps an item, waits or ends their turn.\n\nShields can negate some or all of the target\'s [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach.")
+        mode = "pattern"
+        en = "Reach is a depiction of how far a character's attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at <n:int> and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target's [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker misses, swaps an item, waits or ends their turn.\n\nShields can negate some or all of the target's [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach."
+        ru = "Досягаемость показывает, насколько далеко персонаж достаёт атаками: в ближнем бою легче сражаться с тем, у кого она меньше.\n\n[Навык ближнего боя|Concept.MeleeSkill] увеличивается при атаке противников с меньшей досягаемостью и уменьшается при атаке противников с большей. Каждое следующее очко разницы даёт меньше предыдущего: первое <n>, дальше на 1 меньше, вплоть до 1. Учитывается только при атаке цели на соседней клетке или в 2 клетках, если между ней и персонажем ничего нет.\n\nПосле успешного попадания цель теряет [преимущество досягаемости|Concept.ReachAdvantage], пока атакующий не промахнётся, не сменит предмет, не выберет ожидание или не закончит ход.\n\nЩиты могут свести на нет часть или всё [преимущество досягаемости|Concept.ReachAdvantage] цели. У обездвиженных персонажей досягаемость вдвое меньше. Без атаки ближнего боя нет и досягаемости."
+    }
+    // en = "Item+<equippedItem.ClassName>,itemId:<equippedItem.getInstanceID()>,itemOwner:entity,entityId:<_data.entityId>"
+    {
+        en = "The barrows give way to stonework as you approach the crypt, its entrance cut deep into the earth and sealed with slabs etched in symbols worn nearly smooth. This was no common grave. The air around it is colder still, heavy with the weight of time and remembrance, and your men fall quiet as if instinct demands it.\n\nFrom within comes the chant, steady and unbroken, echoing through stone corridors meant to carry it, rising and falling in a cadence that feels practiced beyond memory. The voice sends a dreadful chill down your spine, gnawing at any courage you thought you might have had. Moments later, the ground around the crypt stirs, and the dead answer, rising from their cold slumber.\n\nThen you feel it: a presence deeper within. This place was built for one who mattered, a forgotten hero whose name once carried weight enough to warrant stone walls and sealed doors. %randombrother% mutters that men are not laid in crypts like this unless they earned it in blood and battle. If the stories are even half true, the place will be full of arms and treasure worth killing for. The question is, are they worth dying for?"
+        ru = "Курганы уступают место каменной кладке, когда вы приближаетесь к крипте. Её вход уходит глубоко в землю, он запечатан плитами с вырезанными, почти стёршимися символами. Это не простая могила. Воздух вокруг стал ещё холоднее и тяжелее от груза времени и памяти, и ваши люди замолкают, словно инстинкт требует этого.\n\nИзнутри доносится пение, ровное и не прерывающееся, эхом отражающееся от каменных коридоров, созданных, чтобы его разносить, поднимающееся и падающее в ритме, который кажется отточенным за пределами памяти. Голос посылает ужасный холод по вашему позвоночнику, подтачивая любую храбрость, которую, как вы думали, вы имели. Мгновением позже земля вокруг крипты шевелится, и мёртвые отвечают, поднимаясь из своего холодного сна.\n\nЗатем вы чувствуете нечто иное: присутствие кого-то ещё, кто погребён ещё глубже. Это место было построено для того, кто имел значение, забытого героя, чье имя когда-то имело достаточно веса, чтобы оправдать каменные стены и запертые двери. %randombrother% бормочет, что людей не кладут в такие крипты, если они не заслужили это кровью и битвами. Если истории хотя бы наполовину правдивы, внутри будет полно оружия и сокровищ, за которые стоит сражаться. Вопрос в том, стоят ли они того, чтобы умереть?"
+    }
+    {
+        // this.Text = "%OOC%How this origin works:%OOC_OFF%\n- It\'s all about teaching your students. The game will end if you spend " + avatarEffect.m.DaysWithoutRecruitsMax + " days in total without at least " + (avatarEffect.m.NumRecruitsRequired - 1) + " other recruits.\n- Recruits gain the \'Swordmaster\'s Training\' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a " + recruitEffect.m.FreePerkChancePerLevel + "% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other melee weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the \'Swordmaster\'s Training\' or \'Swordmaster\'s Finesse\' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to " + origin.m.BrothersMax + " total characters and maximum " + origin.m.BrothersMaxInCombat + " in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
+        plural = "d"
+        en = "%OOC%How this origin works:%OOC_OFF%\n- It's all about teaching your students. The game will end if you spend <d:int> days in total without at least <n:int> other recruits.\n- Recruits gain the 'Swordmaster's Training' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a <p:int>% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other melee weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the 'Swordmaster's Training' or 'Swordmaster's Finesse' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to <m:int> total characters and maximum <k:int> in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
+        n1 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> день, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков оружия ближнего боя и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+        n2 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дня, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков оружия ближнего боя и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+        n5 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дней, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков оружия ближнего боя и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+    }
+    {
+        en = "[img]gfx/ui/events/event_64.png[/img]{%champion%'s lip curls upwards into a disgusted snarl, his eyes narrowing. His right leg rising into the air, abruptly stomping down like a child throwing a tantrum rather than a distinguished student. He even clenches his fist and seems poised to go into a rage, a tear welling up in the corner of his eye. Just as you think he is about to scream, his mouth opens and %champion% speaks - a quiver in his voice, turning his chin towards the heavens.%SPEECH_ON%I… will prove you wrong. I shall not be insulted in such a way. By my own master, my own -idol- even! I shall go. I- I shall slay this wretched hasbeen! And show you I can do this!%SPEECH_OFF%He sniffles and turns before you can even form a response to such an audacious display of immaturity from one of your own students. He immediately storms off and begins to gather his things, grasping his blade and donning his armor with speed you've never seen before. Tightening his boot laces and rising back up, standing tall as he can.%SPEECH_ON%Follow me if you'd like, I care not. You will witness greatness! I shall fell this knave in a single stroke of my blade. Not because of what you have taught me, master, but because I have outgrown your limitations! Mark. My. Words.%SPEECH_OFF%Without another word, he storms out of the camp, in the direction of %townname%. Your students give wary glances towards you, mixed emotions amongst them as some murmur in surprise, balk at such brazen disrespect, or subtly make bets with one another on the outcome. In an attempt to salvage the situation, you point towards a couple of your students, ordering them to accompany %champion% and make sure he doesn't do anything stupid. They oblige immediately, turning and jogging after him.}"
+        ru = "[img]gfx/ui/events/event_64.png[/img]{%champion% сводит губы в отвратительную гримасу, сузив глаза. Он поднимает правую ногу и резко опускает её вниз, словно это капризный ребёнок закатывает истерику, а не выдающийся ученик. Он сжимает свои кулаки и выглядит так, словно готовится впасть в ярость, слёзы наворачиваются на краю глаз. Только вы подумали, что он вот-вот завопит, %champion% открывает рот и изрекает с дрожью в голосе, закинув свою голову назад и направив свой подбородок в сторону неба.%SPEECH_ON%Я... докажу, что вы ошибаетесь. Я не потерплю унижения даже от собственного учителя, моего кумира! Я обязан идти. Я... я должен сразить этого жалкого старика! И я докажу всем, что могу это сделать!%SPEECH_OFF%Он фыркает и тот час же отворачивается от вас ещё до того, как вы успеваете как-либо среагировать на это представление, на это дерзкое проявление незрелости от одного из ваших собственных учеников. Он тут же срывается с места и начинает собирать своё снаряжение, схватив меч и напялив на себя доспехи с невиданной ранее скоростью. Затянув шнурки на ботинках, он вытягивается настолько высоко, насколько он способен в этот момент.%SPEECH_ON%Последуете за мной или нет, - меня это не заботит. Вы всё равно будете свидетелями моего триумфа! Я сражу этого выскочку одним взмахом своего клинка. Не потому, чему вы меня научили, учитель, а потому, что я перерос установленные вами ограничения! Помяните. Мои. Слова.%SPEECH_OFF%Более не произнеся ни единого слова, он выбегает из лагеря, направившись в сторону города %townname%. Ваши ученики одаряют вас настороженными взглядами, смешанные эмоции испытывает каждый из них, они удивленно бормочут по поводу столь явно проявленного неуважения и перешёптываясь между собой делают ставки друг с другом на исход сего события. Пытаясь спасти ситуацию, вы приказываете паре учеников составить компанию этому беглецу и убедиться, что %champion% не натворит глупостей. Они реагируют незамедлительно, помчавшись трусцой вслед за ним.}"
+    }
+    {
+        en = "A debilitating shot aimed at the knees of your target to cripple their ability to move. Can only be used against targets who can receive leg [injuries|Concept.InjuryTemporary]."
+        ru = "Выстрелить в колено цели, чтобы ей стало трудно передвигаться. Можно использовать только против целей, которые могут получить [травму|Concept.InjuryTemporary] ноги."
+    }
+    {
+        en = "Gain the [$ $|Skill+adrenaline_effect] effect"
+        ru = "Персонаж получает эффект [Адреналин|Skill+adrenaline_effect]"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Allies of your faction within " + ::MSU.Text.colorPositive("4") + " tiles who have at least " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue] remaining also gain the [$ $|Skill+adrenaline_effect] effect and build " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue]")
+        mode = "pattern"
+        en = "Allies of your faction within <v:val_tag> tiles who have at least <v2:val_tag> [Fatigue|Concept.Fatigue] remaining also gain the [$ $|Skill+adrenaline_effect] effect and build <v3:val_tag> [Fatigue|Concept.Fatigue]"
+        ru = "Союзники из того же отряда в пределах <v> клеток, у которых осталось не менее <v2> [выносливости|Concept.Fatigue], тоже получают эффект [Адреналин|Skill+adrenaline_effect] и накапливают <v3> [усталости|Concept.Fatigue]"
+    }
+    {
+        en = "Will trigger a negative [morale check|Concept.Morale] for the character hit and all adjacent enemies"
+        ru = "Вызывает отрицательную [проверку боевого духа|Concept.Morale] для персонажа, в которого попали, и всех рядом стоящих врагов"
+    }
+    {
+        en = "Prepare to attack any target in your attack range who gets hit by a melee attack of an ally during the ally's turn. If the attack hits several targets, only the first one counts."
+        ru = "Приготовиться атаковать любую цель в пределах досягаемости атаки, по которой союзник в свой ход попадёт в ближнем бою. Если атака союзника поражает несколько целей, учитывается только первая."
+    }
+    {
+        en = "Cannot be used while [engaged|Concept.ZoneOfControl] in melee"
+        ru = "Нельзя использовать, если персонаж [вовлечён|Concept.ZoneOfControl] в ближний бой"
+    }
+    {
+        en = "Once per [turn|Concept.Turn], the second successful use against the same target immediately after the first refunds all of its [Action Point|Concept.ActionPoints] cost"
+        ru = "Один раз за [ход|Concept.Turn] второе успешное применение против той же цели сразу после первого возвращает все [ОД|Concept.ActionPoints], затраченные на это умение"
+    }
+    {
+        // text = "Has " + ::MSU.Text.colorizeValue(this.m.AdjacentHitChanceModifier, {AddSign = true, AddPercent = true}) + " chance to hit targets directly adjacent"
+        mode = "pattern"
+        en = "Has <v:val_tag> chance to hit targets directly adjacent"
+        ru = "<v> к шансу попасть по целям на соседних клетках"
+    }
+    {
+        en = "Can only target characters at the same or lower height level"
+        ru = "Целью может быть только персонаж на том же уровне высоты или ниже"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Any adjacent attacker who misses a melee attack against this character has a " + ::MSU.Text.colorPositive(this.m.StunChance + "%") + " chance to be [$ $|Skill+stunned_effect], " + ::MSU.Text.colorPositive((this.m.DazeChance - this.m.StunChance) + "%") + " chance to be [$ $|Skill+dazed_effect] or " + ::MSU.Text.colorPositive((this.m.StaggerChance - this.m.DazeChance) + "%") + " chance to be [$ $|Skill+staggered_effect]")
+        mode = "pattern"
+        en = "Any adjacent attacker who misses a melee attack against this character has a <v:val_tag> chance to be [$ $|Skill+stunned_effect], <v2:val_tag> chance to be [$ $|Skill+dazed_effect] or <v3:val_tag> chance to be [$ $|Skill+staggered_effect]"
+        ru = "Любой враг, стоящий рядом с персонажем и промахнувшийся по нему в ближнем бою, с шансом <v> получает эффект [Оглушён|Skill+stunned_effect], с шансом <v2> - [Выбит дух|Skill+dazed_effect] или с шансом <v3> - [Ошеломлён|Skill+staggered_effect]"
+    }
+    {
+        en = "This character used to move around freely like you, but then he took an arrow to the knee."
+        ru = "Раньше этот персонаж порхал по полю боя, но потом получил стрелу в колено."
+    }
+    // en = "The next melee attack has a <chanceStr> to hit the head and deals <::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult)> damage on such a hit"
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "The next melee attack has a <v:val_tag> chance to hit the head and deals <v2:val_tag> <w:word> damage on such a hit"
+        ru = "У следующей атаки ближнего боя <v> к шансу попасть в голову, такое попадание наносит на <v2> <w:t?> урона"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v2:val_tag> <w:word> damage on such a hit"
+        ru = "У следующей атаки ближнего боя шанс попасть в голову равен <p> от [навыка ближнего боя|Concept.MeleeSkill], такое попадание наносит на <v2> <w:t?> урона"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.InitiativeModifier, {AddSign = true}) + " [Initiative|Concept.Initiative] until the start of your [turn|Concept.Turn] in the next [round|Concept.Round]")
+        mode = "pattern"
+        en = "<v:val_tag> [Initiative|Concept.Initiative] until the start of your [turn|Concept.Turn] in the next [round|Concept.Round]"
+        ru = "<v> к [инициативе|Concept.Initiative] до начала [хода|Concept.Turn] персонажа в следующем [раунде|Concept.Round]"
+    }
+    {
+        en = "When an enemy in this character's attack range gets hit by a melee attack of an ally during the ally's turn, this character performs a free attack against that enemy with reduced damage. If the ally's attack hits several targets, only the first one counts."
+        ru = "Когда союзник в свой ход попадает в ближнем бою по врагу в пределах досягаемости атаки этого персонажа, тот бесплатно атакует этого врага с уменьшенным уроном. Если атака союзника поражает несколько целей, учитывается только первая."
+    }
+    {
+        // text = "The campaign will end if a total of " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruitsMax) + " days pass with fewer than " + ::MSU.Text.colorNegative(this.m.NumRecruitsRequired - 1) + " students in your company. Currently " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruits) + " such days have passed"
+        mode = "pattern"
+        en = "The campaign will end if a total of <v:val_tag> days pass with fewer than <v2:val_tag> students in your company. Currently <v3:val_tag> such days have passed"
+        ru = "Кампания завершится, если дней, когда в отряде меньше учеников, чем <v2>, наберётся <v>. Сейчас таких дней: <v3>"
+    }
+    {
+        en = "Energy radiates from within this character thanks to having ingested a fiery concoction."
+        ru = "Благодаря приёму огненного снадобья этот персонаж полон энергии."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + this.m.HitChanceIncrease) + " [Melee Skill|Concept.MeleeSkill] or ignore shield defense, and deal " + ::MSU.Text.colorizeMult(this.m.DamageTotalMult) + " more damage when attacking:")
+        mode = "pattern"
+        en = "<v:val_tag> [Melee Skill|Concept.MeleeSkill] or ignore shield defense, and deal <m:val_tag> more damage when attacking:"
+        ru = "<v> к [навыку ближнего боя|Concept.MeleeSkill] или игнорирование защиты от щита, а также на <m> больше урона при атаке:"
+    }
+    {
+        en = "The damage bonus will be lost upon any action other than an attack, [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
+        ru = "Бонус к урону пропадёт при любом действии, кроме атаки, после [ожидания|Concept.Wait] или завершения [хода|Concept.Turn]"
+    }
+    // en = " (x<this.m.HitStacks> hits, x<this.m.MissStacks> misses)"
+    // en = " (x<this.m.HitStacks> hits)"
+    // en = " (x<this.m.MissStacks> misses)"
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect], or [fleeing|Concept.Morale], or ending the [turn|Concept.Turn] with more than " + ::Math.floor(this.getContainer().getActor().getActionPointsMax() / 2) + " [Action Points|Concept.ActionPoints] remaining")
+        mode = "pattern"
+        en = "Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect], or [fleeing|Concept.Morale], or ending the [turn|Concept.Turn] with more than <n:int> [Action Points|Concept.ActionPoints] remaining"
+        ru = "Пропадёт при выборе [ожидания|Concept.Wait] или умения [$ $|Skill+recover_skill], от эффектов [$ $|Skill+stunned_effect] и [$ $|Skill+staggered_effect], при обездвиживании, при [бегстве|Concept.Morale] или если к концу [хода|Concept.Turn] осталось больше <n> [ОД|Concept.ActionPoints]"
+    }
+    {  // noqa: unmatched
+        en = "Sling Gravedust Pot"
+        ru = "Метнуть горшок могильной пыли пращой"
+    }
+    {  // noqa: unmatched
+        en = "Sling a fragile pot filled with nefarious dust towards a target, where it will shatter and release its contents. The dust will affect any target who inhales it - friend and foe alike."
+        ru = "Метнуть пращой хрупкий горшок с пагубной пылью в цель, где он разобьется и выпустит своё содержимое. Пыль поразит любого, кто её вдохнет - действует и на союзников, и на врагов."
+    }
+]);
+::Rosetta.add(rosetta, "<0.10.1", [
+    {
+        en = "{I keep hearing talk | Some traveller mentioned something | Some pilgrim mentioned something} about a %legendaryLocationAdjective% {place | location} {%direction% from here | %distance% from here %terrain% }"
+        ru = "{Я постоянно слышу разговоры | Какой-то путник упоминал | Один паломник рассказывал}, что {к %direction% отсюда | %distance% отсюда, %terrain%} находится %legendaryLocationAdjective% место."
+    }
+    {
+        en = "{An explorer | A cartographer} just recently came by, said he found {a | some} %legendaryLocationAdjective% {place | location} %distance% from here {that he | } {called | named} %location%. If only some more details slipped out of his mouth..."
+        ru = "Проходивший недавно {исследователь | картограф} упоминал, что обнаружил %legendaryLocationAdjective% место, %distance% отсюда, {он называл его | оно, кажется, называется} %location%. Если бы только из его уст прозвучало больше подробностей..."
+    }
+    {
+        en = "Just {the other day | yesterday | this morning} a drunk guy {was talking | came up} to me, said he {discovered | found | stumbled upon} {a | some} {place | location} called %location% on one of his adventures. First he claimed it was {%direction%, then he corrected himself saying it was %wrongDirection% | %wrongDirection%, then he corrected himself saying it was %direction%}. In the end he {insisted | swore} on it being {%direction% | %wrongDirection%}"
+        ru = "{На днях | Вчера | Утром} ко мне подошёл пьяный парень и рассказал, что во время одной из пьянок он {открыл | нашёл | наткнулся на} место под названием %location%. Сначала он уверял, что оно {к %direction% отсюда, потом вдруг сказал, что на самом деле оно к %wrongDirection% | к %wrongDirection% отсюда, потом вдруг сказал, что на самом деле оно к %direction%}. В конце концов он {настаивал | клялся}, что это всё же {к %direction% отсюда | к %wrongDirection% отсюда}."
+    }
+    {
+        // "{Some | %randomname%s} kid told me {this | a} story {the other day | yesterday | this morning}. It was about {a | some} {place | location} {he calls | called} %location%. He told me it\'s supposed to be {%distance% | %wrongDistance%} to the {%direction% | %wrongDirection%} from here, {%terrain% | %wrongTerrain%}. You {know, I think that story is | believe any of this? Me neither, it\'s} a load of {horse | horse | horse | horse | unhold} shit."
+        mode = "pattern"
+        en = "{Some | %randomname%s} kid told me {this | a} story {the other day | yesterday | this morning}. It was about {a | some} {place | location} {he calls | called} %location%. He told me it's supposed to be {%distance% | %wrongDistance%} to the {%direction% | %wrongDirection%} from here, {%terrain% | %wrongTerrain%}. You {know, I think that story is | believe any of this? Me neither, it's} a load of {horse | horse | horse | horse | unhold} shit."
+        ru = "{Какой-то мальчишка рассказал мне | %randomname%, сирота, рассказал мне} {на днях | вчера | сегодня утром} историю. Он говорил про место, {под названием | что называется} %location%. А ещё сказал, что оно расположено {%distance% отсюда | %wrongDistance% отсюда}, к {%direction% | %wrongDirection%}, {%terrain% | %wrongTerrain%}. {Знаешь, я думаю, что эта история | Веришь? Думаю это} просто {лошадиное | ослиное | собачье | ведьминское | троллье} дерьмо."
+    }
+    {
+        // "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict " + ::MSU.Text.colorPositive("33%") + " more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect.",
+        mode = "pattern"
+        en = "[$ $|Skill+crush_armor] and [$ $|Skill+demolish_armor_skill] inflict <v:val_tag> more damage against armor and apply the [$ $|Skill+rf_dented_armor_effect] effect."
+        ru = "Умения [Пробить броню|Skill+crush_armor] и [Расколоть броню|Skill+demolish_armor_skill] теперь наносят на <v> больше урона броне и накладывают эффект [помятая броня|Skill+rf_dented_armor_effect]."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_blitzkrieg_skill] skill which allows you and the rest of your company to gain the [$ $|Skill+adrenaline_effect] effect."
+        ru = "Становится доступным умение [Быстрое наступление|Skill+rf_blitzkrieg_skill], которое даёт эффект [Адреналин|Skill+adrenaline_effect] персонажу и другим членам отряда."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_command_skill] skill which allows you move allies forward in the turn order."
+        ru = "Становится доступным умение [Приказ|Skill+rf_command_skill], который позволяет сдвигать ход союзников в начало очерёдности действий."
+    }
+    {
+        // "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a " + ::MSU.Text.colorNegative("33%") + " reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary]., the attacks inflict additional [$ $|Skill+bleeding_effect].",
+        mode = "pattern"
+        en = "During your [turn|Concept.Turn], after a successful attack against a target, all subsequent attacks have a <v:val_tag> reduced [threshold|Concept.InjuryThreshold] to inflict [injury|Concept.InjuryTemporary] and will inflict [$ $|Skill+bleeding_effect]. If any of the attacks inflicted an [injury|Concept.InjuryTemporary]., the attacks inflict additional [$ $|Skill+bleeding_effect]."
+        ru = "Во время [хода|Concept.Turn] персонажа после успешной атаки по цели, все последующие удары имеют сниженный на <v> [порог|Concept.InjuryThreshold] нанесения [травм|Concept.InjuryTemporary] и наносят эффект [Кровотечение|Skill+bleeding_effect]. Если любая из атак нанесла противнику [травму|Concept.InjuryTemporary], то последующие атаки наносят дополнительное [Кровотечение|Skill+bleeding_effect]."
+    }
+    {
+        // "Successful attacks have a " + ::MSU.Text.colorPositive("66%") + " chance to apply the [$ $|Skill+rf_dented_armor_effect] effect."
+        mode = "pattern"
+        en = "Successful attacks have a <v:val_tag> chance to apply the [$ $|Skill+rf_dented_armor_effect] effect."
+        ru = "Успешные атаки с шансом <v> накладывают эффект [Помятая броня|Skill+rf_dented_armor_effect]."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_follow_up_skill] skill which allows you to attack enemies who are hit by your allies during your allies' [turn|Concept.Turn]."
+        ru = "Становится доступным умение [На подхвате|Skill+rf_follow_up_skill], позволяющее нанести удар врагу, которого успешно атаковал союзник во время своего [хода|Concept.Turn]"
+    }
+    {
+        // "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds " + ::MSU.Text.colorPositive("half") + " of its [Action Point|Concept.ActionPoint] cost.",
+        mode = "pattern"
+        en = "Before [waiting|Concept.Wait] in a [round|Concept.Round], the first skill use that costs [Action Points|Concept.ActionPoints] refunds <o:tag>half<c:tag> of its [Action Point|Concept.ActionPoint] cost."
+        ru = "Если персонаж не использовал [ожидание|Concept.Wait] в текущем [раунде|Concept.Round], то первое использование умения, затрачивающего [ОД|Concept.ActionPoints] вернёт <o>половину<c> затраченных [ОД|Concept.ActionPoint]."
+    }
+    {
+        // "When wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals " + ::MSU.Text.colorPositive("25%") + " more damage and " + ::MSU.Text.colorPositive("+20%") + " damage ignoring armor. This bonus expires upon taking any action other than an attack."
+        mode = "pattern"
+        en = "When wielding a melee weapon with up to 4 [Reach|Concept.Reach] and ending your movement next to a [surrounded|Concept.Surrounding] enemy, the next attack against that enemy deals <v:val_tag> more damage and <v2:val_tag> damage ignoring armor. This bonus expires upon taking any action other than an attack."
+        ru = "Если оружие ближнего боя с [досягаемостью|Concept.Reach] не больше 4 и персонаж закончил перемещение рядом с [окружённым|Concept.Surrounding] врагом, то следующая атака по этому врагу наносит на <v> больше урона и <v2> урона, игнорирующего броню. Бонус пропадает при любом действии, кроме атаки."
+    }
+    {
+        // "Gain " + ::MSU.Text.colorPositive("+25%") + " chance to hit the head at a distance of 2 tiles. For every tile beyond that, this bonus is reduced by " + ::MSU.Text.colorNegative("-5%") + ".",
+        mode = "pattern"
+        en = "Gain <v:val_tag> chance to hit the head at a distance of 2 tiles. For every tile beyond that, this bonus is reduced by <v2:val_tag>."
+        ru = "<v> к шансу попасть в голову на расстоянии 2 клеток. За каждую следующую клетку этот бонус меняется на <v2>."
+    }
+    {
+        en = "Unlocks the [$ $|Skill+rf_passing_step_skill] skill which, immediately after a successful attack, allows you to move one tile ignoring [Zone of Control|Concept.ZoneOfControl] with reduced [Action Point|Concept.ActionPoints] cost and [Fatigue|Concept.Fatigue] cost of movement."
+        ru = "Становится доступным умение [Шаги ката|Skill+rf_passing_step_skill], позволяющее персонажу сразу после успешной атаки переместиться на одну клетку, игнорируя [зоны контроля|Concept.ZoneOfControl] с уменьшенными затратами [ОД|Concept.ActionPoints] и [выносливости|Concept.Fatigue]."
+    }
+    {
+        en = "Only works with Two-Handed swords or with One-Handed swords with the offhand free."
+        ru = "Требуется двуручный меч или одноручный меч со свободной левой рукой."
+    }
+    {
+        // "If you have not moved from your position during your [turn|Concept.Turn], ranged attacks from crossbows have " + ::MSU.Text.colorPositive("+10%") + " armor penetration and those from firearms have " + ::MSU.Text.colorPositive("+10%") + " chance to hit."
+        mode = "pattern"
+        en = "If you have not moved from your position during your [turn|Concept.Turn], ranged attacks from crossbows have <v:val_tag> armor penetration and those from firearms have <v2:val_tag> chance to hit."
+        ru = "Если персонаж не двигался с места во время своего [хода|Concept.Turn], то дальнобойные атаки из арбалетов получат <v> к урону, проходящему сквозь броню, а пищали <v2> к шансу на попадание."
+    }
+    {
+        // "Ranged attacks have a " + ::MSU.Text.colorPositive("50%") + " reduced chance to inflict friendly fire."
+        mode = "pattern"
+        en = "Ranged attacks have a <v:val_tag> reduced chance to inflict friendly fire."
+        ru = "У атак дальнего боя на <v> снижен шанс попасть по союзникам."
+    }
+    {
+        en = "All stacks are lost if you end your [turn|Concept.Turn] with more than half of your [Action Points|Concept.ActionPoints] remaining, use [Wait|Concept.Wait] or [$ $|Skill+recover_skill], or get [$ $|Skill+stunned_effect], rooted or [$ $|Skill+staggered_effect]."
+        ru = "Все уровни эффекта теряются, если персонаж заканчивает свой [ход|Concept.Turn] более чем с половиной [ОД|Concept.ActionPoints], после [ожидания|Concept.Wait] или умения [Передышка|Skill+recover_skill], после [оглушения|Skill+stunned_effect], [обездвиживания|Skill+rooted_effect] или [ошеломления|Skill+staggered_effect]"
+    }
+    {
+        // "Whenever an ally dies adjacent to you, gain a stacking " + ::MSU.Text.colorPositive("5%") + " increased damage for the remainder of the combat."
+        mode = "pattern"
+        en = "Whenever an ally dies adjacent to you, gain a stacking <v:val_tag> increased damage for the remainder of the combat."
+        ru = "Персонаж получает суммирующееся увеличение наносимого урона <v> до конца боя при смерти союзника рядом."
+    }
+    {
+        en = "Successful attacks apply the [$ $|Skill+rf_worn_down_effect] effect on the target."
+        ru = "Успешные атаки накладывают на цель эффект [Измотан|Skill+rf_worn_down_effect]."
+    }
+    {
+        // entry.text = ::Reforged.Mod.Tooltips.parseString("Inflicts " + ::MSU.Text.colorDamage(this.m.BleedDamage / 5) + " + stacks of [$ $|Skill+bleeding_effect]")
+        plural = "v"
+        en = "Inflicts <v:val_tag> + stacks of [$ $|Skill+bleeding_effect]"
+        n1 = "Накладывает <v> уровень эффекта [Кровотечение|Skill+bleeding_effect]"
+        n2 = "Накладывает <v> уровня эффекта [Кровотечение|Skill+bleeding_effect]"
+        n5 = "Накладывает <v> уровней эффекта [Кровотечение|Skill+bleeding_effect]"
+    }
+    {
+        en = ", weapons"
+        ru = ", оружие"
+    }
+    {
+        en = "Detonate a corpse or Flesh Cradle, destroying it in a gruesome explosion. The blast deals damage to any target standing on the corpse and all adjacent enemies and leaves a lingering miasma on all affected tiles."
+        ru = "Уничтожить труп или колыбель плоти с ужасающим взрывом. Взрыв наносит урон любой цели, стоящей на трупе, и всем рядом стоящим врагам, а также оставляет облако миазм на всех затронутых клетках."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("The target receives a negative mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-15) + " penalty to [Resolve|Concept.Bravery]")
+        mode = "pattern"
+        en = "The target receives a negative mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]"
+        ru = "Цель проходит ментальную [проверку на уменьшение боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("The target receives an additional mental [morale check|Concept.Morale] with a " + ::MSU.Text.colorNegative(-5) + " penalty to [Resolve|Concept.Bravery]. If this [morale check|Concept.MoraleCheck] succeeds, the target gains the [$ $|Skill+horrified_effect] effect")
+        mode = "pattern"
+        en = "The target receives an additional mental [morale check|Concept.Morale] with a <v:val_tag> penalty to [Resolve|Concept.Bravery]. If this [morale check|Concept.MoraleCheck] succeeds, the target gains the [$ $|Skill+horrified_effect] effect"
+        ru = "Цель проходит дополнительную ментальную [проверку боевого духа|Concept.Morale] со штрафом <v> к [решимости|Concept.Bravery]. Если эта [проверка боевого духа|Concept.MoraleCheck] успешна, то цель получает эффект [Охвачен ужасом|Skill+horrified_effect]"
+    }
+    {
+        en = "Kills the target"
+        ru = "Убивает цель"
+    }
+    {
+        en = "A blunt melee attack that [$ $|Skill+dazed_effect] the target on hit if they are not immune to being [$ $|Skill+stunned_effect]."
+        ru = "Тупая дробящая ближнего боя, которая [выбивает дух|Skill+dazed_effect] из цели при попадании, если у неё нет невосприимчивости к [оглушению|Skill+stunned_effect]."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("All characters except the undead receive " + ::MSU.Text.colorNegative(5) + " - " + ::MSU.Text.colorNegative(10) + " damage when they end their [turn|Concept.Turn] in the miasma")
+        mode = "pattern"
+        en = "All characters except the undead receive <v:val_tag> - <v2:val_tag> damage when they end their [turn|Concept.Turn] in the miasma"
+        ru = "Все персонажи, кроме нежити, получают <v> - <v2> урона, когда заканчивают свой [ход|Concept.Turn] в облаке миазм"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Has a " + ::MSU.Text.colorNegative("100%") + " chance to [$ $|Skill+dazed_effect] the target on a hit to the head")
+        mode = "pattern"
+        en = "Has a <v:val_tag> chance to [$ $|Skill+dazed_effect] the target on a hit to the head"
+        ru = "Имеет <v> шанс [выбить дух|Skill+dazed_effect] при попадании в голову цели"
+    }
+    {
+        en = "A powerful piercing melee attack that strikes up to three enemies in a line."
+        ru = "Мощная колющая атака ближнего боя, поражающая до трёх врагов в линию."
+    }
+    {
+        en = "Slam your tail from above with full force to smash the target to bits."
+        ru = "Удар хвостом с размаха, использующий всю силу для размазывания цели в месиво."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Will reduce your size and spawn two " + ::Const.Strings.EntityNamePlural[entityType] + " of this size adjacent to you")
+        mode = "pattern"
+        en = "Will reduce your size and spawn two <who:str> of this size adjacent to you"
+        ru = "Уменьшает размер персонажа и порождает рядом двоих того же размера: <who:t?>"
+    }
+    {
+        en = "Will [$ $|Skill+rooted_effect] the target upon a successful [attack of opportunity|Concept.ZoneOfControl]"
+        ru = "При успешной атаке в [зоне контроля|Concept.ZoneOfControl] цель получает эффект [обездвижен|Skill+rooted_effect]"
+    }
+    {
+        // text = "Will expire upon switching your weapon or moving" + (maxTilesAllowed == 0 ? "" : "more than " + maxTilesAllowed + " tile(s)")
+        plural = "n"
+        en = "Will expire upon switching your weapon or movingmore than <n:int> tile(s)"
+        n1 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетку"
+        n2 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клетки"
+        n5 = "Пропадёт при смене оружия или перемещении дальше чем на <n> клеток"
+    }
+    {
+        // return ::Reforged.Mod.Tooltips.parseString("Upon receiving the next killing blow, this character will survive with " + ::MSU.Text.colorPositive(this.m.MinHP + "-" + this.m.MaxHP) + " [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Skill|Concept.MeleeSkill], [Melee Defense|Concept.MeleeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn].");
+        mode = "pattern"
+        en = "Upon receiving the next killing blow, this character will survive with <v:str_tag> [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Skill|Concept.MeleeSkill], [Melee Defense|Concept.MeleeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn]."
+        ru = "Получив следующий добивающий удар, этот персонаж выживет с <v> [ОЗ|Concept.Hitpoints]. Все отрицательные [эффекты|Concept.StatusEffect] при этом излечиваются, а его [навык ближнего боя|Concept.MeleeSkill], [защита в ближнем бою|Concept.MeleeDefense], [решимость|Concept.Bravery] и [инициатива|Concept.Initiative] увеличиваются до начала следующего [хода|Concept.Turn] персонажа."
+    }
+    {
+        // entry.text = "Deal " + ::MSU.Text.colorPositive("15%") + " more Melee Damage on a hit to the head";
+        mode = "pattern"
+        en = "Deal <v:val_tag> more Melee Damage on a hit to the head"
+        ru = "Наносит на <v> больше урона в ближнем бою при попадании в голову"
+    }
+    {
+        en = "When clicking on contracts in settlements, auto-negotiate them this many times for more payment. This process will stop as soon as the employer rejects a negotiation attempt (i.e. did not increase his offer), or the negotiations fail."
+        ru = "При открытии контракта в поселении, автоматически вести переговоры с позиции повышения выплат. Процесс остановится, когда заказчик откажется от очередного предложения (то есть не примет очередное повышение цены), либо при провале переговоров."
+    }
+    {
+        en = "In the tooltip during movement preview, opponents with a predicted hit chance equal to this or less are collapsed into a single tooltip entry."
+        ru = "Противники с таким или меньшим шансом попадания сворачиваются в подсказке при предпросмотре перемещения в одну строку."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Reach is a depiction of how far a character\'s attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at " + ::Reforged.Reach.BonusPerReach + " and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target\'s [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker waits or ends their turn.\n\nShields can negate some or all of the target\'s [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach.")
+        mode = "pattern"
+        en = "Reach is a depiction of how far a character's attacks can reach, making melee combat easier against targets with shorter reach.\n\n[Melee skill|Concept.MeleeSkill] is increased when attacking opponents with shorter reach, and reduced against opponents with longer reach. Reach has diminishing returns, starting at <n:int> and dropping by 1 to a minimum of 1. It only applies when attacking a target adjacent to you or up to 2 tiles away with nothing between you and the target.\n\nAfter a successful hit, the target's [Reach Advantage|Concept.ReachAdvantage] is lost until the attacker waits or ends their turn.\n\nShields can negate some or all of the target's [Reach Advantage|Concept.ReachAdvantage]. Characters who are rooted have their Reach halved. Those without a melee attack have no Reach."
+        ru = "Досягаемость показывает, насколько далеко персонаж достаёт атаками: в ближнем бою легче сражаться с тем, у кого она меньше.\n\n[Навык ближнего боя|Concept.MeleeSkill] увеличивается при атаке противников с меньшей досягаемостью и уменьшается при атаке противников с большей. Каждое следующее очко разницы даёт меньше предыдущего: первое <n>, дальше на 1 меньше, вплоть до 1. Учитывается только при атаке цели на соседней клетке или в 2 клетках, если между ней и персонажем ничего нет.\n\nПосле успешного попадания цель теряет [преимущество досягаемости|Concept.ReachAdvantage], пока атакующий не выберет ожидание или не закончит ход.\n\nЩиты могут свести на нет часть или всё [преимущество досягаемости|Concept.ReachAdvantage] цели. У обездвиженных персонажей досягаемость вдвое меньше. Без атаки ближнего боя нет и досягаемости."
+    }
+    {
+        en = "The barrows give way to stonework as you approach the crypt, its entrance cut deep into the earth and sealed with slabs etched in symbols worn nearly smooth. This was no common grave. The air around it is colder still, heavy with the weight of time and remembrance, and your men fall quiet as if instinct demands it.\n\nFrom within comes the chant, steady and unbroken, echoing through stone corridors meant to carry it, rising and falling in a cadence that feels practiced beyond memory. The voice sends a dreadful chill down your spine, gnawing at any courage you thought you might have had. Momentarily, the ground around the crypt stirs, and the dead answer, rising from their cold slumber.\n\nThen you feel it: a presence deeper within. This place was built for one who mattered, a forgotten hero whose name once carried weight enough to warrant stone walls and sealed doors. %randombrother% mutters that men are not laid in crypts like this unless they earned it in blood and battle. If the stories are even half true, the place will be full of of arms and treasure worth killing for. The question is, are they worth dying for?"
+        ru = "Курганы уступают место каменной кладке, когда вы приближаетесь к крипте. Её вход уходит глубоко в землю, он запечатан плитами с вырезанными, почти стёршимися символами. Это не простая могила. Воздух вокруг стал ещё холоднее и тяжелее от груза времени и памяти, и ваши люди замолкают, словно инстинкт требует этого.\n\nИзнутри доносится пение, ровное и не прерывающееся, эхом отражающееся от каменных коридоров, созданных, чтобы его разносить, поднимающееся и падающее в ритме, который кажется отточенным за пределами памяти. Голос посылает ужасный холод по вашему позвоночнику, подтачивая любую храбрость, которую, как вы думали, вы имели. На мгновение земля вокруг крипты шевелится, и мёртвые отвечают, поднимаясь из своего холодного сна.\n\nЗатем вы чувствуете нечто иное: присутствие кого-то ещё, кто погребён ещё глубже. Это место было построено для того, кто имел значение, забытого героя, чье имя когда-то имело достаточно веса, чтобы оправдать каменные стены и запертые двери. %randombrother% бормочет, что людей не кладут в такие крипты, если они не заслужили это кровью и битвами. Если истории хотя бы наполовину правдивы, внутри будет полно оружия и сокровищ, за которые стоит сражаться. Вопрос в том, стоят ли они того, чтобы умереть?"
+    }
+    {
+        // this.Text = "%OOC%How this origin works:%OOC_OFF%\n- It\'s all about teaching your students. The game will end if you spend " + avatarEffect.m.DaysWithoutRecruitsMax + " days in total without at least " + (avatarEffect.m.NumRecruitsRequired - 1) + " other recruits.\n- Recruits gain the \'Swordmaster\'s Training\' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a " + recruitEffect.m.FreePerkChancePerLevel + "% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the \'Swordmaster\'s Training\' or \'Swordmaster\'s Finesse\' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to " + origin.m.BrothersMax + " total characters and maximum " + origin.m.BrothersMaxInCombat + " in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
+        plural = "d"
+        en = "%OOC%How this origin works:%OOC_OFF%\n- It's all about teaching your students. The game will end if you spend <d:int> days in total without at least <n:int> other recruits.\n- Recruits gain the 'Swordmaster's Training' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a <p:int>% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the 'Swordmaster's Training' or 'Swordmaster's Finesse' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to <m:int> total characters and maximum <k:int> in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
+        n1 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> день, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+        n2 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дня, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+        n5 = "%OOC%Как работает это происхождение:%OOC_OFF%\n- Ваша главная цель - обучение учеников. Игра закончится, если вы проведёте в общей сложности <d> дней, имея меньше чем <n> других новобранцев.\n- Новобранцы получают эффект 'Ученик мастера меча', который даёт особые бонусы при использовании мечей и становится сильнее с каждым уровнем.\n- Новобранцы, имеющие доступ к группе навыков 'Мечи', имеют шанс <p>% получить бесплатно навык из этой группы при повышении уровня.\n- Новобранцы, получившие доступ к группе навыков 'Мечи', теряют все остальные группы навыков 'Оружие' и получают доступ к группе навыков 'Мастер меча' со специальными навыками, связанными с боем на мечах, позволяющими использовать различные специализации и стили боя.\n- Нельзя брать в руки никакое оружие, кроме мечей, знамени и оружия дальнего боя.\n- Не забудьте проверить всплывающую подсказку эффектов 'Ученик мастера меча' или 'Искусность мастера меча' у ваших персонажей, чтобы получить важную информацию об их бонусах (и штрафах, если они применимы).\n- Размер отряда ограничен: не больше <m>, а в бою не больше <k>.\n- После каждого сражения главный герой выматывается, и ему требуется несколько дней, чтобы восстановить боевую форму. Кроме того, со временем он стареет, получая различные штрафы.\n- Талантливые новобранцы могут бросить вызов мастерам меча в поселениях и в случае успеха получить мощные бонусы.\n- Персонажи с высоким уровнем мастерства в ближнем бою не могут быть завербованы.\n- Мир постоянно испытывает ваши силы. Сложность боя в этом происхождении увеличивается быстрее обычного, из-за чего контракты становятся более смертоносными.\n- Локация 'Фонтан молодости' (Причудливое дерево) не появится в этой кампании.\n- Именное оружие, которое можно найти в локациях, чаще всего будет мечом."
+    }
+    {
+        en = "[img]gfx/ui/events/event_64.png[/img]{%champion%/'s lip curls upwards into a disgusted snarl, his eyes narrowing. His right leg rising into the air, abruptly stomping down like a child throwing a tantrum rather than a distinguished student. He even clenches his fist and seems poised to go into a rage, a tear welling up in the corner of his eye. Just as you think he is about to scream, his mouth opens and %champion% speaks - a quiver in his voice, turning his chin towards the heavens.%SPEECH_ON%I… will prove you wrong. I shall not be insulted in such a way. By my own master, my own -idol- even! I shall go. I- I shall slay this wretched hasbeen! And show you I can do this!%SPEECH_OFF%He sniffles and turns before you can even form a response to such an audacious display of immaturity from one of your own students. He immediately storms off and begins to gather his things, grasping his blade and donning his armor with speed you've never seen before. Tightening his boot laces and rising back up, standing tall as he can.%SPEECH_ON%Follow me if you'd like, I care not. You will witness greatness! I shall fell this knave in a single stroke of my blade. Not because of what you have taught me, master, but because I have outgrown your limitations! Mark. My. Words.%SPEECH_OFF%Without another word, he storms out of the camp, in the direction of %townname%. Your students give wary glances towards you, mixed emotions amongst them as some murmur in surprise, balk at such brazen disrespect, or subtly make bets with one another on the outcome. In an attempt to salvage the situation, you point towards a couple of your students, ordering them to accompany %champion% and make sure he doesn't do anything stupid. They oblige immediately, turning and jogging after him.}"
+        ru = "[img]gfx/ui/events/event_64.png[/img]{%champion% сводит губы в отвратительную гримасу, сузив глаза. Он поднимает правую ногу и резко опускает её вниз, словно это капризный ребёнок закатывает истерику, а не выдающийся ученик. Он сжимает свои кулаки и выглядит так, словно готовится впасть в ярость, слёзы наворачиваются на краю глаз. Только вы подумали, что он вот-вот завопит, %champion% открывает рот и изрекает с дрожью в голосе, закинув свою голову назад и направив свой подбородок в сторону неба.%SPEECH_ON%Я... докажу, что вы ошибаетесь. Я не потерплю унижения даже от собственного учителя, моего кумира! Я обязан идти. Я... я должен сразить этого жалкого старика! И я докажу всем, что могу это сделать!%SPEECH_OFF%Он фыркает и тот час же отворачивается от вас ещё до того, как вы успеваете как-либо среагировать на это представление, на это дерзкое проявление незрелости от одного из ваших собственных учеников. Он тут же срывается с места и начинает собирать своё снаряжение, схватив меч и напялив на себя доспехи с невиданной ранее скоростью. Затянув шнурки на ботинках, он вытягивается настолько высоко, насколько он способен в этот момент.%SPEECH_ON%Последуете за мной или нет, - меня это не заботит. Вы всё равно будете свидетелями моего триумфа! Я сражу этого выскочку одним взмахом своего клинка. Не потому, что вы меня так меня попросили, учитель, а потому, что я перерос установленные вами ограничения! Помяните. Мои. Слова.%SPEECH_OFF%Более не произнеся ни единого слова, он выбегает из лагеря, направившись в сторону города %townname%. Ваши ученики одаряют вас настороженными взглядами, смешанные эмоции испытывает каждый из них, они удивленно бормочут по поводу столь явно проявленного неуважения и перешёптываясь между собой делают ставки друг с другом на исход сего события. Пытаясь спасти ситуацию, вы приказывая паре учеников составить компанию этому беглецу и убедиться, что %champion% не натворит глупостей. Они реагируют незамедлительно, помчавшись трусцой вслед за ним.}"
+    }
+    {
+        en = "A debilitating shot aimed at the knees of your target to cripple their ability to move and defend themselves. Can only be used against targets who can receive leg [injuries|Concept.InjuryTemporary]."
+        ru = "Выстрелить в колено цели, чтобы ослабить её, обездвижить и лишить возможности защищаться. Можно использовать только против целей, которые могут получить [травму|Concept.InjuryTemporary]."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("You and allies of your faction within " + ::MSU.Text.colorPositive("4") + " tiles who have at least " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue] remaining gain the [$ $|Skill+adrenaline_effect] effect and build " + ::MSU.Text.colorNegative("10") + " [Fatigue|Concept.Fatigue]")
+        mode = "pattern"
+        en = "You and allies of your faction within <v:val_tag> tiles who have at least <v2:val_tag> [Fatigue|Concept.Fatigue] remaining gain the [$ $|Skill+adrenaline_effect] effect and build <v3:val_tag> [Fatigue|Concept.Fatigue]"
+        ru = "В пределах <v> клеток члены и союзники отряда, у которых осталось не менее <v2> [выносливости|Concept.Fatigue] получают эффект [Адреналин|Skill+adrenaline_effect] и накапливают <v3> [усталости|Concept.Fatigue]"
+    }
+    {
+        en = "Will trigger a negative [morale check|Concept.MoraleCheck] for the character hit and all adjacent enemies"
+        ru = "Вызывает отрицательную [проверку боевого духа|Concept.MoraleCheck] для персонажа, в которого попали, и всех рядом стоящих врагов"
+    }
+    {
+        en = "Prepare to attack any target in your attack range who gets hit by an ally."
+        ru = "Приготовиться ударить цель на которую нападёт союзник. В пределах досягаемости оружия персонажа."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used while [engaged|Concept.ZoneOfControl] in melee"))
+        mode = "pattern"
+        en = "<o:tag>Cannot be used while [engaged|Concept.ZoneOfControl] in melee<c:tag>"
+        ru = "<o>Нельзя использовать, если персонаж [вовлечён|Concept.ZoneOfControl] в ближний бой<c>"
+    }
+    {
+        en = "Once per [turn|Concept.Turn], the second successful use against the same target refunds all of its [Action Point|Concept.ActionPoints] cost"
+        ru = "Один раз за [ход|Concept.Turn], второе успешное применение против той же цели возвращает все [ОД|Concept.ActionPoints], затраченные на это умение"
+    }
+    {
+        // text = ::MSU.Text.colorNegative("Cannot be used while Rooted")
+        mode = "pattern"
+        en = "<o:tag>Cannot be used while Rooted<c:tag>"
+        ru = "<o>Нельзя использовать, пока персонаж обездвижен<c>"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Any adjacent attacker who misses a melee attack against this character has a " + ::MSU.Text.colorPositive(this.m.StunChance + "%") + " chance to be [$ $|Skill+stunned_effect], " + ::MSU.Text.colorPositive(this.m.DazeChance + "%") + " chance to be [$ $|Skill+dazed_effect] and " + ::MSU.Text.colorPositive(this.m.StaggerChance + "%") + " chance to be [$ $|Skill+staggered_effect]")
+        mode = "pattern"
+        en = "Any adjacent attacker who misses a melee attack against this character has a <v:val_tag> chance to be [$ $|Skill+stunned_effect], <v2:val_tag> chance to be [$ $|Skill+dazed_effect] and <v3:val_tag> chance to be [$ $|Skill+staggered_effect]"
+        ru = "Любой враг, стоящий рядом с персонажем и промахнувшийся по нему в ближнем бою, имеет <v> шанс получить эффект [Оглушён|Skill+stunned_effect], <v2> [Выбит дух|Skill+dazed_effect] и <v3> [Ошеломлён|Skill+staggered_effect]"
+    }
+    {
+        en = "This character used to move around freely like you, but then he took arrow to the knee."
+        ru = "Раньше этот персонаж порхал по полю боя, но потом получил стрелу в колено."
+    }
+    {  // noqa: unmatched
+        // text = ::Reforged.Mod.Tooltips.parseString("The next melee attack has a " + chanceStr + " to hit the head and deals " + ::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult) + " damage on a such a hit")
+        mode = "pattern"
+        en = "The next melee attack has a <v:val_tag> chance to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
+        ru = "У следующей атаки ближнего боя <v> к шансу попасть в голову, такое попадание наносит на <v2> <w:t?> урона"
+    }
+    {  // noqa: unmatched
+        mode = "pattern"
+        en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v2:val_tag> <w:word> damage on a such a hit"
+        ru = "У следующей атаки ближнего боя шанс попасть в голову равен <p> от [навыка ближнего боя|Concept.MeleeSkill], такое попадание наносит на <v2> <w:t?> урона"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.InitiativeModifier, {AddSign = true}) + " [Initiative|Concept.Initiative] until the start of the your [turn|Concept.Turn] in the next [round|Concept.Round]")
+        mode = "pattern"
+        en = "<v:val_tag> [Initiative|Concept.Initiative] until the start of the your [turn|Concept.Turn] in the next [round|Concept.Round]"
+        ru = "<v> к [инициативе|Concept.Initiative] до начала [хода|Concept.Turn] персонажа в следующем [раунде|Concept.Round]"
+    }
+    {
+        en = "Every time an enemy gets hit in this character's attack range by an ally, this character perform a free attack against that enemy with reduced damage."
+        ru = "Каждый раз, когда союзник попадает по врагу в пределах досягаемости этого персонажа, тот бесплатно атакует этого врага с уменьшенным уроном."
+    }
+    {
+        // text = "The campaign will end if a total of " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruitsMax) + " days pass with fewer than " + ::MSU.Text.colorNegative(this.m.NumRecruitsRequired) + " recruits in your company. Currently " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruits) + " such days have passed"
+        mode = "pattern"
+        en = "The campaign will end if a total of <v:val_tag> days pass with fewer than <v2:val_tag> recruits in your company. Currently <v3:val_tag> such days have passed"
+        ru = "Кампания завершится, если дней, когда в отряде меньше новобранцев, чем <v2>, наберётся <v>. Сейчас таких дней: <v3>"
+    }
+    {
+        en = "Energy radiates from the within this character thanks to having ingested a fiery concoction."
+        ru = "Благодаря приёму огненного снадобья этот персонаж полон энергии."
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("+" + this.m.HitChanceIncrease) + " [Melee Skill|Concept.MeleeSkill] or ignore shield defense when attacking:")
+        mode = "pattern"
+        en = "<v:val_tag> [Melee Skill|Concept.MeleeSkill] or ignore shield defense when attacking:"
+        ru = "<v> к [навыку ближнего боя|Concept.MeleeSkill] или игнорирование защиты от щита при атаке:"
+    }
+    {
+        en = "The damage bonus will be lost upon swapping an item or [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
+        ru = "Бонус к урону будет потерян при смене любого предмета, после [ожидания|Concept.Wait] или завершения [хода|Concept.Turn]"
+    }
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect] or ending the [turn|Concept.Turn] with more than " + ::Math.floor(this.getContainer().getActor().getActionPointsMax() / 2) + " [Action Points|Concept.ActionPoints] remaining")
+        mode = "pattern"
+        en = "Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect] or ending the [turn|Concept.Turn] with more than <n:int> [Action Points|Concept.ActionPoints] remaining"
+        ru = "Пропадёт при выборе [ожидания|Concept.Wait] или умения [$ $|Skill+recover_skill], от эффектов [$ $|Skill+stunned_effect] и [$ $|Skill+staggered_effect], при обездвиживании или если к концу [хода|Concept.Turn] осталось больше <n> [ОД|Concept.ActionPoints]"
+    }
+]);
 ::Rosetta.add(rosetta, {js = true}, [
     // Titles in the character screen and the hire dialog
     {

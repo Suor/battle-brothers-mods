@@ -1,6 +1,6 @@
 // mode: campaign
 // mods: mod_translate_reforged@dev mod_hackflows_translations@dev mod_rosetta@dev stdlib@dev
-//       mod_reforged[default]==0.10.0
+//       mod_reforged[default]==0.10.1
 // langs: ru
 // needs: ui
 
