@@ -3,7 +3,7 @@
 // matrix: old, new
 // mods: mod_hackflows_translations@dev mod_rosetta@dev mod_hooks
 //       old: mod_modular_vanilla[default]==0.9.3
-//       new: mod_modular_vanilla[default]==0.9.4
+//       new: mod_modular_vanilla[default]==0.9.5
 // langs: ru
 
 // Modular Vanilla writes the battle log's lines in English over the русификатор's.

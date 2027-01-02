@@ -1,6 +1,6 @@
 // It writes the game's battle log lines anew, in English over the русификатор's, worded as there
 local rosetta = {
-    mod = {id = "mod_modular_vanilla", version = "0.9.4"}
+    mod = {id = "mod_modular_vanilla", version = "0.9.5"}
     author = "hackflow"
     lang = "ru"
     min_rosetta = "0.6.0"
