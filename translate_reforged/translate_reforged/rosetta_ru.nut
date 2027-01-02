@@ -2739,6 +2739,8 @@ local pairs = [
     {
         en = "Brigand Pillagers"
         ru = "грабителей"
+        ns = "+vanilla"
+        fgen = "грабителей"
     }
     {
         en = "Brigand Marauder"
@@ -2747,6 +2749,8 @@ local pairs = [
     {
         en = "Brigand Marauders"
         ru = "мародёров"
+        ns = "+vanilla"
+        fgen = "мародёров"
     }
     {
         en = "Brigand Vandal"
@@ -2755,6 +2759,8 @@ local pairs = [
     {
         en = "Brigand Vandals"
         ru = "громил"
+        ns = "+vanilla"
+        fgen = "громил"
     }
     {
         en = "Brigand Outlaw"
@@ -2763,6 +2769,8 @@ local pairs = [
     {
         en = "Brigand Outlaws"
         ru = "изгоев"
+        ns = "+vanilla"
+        fgen = "изгоев"
     }
     {
         en = "Brigand Highwayman"
@@ -2771,6 +2779,8 @@ local pairs = [
     {
         en = "Brigand Highwaymen"
         ru = "разбойников с большой дороги"
+        ns = "+vanilla"
+        fgen = "разбойников с большой дороги"
     }
     {
         en = "Brigand Sharpshooter"
@@ -2779,6 +2789,8 @@ local pairs = [
     {
         en = "Brigand Sharpshooters"
         ru = "снайперов"
+        ns = "+vanilla"
+        fgen = "снайперов"
     }
     {
         en = "Robber Baron"
@@ -2787,6 +2799,8 @@ local pairs = [
     {
         en = "Robber Barons"
         ru = "баронов-разбойников"
+        ns = "+vanilla"
+        fgen = "баронов-разбойников"
     }
     // FILE: mod_reforged/hooks/config/faction_civilian.nut
     // en = "Oathbringer"
@@ -2798,6 +2812,8 @@ local pairs = [
     {
         en = "Heavy Footmen"
         ru = "тяжёлых пехотинцев"
+        ns = "+vanilla"
+        fgen = "тяжёлых пехотинцев"
     }
     {
         en = "Halberdier"
@@ -2806,6 +2822,8 @@ local pairs = [
     {
         en = "Halberdiers"
         ru = "второрядников"
+        ns = "+vanilla"
+        fgen = "второрядников"
     }
     {
         en = "Crossbowman"
@@ -2814,10 +2832,14 @@ local pairs = [
     {
         en = "Crossbowmen"
         ru = "арбалетчиков"
+        ns = "+vanilla"
+        fgen = "арбалетчиков"
     }
     {
         en = "Arbalesters"
         ru = "тяжёлых арбалетчиков"
+        ns = "+vanilla"
+        fgen = "тяжёлых арбалетчиков"
     }
     {
         en = "Man at Arms"
@@ -2826,6 +2848,8 @@ local pairs = [
     {
         en = "Men at Arms"
         ru = "дружинников"
+        ns = "+vanilla"
+        fgen = "дружинников"
     }
     {
         en = "Fencer"
@@ -2834,6 +2858,8 @@ local pairs = [
     {
         en = "Fencers"
         ru = "фехтовальщиков"
+        ns = "+vanilla"
+        fgen = "фехтовальщиков"
     }
     {
         en = "Anointed Knight"
@@ -2842,6 +2868,8 @@ local pairs = [
     {
         en = "Anointed Knights"
         ru = "помазанных рыцарей"
+        ns = "+vanilla"
+        fgen = "помазанных рыцарей"
     }
     {
         en = "Squire"
@@ -2850,6 +2878,8 @@ local pairs = [
     {
         en = "Squires"
         ru = "сквайров"
+        ns = "+vanilla"
+        fgen = "сквайров"
     }
     {
         en = "Marshal"
@@ -2858,6 +2888,8 @@ local pairs = [
     {
         en = "Marshals"
         ru = "капитанов"
+        ns = "+vanilla"
+        fgen = "капитанов"
     }
     {
         en = "Herald"
@@ -2866,6 +2898,8 @@ local pairs = [
     {
         en = "Heralds"
         ru = "герольдов"
+        ns = "+vanilla"
+        fgen = "герольдов"
     }
     {
         en = "Herald's Bodyguard"
@@ -2874,6 +2908,8 @@ local pairs = [
     {
         en = "Herald's Bodyguards"
         ru = "защитников герольда"
+        ns = "+vanilla"
+        fgen = "защитников герольда"
     }
     // FILE: mod_reforged/hooks/config/faction_southern.nut
     // en = "Gladiator"
@@ -2885,6 +2921,8 @@ local pairs = [
     {
         en = "Ancient Triarii"
         ru = "древних триариев"
+        ns = "+vanilla"
+        fgen = "древних триариев"
     }
     {
         en = "Ancient Praetorian"
@@ -2893,6 +2931,8 @@ local pairs = [
     {
         en = "Ancient Praetorians"
         ru = "древних преторианцев"
+        ns = "+vanilla"
+        fgen = "древних преторианцев"
     }
     {
         en = "Ancient Honor Guard"
@@ -2901,6 +2941,8 @@ local pairs = [
     {
         en = "Ancient Honor Guards"
         ru = "древних почётных стражей"
+        ns = "+vanilla"
+        fgen = "древних почётных стражей"
     }
     {
         en = "Ancient Decanus"
@@ -2909,6 +2951,8 @@ local pairs = [
     {
         en = "Ancient Decani"
         ru = "древних деканов"
+        ns = "+vanilla"
+        fgen = "древних деканов"
     }
     {
         en = "Ancient Centurion"
@@ -2917,6 +2961,8 @@ local pairs = [
     {
         en = "Ancient Centurions"
         ru = "древних центурионов"
+        ns = "+vanilla"
+        fgen = "древних центурионов"
     }
     {
         en = "Ancient Legatus"
@@ -2925,6 +2971,8 @@ local pairs = [
     {
         en = "Ancient Legati"
         ru = "древних легатов"
+        ns = "+vanilla"
+        fgen = "древних легатов"
     }
     {
         en = "Necrosavant Lord"
@@ -2933,6 +2981,8 @@ local pairs = [
     {
         en = "Necrosavant Lords"
         ru = "некрокультистов лордов"
+        ns = "+vanilla"
+        fgen = "некрокультистов лордов"
     }
     {
         en = "Barrowkin Thrall"
@@ -2941,10 +2991,14 @@ local pairs = [
     {
         en = "Barrowkin Thralls"
         ru = "курганников рабов"
+        ns = "+vanilla"
+        fgen = "курганников рабов"
     }
     {
         en = "Barrowkin Drengr"
         ru = "Курганник дренгр"
+        ns = "+vanilla"
+        fgen = "курганников дренгров"
     }
     {
         en = "Barrowkin Huskarl"
@@ -2953,6 +3007,8 @@ local pairs = [
     {
         en = "Barrowkin Huskarls"
         ru = "курганников хускарлов"
+        ns = "+vanilla"
+        fgen = "курганников хускарлов"
     }
     {
         en = "Barrowkin Hero"
@@ -2961,6 +3017,8 @@ local pairs = [
     {
         en = "Barrowkin Heroes"
         ru = "курганников героев"
+        ns = "+vanilla"
+        fgen = "курганников героев"
     }
     {
         en = "Barrow Seer"
@@ -2969,6 +3027,8 @@ local pairs = [
     {
         en = "Barrow Seers"
         ru = "курганников провидцев"
+        ns = "+vanilla"
+        fgen = "курганников провидцев"
     }
     {
         en = "Fallen Knight"
@@ -2977,6 +3037,8 @@ local pairs = [
     {
         en = "Fallen Knights"
         ru = "падших рыцарей"
+        ns = "+vanilla"
+        fgen = "падших рыцарей"
     }
     {
         en = "Fallen Hero"
@@ -2985,6 +3047,8 @@ local pairs = [
     {
         en = "Fallen Heroes"
         ru = "падших героев"
+        ns = "+vanilla"
+        fgen = "падших героев"
     }
     {
         en = "Hollenhund"
@@ -2993,6 +3057,8 @@ local pairs = [
     {
         en = "Hollenhunds"
         ru = "адских гончих"
+        ns = "+vanilla"
+        fgen = "адских гончих"
     }
     {
         en = "Klagmutter"
@@ -3001,10 +3067,14 @@ local pairs = [
     {
         en = "Klagmutters"
         ru = "скорбных матерей"
+        ns = "+vanilla"
+        fgen = "скорбных матерей"
     }
     {
         en = "Wiederganger Orc Young"
         ru = "Восставший молодой орк"
+        ns = "+vanilla"
+        fgen = "восставших молодых орков"
     }
     {
         en = "Wiederganger Orc Berserker"
@@ -3013,6 +3083,8 @@ local pairs = [
     {
         en = "Wiederganger Orc Berserkers"
         ru = "восставших орков-берсерков"
+        ns = "+vanilla"
+        fgen = "восставших орков-берсерков"
     }
     {
         en = "Wiederganger Orc Warrior"
@@ -3021,6 +3093,8 @@ local pairs = [
     {
         en = "Wiederganger Orc Warriors"
         ru = "восставших орков-воинов"
+        ns = "+vanilla"
+        fgen = "восставших орков-воинов"
     }
     {
         en = "Wiederganger Orc Warlord"
@@ -3029,6 +3103,8 @@ local pairs = [
     {
         en = "Wiederganger Orc Warlords"
         ru = "восставших вождей орков"
+        ns = "+vanilla"
+        fgen = "восставших вождей орков"
     }
     // FILE: mod_reforged/hooks/config/item_names.nut
     {

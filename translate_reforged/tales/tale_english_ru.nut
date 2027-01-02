@@ -129,6 +129,16 @@ test("names of entities and factions are Russian", function (t) {
     t.eq(english(strs), []);
 });
 
+// "Много древних преторианцев", the game glues them in a location's tooltip and a combat dialog
+test("groups of enemies are Russian", function (t) {
+    local strs = [];
+    foreach (num in ::Const.Strings.EngageEnemyNumbers)
+        strs.extend(::Const.Strings.EntityNamePlural.map(@(name) ::Rosetta._(num + " " + name)));
+    t.eq(english(strs), []);
+    t.eq(::Rosetta._("Очень много Ancient Praetorians"), "Очень много древних преторианцев");
+    t.eq(::Rosetta._("Много Wiederganger Orc Young"), "Много восставших молодых орков");
+});
+
 test("locations are Russian", function (t) {
     scan(t, "entity/world", @(_l) [_l.getName(), _l.getDescription()].map(::Rosetta._));
 });
